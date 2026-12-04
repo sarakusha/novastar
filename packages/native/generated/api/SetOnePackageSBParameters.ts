@@ -31,7 +31,7 @@ export default function createSetOnePackageSBParameters<Broadcast extends boolea
   req.deviceType = 1;
   req.port = portAddr;
   req.rcvIndex = scanBoardAddr;
-  req.address = 0;
+  req.address = 33554432;
   return req;
 }
 Session.prototype.SetOnePackageSBParameters = async function SetOnePackageSBParameters(

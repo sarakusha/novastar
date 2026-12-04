@@ -7,24 +7,72 @@ declare module '@novastar/codec' {
   }
 }
 export default function createReadPortEnable(addr: number, index: number): Request {
+  let num: number;
+  let num2: number;
+  if (index >= AddressMapping.New32PortOccupancy) {
+    num =
+      ((AddressMapping.PortEnableNext32Addr +
+        (Math.imul(AddressMapping.PortOccupancy, (index - AddressMapping.New32PortOccupancy) | 0) |
+          0)) >>
+        16) &
+      65535;
+    num2 =
+      (AddressMapping.PortEnableNext32Addr +
+        (Math.imul(AddressMapping.PortOccupancy, (index - AddressMapping.New32PortOccupancy) | 0) |
+          0)) &
+      65535;
+  } else {
+    if (index >= AddressMapping.New16PortOccupancy) {
+      num =
+        ((AddressMapping.PortEnableNext16Addr +
+          (Math.imul(
+            AddressMapping.PortOccupancy,
+            (index - AddressMapping.New16PortOccupancy) | 0,
+          ) |
+            0)) >>
+          16) &
+        65535;
+      num2 =
+        (AddressMapping.PortEnableNext16Addr +
+          (Math.imul(
+            AddressMapping.PortOccupancy,
+            (index - AddressMapping.New16PortOccupancy) | 0,
+          ) |
+            0)) &
+        65535;
+    } else {
+      if (index >= AddressMapping.NewPortOccupancy) {
+        num =
+          ((AddressMapping.PortEnableNextAddr +
+            (Math.imul(
+              AddressMapping.PortOccupancy,
+              (index - AddressMapping.NewPortOccupancy) | 0,
+            ) |
+              0)) >>
+            16) &
+          65535;
+        num2 =
+          (AddressMapping.PortEnableNextAddr +
+            (Math.imul(
+              AddressMapping.PortOccupancy,
+              (index - AddressMapping.NewPortOccupancy) | 0,
+            ) |
+              0)) &
+          65535;
+      } else {
+        num =
+          ((AddressMapping.PortEnableAddr + (Math.imul(AddressMapping.PortOccupancy, index) | 0)) >>
+            16) &
+          65535;
+        num2 =
+          (AddressMapping.PortEnableAddr + (Math.imul(AddressMapping.PortOccupancy, index) | 0)) &
+          65535;
+      }
+    }
+  }
   const req = new Request(AddressMapping.PortEnableOccupancy, 'ReadPortEnable');
   req.destination = addr;
-  req.address = 0;
-  if (index >= AddressMapping.New32PortOccupancy) {
-    req.address =
-      AddressMapping.PortEnableNext32Addr +
-      AddressMapping.PortOccupancy * (index - AddressMapping.New32PortOccupancy);
-  } else if (index >= AddressMapping.New16PortOccupancy) {
-    req.address =
-      AddressMapping.PortEnableNext16Addr +
-      AddressMapping.PortOccupancy * (index - AddressMapping.New16PortOccupancy);
-  } else if (index >= AddressMapping.NewPortOccupancy) {
-    req.address =
-      AddressMapping.PortEnableNextAddr +
-      AddressMapping.PortOccupancy * (index - AddressMapping.NewPortOccupancy);
-  } else {
-    req.address = AddressMapping.PortEnableAddr + AddressMapping.PortOccupancy * index;
-  }
+  req.address = num * 65536 + num2;
   return req;
 }
 Session.prototype.ReadPortEnable = async function ReadPortEnable(

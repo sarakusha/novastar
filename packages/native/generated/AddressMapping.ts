@@ -1580,6 +1580,16 @@ enum AddressMapping {
   DistributeNumberOfCardOrBoardInPortOccupancy = 2,
   DistributeNumOfCardAndBoardInPortOccupancy = 32,                   // 0x20
   DistributePortAddr = 4096,                                         // 0x1000
+  LowCorrectionModeAddr = 452984837,                                 // 0x1B00_0005
+  LowCorrectionModeLength = 1,
+  NcpIsolateAddr = 33554990,                                         // 0x200_022E
+  NcpIsolateOccupancy = 1,
+  NcpCabinetInfoAddr = 100663808,                                    // 0x600_0200
+  NcpCabinetInfoOccupancy = 512,                                     // 0x200
+  NcpCabinetIDAddr = 50333312,                                       // 0x300_0680
+  NcpCabinetIDOccupancy = 256,                                       // 0x100
+  ScanModuleIdAddr = 0,
+  ScanModuleIdOccupancy = 2,
 }
 
 export default AddressMapping;

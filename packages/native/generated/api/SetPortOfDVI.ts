@@ -17,16 +17,33 @@ export default function createSetPortOfDVI<Broadcast extends boolean>(
   dviIndex: number,
   portIndex: number,
 ): Request<Broadcast> {
+  let num: number;
+  let num2: number;
+  if (portIndex >= AddressMapping.New32PortOccupancy) {
+    num =
+      ((AddressMapping.DVIOfPortInfoNext32Addr +
+        (Math.imul(
+          AddressMapping.DVIOfPortInfoNext32Occupancy,
+          (portIndex - AddressMapping.New32PortOccupancy) | 0,
+        ) |
+          0)) >>
+        16) &
+      65535;
+    num2 =
+      (AddressMapping.DVIOfPortInfoNext32Addr +
+        (Math.imul(
+          AddressMapping.DVIOfPortInfoNext32Occupancy,
+          (portIndex - AddressMapping.New32PortOccupancy) | 0,
+        ) |
+          0)) &
+      65535;
+  } else {
+    num = ((AddressMapping.DVIOfPortInfoAddr + portIndex) >> 16) & 65535;
+    num2 = (AddressMapping.DVIOfPortInfoAddr + portIndex) & 65535;
+  }
   const req = new Request([dviIndex], bBroadcast, 'SetPortOfDVI');
   req.destination = addr;
-  req.address = 0;
-  if (portIndex >= AddressMapping.New32PortOccupancy) {
-    req.address =
-      AddressMapping.DVIOfPortInfoNext32Addr +
-      AddressMapping.DVIOfPortInfoNext32Occupancy * (portIndex - AddressMapping.New32PortOccupancy);
-  } else {
-    req.address = AddressMapping.DVIOfPortInfoAddr + portIndex;
-  }
+  req.address = num * 65536 + num2;
   return req;
 }
 Session.prototype.SetPortOfDVI = async function SetPortOfDVI(

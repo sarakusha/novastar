@@ -16,7 +16,7 @@ export default function createSetSoftToHWHeartbeatTime<Broadcast extends boolean
 ): Request<Broadcast> {
   const req = new Request(data, bBroadcast, 'SetSoftToHWHeartbeatTime');
   req.destination = addr;
-  req.address = 63;
+  req.address = 33554495;
   return req;
 }
 Session.prototype.SetSoftToHWHeartbeatTime = async function SetSoftToHWHeartbeatTime(

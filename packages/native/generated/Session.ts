@@ -6,10 +6,12 @@
 import { Buffer } from 'buffer';
 import { Duplex } from 'stream';
 import { Connection, decodeUIntLE, encodeUIntLE, Request, Session } from '@novastar/codec';
+import * as setterPayload from '../lib/common/setterPayload';
 import AddressMapping from './AddressMapping';
 import { AudioControlModeEnum } from './AudioControlMode';
 import { AudioFrequencyModeEnum } from './AudioFrequencyMode';
 import { BaudRateTypeEnum } from './BaudRateType';
+import { BurrnPackTypeEnum } from './BurrnPackType';
 import { CardTypeEnum } from './CardType';
 import { ChipTypeEnum } from './ChipType';
 import { CoefTypeEnum } from './CoefType';
@@ -18,6 +20,8 @@ import { CorrectTypeEnum } from './CorrectType';
 import { DVIEncryptTypeEnum } from './DVIEncryptType';
 import { DataDirectionTypeEnum } from './DataDirectionType';
 import { DecodeTypeEnum } from './DecodeType';
+import { DeviceStateTypesEnum } from './DeviceStateTypes';
+import { DisplayModeTypeEnum } from './DisplayModeType';
 import { DviSelectModeEnum } from './DviSelectMode';
 import { GhostRemoveModeTypeEnum } from './GhostRemoveModeType';
 import { GrayModeTypeEnum } from './GrayModeType';
@@ -27,11 +31,14 @@ import { HDRTypeEnum } from './HDRType';
 import { HLGModelEnum } from './HLGModel';
 import { HWBrightAdjustTypeEnum } from './HWBrightAdjustType';
 import { LowDelayModeEnum } from './LowDelayMode';
+import { LowGrayQueryModeEnum } from './LowGrayQueryMode';
+import { MCTRL1600DVIEnumEnum } from './MCTRL1600DVIEnum';
 import MaxValueInfo from './MaxValueInfo';
 import { ModulationModeTypeEnum } from './ModulationModeType';
 import { ModuleCascadeDiretionEnum } from './ModuleCascadeDiretion';
 import { OEPolarityTypeEnum } from './OEPolarityType';
 import { OpticalWorkModeEnum } from './OpticalWorkMode';
+import { OutDeviceTypeEnum } from './OutDeviceType';
 import { PowerCtrlModeEnum } from './PowerCtrlMode';
 import { PowerOperateTypeEnum } from './PowerOperateType';
 import { ResetAndSwitchCommandTypeEnum } from './ResetAndSwitchCommandType';
@@ -768,24 +775,79 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
   }
   // #4886
   async ReadPortEnable(addr: number, index: number): Promise<number> {
+    let num: number;
+    let num2: number;
+    if (index >= AddressMapping.New32PortOccupancy) {
+      num =
+        ((AddressMapping.PortEnableNext32Addr +
+          (Math.imul(
+            AddressMapping.PortOccupancy,
+            (index - AddressMapping.New32PortOccupancy) | 0,
+          ) |
+            0)) >>
+          16) &
+        65535;
+      num2 =
+        (AddressMapping.PortEnableNext32Addr +
+          (Math.imul(
+            AddressMapping.PortOccupancy,
+            (index - AddressMapping.New32PortOccupancy) | 0,
+          ) |
+            0)) &
+        65535;
+    } else {
+      if (index >= AddressMapping.New16PortOccupancy) {
+        num =
+          ((AddressMapping.PortEnableNext16Addr +
+            (Math.imul(
+              AddressMapping.PortOccupancy,
+              (index - AddressMapping.New16PortOccupancy) | 0,
+            ) |
+              0)) >>
+            16) &
+          65535;
+        num2 =
+          (AddressMapping.PortEnableNext16Addr +
+            (Math.imul(
+              AddressMapping.PortOccupancy,
+              (index - AddressMapping.New16PortOccupancy) | 0,
+            ) |
+              0)) &
+          65535;
+      } else {
+        if (index >= AddressMapping.NewPortOccupancy) {
+          num =
+            ((AddressMapping.PortEnableNextAddr +
+              (Math.imul(
+                AddressMapping.PortOccupancy,
+                (index - AddressMapping.NewPortOccupancy) | 0,
+              ) |
+                0)) >>
+              16) &
+            65535;
+          num2 =
+            (AddressMapping.PortEnableNextAddr +
+              (Math.imul(
+                AddressMapping.PortOccupancy,
+                (index - AddressMapping.NewPortOccupancy) | 0,
+              ) |
+                0)) &
+            65535;
+        } else {
+          num =
+            ((AddressMapping.PortEnableAddr +
+              (Math.imul(AddressMapping.PortOccupancy, index) | 0)) >>
+              16) &
+            65535;
+          num2 =
+            (AddressMapping.PortEnableAddr + (Math.imul(AddressMapping.PortOccupancy, index) | 0)) &
+            65535;
+        }
+      }
+    }
     const req = new Request(AddressMapping.PortEnableOccupancy, 'ReadPortEnable');
     req.destination = addr;
-    req.address = 0;
-    if (index >= AddressMapping.New32PortOccupancy) {
-      req.address =
-        AddressMapping.PortEnableNext32Addr +
-        AddressMapping.PortOccupancy * (index - AddressMapping.New32PortOccupancy);
-    } else if (index >= AddressMapping.New16PortOccupancy) {
-      req.address =
-        AddressMapping.PortEnableNext16Addr +
-        AddressMapping.PortOccupancy * (index - AddressMapping.New16PortOccupancy);
-    } else if (index >= AddressMapping.NewPortOccupancy) {
-      req.address =
-        AddressMapping.PortEnableNextAddr +
-        AddressMapping.PortOccupancy * (index - AddressMapping.NewPortOccupancy);
-    } else {
-      req.address = AddressMapping.PortEnableAddr + AddressMapping.PortOccupancy * index;
-    }
+    req.address = num * 65536 + num2;
     return decodeUIntLE(await this.connection.send(req));
   }
   // #4936
@@ -796,24 +858,79 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     index: number,
   ): Promise<void> {
     const $data = encodeUIntLE(portEnable, AddressMapping.PortEnableOccupancy);
+    let num: number;
+    let num2: number;
+    if (index >= AddressMapping.New32PortOccupancy) {
+      num =
+        ((AddressMapping.PortEnableNext32Addr +
+          (Math.imul(
+            AddressMapping.PortOccupancy,
+            (index - AddressMapping.New32PortOccupancy) | 0,
+          ) |
+            0)) >>
+          16) &
+        65535;
+      num2 =
+        (AddressMapping.PortEnableNext32Addr +
+          (Math.imul(
+            AddressMapping.PortOccupancy,
+            (index - AddressMapping.New32PortOccupancy) | 0,
+          ) |
+            0)) &
+        65535;
+    } else {
+      if (index >= AddressMapping.New16PortOccupancy) {
+        num =
+          ((AddressMapping.PortEnableNext16Addr +
+            (Math.imul(
+              AddressMapping.PortOccupancy,
+              (index - AddressMapping.New16PortOccupancy) | 0,
+            ) |
+              0)) >>
+            16) &
+          65535;
+        num2 =
+          (AddressMapping.PortEnableNext16Addr +
+            (Math.imul(
+              AddressMapping.PortOccupancy,
+              (index - AddressMapping.New16PortOccupancy) | 0,
+            ) |
+              0)) &
+          65535;
+      } else {
+        if (index >= AddressMapping.NewPortOccupancy) {
+          num =
+            ((AddressMapping.PortEnableNextAddr +
+              (Math.imul(
+                AddressMapping.PortOccupancy,
+                (index - AddressMapping.NewPortOccupancy) | 0,
+              ) |
+                0)) >>
+              16) &
+            65535;
+          num2 =
+            (AddressMapping.PortEnableNextAddr +
+              (Math.imul(
+                AddressMapping.PortOccupancy,
+                (index - AddressMapping.NewPortOccupancy) | 0,
+              ) |
+                0)) &
+            65535;
+        } else {
+          num =
+            ((AddressMapping.PortEnableAddr +
+              (Math.imul(AddressMapping.PortOccupancy, index) | 0)) >>
+              16) &
+            65535;
+          num2 =
+            (AddressMapping.PortEnableAddr + (Math.imul(AddressMapping.PortOccupancy, index) | 0)) &
+            65535;
+        }
+      }
+    }
     const req = new Request($data, bBroadcast, 'SetPortEnable');
     req.destination = addr;
-    req.address = 0;
-    if (index >= AddressMapping.New32PortOccupancy) {
-      req.address =
-        AddressMapping.PortEnableNext32Addr +
-        AddressMapping.PortOccupancy * (index - AddressMapping.New32PortOccupancy);
-    } else if (index >= AddressMapping.New16PortOccupancy) {
-      req.address =
-        AddressMapping.PortEnableNext16Addr +
-        AddressMapping.PortOccupancy * (index - AddressMapping.New16PortOccupancy);
-    } else if (index >= AddressMapping.NewPortOccupancy) {
-      req.address =
-        AddressMapping.PortEnableNextAddr +
-        AddressMapping.PortOccupancy * (index - AddressMapping.NewPortOccupancy);
-    } else {
-      req.address = AddressMapping.PortEnableAddr + AddressMapping.PortOccupancy * index;
-    }
+    req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
   // #4966
@@ -856,31 +973,155 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
   ): Promise<void> {
     if (portEnable.length !== AddressMapping.MasterOrSlaveSetOccupancy)
       throw new TypeError(`Invalid buffer size: ${portEnable.length}`);
+    let num: number = AddressMapping.PortEnableAddr;
+    if (portIndex >= AddressMapping.New32PortOccupancy) {
+      num = AddressMapping.PortEnableNext32Addr;
+    } else {
+      if (portIndex >= AddressMapping.New16PortOccupancy) {
+        num = AddressMapping.PortEnableNext16Addr;
+      } else {
+        if (portIndex >= AddressMapping.NewPortOccupancy) {
+          num = AddressMapping.PortEnableNextAddr;
+        }
+      }
+    }
+    switch (portIndex) {
+      case 0:
+        num = (num + ((Math.imul(portIndex, 9) | 0) >>> 0)) >>> 0;
+        break;
+      case 1:
+        num = (num + ((Math.imul(portIndex, 9) | 0) >>> 0)) >>> 0;
+        break;
+      case 2:
+        num = (num + ((Math.imul(portIndex, 9) | 0) >>> 0)) >>> 0;
+        break;
+      case 3:
+        num = (num + ((Math.imul(portIndex, 9) | 0) >>> 0)) >>> 0;
+        break;
+      case 4:
+        num = (num + ((Math.imul((portIndex - 4) | 0, 9) | 0) >>> 0)) >>> 0;
+        break;
+      case 5:
+        num = (num + ((Math.imul((portIndex - 4) | 0, 9) | 0) >>> 0)) >>> 0;
+        break;
+      case 6:
+        num = (num + ((Math.imul((portIndex - 4) | 0, 9) | 0) >>> 0)) >>> 0;
+        break;
+      case 7:
+        num = (num + ((Math.imul((portIndex - 4) | 0, 9) | 0) >>> 0)) >>> 0;
+        break;
+      case 8:
+      case 9:
+      case 10:
+      case 11:
+      case 12:
+      case 13:
+      case 14:
+      case 15:
+        num =
+          (num +
+            ((Math.imul(
+              (portIndex - AddressMapping.New16PortOccupancy) | 0,
+              AddressMapping.PortOccupancy,
+            ) |
+              0) >>>
+              0)) >>>
+          0;
+        break;
+      default:
+        num =
+          (num +
+            ((Math.imul(
+              (portIndex - AddressMapping.New32PortOccupancy) | 0,
+              AddressMapping.PortOccupancy,
+            ) |
+              0) >>>
+              0)) >>>
+          0;
+        break;
+    }
+    let num2: number = (num >>> 16) & 65535;
+    let num3: number = num & 65535;
     const req = new Request(portEnable, bBroadcast, 'SetPortEnable_1');
     req.destination = addr;
-    req.address = AddressMapping.PortEnableAddr;
+    req.address = num2 * 65536 + num3;
     await this.connection.send(req);
   }
   // #5096
   async ReadPortWidth(addr: number, index: number): Promise<number> {
+    let num: number;
+    let num2: number;
+    if (index >= AddressMapping.New32PortOccupancy) {
+      num =
+        ((AddressMapping.PortWidthNew32Addr +
+          (Math.imul(
+            AddressMapping.PortOccupancy,
+            (index - AddressMapping.New32PortOccupancy) | 0,
+          ) |
+            0)) >>
+          16) &
+        65535;
+      num2 =
+        (AddressMapping.PortWidthNew32Addr +
+          (Math.imul(
+            AddressMapping.PortOccupancy,
+            (index - AddressMapping.New32PortOccupancy) | 0,
+          ) |
+            0)) &
+        65535;
+    } else {
+      if (index >= AddressMapping.New16PortOccupancy) {
+        num =
+          ((AddressMapping.PortWidthNew16Addr +
+            (Math.imul(
+              AddressMapping.PortOccupancy,
+              (index - AddressMapping.New16PortOccupancy) | 0,
+            ) |
+              0)) >>
+            16) &
+          65535;
+        num2 =
+          (AddressMapping.PortWidthNew16Addr +
+            (Math.imul(
+              AddressMapping.PortOccupancy,
+              (index - AddressMapping.New16PortOccupancy) | 0,
+            ) |
+              0)) &
+          65535;
+      } else {
+        if (index >= AddressMapping.NewPortOccupancy) {
+          num =
+            ((AddressMapping.PortWidthNewAddr +
+              (Math.imul(
+                AddressMapping.PortOccupancy,
+                (index - AddressMapping.NewPortOccupancy) | 0,
+              ) |
+                0)) >>
+              16) &
+            65535;
+          num2 =
+            (AddressMapping.PortWidthNewAddr +
+              (Math.imul(
+                AddressMapping.PortOccupancy,
+                (index - AddressMapping.NewPortOccupancy) | 0,
+              ) |
+                0)) &
+            65535;
+        } else {
+          num =
+            ((AddressMapping.PortWidthAddr +
+              (Math.imul(AddressMapping.PortOccupancy, index) | 0)) >>
+              16) &
+            65535;
+          num2 =
+            (AddressMapping.PortWidthAddr + (Math.imul(AddressMapping.PortOccupancy, index) | 0)) &
+            65535;
+        }
+      }
+    }
     const req = new Request(AddressMapping.PortWidthOccupancy, 'ReadPortWidth');
     req.destination = addr;
-    req.address = 0;
-    if (index >= AddressMapping.New32PortOccupancy) {
-      req.address =
-        AddressMapping.PortWidthNew32Addr +
-        AddressMapping.PortOccupancy * (index - AddressMapping.New32PortOccupancy);
-    } else if (index >= AddressMapping.New16PortOccupancy) {
-      req.address =
-        AddressMapping.PortWidthNew16Addr +
-        AddressMapping.PortOccupancy * (index - AddressMapping.New16PortOccupancy);
-    } else if (index >= AddressMapping.NewPortOccupancy) {
-      req.address =
-        AddressMapping.PortWidthNewAddr +
-        AddressMapping.PortOccupancy * (index - AddressMapping.NewPortOccupancy);
-    } else {
-      req.address = AddressMapping.PortWidthAddr + AddressMapping.PortOccupancy * index;
-    }
+    req.address = num * 65536 + num2;
     return decodeUIntLE(await this.connection.send(req));
   }
   // #5146
@@ -891,24 +1132,79 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     index: number,
   ): Promise<void> {
     const $data = encodeUIntLE(portWidth, AddressMapping.PortWidthOccupancy);
+    let num: number;
+    let num2: number;
+    if (index >= AddressMapping.New32PortOccupancy) {
+      num =
+        ((AddressMapping.PortWidthNew32Addr +
+          (Math.imul(
+            AddressMapping.PortOccupancy,
+            (index - AddressMapping.New32PortOccupancy) | 0,
+          ) |
+            0)) >>
+          16) &
+        65535;
+      num2 =
+        (AddressMapping.PortWidthNew32Addr +
+          (Math.imul(
+            AddressMapping.PortOccupancy,
+            (index - AddressMapping.New32PortOccupancy) | 0,
+          ) |
+            0)) &
+        65535;
+    } else {
+      if (index >= AddressMapping.New16PortOccupancy) {
+        num =
+          ((AddressMapping.PortWidthNew16Addr +
+            (Math.imul(
+              AddressMapping.PortOccupancy,
+              (index - AddressMapping.New16PortOccupancy) | 0,
+            ) |
+              0)) >>
+            16) &
+          65535;
+        num2 =
+          (AddressMapping.PortWidthNew16Addr +
+            (Math.imul(
+              AddressMapping.PortOccupancy,
+              (index - AddressMapping.New16PortOccupancy) | 0,
+            ) |
+              0)) &
+          65535;
+      } else {
+        if (index >= AddressMapping.NewPortOccupancy) {
+          num =
+            ((AddressMapping.PortWidthNewAddr +
+              (Math.imul(
+                AddressMapping.PortOccupancy,
+                (index - AddressMapping.NewPortOccupancy) | 0,
+              ) |
+                0)) >>
+              16) &
+            65535;
+          num2 =
+            (AddressMapping.PortWidthNewAddr +
+              (Math.imul(
+                AddressMapping.PortOccupancy,
+                (index - AddressMapping.NewPortOccupancy) | 0,
+              ) |
+                0)) &
+            65535;
+        } else {
+          num =
+            ((AddressMapping.PortWidthAddr +
+              (Math.imul(AddressMapping.PortOccupancy, index) | 0)) >>
+              16) &
+            65535;
+          num2 =
+            (AddressMapping.PortWidthAddr + (Math.imul(AddressMapping.PortOccupancy, index) | 0)) &
+            65535;
+        }
+      }
+    }
     const req = new Request($data, bBroadcast, 'SetPortWidth');
     req.destination = addr;
-    req.address = 0;
-    if (index >= AddressMapping.New32PortOccupancy) {
-      req.address =
-        AddressMapping.PortWidthNew32Addr +
-        AddressMapping.PortOccupancy * (index - AddressMapping.New32PortOccupancy);
-    } else if (index >= AddressMapping.New16PortOccupancy) {
-      req.address =
-        AddressMapping.PortWidthNew16Addr +
-        AddressMapping.PortOccupancy * (index - AddressMapping.New16PortOccupancy);
-    } else if (index >= AddressMapping.NewPortOccupancy) {
-      req.address =
-        AddressMapping.PortWidthNewAddr +
-        AddressMapping.PortOccupancy * (index - AddressMapping.NewPortOccupancy);
-    } else {
-      req.address = AddressMapping.PortWidthAddr + AddressMapping.PortOccupancy * index;
-    }
+    req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
   // #5208
@@ -920,24 +1216,79 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
   }
   // #5244
   async ReadPortHeight(addr: number, index: number): Promise<number> {
+    let num: number;
+    let num2: number;
+    if (index >= AddressMapping.New32PortOccupancy) {
+      num =
+        ((AddressMapping.PortHeightNew32Addr +
+          (Math.imul(
+            AddressMapping.PortOccupancy,
+            (index - AddressMapping.New32PortOccupancy) | 0,
+          ) |
+            0)) >>
+          16) &
+        65535;
+      num2 =
+        (AddressMapping.PortHeightNew32Addr +
+          (Math.imul(
+            AddressMapping.PortOccupancy,
+            (index - AddressMapping.New32PortOccupancy) | 0,
+          ) |
+            0)) &
+        65535;
+    } else {
+      if (index >= AddressMapping.New16PortOccupancy) {
+        num =
+          ((AddressMapping.PortHeightNew16Addr +
+            (Math.imul(
+              AddressMapping.PortOccupancy,
+              (index - AddressMapping.New16PortOccupancy) | 0,
+            ) |
+              0)) >>
+            16) &
+          65535;
+        num2 =
+          (AddressMapping.PortHeightNew16Addr +
+            (Math.imul(
+              AddressMapping.PortOccupancy,
+              (index - AddressMapping.New16PortOccupancy) | 0,
+            ) |
+              0)) &
+          65535;
+      } else {
+        if (index >= AddressMapping.NewPortOccupancy) {
+          num =
+            ((AddressMapping.PortHeightNewAddr +
+              (Math.imul(
+                AddressMapping.PortOccupancy,
+                (index - AddressMapping.NewPortOccupancy) | 0,
+              ) |
+                0)) >>
+              16) &
+            65535;
+          num2 =
+            (AddressMapping.PortHeightNewAddr +
+              (Math.imul(
+                AddressMapping.PortOccupancy,
+                (index - AddressMapping.NewPortOccupancy) | 0,
+              ) |
+                0)) &
+            65535;
+        } else {
+          num =
+            ((AddressMapping.PortHeightAddr +
+              (Math.imul(AddressMapping.PortOccupancy, index) | 0)) >>
+              16) &
+            65535;
+          num2 =
+            (AddressMapping.PortHeightAddr + (Math.imul(AddressMapping.PortOccupancy, index) | 0)) &
+            65535;
+        }
+      }
+    }
     const req = new Request(AddressMapping.PortHeightOccupancy, 'ReadPortHeight');
     req.destination = addr;
-    req.address = 0;
-    if (index >= AddressMapping.New32PortOccupancy) {
-      req.address =
-        AddressMapping.PortHeightNew32Addr +
-        AddressMapping.PortOccupancy * (index - AddressMapping.New32PortOccupancy);
-    } else if (index >= AddressMapping.New16PortOccupancy) {
-      req.address =
-        AddressMapping.PortHeightNew16Addr +
-        AddressMapping.PortOccupancy * (index - AddressMapping.New16PortOccupancy);
-    } else if (index >= AddressMapping.NewPortOccupancy) {
-      req.address =
-        AddressMapping.PortHeightNewAddr +
-        AddressMapping.PortOccupancy * (index - AddressMapping.NewPortOccupancy);
-    } else {
-      req.address = AddressMapping.PortHeightAddr + AddressMapping.PortOccupancy * index;
-    }
+    req.address = num * 65536 + num2;
     return decodeUIntLE(await this.connection.send(req));
   }
   // #5294
@@ -948,24 +1299,79 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     index: number,
   ): Promise<void> {
     const $data = encodeUIntLE(portHeight, AddressMapping.PortHeightOccupancy);
+    let num: number;
+    let num2: number;
+    if (index >= AddressMapping.New32PortOccupancy) {
+      num =
+        ((AddressMapping.PortHeightNew32Addr +
+          (Math.imul(
+            AddressMapping.PortOccupancy,
+            (index - AddressMapping.New32PortOccupancy) | 0,
+          ) |
+            0)) >>
+          16) &
+        65535;
+      num2 =
+        (AddressMapping.PortHeightNew32Addr +
+          (Math.imul(
+            AddressMapping.PortOccupancy,
+            (index - AddressMapping.New32PortOccupancy) | 0,
+          ) |
+            0)) &
+        65535;
+    } else {
+      if (index >= AddressMapping.New16PortOccupancy) {
+        num =
+          ((AddressMapping.PortHeightNew16Addr +
+            (Math.imul(
+              AddressMapping.PortOccupancy,
+              (index - AddressMapping.New16PortOccupancy) | 0,
+            ) |
+              0)) >>
+            16) &
+          65535;
+        num2 =
+          (AddressMapping.PortHeightNew16Addr +
+            (Math.imul(
+              AddressMapping.PortOccupancy,
+              (index - AddressMapping.New16PortOccupancy) | 0,
+            ) |
+              0)) &
+          65535;
+      } else {
+        if (index >= AddressMapping.NewPortOccupancy) {
+          num =
+            ((AddressMapping.PortHeightNewAddr +
+              (Math.imul(
+                AddressMapping.PortOccupancy,
+                (index - AddressMapping.NewPortOccupancy) | 0,
+              ) |
+                0)) >>
+              16) &
+            65535;
+          num2 =
+            (AddressMapping.PortHeightNewAddr +
+              (Math.imul(
+                AddressMapping.PortOccupancy,
+                (index - AddressMapping.NewPortOccupancy) | 0,
+              ) |
+                0)) &
+            65535;
+        } else {
+          num =
+            ((AddressMapping.PortHeightAddr +
+              (Math.imul(AddressMapping.PortOccupancy, index) | 0)) >>
+              16) &
+            65535;
+          num2 =
+            (AddressMapping.PortHeightAddr + (Math.imul(AddressMapping.PortOccupancy, index) | 0)) &
+            65535;
+        }
+      }
+    }
     const req = new Request($data, bBroadcast, 'SetPortHeight');
     req.destination = addr;
-    req.address = 0;
-    if (index >= AddressMapping.New32PortOccupancy) {
-      req.address =
-        AddressMapping.PortHeightNew32Addr +
-        AddressMapping.PortOccupancy * (index - AddressMapping.New32PortOccupancy);
-    } else if (index >= AddressMapping.New16PortOccupancy) {
-      req.address =
-        AddressMapping.PortHeightNew16Addr +
-        AddressMapping.PortOccupancy * (index - AddressMapping.New16PortOccupancy);
-    } else if (index >= AddressMapping.NewPortOccupancy) {
-      req.address =
-        AddressMapping.PortHeightNewAddr +
-        AddressMapping.PortOccupancy * (index - AddressMapping.NewPortOccupancy);
-    } else {
-      req.address = AddressMapping.PortHeightAddr + AddressMapping.PortOccupancy * index;
-    }
+    req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
   // #5356
@@ -977,24 +1383,80 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
   }
   // #5392
   async ReadPortOffsetX(addr: number, index: number): Promise<number> {
+    let num: number;
+    let num2: number;
+    if (index >= AddressMapping.New32PortOccupancy) {
+      num =
+        ((AddressMapping.PortOffsetXNew32Addr +
+          (Math.imul(
+            AddressMapping.PortOccupancy,
+            (index - AddressMapping.New32PortOccupancy) | 0,
+          ) |
+            0)) >>
+          16) &
+        65535;
+      num2 =
+        (AddressMapping.PortOffsetXNew32Addr +
+          (Math.imul(
+            AddressMapping.PortOccupancy,
+            (index - AddressMapping.New32PortOccupancy) | 0,
+          ) |
+            0)) &
+        65535;
+    } else {
+      if (index >= AddressMapping.New16PortOccupancy) {
+        num =
+          ((AddressMapping.PortOffsetXNew16Addr +
+            (Math.imul(
+              AddressMapping.PortOccupancy,
+              (index - AddressMapping.New16PortOccupancy) | 0,
+            ) |
+              0)) >>
+            16) &
+          65535;
+        num2 =
+          (AddressMapping.PortOffsetXNew16Addr +
+            (Math.imul(
+              AddressMapping.PortOccupancy,
+              (index - AddressMapping.New16PortOccupancy) | 0,
+            ) |
+              0)) &
+          65535;
+      } else {
+        if (index >= AddressMapping.NewPortOccupancy) {
+          num =
+            ((AddressMapping.PortOffsetXNewAddr +
+              (Math.imul(
+                AddressMapping.PortOccupancy,
+                (index - AddressMapping.NewPortOccupancy) | 0,
+              ) |
+                0)) >>
+              16) &
+            65535;
+          num2 =
+            (AddressMapping.PortOffsetXNewAddr +
+              (Math.imul(
+                AddressMapping.PortOccupancy,
+                (index - AddressMapping.NewPortOccupancy) | 0,
+              ) |
+                0)) &
+            65535;
+        } else {
+          num =
+            ((AddressMapping.PortOffsetXAddr +
+              (Math.imul(AddressMapping.PortOccupancy, index) | 0)) >>
+              16) &
+            65535;
+          num2 =
+            (AddressMapping.PortOffsetXAddr +
+              (Math.imul(AddressMapping.PortOccupancy, index) | 0)) &
+            65535;
+        }
+      }
+    }
     const req = new Request(AddressMapping.PortOffsetXOccupancy, 'ReadPortOffsetX');
     req.destination = addr;
-    req.address = 0;
-    if (index >= AddressMapping.New32PortOccupancy) {
-      req.address =
-        AddressMapping.PortOffsetXNew32Addr +
-        AddressMapping.PortOccupancy * (index - AddressMapping.New32PortOccupancy);
-    } else if (index >= AddressMapping.New16PortOccupancy) {
-      req.address =
-        AddressMapping.PortOffsetXNew16Addr +
-        AddressMapping.PortOccupancy * (index - AddressMapping.New16PortOccupancy);
-    } else if (index >= AddressMapping.NewPortOccupancy) {
-      req.address =
-        AddressMapping.PortOffsetXNewAddr +
-        AddressMapping.PortOccupancy * (index - AddressMapping.NewPortOccupancy);
-    } else {
-      req.address = AddressMapping.PortOffsetXAddr + AddressMapping.PortOccupancy * index;
-    }
+    req.address = num * 65536 + num2;
     return decodeUIntLE(await this.connection.send(req));
   }
   // #5442
@@ -1005,53 +1467,167 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     index: number,
   ): Promise<void> {
     const $data = encodeUIntLE(portOffsetX, AddressMapping.PortOffsetXOccupancy);
+    let num: number;
+    let num2: number;
+    if (index >= AddressMapping.New32PortOccupancy) {
+      num =
+        ((AddressMapping.PortOffsetXNew32Addr +
+          (Math.imul(
+            AddressMapping.PortOccupancy,
+            (index - AddressMapping.New32PortOccupancy) | 0,
+          ) |
+            0)) >>
+          16) &
+        65535;
+      num2 =
+        (AddressMapping.PortOffsetXNew32Addr +
+          (Math.imul(
+            AddressMapping.PortOccupancy,
+            (index - AddressMapping.New32PortOccupancy) | 0,
+          ) |
+            0)) &
+        65535;
+    } else {
+      if (index >= AddressMapping.New16PortOccupancy) {
+        num =
+          ((AddressMapping.PortOffsetXNew16Addr +
+            (Math.imul(
+              AddressMapping.PortOccupancy,
+              (index - AddressMapping.New16PortOccupancy) | 0,
+            ) |
+              0)) >>
+            16) &
+          65535;
+        num2 =
+          (AddressMapping.PortOffsetXNew16Addr +
+            (Math.imul(
+              AddressMapping.PortOccupancy,
+              (index - AddressMapping.New16PortOccupancy) | 0,
+            ) |
+              0)) &
+          65535;
+      } else {
+        if (index >= AddressMapping.NewPortOccupancy) {
+          num =
+            ((AddressMapping.PortOffsetXNewAddr +
+              (Math.imul(
+                AddressMapping.PortOccupancy,
+                (index - AddressMapping.NewPortOccupancy) | 0,
+              ) |
+                0)) >>
+              16) &
+            65535;
+          num2 =
+            (AddressMapping.PortOffsetXNewAddr +
+              (Math.imul(
+                AddressMapping.PortOccupancy,
+                (index - AddressMapping.NewPortOccupancy) | 0,
+              ) |
+                0)) &
+            65535;
+        } else {
+          num =
+            ((AddressMapping.PortOffsetXAddr +
+              (Math.imul(AddressMapping.PortOccupancy, index) | 0)) >>
+              16) &
+            65535;
+          num2 =
+            (AddressMapping.PortOffsetXAddr +
+              (Math.imul(AddressMapping.PortOccupancy, index) | 0)) &
+            65535;
+        }
+      }
+    }
     const req = new Request($data, bBroadcast, 'SetPortOffsetX');
     req.destination = addr;
-    req.address = 0;
-    if (index >= AddressMapping.New32PortOccupancy) {
-      req.address =
-        AddressMapping.PortOffsetXNew32Addr +
-        AddressMapping.PortOccupancy * (index - AddressMapping.New32PortOccupancy);
-    } else if (index >= AddressMapping.New16PortOccupancy) {
-      req.address =
-        AddressMapping.PortOffsetXNew16Addr +
-        AddressMapping.PortOccupancy * (index - AddressMapping.New16PortOccupancy);
-    } else if (index >= AddressMapping.NewPortOccupancy) {
-      req.address =
-        AddressMapping.PortOffsetXNewAddr +
-        AddressMapping.PortOccupancy * (index - AddressMapping.NewPortOccupancy);
-    } else {
-      req.address = AddressMapping.PortOffsetXAddr + AddressMapping.PortOccupancy * index;
-    }
+    req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
   // #5504
   async ReadAllPortOffsetX(addr: number, index: number): Promise<Buffer> {
     const req = new Request(AddressMapping.Sender_AllDataSpaceOccupancy, 'ReadAllPortOffsetX');
     req.destination = addr;
-    req.address = AddressMapping.Sender_AllDataAddr + AddressMapping.PortOccupancy * index;
+    req.address =
+      ((AddressMapping.Sender_AllDataAddr >>> 16) & 65535) * 65536 +
+      ((AddressMapping.Sender_AllDataAddr + AddressMapping.PortOccupancy * index) & 65535);
     return (await this.connection.send(req)).data;
   }
   // #5540
   async ReadPortOffsetY(addr: number, index: number): Promise<number> {
+    let num: number;
+    let num2: number;
+    if (index >= AddressMapping.New32PortOccupancy) {
+      num =
+        ((AddressMapping.PortOffsetYNew32Addr +
+          (Math.imul(
+            AddressMapping.PortOccupancy,
+            (index - AddressMapping.New32PortOccupancy) | 0,
+          ) |
+            0)) >>
+          16) &
+        65535;
+      num2 =
+        (AddressMapping.PortOffsetYNew32Addr +
+          (Math.imul(
+            AddressMapping.PortOccupancy,
+            (index - AddressMapping.New32PortOccupancy) | 0,
+          ) |
+            0)) &
+        65535;
+    } else {
+      if (index >= AddressMapping.New16PortOccupancy) {
+        num =
+          ((AddressMapping.PortOffsetYNew16Addr +
+            (Math.imul(
+              AddressMapping.PortOccupancy,
+              (index - AddressMapping.New16PortOccupancy) | 0,
+            ) |
+              0)) >>
+            16) &
+          65535;
+        num2 =
+          (AddressMapping.PortOffsetYNew16Addr +
+            (Math.imul(
+              AddressMapping.PortOccupancy,
+              (index - AddressMapping.New16PortOccupancy) | 0,
+            ) |
+              0)) &
+          65535;
+      } else {
+        if (index >= AddressMapping.NewPortOccupancy) {
+          num =
+            ((AddressMapping.PortOffsetYNewAddr +
+              (Math.imul(
+                AddressMapping.PortOccupancy,
+                (index - AddressMapping.NewPortOccupancy) | 0,
+              ) |
+                0)) >>
+              16) &
+            65535;
+          num2 =
+            (AddressMapping.PortOffsetYNewAddr +
+              (Math.imul(
+                AddressMapping.PortOccupancy,
+                (index - AddressMapping.NewPortOccupancy) | 0,
+              ) |
+                0)) &
+            65535;
+        } else {
+          num =
+            ((AddressMapping.PortOffsetYAddr +
+              (Math.imul(AddressMapping.PortOccupancy, index) | 0)) >>
+              16) &
+            65535;
+          num2 =
+            (AddressMapping.PortOffsetYAddr +
+              (Math.imul(AddressMapping.PortOccupancy, index) | 0)) &
+            65535;
+        }
+      }
+    }
     const req = new Request(AddressMapping.PortOffsetYOccupancy, 'ReadPortOffsetY');
     req.destination = addr;
-    req.address = 0;
-    if (index >= AddressMapping.New32PortOccupancy) {
-      req.address =
-        AddressMapping.PortOffsetYNew32Addr +
-        AddressMapping.PortOccupancy * (index - AddressMapping.New32PortOccupancy);
-    } else if (index >= AddressMapping.New16PortOccupancy) {
-      req.address =
-        AddressMapping.PortOffsetYNew16Addr +
-        AddressMapping.PortOccupancy * (index - AddressMapping.New16PortOccupancy);
-    } else if (index >= AddressMapping.NewPortOccupancy) {
-      req.address =
-        AddressMapping.PortOffsetYNewAddr +
-        AddressMapping.PortOccupancy * (index - AddressMapping.NewPortOccupancy);
-    } else {
-      req.address = AddressMapping.PortOffsetYAddr + AddressMapping.PortOccupancy * index;
-    }
+    req.address = num * 65536 + num2;
     return decodeUIntLE(await this.connection.send(req));
   }
   // #5590
@@ -1062,24 +1638,80 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     index: number,
   ): Promise<void> {
     const $data = encodeUIntLE(portOffsetY, AddressMapping.PortOffsetYOccupancy);
+    let num: number;
+    let num2: number;
+    if (index >= AddressMapping.New32PortOccupancy) {
+      num =
+        ((AddressMapping.PortOffsetYNew32Addr +
+          (Math.imul(
+            AddressMapping.PortOccupancy,
+            (index - AddressMapping.New32PortOccupancy) | 0,
+          ) |
+            0)) >>
+          16) &
+        65535;
+      num2 =
+        (AddressMapping.PortOffsetYNew32Addr +
+          (Math.imul(
+            AddressMapping.PortOccupancy,
+            (index - AddressMapping.New32PortOccupancy) | 0,
+          ) |
+            0)) &
+        65535;
+    } else {
+      if (index >= AddressMapping.New16PortOccupancy) {
+        num =
+          ((AddressMapping.PortOffsetYNew16Addr +
+            (Math.imul(
+              AddressMapping.PortOccupancy,
+              (index - AddressMapping.New16PortOccupancy) | 0,
+            ) |
+              0)) >>
+            16) &
+          65535;
+        num2 =
+          (AddressMapping.PortOffsetYNew16Addr +
+            (Math.imul(
+              AddressMapping.PortOccupancy,
+              (index - AddressMapping.New16PortOccupancy) | 0,
+            ) |
+              0)) &
+          65535;
+      } else {
+        if (index >= AddressMapping.NewPortOccupancy) {
+          num =
+            ((AddressMapping.PortOffsetYNewAddr +
+              (Math.imul(
+                AddressMapping.PortOccupancy,
+                (index - AddressMapping.NewPortOccupancy) | 0,
+              ) |
+                0)) >>
+              16) &
+            65535;
+          num2 =
+            (AddressMapping.PortOffsetYNewAddr +
+              (Math.imul(
+                AddressMapping.PortOccupancy,
+                (index - AddressMapping.NewPortOccupancy) | 0,
+              ) |
+                0)) &
+            65535;
+        } else {
+          num =
+            ((AddressMapping.PortOffsetYAddr +
+              (Math.imul(AddressMapping.PortOccupancy, index) | 0)) >>
+              16) &
+            65535;
+          num2 =
+            (AddressMapping.PortOffsetYAddr +
+              (Math.imul(AddressMapping.PortOccupancy, index) | 0)) &
+            65535;
+        }
+      }
+    }
     const req = new Request($data, bBroadcast, 'SetPortOffsetY');
     req.destination = addr;
-    req.address = 0;
-    if (index >= AddressMapping.New32PortOccupancy) {
-      req.address =
-        AddressMapping.PortOffsetYNew32Addr +
-        AddressMapping.PortOccupancy * (index - AddressMapping.New32PortOccupancy);
-    } else if (index >= AddressMapping.New16PortOccupancy) {
-      req.address =
-        AddressMapping.PortOffsetYNew16Addr +
-        AddressMapping.PortOccupancy * (index - AddressMapping.New16PortOccupancy);
-    } else if (index >= AddressMapping.NewPortOccupancy) {
-      req.address =
-        AddressMapping.PortOffsetYNewAddr +
-        AddressMapping.PortOccupancy * (index - AddressMapping.NewPortOccupancy);
-    } else {
-      req.address = AddressMapping.PortOffsetYAddr + AddressMapping.PortOccupancy * index;
-    }
+    req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
   // #5652
@@ -1206,9 +1838,48 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.AllScaleInfoAddr;
     return (await this.connection.send(req)).data;
   }
-  SetAllScaleInfo = (): void => {
-    throw new TypeError('Not implemented');
-  };
+  // #5911
+  async SetAllScaleInfo(
+    addr: number,
+    bBroadcast: boolean,
+    isEnableScale: boolean,
+    colScalePar: number,
+    endColScalePos: number,
+    rowScalePar: number,
+    endRowScalePos: number,
+  ): Promise<void> {
+    let array: Buffer | null = Buffer.alloc(AddressMapping.AllScaleInfoOccupancy);
+    if (isEnableScale) {
+      array.writeUInt8(88 & 255, 0);
+    } else {
+      array.writeUInt8(255 & 255, 0);
+    }
+    let bytes: Buffer | null;
+    bytes = setterPayload.patchInteger(AddressMapping.ColScaleParAOccupancy, colScalePar);
+    let destinationIndex: number =
+      ((AddressMapping.ColScaleParaAddr - AddressMapping.AllScaleInfoAddr) >>> 0) | 0;
+    setterPayload.copy(bytes, 0, array, destinationIndex, AddressMapping.ColScaleParAOccupancy);
+    bytes = setterPayload.patchInteger(AddressMapping.EndColScalePosOccupancy, endColScalePos);
+    destinationIndex =
+      ((AddressMapping.EndColScalePosAddr - AddressMapping.AllScaleInfoAddr) >>> 0) | 0;
+    setterPayload.copy(bytes, 0, array, destinationIndex, AddressMapping.EndColScalePosOccupancy);
+    bytes = setterPayload.patchInteger(AddressMapping.RowScaleParAOccupancy, rowScalePar);
+    destinationIndex =
+      ((AddressMapping.RowScaleParaAddr - AddressMapping.AllScaleInfoAddr) >>> 0) | 0;
+    setterPayload.copy(bytes, 0, array, destinationIndex, AddressMapping.RowScaleParAOccupancy);
+    bytes = setterPayload.patchInteger(AddressMapping.EndRowScalePosOccupancy, endRowScalePos);
+    destinationIndex =
+      ((AddressMapping.EndRowScalePosAddr - AddressMapping.AllScaleInfoAddr) >>> 0) | 0;
+    setterPayload.copy(bytes, 0, array, destinationIndex, AddressMapping.EndRowScalePosOccupancy);
+    let num: number = (AddressMapping.AllScaleInfoAddr >>> 16) & 65535;
+    let num2: number = AddressMapping.AllScaleInfoAddr & 65535;
+    if (array.length !== AddressMapping.AllScaleInfoOccupancy)
+      throw new RangeError('Invalid payload length');
+    const req = new Request(array, bBroadcast, 'SetAllScaleInfo');
+    req.destination = addr;
+    req.address = num * 65536 + num2;
+    await this.connection.send(req);
+  }
   // #5942
   async WriteDviOf4KInfo(
     addr: number,
@@ -1227,9 +1898,37 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.DVIOf4KInfoAddr;
     return (await this.connection.send(req)).data;
   }
-  WriteDviOf1600Info = (): void => {
-    throw new TypeError('Not implemented');
-  };
+  // #6037
+  async WriteDviOf1600Info(
+    addr: number,
+    bBroadcast: boolean,
+    dviInfoBytes: number[] | Buffer,
+    dviInfo: MCTRL1600DVIEnumEnum,
+  ): Promise<void> {
+    if (dviInfoBytes.length !== AddressMapping.DVIOf1600InfoOccupancy)
+      throw new TypeError(`Invalid buffer size: ${dviInfoBytes.length}`);
+    let dVIOf1600InfoAddr: number;
+    dVIOf1600InfoAddr = (() => {
+      switch (dviInfo) {
+        case MCTRL1600DVIEnumEnum.DVI1:
+          return AddressMapping.DVIOf1600InfoAddr;
+        case MCTRL1600DVIEnumEnum.DVI2:
+          return AddressMapping.DVIOf1600InfoAddr + 10;
+        case MCTRL1600DVIEnumEnum.DVI3:
+          return AddressMapping.DVIOf1600InfoAddr + 20;
+        case MCTRL1600DVIEnumEnum.DVI4:
+          return AddressMapping.DVIOf1600InfoAddr + 30;
+        default:
+          return AddressMapping.DVIOf1600InfoAddr;
+      }
+    })();
+    let num: number = (dVIOf1600InfoAddr >>> 16) & 65535;
+    let num2: number = dVIOf1600InfoAddr & 65535;
+    const req = new Request(dviInfoBytes, bBroadcast, 'WriteDviOf1600Info');
+    req.destination = addr;
+    req.address = num * 65536 + num2;
+    await this.connection.send(req);
+  }
   // #6055
   async SetPortOfDVI(
     addr: number,
@@ -1237,22 +1936,69 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     dviIndex: number,
     portIndex: number,
   ): Promise<void> {
+    let num: number;
+    let num2: number;
+    if (portIndex >= AddressMapping.New32PortOccupancy) {
+      num =
+        ((AddressMapping.DVIOfPortInfoNext32Addr +
+          (Math.imul(
+            AddressMapping.DVIOfPortInfoNext32Occupancy,
+            (portIndex - AddressMapping.New32PortOccupancy) | 0,
+          ) |
+            0)) >>
+          16) &
+        65535;
+      num2 =
+        (AddressMapping.DVIOfPortInfoNext32Addr +
+          (Math.imul(
+            AddressMapping.DVIOfPortInfoNext32Occupancy,
+            (portIndex - AddressMapping.New32PortOccupancy) | 0,
+          ) |
+            0)) &
+        65535;
+    } else {
+      num = ((AddressMapping.DVIOfPortInfoAddr + portIndex) >> 16) & 65535;
+      num2 = (AddressMapping.DVIOfPortInfoAddr + portIndex) & 65535;
+    }
     const req = new Request([dviIndex], bBroadcast, 'SetPortOfDVI');
     req.destination = addr;
-    req.address = 0;
-    if (portIndex >= AddressMapping.New32PortOccupancy) {
-      req.address =
-        AddressMapping.DVIOfPortInfoNext32Addr +
-        AddressMapping.DVIOfPortInfoNext32Occupancy *
-          (portIndex - AddressMapping.New32PortOccupancy);
-    } else {
-      req.address = AddressMapping.DVIOfPortInfoAddr + portIndex;
-    }
+    req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
-  WriteDviOf1600OffestInfo = (): void => {
-    throw new TypeError('Not implemented');
-  };
+  // #6075
+  async WriteDviOf1600OffestInfo(
+    addr: number,
+    bBroadcast: boolean,
+    dviX: number,
+    dviY: number,
+    dviInfo: number,
+  ): Promise<void> {
+    let dVIOfOffsetInfoAddr: number;
+    dVIOfOffsetInfoAddr = (() => {
+      switch (dviInfo) {
+        case MCTRL1600DVIEnumEnum.DVI2:
+          return AddressMapping.DVIOfOffsetInfoAddr;
+        case MCTRL1600DVIEnumEnum.DVI3:
+          return AddressMapping.DVIOfOffsetInfoAddr + 4;
+        case MCTRL1600DVIEnumEnum.DVI4:
+          return AddressMapping.DVIOfOffsetInfoAddr + 8;
+        case 4:
+          return AddressMapping.DVIOfOffsetInfoAddr + 12;
+        default:
+          return AddressMapping.DVIOfOffsetInfoAddr;
+      }
+    })();
+    let num: number = (dVIOfOffsetInfoAddr >>> 16) & 65535;
+    let num2: number = dVIOfOffsetInfoAddr & 65535;
+    const req = new Request(
+      [dviX, dviX >>> 8, dviY, dviY >>> 8],
+      bBroadcast,
+      'WriteDviOf1600OffestInfo',
+    );
+    req.destination = addr;
+    req.address = num * 65536 + num2;
+    await this.connection.send(req);
+  }
   // #6100
   async ReadDviOf1600OffestInfo(addr: number): Promise<Buffer> {
     const req = new Request(16, 'ReadDviOf1600OffestInfo');
@@ -1260,9 +2006,36 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.DVIOfOffsetInfoAddr;
     return (await this.connection.send(req)).data;
   }
-  WriteDVIWHOf1600Info = (): void => {
-    throw new TypeError('Not implemented');
-  };
+  // #6110
+  async WriteDVIWHOf1600Info(
+    addr: number,
+    bBroadcast: boolean,
+    offSetof3DMode1: number,
+    offSetof3DMode2: number,
+    dviInfo: number,
+  ): Promise<void> {
+    let dVIRightStartInfoAddr: number;
+    dVIRightStartInfoAddr = (() => {
+      switch (dviInfo) {
+        case MCTRL1600DVIEnumEnum.DVI2:
+          return AddressMapping.DVIRightStartInfoAddr;
+        case MCTRL1600DVIEnumEnum.DVI3:
+          return AddressMapping.DVIRightStartInfoAddr + 2;
+        case MCTRL1600DVIEnumEnum.DVI4:
+          return AddressMapping.DVIRightStartInfoAddr + 4;
+        case 4:
+          return AddressMapping.DVIRightStartInfoAddr + 6;
+        default:
+          return AddressMapping.DVIRightStartInfoAddr;
+      }
+    })();
+    let num: number = (dVIRightStartInfoAddr >>> 16) & 65535;
+    let num2: number = dVIRightStartInfoAddr & 65535;
+    const req = new Request([offSetof3DMode1, offSetof3DMode2], bBroadcast, 'WriteDVIWHOf1600Info');
+    req.destination = addr;
+    req.address = num * 65536 + num2;
+    await this.connection.send(req);
+  }
   // #6133
   async SetBackUpOrRestoreCmd(addr: number, bBroadcast: boolean, writeData: number): Promise<void> {
     const req = new Request([writeData], bBroadcast, 'SetBackUpOrRestoreCmd');
@@ -1464,23 +2237,44 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     portIndex: number,
     cardType: CardTypeEnum,
   ): Promise<number> {
+    let num: number;
+    let num2: number;
+    if (portIndex < AddressMapping.New16PortOccupancy) {
+      num =
+        (((AddressMapping.NumberOfCardOrBoardInPortAddr +
+          (Math.imul(portIndex, AddressMapping.NumOfCardAndBoardInPortOccupancy) | 0) +
+          (Math.imul(cardType | 0, AddressMapping.NumberOfCardOrBoardInPortOccupancy) | 0)) |
+          0) >>
+          16) &
+        65535;
+      num2 =
+        ((AddressMapping.NumberOfCardOrBoardInPortAddr +
+          (Math.imul(portIndex, AddressMapping.NumOfCardAndBoardInPortOccupancy) | 0) +
+          (Math.imul(cardType | 0, AddressMapping.NumberOfCardOrBoardInPortOccupancy) | 0)) |
+          0) &
+        65535;
+    } else {
+      portIndex = (portIndex - 8) | 0;
+      num =
+        (((AddressMapping.NumberOfCardOrBoardInPort16Addr +
+          (Math.imul(portIndex, AddressMapping.NumOfCardAndBoardInPortOccupancy) | 0) +
+          (Math.imul(cardType | 0, AddressMapping.NumberOfCardOrBoardInPortOccupancy) | 0)) |
+          0) >>
+          16) &
+        65535;
+      num2 =
+        ((AddressMapping.NumberOfCardOrBoardInPort16Addr +
+          (Math.imul(portIndex, AddressMapping.NumOfCardAndBoardInPortOccupancy) | 0) +
+          (Math.imul(cardType | 0, AddressMapping.NumberOfCardOrBoardInPortOccupancy) | 0)) |
+          0) &
+        65535;
+    }
     const req = new Request(
       AddressMapping.NumberOfCardOrBoardInPortOccupancy,
       'ReadNumberOfCardOrScanBoardInPort',
     );
     req.destination = addr;
-    req.address = 0;
-    if (portIndex < AddressMapping.New16PortOccupancy) {
-      req.address =
-        AddressMapping.NumberOfCardOrBoardInPortAddr +
-        portIndex * AddressMapping.NumOfCardAndBoardInPortOccupancy +
-        cardType * AddressMapping.NumberOfCardOrBoardInPortOccupancy;
-    } else {
-      req.address =
-        AddressMapping.NumberOfCardOrBoardInPort16Addr +
-        portIndex * AddressMapping.NumOfCardAndBoardInPortOccupancy +
-        cardType * AddressMapping.NumberOfCardOrBoardInPortOccupancy;
-    }
+    req.address = num * 65536 + num2;
     return decodeUIntLE(await this.connection.send(req));
   }
   // #6436
@@ -1492,20 +2286,41 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     cardType: CardTypeEnum,
   ): Promise<void> {
     const $data = encodeUIntLE(number, AddressMapping.NumberOfCardOrBoardInPortOccupancy);
+    let num: number;
+    let num2: number;
+    if (portIndex < AddressMapping.New16PortOccupancy) {
+      num =
+        (((AddressMapping.NumberOfCardOrBoardInPortAddr +
+          (Math.imul(portIndex, AddressMapping.NumOfCardAndBoardInPortOccupancy) | 0) +
+          (Math.imul(cardType | 0, AddressMapping.NumberOfCardOrBoardInPortOccupancy) | 0)) |
+          0) >>
+          16) &
+        65535;
+      num2 =
+        ((AddressMapping.NumberOfCardOrBoardInPortAddr +
+          (Math.imul(portIndex, AddressMapping.NumOfCardAndBoardInPortOccupancy) | 0) +
+          (Math.imul(cardType | 0, AddressMapping.NumberOfCardOrBoardInPortOccupancy) | 0)) |
+          0) &
+        65535;
+    } else {
+      portIndex = (portIndex - 8) | 0;
+      num =
+        (((AddressMapping.NumberOfCardOrBoardInPort16Addr +
+          (Math.imul(portIndex, AddressMapping.NumOfCardAndBoardInPortOccupancy) | 0) +
+          (Math.imul(cardType | 0, AddressMapping.NumberOfCardOrBoardInPortOccupancy) | 0)) |
+          0) >>
+          16) &
+        65535;
+      num2 =
+        ((AddressMapping.NumberOfCardOrBoardInPort16Addr +
+          (Math.imul(portIndex, AddressMapping.NumOfCardAndBoardInPortOccupancy) | 0) +
+          (Math.imul(cardType | 0, AddressMapping.NumberOfCardOrBoardInPortOccupancy) | 0)) |
+          0) &
+        65535;
+    }
     const req = new Request($data, bBroadcast, 'SetNumberOfCardOrScanBoardInPort');
     req.destination = addr;
-    req.address = 0;
-    if (portIndex < AddressMapping.New16PortOccupancy) {
-      req.address =
-        AddressMapping.NumberOfCardOrBoardInPortAddr +
-        portIndex * AddressMapping.NumOfCardAndBoardInPortOccupancy +
-        cardType * AddressMapping.NumberOfCardOrBoardInPortOccupancy;
-    } else {
-      req.address =
-        AddressMapping.NumberOfCardOrBoardInPort16Addr +
-        portIndex * AddressMapping.NumOfCardAndBoardInPortOccupancy +
-        cardType * AddressMapping.NumberOfCardOrBoardInPortOccupancy;
-    }
+    req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
   // #6457
@@ -1590,13 +2405,18 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
   }
   // #6612
   async ReadMirrorMode(addr: number, isPreposition: boolean): Promise<number> {
+    let num: number;
+    let num2: number;
+    if (isPreposition) {
+      num = (AddressMapping.MirrorModeFirAddr >>> 16) & 65535;
+      num2 = AddressMapping.MirrorModeFirAddr & 65535;
+    } else {
+      num = (AddressMapping.MirrorModeSecAddr >>> 16) & 65535;
+      num2 = AddressMapping.MirrorModeSecAddr & 65535;
+    }
     const req = new Request(AddressMapping.MirrorModeOccupancy, 'ReadMirrorMode');
     req.destination = addr;
-    if (isPreposition) {
-      req.address = AddressMapping.MirrorModeFirAddr;
-    } else {
-      req.address = AddressMapping.MirrorModeSecAddr;
-    }
+    req.address = num * 65536 + num2;
     return decodeUIntLE(await this.connection.send(req));
   }
   // #6642
@@ -1606,13 +2426,18 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     mirrorModeData: number,
     isPreposition: boolean,
   ): Promise<void> {
+    let num: number;
+    let num2: number;
+    if (isPreposition) {
+      num = (AddressMapping.MirrorModeFirAddr >>> 16) & 65535;
+      num2 = AddressMapping.MirrorModeFirAddr & 65535;
+    } else {
+      num = (AddressMapping.MirrorModeSecAddr >>> 16) & 65535;
+      num2 = AddressMapping.MirrorModeSecAddr & 65535;
+    }
     const req = new Request([mirrorModeData], bBroadcast, 'SetMirrorMode');
     req.destination = addr;
-    if (isPreposition) {
-      req.address = AddressMapping.MirrorModeFirAddr;
-    } else {
-      req.address = AddressMapping.MirrorModeSecAddr;
-    }
+    req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
   // #6662
@@ -1780,9 +2605,19 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_McuResetAddr;
     await this.connection.send(req);
   }
-  SetSender_EncryptHandShake = (): void => {
-    throw new TypeError('Not implemented');
-  };
+  // #6901
+  async SetSender_EncryptHandShake(addr: number, bBroadcast: boolean): Promise<void> {
+    const req = new Request(
+      [239, 254, 1, 128, 200, 58, 255, 71],
+      bBroadcast,
+      'SetSender_EncryptHandShake',
+    );
+    req.destination = addr;
+    req.port = 255;
+    req.rcvIndex = 255;
+    req.address = AddressMapping.Sender_McuEncryptHandShakeAddr;
+    await this.connection.send(req);
+  }
   // #6910
   async SetSender_McuUpdateProgrammFinish(
     addr: number,
@@ -2494,15 +3329,482 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_EnableAndSegemntAddr;
     return (await this.connection.send(req)).data;
   }
-  SetSender_EnableAndSegementOfHWPro = (): void => {
-    throw new TypeError('Not implemented');
-  };
-  SetSender_HWProgramBrightInfo = (): void => {
-    throw new TypeError('Not implemented');
-  };
-  SetSender_HWProgramAllCtrlInfo = (): void => {
-    throw new TypeError('Not implemented');
-  };
+  // #8054
+  async SetSender_EnableAndSegementOfHWPro(
+    addr: number,
+    bBroadcast: boolean,
+    isEnableProgram: boolean,
+    isEnablePartBright: boolean,
+    isEnableGamma: boolean,
+    isEnableGain: boolean,
+    validSegement: number,
+  ): Promise<void> {
+    let array: Buffer | null = Buffer.alloc(AddressMapping.Sender_EnableAndSegemntOccupancy);
+    let num: number =
+      ((AddressMapping.Sender_EnableProgramBrightAddr -
+        AddressMapping.Sender_EnableAndSegemntAddr) >>>
+        0) |
+      0;
+    array.writeUInt8((isEnableProgram ? 91 : 255) & 255 & 255, num);
+    num =
+      ((AddressMapping.Sender_EnablePartOfBrightAddr -
+        AddressMapping.Sender_EnableAndSegemntAddr) >>>
+        0) |
+      0;
+    array.writeUInt8((isEnablePartBright ? 91 : 255) & 255 & 255, num);
+    num =
+      ((AddressMapping.Sender_EnableGammaAddr - AddressMapping.Sender_EnableAndSegemntAddr) >>> 0) |
+      0;
+    array.writeUInt8((isEnableGamma ? 91 : 255) & 255 & 255, num);
+    num =
+      ((AddressMapping.Sender_EnableGainAddr - AddressMapping.Sender_EnableAndSegemntAddr) >>> 0) |
+      0;
+    array.writeUInt8((isEnableGain ? 91 : 255) & 255 & 255, num);
+    let bytes: Buffer | null;
+    bytes = setterPayload.patchInteger(
+      AddressMapping.Sender_BrightSegemntCntOccupancy,
+      validSegement,
+    );
+    num =
+      ((AddressMapping.Sender_BrightSegemntCntAddr - AddressMapping.Sender_EnableAndSegemntAddr) >>>
+        0) |
+      0;
+    setterPayload.copy(bytes, 0, array, num, AddressMapping.Sender_BrightSegemntCntOccupancy);
+    let num2: number = (AddressMapping.Sender_EnableAndSegemntAddr >>> 16) & 65535;
+    let num3: number = AddressMapping.Sender_EnableAndSegemntAddr & 65535;
+    if (array.length !== AddressMapping.Sender_EnableAndSegemntOccupancy)
+      throw new RangeError('Invalid payload length');
+    const req = new Request(array, bBroadcast, 'SetSender_EnableAndSegementOfHWPro');
+    req.destination = addr;
+    req.address = num2 * 65536 + num3;
+    await this.connection.send(req);
+  }
+  // #8076
+  async SetSender_HWProgramBrightInfo(
+    addr: number,
+    bBroadcast: boolean,
+    validTime: Array<Date>,
+    validPortList: Array<Array<number>>,
+    validGlobalBright: Array<number>,
+    validRedBright: Array<number>,
+    validGreenBright: Array<number>,
+    validBlueBright: Array<number>,
+    validVRedBright: Array<number>,
+  ): Promise<void> {
+    let array: Buffer | null = Buffer.alloc(AddressMapping.Sender_HWProgramBrightInfoccupancy);
+    let num: number;
+    num =
+      ((AddressMapping.Sender_CtrlTimeArrayAddr - AddressMapping.Sender_HWProgramBrightInfoAddr) >>>
+        0) |
+      0;
+    for (let i = 0; i < validTime.length; i++) {
+      array.writeUInt8(
+        (($data1: number) => ((((($data1 / 10) | 0) << 4) + (($data1 % 10) | 0)) | 0) & 255)(
+          setterPayload.at(validTime, i).getHours(),
+        ) & 255,
+        (num + i) | 0,
+      );
+      array.writeUInt8(
+        (($data2: number) => ((((($data2 / 10) | 0) << 4) + (($data2 % 10) | 0)) | 0) & 255)(
+          setterPayload.at(validTime, i).getMinutes(),
+        ) & 255,
+        (((num + i) | 0) + AddressMapping.Sender_CtrlInfoMaxSegementCnt) | 0,
+      );
+      array.writeUInt8(
+        (($data3: number) => ((((($data3 / 10) | 0) << 4) + (($data3 % 10) | 0)) | 0) & 255)(
+          setterPayload.at(validTime, i).getSeconds(),
+        ) & 255,
+        (((num + i) | 0) + (Math.imul(AddressMapping.Sender_CtrlInfoMaxSegementCnt, 2) | 0)) | 0,
+      );
+    }
+    for (let j = validTime.length; j < AddressMapping.Sender_CtrlInfoMaxSegementCnt; j++) {
+      array.writeUInt8(255 & 255, (num + j) | 0);
+      array.writeUInt8(
+        255 & 255,
+        (((num + j) | 0) + AddressMapping.Sender_CtrlInfoMaxSegementCnt) | 0,
+      );
+      array.writeUInt8(
+        255 & 255,
+        (((num + j) | 0) + (Math.imul(AddressMapping.Sender_CtrlInfoMaxSegementCnt, 2) | 0)) | 0,
+      );
+    }
+    num =
+      ((AddressMapping.Sender_CtrlPortArrayAddr - AddressMapping.Sender_HWProgramBrightInfoAddr) >>>
+        0) |
+      0;
+    let b: number;
+    for (let k = 0; k < validPortList.length; k++) {
+      b = 0;
+      if (setterPayload.at(validPortList, k) !== null) {
+        for (let l = 0; l < setterPayload.at(validPortList, k).length; l++) {
+          b =
+            (b | (Math.pow(2, setterPayload.at(setterPayload.at(validPortList, k), l) | 0) & 255)) &
+            255;
+        }
+      }
+      array.writeUInt8(b & 255, (num + k) | 0);
+    }
+    for (let m = validPortList.length; m < AddressMapping.Sender_CtrlPortArrayOccupancy; m++) {
+      array.writeUInt8(0 & 255, (num + m) | 0);
+    }
+    num =
+      ((AddressMapping.Sender_GlobalBrightnessArrayAddr -
+        AddressMapping.Sender_HWProgramBrightInfoAddr) >>>
+        0) |
+      0;
+    for (let n = 0; n < validGlobalBright.length; n++) {
+      array.writeUInt8(setterPayload.at(validGlobalBright, n) & 255, (num + n) | 0);
+    }
+    for (
+      let num2 = validGlobalBright.length;
+      num2 < AddressMapping.Sender_GlobalBrightnessArrayOccupancy;
+      num2++
+    ) {
+      array.writeUInt8(255 & 255, (num + num2) | 0);
+    }
+    num =
+      ((AddressMapping.Sender_RedBrightnessArrayAddr -
+        AddressMapping.Sender_HWProgramBrightInfoAddr) >>>
+        0) |
+      0;
+    for (let num3 = 0; num3 < validRedBright.length; num3++) {
+      array.writeUInt8(setterPayload.at(validRedBright, num3) & 255, (num + num3) | 0);
+    }
+    for (
+      let num4 = validRedBright.length;
+      num4 < AddressMapping.Sender_RedBrightnessArrayOccupancy;
+      num4++
+    ) {
+      array.writeUInt8(255 & 255, (num + num4) | 0);
+    }
+    num =
+      ((AddressMapping.Sender_GreenBrightnessArrayAddr -
+        AddressMapping.Sender_HWProgramBrightInfoAddr) >>>
+        0) |
+      0;
+    for (let num5 = 0; num5 < validGreenBright.length; num5++) {
+      array.writeUInt8(setterPayload.at(validGreenBright, num5) & 255, (num + num5) | 0);
+    }
+    for (
+      let num6 = validGreenBright.length;
+      num6 < AddressMapping.Sender_GreenBrightnessArrayOccupancy;
+      num6++
+    ) {
+      array.writeUInt8(255 & 255, (num + num6) | 0);
+    }
+    num =
+      ((AddressMapping.Sender_BlueBrightnessArrayAddr -
+        AddressMapping.Sender_HWProgramBrightInfoAddr) >>>
+        0) |
+      0;
+    for (let num7 = 0; num7 < validBlueBright.length; num7++) {
+      array.writeUInt8(setterPayload.at(validBlueBright, num7) & 255, (num + num7) | 0);
+    }
+    for (
+      let num8 = validBlueBright.length;
+      num8 < AddressMapping.Sender_BlueBrightnessArrayOccupancy;
+      num8++
+    ) {
+      array.writeUInt8(255 & 255, (num + num8) | 0);
+    }
+    num =
+      ((AddressMapping.Sender_VRedBrightnessArrayAddr -
+        AddressMapping.Sender_HWProgramBrightInfoAddr) >>>
+        0) |
+      0;
+    for (let num9 = 0; num9 < validVRedBright.length; num9++) {
+      array.writeUInt8(setterPayload.at(validVRedBright, num9) & 255, (num + num9) | 0);
+    }
+    for (
+      let num10 = validVRedBright.length;
+      num10 < AddressMapping.Sender_VRedBrightnessArrayOccupancy;
+      num10++
+    ) {
+      array.writeUInt8(255 & 255, (num + num10) | 0);
+    }
+    let num11: number = (AddressMapping.Sender_HWProgramBrightInfoAddr >>> 16) & 65535;
+    let num12: number = AddressMapping.Sender_HWProgramBrightInfoAddr & 65535;
+    if (array.length !== AddressMapping.Sender_HWProgramBrightInfoccupancy)
+      throw new RangeError('Invalid payload length');
+    const req = new Request(array, bBroadcast, 'SetSender_HWProgramBrightInfo');
+    req.destination = addr;
+    req.address = num11 * 65536 + num12;
+    await this.connection.send(req);
+  }
+  // #8163
+  async SetSender_HWProgramAllCtrlInfo(
+    addr: number,
+    bBroadcast: boolean,
+    validTime: Array<Date>,
+    validPortList: Array<Array<number>>,
+    validGlobalBright: Array<number>,
+    validRedBright: Array<number>,
+    validGreenBright: Array<number>,
+    validBlueBright: Array<number>,
+    validVRedBright: Array<number>,
+    validGamma: Array<number>,
+    validRedGain: Array<number>,
+    validGreenGain: Array<number>,
+    validBlueGain: Array<number>,
+    validVRedGain: Array<number>,
+  ): Promise<void> {
+    let array: Buffer | null = Buffer.alloc(AddressMapping.Sender_HWProgramAllCtrlInfoccupancy);
+    let num: number;
+    let bytes: Buffer | null;
+    num =
+      ((AddressMapping.Sender_CtrlTimeArrayAddr -
+        AddressMapping.Sender_HWProgramAllCtrlInfoAddr) >>>
+        0) |
+      0;
+    for (let i = 0; i < validTime.length; i++) {
+      array.writeUInt8(
+        (($data1: number) => ((((($data1 / 10) | 0) << 4) + (($data1 % 10) | 0)) | 0) & 255)(
+          setterPayload.at(validTime, i).getHours(),
+        ) & 255,
+        (num + i) | 0,
+      );
+      array.writeUInt8(
+        (($data2: number) => ((((($data2 / 10) | 0) << 4) + (($data2 % 10) | 0)) | 0) & 255)(
+          setterPayload.at(validTime, i).getMinutes(),
+        ) & 255,
+        (((num + i) | 0) + AddressMapping.Sender_CtrlInfoMaxSegementCnt) | 0,
+      );
+      array.writeUInt8(
+        (($data3: number) => ((((($data3 / 10) | 0) << 4) + (($data3 % 10) | 0)) | 0) & 255)(
+          setterPayload.at(validTime, i).getSeconds(),
+        ) & 255,
+        (((num + i) | 0) + (Math.imul(AddressMapping.Sender_CtrlInfoMaxSegementCnt, 2) | 0)) | 0,
+      );
+    }
+    for (let j = validTime.length; j < AddressMapping.Sender_CtrlInfoMaxSegementCnt; j++) {
+      array.writeUInt8(255 & 255, (num + j) | 0);
+      array.writeUInt8(
+        255 & 255,
+        (((num + j) | 0) + AddressMapping.Sender_CtrlInfoMaxSegementCnt) | 0,
+      );
+      array.writeUInt8(
+        255 & 255,
+        (((num + j) | 0) + (Math.imul(AddressMapping.Sender_CtrlInfoMaxSegementCnt, 2) | 0)) | 0,
+      );
+    }
+    num =
+      ((AddressMapping.Sender_CtrlPortArrayAddr -
+        AddressMapping.Sender_HWProgramAllCtrlInfoAddr) >>>
+        0) |
+      0;
+    let b: number;
+    for (let k = 0; k < validPortList.length; k++) {
+      b = 0;
+      if (setterPayload.at(validPortList, k) !== null) {
+        for (let l = 0; l < setterPayload.at(validPortList, k).length; l++) {
+          b =
+            (b | (Math.pow(2, setterPayload.at(setterPayload.at(validPortList, k), l) | 0) & 255)) &
+            255;
+        }
+      }
+      array.writeUInt8(b & 255, (num + k) | 0);
+    }
+    for (let m = validPortList.length; m < AddressMapping.Sender_CtrlPortArrayOccupancy; m++) {
+      array.writeUInt8(0 & 255, (num + m) | 0);
+    }
+    num =
+      ((AddressMapping.Sender_GlobalBrightnessArrayAddr -
+        AddressMapping.Sender_HWProgramAllCtrlInfoAddr) >>>
+        0) |
+      0;
+    for (let n = 0; n < validGlobalBright.length; n++) {
+      array.writeUInt8(setterPayload.at(validGlobalBright, n) & 255, (num + n) | 0);
+    }
+    for (
+      let num2 = validGlobalBright.length;
+      num2 < AddressMapping.Sender_GlobalBrightnessArrayOccupancy;
+      num2++
+    ) {
+      array.writeUInt8(255 & 255, (num + num2) | 0);
+    }
+    num =
+      ((AddressMapping.Sender_RedBrightnessArrayAddr -
+        AddressMapping.Sender_HWProgramAllCtrlInfoAddr) >>>
+        0) |
+      0;
+    for (let num3 = 0; num3 < validRedBright.length; num3++) {
+      array.writeUInt8(setterPayload.at(validRedBright, num3) & 255, (num + num3) | 0);
+    }
+    for (
+      let num4 = validRedBright.length;
+      num4 < AddressMapping.Sender_RedBrightnessArrayOccupancy;
+      num4++
+    ) {
+      array.writeUInt8(255 & 255, (num + num4) | 0);
+    }
+    num =
+      ((AddressMapping.Sender_GreenBrightnessArrayAddr -
+        AddressMapping.Sender_HWProgramAllCtrlInfoAddr) >>>
+        0) |
+      0;
+    for (let num5 = 0; num5 < validGreenBright.length; num5++) {
+      array.writeUInt8(setterPayload.at(validGreenBright, num5) & 255, (num + num5) | 0);
+    }
+    for (
+      let num6 = validGreenBright.length;
+      num6 < AddressMapping.Sender_GreenBrightnessArrayOccupancy;
+      num6++
+    ) {
+      array.writeUInt8(255 & 255, (num + num6) | 0);
+    }
+    num =
+      ((AddressMapping.Sender_BlueBrightnessArrayAddr -
+        AddressMapping.Sender_HWProgramAllCtrlInfoAddr) >>>
+        0) |
+      0;
+    for (let num7 = 0; num7 < validBlueBright.length; num7++) {
+      array.writeUInt8(setterPayload.at(validBlueBright, num7) & 255, (num + num7) | 0);
+    }
+    for (
+      let num8 = validBlueBright.length;
+      num8 < AddressMapping.Sender_BlueBrightnessArrayOccupancy;
+      num8++
+    ) {
+      array.writeUInt8(255 & 255, (num + num8) | 0);
+    }
+    num =
+      ((AddressMapping.Sender_VRedBrightnessArrayAddr -
+        AddressMapping.Sender_HWProgramAllCtrlInfoAddr) >>>
+        0) |
+      0;
+    for (let num9 = 0; num9 < validVRedBright.length; num9++) {
+      array.writeUInt8(setterPayload.at(validVRedBright, num9) & 255, (num + num9) | 0);
+    }
+    for (
+      let num10 = validVRedBright.length;
+      num10 < AddressMapping.Sender_VRedBrightnessArrayOccupancy;
+      num10++
+    ) {
+      array.writeUInt8(255 & 255, (num + num10) | 0);
+    }
+    num =
+      ((AddressMapping.Sender_GammaArrayAddr - AddressMapping.Sender_HWProgramAllCtrlInfoAddr) >>>
+        0) |
+      0;
+    for (let num11 = 0; num11 < validGamma.length; num11++) {
+      array.writeUInt8(setterPayload.at(validGamma, num11) & 255, (num + num11) | 0);
+    }
+    for (
+      let num12 = validGamma.length;
+      num12 < AddressMapping.Sender_GammaArrayOccupancy;
+      num12++
+    ) {
+      array.writeUInt8(255 & 255, (num + num12) | 0);
+    }
+    num =
+      ((AddressMapping.Sender_RedGainArrayAddr - AddressMapping.Sender_HWProgramAllCtrlInfoAddr) >>>
+        0) |
+      0;
+    for (let num13 = 0; num13 < validRedGain.length; num13++) {
+      bytes = setterPayload.patchInteger(
+        AddressMapping.Sender_RedGainValueOccupancy,
+        setterPayload.at(validRedGain, num13),
+      );
+      setterPayload.copy(
+        bytes,
+        0,
+        array,
+        (num + (Math.imul(num13, AddressMapping.Sender_RedGainValueOccupancy) | 0)) | 0,
+        AddressMapping.Sender_RedGainValueOccupancy,
+      );
+    }
+    for (
+      let num14 = Math.imul(validRedGain.length, AddressMapping.Sender_RedGainValueOccupancy) | 0;
+      num14 < AddressMapping.Sender_RedGainArrayOccupancy;
+      num14++
+    ) {
+      array.writeUInt8(255 & 255, (num + num14) | 0);
+    }
+    num =
+      ((AddressMapping.Sender_GreenGainArrayAddr -
+        AddressMapping.Sender_HWProgramAllCtrlInfoAddr) >>>
+        0) |
+      0;
+    for (let num15 = 0; num15 < validGreenGain.length; num15++) {
+      bytes = setterPayload.patchInteger(
+        AddressMapping.Sender_GreenGainValueOccupancy,
+        setterPayload.at(validRedGain, num15),
+      );
+      setterPayload.copy(
+        bytes,
+        0,
+        array,
+        (num + (Math.imul(num15, AddressMapping.Sender_GreenGainValueOccupancy) | 0)) | 0,
+        AddressMapping.Sender_GreenGainValueOccupancy,
+      );
+    }
+    for (
+      let num16 =
+        Math.imul(validGreenGain.length, AddressMapping.Sender_GreenGainValueOccupancy) | 0;
+      num16 < AddressMapping.Sender_GreenGainArrayOccupancy;
+      num16++
+    ) {
+      array.writeUInt8(255 & 255, (num + num16) | 0);
+    }
+    num =
+      ((AddressMapping.Sender_BlueGainArrayAddr -
+        AddressMapping.Sender_HWProgramAllCtrlInfoAddr) >>>
+        0) |
+      0;
+    for (let num17 = 0; num17 < validBlueGain.length; num17++) {
+      bytes = setterPayload.patchInteger(
+        AddressMapping.Sender_BlueGainValueOccupancy,
+        setterPayload.at(validBlueGain, num17),
+      );
+      setterPayload.copy(
+        bytes,
+        0,
+        array,
+        (num + (Math.imul(num17, AddressMapping.Sender_BlueGainValueOccupancy) | 0)) | 0,
+        AddressMapping.Sender_GreenGainValueOccupancy,
+      );
+    }
+    for (
+      let num18 = Math.imul(validBlueGain.length, AddressMapping.Sender_BlueGainValueOccupancy) | 0;
+      num18 < AddressMapping.Sender_BlueGainArrayOccupancy;
+      num18++
+    ) {
+      array.writeUInt8(255 & 255, (num + num18) | 0);
+    }
+    num =
+      ((AddressMapping.Sender_VRedGainArrayAddr -
+        AddressMapping.Sender_HWProgramAllCtrlInfoAddr) >>>
+        0) |
+      0;
+    for (let num19 = 0; num19 < validVRedGain.length; num19++) {
+      bytes = setterPayload.patchInteger(
+        AddressMapping.Sender_VRedGainValueOccupancy,
+        setterPayload.at(validVRedGain, num19),
+      );
+      setterPayload.copy(
+        bytes,
+        0,
+        array,
+        (num + (Math.imul(num19, AddressMapping.Sender_VRedGainValueOccupancy) | 0)) | 0,
+        AddressMapping.Sender_GreenGainValueOccupancy,
+      );
+    }
+    for (
+      let num20 = Math.imul(validVRedGain.length, AddressMapping.Sender_VRedGainValueOccupancy) | 0;
+      num20 < AddressMapping.Sender_VRedGainArrayOccupancy;
+      num20++
+    ) {
+      array.writeUInt8(255 & 255, (num + num20) | 0);
+    }
+    let num21: number = (AddressMapping.Sender_HWProgramAllCtrlInfoAddr >>> 16) & 65535;
+    let num22: number = AddressMapping.Sender_HWProgramAllCtrlInfoAddr & 65535;
+    if (array.length !== AddressMapping.Sender_HWProgramAllCtrlInfoccupancy)
+      throw new RangeError('Invalid payload length');
+    const req = new Request(array, bBroadcast, 'SetSender_HWProgramAllCtrlInfo');
+    req.destination = addr;
+    req.address = num21 * 65536 + num22;
+    await this.connection.send(req);
+  }
   // #8300
   async ReadSender_HWProgramAllInfo(addr: number): Promise<Buffer> {
     const req = new Request(
@@ -2715,9 +4017,137 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_EncryptKeyRegionAddr;
     return (await this.connection.send(req)).data;
   }
-  SetSender_EncryptKeyRegion = (): void => {
-    throw new TypeError('Not implemented');
-  };
+  // #8876
+  async SetSender_EncryptKeyRegion(
+    addr: number,
+    bBroadcast: boolean,
+    region1: {
+      Height: number;
+      Width: number;
+      X: number;
+      Y: number;
+    },
+    region2: {
+      Height: number;
+      Width: number;
+      X: number;
+      Y: number;
+    },
+    region3: {
+      Height: number;
+      Width: number;
+      X: number;
+      Y: number;
+    },
+    region4: {
+      Height: number;
+      Width: number;
+      X: number;
+      Y: number;
+    },
+  ): Promise<void> {
+    let data: Buffer | null = Buffer.alloc(AddressMapping.Sender_EncryptKeyRegionOccupancy);
+    let num: number =
+      (AddressMapping.Sender_EncryptKeyRegionOccupancy /
+        AddressMapping.Sender_EncryptKeyRegionNum) |
+      0;
+    data = ((
+      $beginIndex1: number,
+      $region1: {
+        Height: number;
+        Width: number;
+        X: number;
+        Y: number;
+      },
+      $data1: Buffer,
+    ) => {
+      $data1.writeUInt8($region1.X & 255 & 255, $beginIndex1);
+      $data1.writeUInt8(($region1.X >> 8) & 255 & 255, ($beginIndex1 + 1) | 0);
+      $beginIndex1 = ($beginIndex1 + AddressMapping.Sender_OneKeyOffsetXOccupancy) | 0;
+      $data1.writeUInt8($region1.Y & 255 & 255, $beginIndex1);
+      $data1.writeUInt8(($region1.Y >> 8) & 255 & 255, ($beginIndex1 + 1) | 0);
+      $beginIndex1 = ($beginIndex1 + AddressMapping.Sender_OneKeyOffsetYOccupancy) | 0;
+      $data1.writeUInt8($region1.Width & 255 & 255, $beginIndex1);
+      $beginIndex1 = ($beginIndex1 + AddressMapping.Sender_OneKeyWidthOccupancy) | 0;
+      $data1.writeUInt8($region1.Height & 255 & 255, $beginIndex1);
+      if ($data1 === null) throw new RangeError('Invalid MakeDVIEncryptKeyRegion argument');
+      return $data1;
+    })(0, region1, data);
+    data = ((
+      $beginIndex2: number,
+      $region2: {
+        Height: number;
+        Width: number;
+        X: number;
+        Y: number;
+      },
+      $data2: Buffer,
+    ) => {
+      $data2.writeUInt8($region2.X & 255 & 255, $beginIndex2);
+      $data2.writeUInt8(($region2.X >> 8) & 255 & 255, ($beginIndex2 + 1) | 0);
+      $beginIndex2 = ($beginIndex2 + AddressMapping.Sender_OneKeyOffsetXOccupancy) | 0;
+      $data2.writeUInt8($region2.Y & 255 & 255, $beginIndex2);
+      $data2.writeUInt8(($region2.Y >> 8) & 255 & 255, ($beginIndex2 + 1) | 0);
+      $beginIndex2 = ($beginIndex2 + AddressMapping.Sender_OneKeyOffsetYOccupancy) | 0;
+      $data2.writeUInt8($region2.Width & 255 & 255, $beginIndex2);
+      $beginIndex2 = ($beginIndex2 + AddressMapping.Sender_OneKeyWidthOccupancy) | 0;
+      $data2.writeUInt8($region2.Height & 255 & 255, $beginIndex2);
+      if ($data2 === null) throw new RangeError('Invalid MakeDVIEncryptKeyRegion argument');
+      return $data2;
+    })(num, region2, data);
+    data = ((
+      $beginIndex3: number,
+      $region3: {
+        Height: number;
+        Width: number;
+        X: number;
+        Y: number;
+      },
+      $data3: Buffer,
+    ) => {
+      $data3.writeUInt8($region3.X & 255 & 255, $beginIndex3);
+      $data3.writeUInt8(($region3.X >> 8) & 255 & 255, ($beginIndex3 + 1) | 0);
+      $beginIndex3 = ($beginIndex3 + AddressMapping.Sender_OneKeyOffsetXOccupancy) | 0;
+      $data3.writeUInt8($region3.Y & 255 & 255, $beginIndex3);
+      $data3.writeUInt8(($region3.Y >> 8) & 255 & 255, ($beginIndex3 + 1) | 0);
+      $beginIndex3 = ($beginIndex3 + AddressMapping.Sender_OneKeyOffsetYOccupancy) | 0;
+      $data3.writeUInt8($region3.Width & 255 & 255, $beginIndex3);
+      $beginIndex3 = ($beginIndex3 + AddressMapping.Sender_OneKeyWidthOccupancy) | 0;
+      $data3.writeUInt8($region3.Height & 255 & 255, $beginIndex3);
+      if ($data3 === null) throw new RangeError('Invalid MakeDVIEncryptKeyRegion argument');
+      return $data3;
+    })(Math.imul(num, 2) | 0, region3, data);
+    data = ((
+      $beginIndex4: number,
+      $region4: {
+        Height: number;
+        Width: number;
+        X: number;
+        Y: number;
+      },
+      $data4: Buffer,
+    ) => {
+      $data4.writeUInt8($region4.X & 255 & 255, $beginIndex4);
+      $data4.writeUInt8(($region4.X >> 8) & 255 & 255, ($beginIndex4 + 1) | 0);
+      $beginIndex4 = ($beginIndex4 + AddressMapping.Sender_OneKeyOffsetXOccupancy) | 0;
+      $data4.writeUInt8($region4.Y & 255 & 255, $beginIndex4);
+      $data4.writeUInt8(($region4.Y >> 8) & 255 & 255, ($beginIndex4 + 1) | 0);
+      $beginIndex4 = ($beginIndex4 + AddressMapping.Sender_OneKeyOffsetYOccupancy) | 0;
+      $data4.writeUInt8($region4.Width & 255 & 255, $beginIndex4);
+      $beginIndex4 = ($beginIndex4 + AddressMapping.Sender_OneKeyWidthOccupancy) | 0;
+      $data4.writeUInt8($region4.Height & 255 & 255, $beginIndex4);
+      if ($data4 === null) throw new RangeError('Invalid MakeDVIEncryptKeyRegion argument');
+      return $data4;
+    })(Math.imul(num, 3) | 0, region4, data);
+    let num2: number = (AddressMapping.Sender_EncryptKeyRegionAddr >>> 16) & 65535;
+    let num3: number = AddressMapping.Sender_EncryptKeyRegionAddr & 65535;
+    if (data.length !== AddressMapping.Sender_EncryptKeyRegionOccupancy)
+      throw new RangeError('Invalid payload length');
+    const req = new Request(data, bBroadcast, 'SetSender_EncryptKeyRegion');
+    req.destination = addr;
+    req.address = num2 * 65536 + num3;
+    await this.connection.send(req);
+  }
   // #8891
   async ReadSender_EncryptPassword(addr: number): Promise<Buffer> {
     const req = new Request(
@@ -2825,12 +4255,206 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_EncryptAllInfoAddr;
     return (await this.connection.send(req)).data;
   }
-  SetSender_EncryptAllInfo = (): void => {
-    throw new TypeError('Not implemented');
-  };
-  SetSender_ResetDVIEncrypt = (): void => {
-    throw new TypeError('Not implemented');
-  };
+  // #9133
+  async SetSender_EncryptAllInfo(
+    addr: number,
+    bBroadcast: boolean,
+    encryptType: DVIEncryptTypeEnum,
+    keyLength: number,
+    key: number[] | Buffer,
+    region1: {
+      Height: number;
+      Width: number;
+      X: number;
+      Y: number;
+    },
+    region2: {
+      Height: number;
+      Width: number;
+      X: number;
+      Y: number;
+    },
+    region3: {
+      Height: number;
+      Width: number;
+      X: number;
+      Y: number;
+    },
+    region4: {
+      Height: number;
+      Width: number;
+      X: number;
+      Y: number;
+    },
+    password: number[] | Buffer,
+    dviWidth: number,
+    dviHeight: number,
+    dviRows: number,
+    dviCols: number,
+  ): Promise<void> {
+    let data: Buffer | null = Buffer.alloc(AddressMapping.Sender_EncryptAllInfoOccupancy);
+    let num: number;
+    switch (encryptType) {
+      case DVIEncryptTypeEnum.EnableEncrypt:
+        data.writeUInt8(72 & 255, 0);
+        break;
+      case DVIEncryptTypeEnum.DisableEncrypt:
+        data.writeUInt8(139 & 255, 0);
+        break;
+      case DVIEncryptTypeEnum.None:
+        data.writeUInt8(255 & 255, 0);
+        break;
+    }
+    num =
+      ((AddressMapping.Sender_EncryptKeyLengthAddr - AddressMapping.Sender_EncryptAllInfoAddr) >>>
+        0) |
+      0;
+    data.writeUInt8(keyLength & 255 & 255, num);
+    num =
+      ((AddressMapping.Sender_EncryptKeyAddr - AddressMapping.Sender_EncryptAllInfoAddr) >>> 0) | 0;
+    setterPayload.copy(key, 0, data, num, AddressMapping.Sender_EncryptKeyOccupancy);
+    num =
+      ((AddressMapping.Sender_EncryptKeyRegionAddr - AddressMapping.Sender_EncryptAllInfoAddr) >>>
+        0) |
+      0;
+    let num2: number =
+      (AddressMapping.Sender_EncryptKeyRegionOccupancy /
+        AddressMapping.Sender_EncryptKeyRegionNum) |
+      0;
+    data = ((
+      $beginIndex1: number,
+      $region1: {
+        Height: number;
+        Width: number;
+        X: number;
+        Y: number;
+      },
+      $data1: Buffer,
+    ) => {
+      $data1.writeUInt8($region1.X & 255 & 255, $beginIndex1);
+      $data1.writeUInt8(($region1.X >> 8) & 255 & 255, ($beginIndex1 + 1) | 0);
+      $beginIndex1 = ($beginIndex1 + AddressMapping.Sender_OneKeyOffsetXOccupancy) | 0;
+      $data1.writeUInt8($region1.Y & 255 & 255, $beginIndex1);
+      $data1.writeUInt8(($region1.Y >> 8) & 255 & 255, ($beginIndex1 + 1) | 0);
+      $beginIndex1 = ($beginIndex1 + AddressMapping.Sender_OneKeyOffsetYOccupancy) | 0;
+      $data1.writeUInt8($region1.Width & 255 & 255, $beginIndex1);
+      $beginIndex1 = ($beginIndex1 + AddressMapping.Sender_OneKeyWidthOccupancy) | 0;
+      $data1.writeUInt8($region1.Height & 255 & 255, $beginIndex1);
+      if ($data1 === null) throw new RangeError('Invalid MakeDVIEncryptKeyRegion argument');
+      return $data1;
+    })(num, region1, data);
+    data = ((
+      $beginIndex2: number,
+      $region2: {
+        Height: number;
+        Width: number;
+        X: number;
+        Y: number;
+      },
+      $data2: Buffer,
+    ) => {
+      $data2.writeUInt8($region2.X & 255 & 255, $beginIndex2);
+      $data2.writeUInt8(($region2.X >> 8) & 255 & 255, ($beginIndex2 + 1) | 0);
+      $beginIndex2 = ($beginIndex2 + AddressMapping.Sender_OneKeyOffsetXOccupancy) | 0;
+      $data2.writeUInt8($region2.Y & 255 & 255, $beginIndex2);
+      $data2.writeUInt8(($region2.Y >> 8) & 255 & 255, ($beginIndex2 + 1) | 0);
+      $beginIndex2 = ($beginIndex2 + AddressMapping.Sender_OneKeyOffsetYOccupancy) | 0;
+      $data2.writeUInt8($region2.Width & 255 & 255, $beginIndex2);
+      $beginIndex2 = ($beginIndex2 + AddressMapping.Sender_OneKeyWidthOccupancy) | 0;
+      $data2.writeUInt8($region2.Height & 255 & 255, $beginIndex2);
+      if ($data2 === null) throw new RangeError('Invalid MakeDVIEncryptKeyRegion argument');
+      return $data2;
+    })((num + num2) | 0, region2, data);
+    data = ((
+      $beginIndex3: number,
+      $region3: {
+        Height: number;
+        Width: number;
+        X: number;
+        Y: number;
+      },
+      $data3: Buffer,
+    ) => {
+      $data3.writeUInt8($region3.X & 255 & 255, $beginIndex3);
+      $data3.writeUInt8(($region3.X >> 8) & 255 & 255, ($beginIndex3 + 1) | 0);
+      $beginIndex3 = ($beginIndex3 + AddressMapping.Sender_OneKeyOffsetXOccupancy) | 0;
+      $data3.writeUInt8($region3.Y & 255 & 255, $beginIndex3);
+      $data3.writeUInt8(($region3.Y >> 8) & 255 & 255, ($beginIndex3 + 1) | 0);
+      $beginIndex3 = ($beginIndex3 + AddressMapping.Sender_OneKeyOffsetYOccupancy) | 0;
+      $data3.writeUInt8($region3.Width & 255 & 255, $beginIndex3);
+      $beginIndex3 = ($beginIndex3 + AddressMapping.Sender_OneKeyWidthOccupancy) | 0;
+      $data3.writeUInt8($region3.Height & 255 & 255, $beginIndex3);
+      if ($data3 === null) throw new RangeError('Invalid MakeDVIEncryptKeyRegion argument');
+      return $data3;
+    })((num + (Math.imul(num2, 2) | 0)) | 0, region3, data);
+    data = ((
+      $beginIndex4: number,
+      $region4: {
+        Height: number;
+        Width: number;
+        X: number;
+        Y: number;
+      },
+      $data4: Buffer,
+    ) => {
+      $data4.writeUInt8($region4.X & 255 & 255, $beginIndex4);
+      $data4.writeUInt8(($region4.X >> 8) & 255 & 255, ($beginIndex4 + 1) | 0);
+      $beginIndex4 = ($beginIndex4 + AddressMapping.Sender_OneKeyOffsetXOccupancy) | 0;
+      $data4.writeUInt8($region4.Y & 255 & 255, $beginIndex4);
+      $data4.writeUInt8(($region4.Y >> 8) & 255 & 255, ($beginIndex4 + 1) | 0);
+      $beginIndex4 = ($beginIndex4 + AddressMapping.Sender_OneKeyOffsetYOccupancy) | 0;
+      $data4.writeUInt8($region4.Width & 255 & 255, $beginIndex4);
+      $beginIndex4 = ($beginIndex4 + AddressMapping.Sender_OneKeyWidthOccupancy) | 0;
+      $data4.writeUInt8($region4.Height & 255 & 255, $beginIndex4);
+      if ($data4 === null) throw new RangeError('Invalid MakeDVIEncryptKeyRegion argument');
+      return $data4;
+    })((num + (Math.imul(num2, 3) | 0)) | 0, region4, data);
+    num =
+      ((AddressMapping.Sender_EncryptPasswordAddr - AddressMapping.Sender_EncryptAllInfoAddr) >>>
+        0) |
+      0;
+    setterPayload.copy(password, 0, data, num, AddressMapping.Sender_EncryptPasswordOccupancy);
+    let bytes: Buffer | null;
+    bytes = setterPayload.patchInteger(AddressMapping.Sender_DVIWidthOccupancy, dviWidth);
+    num =
+      ((AddressMapping.Sender_DVIWidthAddr - AddressMapping.Sender_EncryptAllInfoAddr) >>> 0) | 0;
+    setterPayload.copy(bytes, 0, data, num, AddressMapping.Sender_DVIWidthOccupancy);
+    bytes = setterPayload.patchInteger(AddressMapping.Sender_DVIHeightOccupancy, dviHeight);
+    num =
+      ((AddressMapping.Sender_DVIHeightAddr - AddressMapping.Sender_EncryptAllInfoAddr) >>> 0) | 0;
+    setterPayload.copy(bytes, 0, data, num, AddressMapping.Sender_DVIHeightOccupancy);
+    bytes = setterPayload.patchInteger(AddressMapping.Sender_DVIRowsOccupancy, dviRows);
+    num =
+      ((AddressMapping.Sender_DVIRowsAddr - AddressMapping.Sender_EncryptAllInfoAddr) >>> 0) | 0;
+    setterPayload.copy(bytes, 0, data, num, AddressMapping.Sender_DVIRowsOccupancy);
+    bytes = setterPayload.patchInteger(AddressMapping.Sender_DVIColsOccupancy, dviCols);
+    num =
+      ((AddressMapping.Sender_DVIColsAddr - AddressMapping.Sender_EncryptAllInfoAddr) >>> 0) | 0;
+    setterPayload.copy(bytes, 0, data, num, AddressMapping.Sender_DVIColsOccupancy);
+    let num3: number = (AddressMapping.Sender_EncryptAllInfoAddr >>> 16) & 65535;
+    let num4: number = AddressMapping.Sender_EncryptAllInfoAddr & 65535;
+    if (data.length !== AddressMapping.Sender_EncryptAllInfoOccupancy)
+      throw new RangeError('Invalid payload length');
+    const req = new Request(data, bBroadcast, 'SetSender_EncryptAllInfo');
+    req.destination = addr;
+    req.address = num3 * 65536 + num4;
+    await this.connection.send(req);
+  }
+  // #9181
+  async SetSender_ResetDVIEncrypt(addr: number, bBroadcast: boolean): Promise<void> {
+    let array: Buffer | null = Buffer.alloc(AddressMapping.Sender_EncryptAllInfoOccupancy);
+    for (let i = 0; i < AddressMapping.Sender_EncryptAllInfoOccupancy; i++) {
+      array.writeUInt8(255 & 255, i);
+    }
+    let num: number = (AddressMapping.Sender_EnableDVIEncryptAddr >>> 16) & 65535;
+    let num2: number = AddressMapping.Sender_EnableDVIEncryptAddr & 65535;
+    if (array.length !== AddressMapping.Sender_EncryptAllInfoOccupancy)
+      throw new RangeError('Invalid payload length');
+    const req = new Request(array, bBroadcast, 'SetSender_ResetDVIEncrypt');
+    req.destination = addr;
+    req.address = num * 65536 + num2;
+    await this.connection.send(req);
+  }
   // #9294
   async SetSender_10bitGammaValue(
     addr: number,
@@ -3154,7 +4778,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
   ): Promise<void> {
     const req = new Request(data, bBroadcast, 'SetSoftToHWHeartbeatTime');
     req.destination = addr;
-    req.address = 63;
+    req.address = 33554495;
     await this.connection.send(req);
   }
   // #9777
@@ -3276,36 +4900,264 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = 33554455;
     return decodeUIntLE(await this.connection.send(req));
   }
-  SetMasterOrSlaveState = (): void => {
-    throw new TypeError('Not implemented');
-  };
-  SetSender_AllFileLength = (): void => {
-    throw new TypeError('Not implemented');
-  };
-  SetSender_CurSendFileLength = (): void => {
-    throw new TypeError('Not implemented');
-  };
-  SetSender5C_FPGA = (): void => {
-    throw new TypeError('Not implemented');
-  };
-  SetSender4C_FPGA = (): void => {
-    throw new TypeError('Not implemented');
-  };
-  SetSender8028_FPGA = (): void => {
-    throw new TypeError('Not implemented');
-  };
-  SetSender207_Mcu = (): void => {
-    throw new TypeError('Not implemented');
-  };
-  SetSender_ImageFileData = (): void => {
-    throw new TypeError('Not implemented');
-  };
-  SetSender_WordStockFileData = (): void => {
-    throw new TypeError('Not implemented');
-  };
-  SetSender_WebpageFileData = (): void => {
-    throw new TypeError('Not implemented');
-  };
+  // #9956
+  async SetMasterOrSlaveState(addr: number, stateType: DeviceStateTypesEnum): Promise<void> {
+    let data: Buffer | null;
+    data = (($stateType1: DeviceStateTypesEnum) => {
+      let $data1: Buffer | null;
+      $data1 = null;
+      switch ($stateType1) {
+        case DeviceStateTypesEnum.Device_Master:
+          $data1 = Buffer.from([90]);
+          break;
+        case DeviceStateTypesEnum.Device_Slave:
+          $data1 = Buffer.from([165]);
+          break;
+        case DeviceStateTypesEnum.Other:
+          $data1 = Buffer.from([255]);
+          break;
+      }
+      if ($data1 === null) throw new RangeError('Invalid GetCommond argument');
+      return $data1;
+    })(stateType);
+    let num: number = (AddressMapping.MasterOrSlaveDeviceStateAddr >>> 16) & 65535;
+    let num2: number = AddressMapping.MasterOrSlaveDeviceStateAddr & 65535;
+    if (data.length !== AddressMapping.MasterOrSlaveDeviceStateOccupancy)
+      throw new RangeError('Invalid payload length');
+    const req = new Request(data, false, 'SetMasterOrSlaveState');
+    req.destination = addr;
+    req.address = num * 65536 + num2;
+    await this.connection.send(req);
+  }
+  // #10040
+  async SetSender_AllFileLength(addr: number, bBroadcast: boolean, fileLen: number): Promise<void> {
+    let num: number = (AddressMapping.Sender_AllFileProgramLengthAddr >>> 16) & 65535;
+    let num2: number = AddressMapping.Sender_AllFileProgramLengthAddr & 65535;
+    let array: Buffer | null = Buffer.alloc(4);
+    for (let i = 0; i < 4; i++) {
+      array.writeUInt8((fileLen >>> (Math.imul(i, 8) | 0)) & 255 & 255, i);
+    }
+    const req = new Request(array, bBroadcast, 'SetSender_AllFileLength');
+    req.destination = addr;
+    req.address = num * 65536 + num2;
+    await this.connection.send(req);
+  }
+  // #10054
+  async SetSender_CurSendFileLength(
+    addr: number,
+    bBroadcast: boolean,
+    fileLen: number,
+  ): Promise<void> {
+    let num: number = (AddressMapping.Sender_CurFileProgramLengthAddr >>> 16) & 65535;
+    let num2: number = AddressMapping.Sender_CurFileProgramLengthAddr & 65535;
+    let array: Buffer | null = Buffer.alloc(4);
+    for (let i = 0; i < 4; i++) {
+      array.writeUInt8((fileLen >>> (Math.imul(i, 8) | 0)) & 255 & 255, i);
+    }
+    const req = new Request(array, bBroadcast, 'SetSender_CurSendFileLength');
+    req.destination = addr;
+    req.address = num * 65536 + num2;
+    await this.connection.send(req);
+  }
+  // #10068
+  async SetSender5C_FPGA(
+    addr: number,
+    bBroadcast: boolean,
+    curPackIndex: number,
+    max_OnePackLen: number,
+    fileBytes: number[] | Buffer,
+  ): Promise<void> {
+    let array: Buffer | null;
+    let num: number = Math.imul(curPackIndex, max_OnePackLen) | 0;
+    if (num >= fileBytes.length) {
+      throw new RangeError('Invalid request arguments');
+    }
+    let num2: number = (AddressMapping.Sender_FPGAProgramLengthFirstAddr + num) >>> 0;
+    let num3: number = (num2 >>> 16) & 65535;
+    let num4: number = num2 & 65535;
+    if (num >= fileBytes.length) {
+      throw new RangeError('Invalid request arguments');
+    }
+    if (((num + max_OnePackLen) | 0) <= fileBytes.length) {
+      array = Buffer.alloc(max_OnePackLen);
+      setterPayload.copy(fileBytes, num, array, 0, max_OnePackLen);
+    } else {
+      array = Buffer.alloc((fileBytes.length - num) | 0);
+      setterPayload.copy(fileBytes, num, array, 0, array.length);
+    }
+    const req = new Request(array, bBroadcast, 'SetSender5C_FPGA');
+    req.destination = addr;
+    req.address = num3 * 65536 + num4;
+    await this.connection.send(req);
+  }
+  // #10098
+  async SetSender4C_FPGA(
+    addr: number,
+    bBroadcast: boolean,
+    curPackIndex: number,
+    max_OnePackLen: number,
+    fileBytes: number[] | Buffer,
+  ): Promise<void> {
+    let array: Buffer | null;
+    let num: number = Math.imul(curPackIndex, max_OnePackLen) | 0;
+    if (num >= fileBytes.length) {
+      throw new RangeError('Invalid request arguments');
+    }
+    let num2: number = (AddressMapping.Sender_FPGAProgramLengthSecondAddr + num) >>> 0;
+    let num3: number = (num2 >>> 16) & 65535;
+    let num4: number = num2 & 65535;
+    if (((num + max_OnePackLen) | 0) <= fileBytes.length) {
+      array = Buffer.alloc(max_OnePackLen);
+      setterPayload.copy(fileBytes, num, array, 0, max_OnePackLen);
+    } else {
+      array = Buffer.alloc((fileBytes.length - num) | 0);
+      setterPayload.copy(fileBytes, num, array, 0, array.length);
+    }
+    const req = new Request(array, bBroadcast, 'SetSender4C_FPGA');
+    req.destination = addr;
+    req.address = num3 * 65536 + num4;
+    await this.connection.send(req);
+  }
+  // #10124
+  async SetSender8028_FPGA(
+    addr: number,
+    bBroadcast: boolean,
+    curPackIndex: number,
+    max_OnePackLen: number,
+    fileBytes: number[] | Buffer,
+  ): Promise<void> {
+    let array: Buffer | null;
+    let num: number = Math.imul(curPackIndex, max_OnePackLen) | 0;
+    if (num >= fileBytes.length) {
+      throw new RangeError('Invalid request arguments');
+    }
+    let num2: number = (AddressMapping.Sender_FPGAProgramLengthThirdAddr + num) >>> 0;
+    let num3: number = (num2 >>> 16) & 65535;
+    let num4: number = num2 & 65535;
+    if (((num + max_OnePackLen) | 0) <= fileBytes.length) {
+      array = Buffer.alloc(max_OnePackLen);
+      setterPayload.copy(fileBytes, num, array, 0, max_OnePackLen);
+    } else {
+      array = Buffer.alloc((fileBytes.length - num) | 0);
+      setterPayload.copy(fileBytes, num, array, 0, array.length);
+    }
+    const req = new Request(array, bBroadcast, 'SetSender8028_FPGA');
+    req.destination = addr;
+    req.address = num3 * 65536 + num4;
+    await this.connection.send(req);
+  }
+  // #10150
+  async SetSender207_Mcu(
+    addr: number,
+    bBroadcast: boolean,
+    curPackIndex: number,
+    max_OnePackLen: number,
+    fileBytes: number[] | Buffer,
+  ): Promise<void> {
+    let array: Buffer | null;
+    let num: number = Math.imul(curPackIndex, max_OnePackLen) | 0;
+    if (num >= fileBytes.length) {
+      throw new RangeError('Invalid request arguments');
+    }
+    let num2: number = (AddressMapping.Sender_MCUrogramLengthAddr + num) >>> 0;
+    let num3: number = (num2 >>> 16) & 65535;
+    let num4: number = num2 & 65535;
+    if (((num + max_OnePackLen) | 0) <= fileBytes.length) {
+      array = Buffer.alloc(max_OnePackLen);
+      setterPayload.copy(fileBytes, num, array, 0, max_OnePackLen);
+    } else {
+      array = Buffer.alloc((fileBytes.length - num) | 0);
+      setterPayload.copy(fileBytes, num, array, 0, array.length);
+    }
+    const req = new Request(array, bBroadcast, 'SetSender207_Mcu');
+    req.destination = addr;
+    req.address = num3 * 65536 + num4;
+    await this.connection.send(req);
+  }
+  // #10176
+  async SetSender_ImageFileData(
+    addr: number,
+    bBroadcast: boolean,
+    curPackIndex: number,
+    max_OnePackLen: number,
+    fileBytes: number[] | Buffer,
+  ): Promise<void> {
+    let array: Buffer | null;
+    let num: number = Math.imul(curPackIndex, max_OnePackLen) | 0;
+    if (num >= fileBytes.length) {
+      throw new RangeError('Invalid request arguments');
+    }
+    let num2: number = (AddressMapping.Sender_ImageProgramFileAddr + num) >>> 0;
+    let num3: number = (num2 >>> 16) & 65535;
+    let num4: number = num2 & 65535;
+    if (((num + max_OnePackLen) | 0) <= fileBytes.length) {
+      array = Buffer.alloc(max_OnePackLen);
+      setterPayload.copy(fileBytes, num, array, 0, max_OnePackLen);
+    } else {
+      array = Buffer.alloc((fileBytes.length - num) | 0);
+      setterPayload.copy(fileBytes, num, array, 0, array.length);
+    }
+    const req = new Request(array, bBroadcast, 'SetSender_ImageFileData');
+    req.destination = addr;
+    req.address = num3 * 65536 + num4;
+    await this.connection.send(req);
+  }
+  // #10202
+  async SetSender_WordStockFileData(
+    addr: number,
+    bBroadcast: boolean,
+    curPackIndex: number,
+    max_OnePackLen: number,
+    fileBytes: number[] | Buffer,
+  ): Promise<void> {
+    let array: Buffer | null;
+    let num: number = Math.imul(curPackIndex, max_OnePackLen) | 0;
+    if (num >= fileBytes.length) {
+      throw new RangeError('Invalid request arguments');
+    }
+    let num2: number = (AddressMapping.Sender_WordStockProgramFileAddr + num) >>> 0;
+    let num3: number = (num2 >>> 16) & 65535;
+    let num4: number = num2 & 65535;
+    if (((num + max_OnePackLen) | 0) <= fileBytes.length) {
+      array = Buffer.alloc(max_OnePackLen);
+      setterPayload.copy(fileBytes, num, array, 0, max_OnePackLen);
+    } else {
+      array = Buffer.alloc((fileBytes.length - num) | 0);
+      setterPayload.copy(fileBytes, num, array, 0, array.length);
+    }
+    const req = new Request(array, bBroadcast, 'SetSender_WordStockFileData');
+    req.destination = addr;
+    req.address = num3 * 65536 + num4;
+    await this.connection.send(req);
+  }
+  // #10228
+  async SetSender_WebpageFileData(
+    addr: number,
+    bBroadcast: boolean,
+    curPackIndex: number,
+    max_OnePackLen: number,
+    fileBytes: number[] | Buffer,
+  ): Promise<void> {
+    let array: Buffer | null;
+    let num: number = Math.imul(curPackIndex, max_OnePackLen) | 0;
+    if (num >= fileBytes.length) {
+      throw new RangeError('Invalid request arguments');
+    }
+    let num2: number = (AddressMapping.Sender_WebProgramFileAddr + num) >>> 0;
+    let num3: number = (num2 >>> 16) & 65535;
+    let num4: number = num2 & 65535;
+    if (((num + max_OnePackLen) | 0) <= fileBytes.length) {
+      array = Buffer.alloc(max_OnePackLen);
+      setterPayload.copy(fileBytes, num, array, 0, max_OnePackLen);
+    } else {
+      array = Buffer.alloc((fileBytes.length - num) | 0);
+      setterPayload.copy(fileBytes, num, array, 0, array.length);
+    }
+    const req = new Request(array, bBroadcast, 'SetSender_WebpageFileData');
+    req.destination = addr;
+    req.address = num3 * 65536 + num4;
+    await this.connection.send(req);
+  }
   // #10254
   async ReadSender_ImageProgramEdition(addr: number): Promise<number> {
     const req = new Request(
@@ -3373,12 +5225,54 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_V900IsInBootAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  WriteSourceBackupInfo = (): void => {
-    throw new TypeError('Not implemented');
-  };
-  WriteSourceBackupInfoNew = (): void => {
-    throw new TypeError('Not implemented');
-  };
+  // #10328
+  async WriteSourceBackupInfo(
+    addr: number,
+    bBroadcast: boolean,
+    isEnable: boolean,
+    groupSwapInfo: number[] | Buffer,
+  ): Promise<void> {
+    let num: number = (groupSwapInfo.length + 16) | 0;
+    let array: Buffer | null = Buffer.alloc(num);
+    if (isEnable) {
+      array.writeUInt8(91 & 255, 0);
+    } else {
+      array.writeUInt8(0 & 255, 0);
+    }
+    array.writeUInt8(3 & 255, 1);
+    setterPayload.copy(groupSwapInfo, 0, array, 16, groupSwapInfo.length);
+    let num2: number = (AddressMapping.SourceBackupAddr >>> 16) & 65535;
+    let num3: number = AddressMapping.SourceBackupAddr & 65535;
+    if (array.length !== num) throw new RangeError('Invalid payload length');
+    const req = new Request(array, bBroadcast, 'WriteSourceBackupInfo');
+    req.destination = addr;
+    req.address = num2 * 65536 + num3;
+    await this.connection.send(req);
+  }
+  // #10349
+  async WriteSourceBackupInfoNew(
+    addr: number,
+    bBroadcast: boolean,
+    isEnable: boolean,
+    groupSwapInfo: number[] | Buffer,
+  ): Promise<void> {
+    let num: number = (groupSwapInfo.length + 16) | 0;
+    let array: Buffer | null = Buffer.alloc(num);
+    if (isEnable) {
+      array.writeUInt8(91 & 255, 0);
+    } else {
+      array.writeUInt8(0 & 255, 0);
+    }
+    array.writeUInt8(setterPayload.parseHexAsDecimalByte((groupSwapInfo.length / 4) | 0) & 255, 1);
+    setterPayload.copy(groupSwapInfo, 0, array, 16, groupSwapInfo.length);
+    let num2: number = (AddressMapping.SourceBackupAddr >>> 16) & 65535;
+    let num3: number = AddressMapping.SourceBackupAddr & 65535;
+    if (array.length !== num) throw new RangeError('Invalid payload length');
+    const req = new Request(array, bBroadcast, 'WriteSourceBackupInfoNew');
+    req.destination = addr;
+    req.address = num2 * 65536 + num3;
+    await this.connection.send(req);
+  }
   // #10410
   async ReadSourceBackupInfo(addr: number, readLength: number): Promise<Buffer> {
     const req = new Request(readLength, 'ReadSourceBackupInfo');
@@ -4315,12 +6209,51 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.deviceType = 1;
     req.port = portAddr;
     req.rcvIndex = scanBoardAddr;
-    req.address = AddressMapping.CheckModuleFlashResultAddr + 16;
+    req.address =
+      ((AddressMapping.CheckModuleFlashResultAddr >>> 16) & 65535) * 65536 +
+      ((AddressMapping.CheckModuleFlashResultAddr + 16) & 65535);
     return (await this.connection.send(req)).data;
   }
-  SetCheckModuleFlashResult = (): void => {
-    throw new TypeError('Not implemented');
-  };
+  // #11267
+  async SetCheckModuleFlashResult(
+    addr: number,
+    portAddr: number,
+    scanBoardAddr: number,
+    bBroadcast: boolean,
+    checkModuleFlashResultInfo: {
+      CorrectionCode: number;
+      IsCheckResult: boolean;
+    },
+  ): Promise<void> {
+    let array: Buffer | null = Buffer.from([
+      (checkModuleFlashResultInfo.IsCheckResult ? 5 : 0) & 255,
+      0,
+      0,
+      0,
+      checkModuleFlashResultInfo.CorrectionCode & 255,
+      (checkModuleFlashResultInfo.CorrectionCode >> 8) & 255,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+    ]);
+    let num: number = (AddressMapping.CheckModuleFlashResultAddr >>> 16) & 65535;
+    let num2: number = AddressMapping.CheckModuleFlashResultAddr & 65535;
+    if (array.length !== AddressMapping.CheckModuleFlashResultOccupancy)
+      throw new RangeError('Invalid payload length');
+    const req = new Request(array, bBroadcast, 'SetCheckModuleFlashResult');
+    req.destination = addr;
+    req.deviceType = 1 & 255;
+    req.port = portAddr;
+    req.rcvIndex = scanBoardAddr;
+    req.address = num * 65536 + num2;
+    await this.connection.send(req);
+  }
   // #11294
   async SetUpdateCorrectionCoefficientCmd(
     addr: number,
@@ -5469,7 +7402,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.deviceType = 1;
     req.port = portAddr;
     req.rcvIndex = scanBoardAddr;
-    req.address = 0;
+    req.address = 33554432;
     await this.connection.send(req);
   }
   // #12067
@@ -6287,9 +8220,44 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.DataGroupSequenceAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  SetDataGroupSequence = (): void => {
-    throw new TypeError('Not implemented');
-  };
+  // #12993
+  async SetDataGroupSequence(
+    addr: number,
+    portAddr: number,
+    scanBoardAddr: number,
+    bBroadcast: boolean,
+    dataGroupSequence: number[] | Buffer,
+  ): Promise<void> {
+    if (dataGroupSequence === null) {
+      throw new RangeError('Invalid request arguments');
+    }
+    let array: Buffer | null = Buffer.alloc(AddressMapping.DataGroupSequenceOccupancy);
+    for (
+      let i = 0;
+      i < array.length && dataGroupSequence.length > (((Math.imul(2, i) | 0) + 1) | 0);
+      i++
+    ) {
+      array.writeUInt8(
+        ((setterPayload.at(dataGroupSequence, Math.imul(2, i) | 0) +
+          (setterPayload.at(dataGroupSequence, ((Math.imul(2, i) | 0) + 1) | 0) << 4)) |
+          0) &
+          255 &
+          255,
+        i,
+      );
+    }
+    let num: number = (AddressMapping.DataGroupSequenceAddr >>> 16) & 65535;
+    let num2: number = AddressMapping.DataGroupSequenceAddr & 65535;
+    if (array.length !== AddressMapping.DataGroupSequenceOccupancy)
+      throw new RangeError('Invalid payload length');
+    const req = new Request(array, bBroadcast, 'SetDataGroupSequence');
+    req.destination = addr;
+    req.deviceType = 1 & 255;
+    req.port = portAddr;
+    req.rcvIndex = scanBoardAddr;
+    req.address = num * 65536 + num2;
+    await this.connection.send(req);
+  }
   // #13011
   async ReadModuelCols(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.ModuleColsOccupancy, 'ReadModuelCols');
@@ -6914,9 +8882,35 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ABCDRollOverAddr;
     await this.connection.send(req);
   }
-  SetABCDRollOver_1 = (): void => {
-    throw new TypeError('Not implemented');
-  };
+  // #13725
+  async SetABCDRollOver_1(
+    addr: number,
+    portAddr: number,
+    scanBoardAddr: number,
+    bBroadcast: boolean,
+    isRollOver: boolean,
+    isDescScan: boolean,
+  ): Promise<void> {
+    let array: Buffer | null = Buffer.alloc(AddressMapping.ABCDRollOverOccupancy);
+    array.writeUInt8(0 & 255, 0);
+    if (isRollOver) {
+      array.writeUInt8((setterPayload.at(array, 0) | 1) & 255, 0);
+    }
+    if (isDescScan) {
+      array.writeUInt8((setterPayload.at(array, 0) | 2) & 255, 0);
+    }
+    let num: number = (AddressMapping.ABCDRollOverAddr >>> 16) & 65535;
+    let num2: number = AddressMapping.ABCDRollOverAddr & 65535;
+    if (array.length !== AddressMapping.ABCDRollOverOccupancy)
+      throw new RangeError('Invalid payload length');
+    const req = new Request(array, bBroadcast, 'SetABCDRollOver_1');
+    req.destination = addr;
+    req.deviceType = 1 & 255;
+    req.port = portAddr;
+    req.rcvIndex = scanBoardAddr;
+    req.address = num * 65536 + num2;
+    await this.connection.send(req);
+  }
   // #13744
   async ReadGclkNumPerScan(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.GclkNumPerScanOccupancy, 'ReadGclkNumPerScan');
@@ -7302,9 +9296,40 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.PartNumPerRefAddr;
     return (await this.connection.send(req)).data;
   }
-  SetSubField = (): void => {
-    throw new TypeError('Not implemented');
-  };
+  // #14136
+  async SetSubField(
+    addr: number,
+    portAddr: number,
+    scanBoardAddr: number,
+    bBroadcast: boolean,
+    partNumPerRef: number,
+    subFields: number[] | Buffer,
+  ): Promise<void> {
+    let num: number =
+      (AddressMapping.PartNumPerRefOccupancy +
+        (Math.imul(AddressMapping.SubFieldNum, AddressMapping.SubFieldOccupancy) | 0)) |
+      0;
+    let array: Buffer | null = Buffer.alloc(num);
+    let bytes = setterPayload.patchInteger(AddressMapping.PartNumPerRefOccupancy, partNumPerRef);
+    setterPayload.copy(bytes, 0, array, 0, AddressMapping.PartNumPerRefOccupancy);
+    setterPayload.copy(
+      subFields,
+      0,
+      array,
+      AddressMapping.PartNumPerRefOccupancy,
+      Math.imul(AddressMapping.SubFieldNum, AddressMapping.SubFieldOccupancy) | 0,
+    );
+    let num2: number = (AddressMapping.PartNumPerRefAddr >>> 16) & 65535;
+    let num3: number = AddressMapping.PartNumPerRefAddr & 65535;
+    if (array.length !== num) throw new RangeError('Invalid payload length');
+    const req = new Request(array, bBroadcast, 'SetSubField');
+    req.destination = addr;
+    req.deviceType = 1 & 255;
+    req.port = portAddr;
+    req.rcvIndex = scanBoardAddr;
+    req.address = num2 * 65536 + num3;
+    await this.connection.send(req);
+  }
   // #14150
   async ReadRowsCtrlByDataGroup(
     addr: number,
@@ -7447,16 +9472,21 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     type: CorrectTypeEnum,
     retainClrInfo: boolean,
   ): Promise<void> {
-    const req = new Request(
-      [0, 0 | (isOpenCorrect ? 1 : 0), 0 | (type << 1), 0 | (!retainClrInfo ? 4 : 0)],
-      bBroadcast,
-      'SetCorrectionOn_1',
-    );
+    let array: Buffer | null = Buffer.alloc(AddressMapping.CorrectionOnOccupancy);
+    array.writeUInt8(0 & 255, 0);
+    array.writeUInt8((setterPayload.at(array, 0) | (isOpenCorrect ? 1 : 0)) & 255 & 255, 0);
+    array.writeUInt8((setterPayload.at(array, 0) | ((type | 0) << 1)) & 255 & 255, 0);
+    array.writeUInt8((setterPayload.at(array, 0) | (!retainClrInfo ? 4 : 0)) & 255 & 255, 0);
+    let num: number = (AddressMapping.CorrectionOnAddr >>> 16) & 65535;
+    let num2: number = AddressMapping.CorrectionOnAddr & 65535;
+    if (array.length !== AddressMapping.CorrectionOnOccupancy)
+      throw new RangeError('Invalid payload length');
+    const req = new Request(array, bBroadcast, 'SetCorrectionOn_1');
     req.destination = addr;
-    req.deviceType = 1;
+    req.deviceType = 1 & 255;
     req.port = portAddr;
     req.rcvIndex = scanBoardAddr;
-    req.address = AddressMapping.CorrectionOnAddr;
+    req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
   // #14338
@@ -7475,9 +9505,21 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.CorrectionOnAddr;
     await this.connection.send(req);
   }
-  SetLowlumCorrectionOn = (): void => {
-    throw new TypeError('Not implemented');
-  };
+  // #14349
+  async SetLowlumCorrectionOn(
+    addr: number,
+    portAddr: number,
+    scanBoardAddr: number,
+    bBroadcast: boolean,
+  ): Promise<void> {
+    const req = new Request([0], bBroadcast, 'SetLowlumCorrectionOn');
+    req.destination = addr;
+    req.deviceType = 1;
+    req.port = portAddr;
+    req.rcvIndex = scanBoardAddr;
+    req.address = AddressMapping.LowlumCorrectionOnAddr;
+    await this.connection.send(req);
+  }
   // #14360
   async SetCorrectionOnROE(
     addr: number,
@@ -7488,18 +9530,24 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     type: CorrectTypeEnum,
     retainClrInfo: boolean,
   ): Promise<void> {
-    const req = new Request(
-      isOpenCorrect
-        ? [0 | 128]
-        : [0, 0 | (isOpenCorrect ? 1 : 0), 0 | (type << 1), 0 | (!retainClrInfo ? 4 : 0)],
-      bBroadcast,
-      'SetCorrectionOnROE',
-    );
+    let array: Buffer | null = Buffer.alloc(AddressMapping.CorrectionOnOccupancy);
+    array.writeUInt8(0 & 255, 0);
+    array.writeUInt8((setterPayload.at(array, 0) | (isOpenCorrect ? 1 : 0)) & 255 & 255, 0);
+    array.writeUInt8((setterPayload.at(array, 0) | ((type | 0) << 1)) & 255 & 255, 0);
+    array.writeUInt8((setterPayload.at(array, 0) | (!retainClrInfo ? 4 : 0)) & 255 & 255, 0);
+    if (isOpenCorrect) {
+      array.writeUInt8((setterPayload.at(array, 0) | 128) & 255 & 255, 0);
+    }
+    let num: number = (AddressMapping.CorrectionOnAddr >>> 16) & 65535;
+    let num2: number = AddressMapping.CorrectionOnAddr & 65535;
+    if (array.length !== AddressMapping.CorrectionOnOccupancy)
+      throw new RangeError('Invalid payload length');
+    const req = new Request(array, bBroadcast, 'SetCorrectionOnROE');
     req.destination = addr;
-    req.deviceType = 1;
+    req.deviceType = 1 & 255;
     req.port = portAddr;
     req.rcvIndex = scanBoardAddr;
-    req.address = AddressMapping.CorrectionOnAddr;
+    req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
   // #14378
@@ -7512,18 +9560,24 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     type: CorrectTypeEnum,
     retainClrInfo: boolean,
   ): Promise<void> {
-    const req = new Request(
-      isOpenCorrect
-        ? [0 | 64]
-        : [0, 0 | (isOpenCorrect ? 1 : 0), 0 | (type << 1), 0 | (!retainClrInfo ? 4 : 0)],
-      bBroadcast,
-      'SetCorrectionOnROELine_1',
-    );
+    let array: Buffer | null = Buffer.alloc(AddressMapping.CorrectionOnOccupancy);
+    array.writeUInt8(0 & 255, 0);
+    array.writeUInt8((setterPayload.at(array, 0) | (isOpenCorrect ? 1 : 0)) & 255 & 255, 0);
+    array.writeUInt8((setterPayload.at(array, 0) | ((type | 0) << 1)) & 255 & 255, 0);
+    array.writeUInt8((setterPayload.at(array, 0) | (!retainClrInfo ? 4 : 0)) & 255 & 255, 0);
+    if (isOpenCorrect) {
+      array.writeUInt8((setterPayload.at(array, 0) | 64) & 255 & 255, 0);
+    }
+    let num: number = (AddressMapping.CorrectionOnAddr >>> 16) & 65535;
+    let num2: number = AddressMapping.CorrectionOnAddr & 65535;
+    if (array.length !== AddressMapping.CorrectionOnOccupancy)
+      throw new RangeError('Invalid payload length');
+    const req = new Request(array, bBroadcast, 'SetCorrectionOnROELine_1');
     req.destination = addr;
-    req.deviceType = 1;
+    req.deviceType = 1 & 255;
     req.port = portAddr;
     req.rcvIndex = scanBoardAddr;
-    req.address = AddressMapping.CorrectionOnAddr;
+    req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
   // #14396
@@ -7542,9 +9596,29 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.BrightDarkLineFixStateAddr;
     await this.connection.send(req);
   }
-  SetBrightDarkLineFixStateEx = (): void => {
-    throw new TypeError('Not implemented');
-  };
+  // #14407
+  async SetBrightDarkLineFixStateEx(
+    addr: number,
+    portAddr: number,
+    scanBoardAddr: number,
+    bBroadcast: boolean,
+    stateByte: number,
+  ): Promise<void> {
+    let array: Buffer | null;
+    array = Buffer.alloc(AddressMapping.BrightDarkLineFixStateOccupancy);
+    array.writeUInt8(stateByte & 255, 0);
+    let num: number = (AddressMapping.BrightDarkLineFixStateExAddr >>> 16) & 65535;
+    let num2: number = AddressMapping.BrightDarkLineFixStateExAddr & 65535;
+    if (array.length !== AddressMapping.BrightDarkLineFixStateOccupancy)
+      throw new RangeError('Invalid payload length');
+    const req = new Request(array, bBroadcast, 'SetBrightDarkLineFixStateEx');
+    req.destination = addr;
+    req.deviceType = 1 & 255;
+    req.port = portAddr;
+    req.rcvIndex = scanBoardAddr;
+    req.address = num * 65536 + num2;
+    await this.connection.send(req);
+  }
   // #14419
   async ReadCoefficientSource(
     addr: number,
@@ -7627,9 +9701,62 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ShowLastFrameWhenCableNotConectedAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  SetDisplayModeWhenNoSignal = (): void => {
-    throw new TypeError('Not implemented');
-  };
+  // #14521
+  async SetDisplayModeWhenNoSignal(
+    addr: number,
+    portAddr: number,
+    scanBoardAddr: number,
+    bBroadcast: boolean,
+    offLineStatusType: DisplayModeTypeEnum,
+    noDVIStatusType: DisplayModeTypeEnum,
+  ): Promise<void> {
+    if (offLineStatusType === DisplayModeTypeEnum.Unknown) {
+      throw new RangeError('Invalid request arguments');
+    }
+    if (noDVIStatusType === DisplayModeTypeEnum.Unknown) {
+      throw new RangeError('Invalid request arguments');
+    }
+    let data: Buffer | null;
+    data = (($offLineStatusType1: DisplayModeTypeEnum, $noDVIStatusType1: DisplayModeTypeEnum) => {
+      let $data1: Buffer | null;
+      $data1 = Buffer.alloc(AddressMapping.ShowLastFrameWhenCableNotConectedOccupancy);
+      switch ($offLineStatusType1) {
+        case DisplayModeTypeEnum.BlackScreen:
+          $data1.writeUInt8(setterPayload.at($data1, 0) & 255, 0);
+          break;
+        case DisplayModeTypeEnum.LastFrame:
+          $data1.writeUInt8((setterPayload.at($data1, 0) | 1) & 255 & 255, 0);
+          break;
+        case DisplayModeTypeEnum.ShowLogo:
+          $data1.writeUInt8((setterPayload.at($data1, 0) | 2) & 255 & 255, 0);
+          break;
+      }
+      switch ($noDVIStatusType1) {
+        case DisplayModeTypeEnum.BlackScreen:
+          $data1.writeUInt8(setterPayload.at($data1, 0) & 255, 0);
+          break;
+        case DisplayModeTypeEnum.LastFrame:
+          $data1.writeUInt8((setterPayload.at($data1, 0) | 4) & 255 & 255, 0);
+          break;
+        case DisplayModeTypeEnum.ShowLogo:
+          $data1.writeUInt8((setterPayload.at($data1, 0) | 8) & 255 & 255, 0);
+          break;
+      }
+      if ($data1 === null) throw new RangeError('Invalid MakeDisplayModeBytes argument');
+      return $data1;
+    })(offLineStatusType, noDVIStatusType);
+    let num: number = (AddressMapping.ShowLastFrameWhenCableNotConectedAddr >>> 16) & 65535;
+    let num2: number = AddressMapping.ShowLastFrameWhenCableNotConectedAddr & 65535;
+    if (data.length !== AddressMapping.ShowLastFrameWhenCableNotConectedOccupancy)
+      throw new RangeError('Invalid payload length');
+    const req = new Request(data, bBroadcast, 'SetDisplayModeWhenNoSignal');
+    req.destination = addr;
+    req.deviceType = 1 & 255;
+    req.port = portAddr;
+    req.rcvIndex = scanBoardAddr;
+    req.address = num * 65536 + num2;
+    await this.connection.send(req);
+  }
   // #14540
   async ReadABCDCode(addr: number, portAddr: number, scanBoardAddr: number): Promise<Buffer> {
     const req = new Request(AddressMapping.ABCDCodeOccupancy, 'ReadABCDCode');
@@ -7640,9 +9767,40 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ABCDCodeAddr;
     return (await this.connection.send(req)).data;
   }
-  SetABCDCode = (): void => {
-    throw new TypeError('Not implemented');
-  };
+  // #14569
+  async SetABCDCode(
+    addr: number,
+    portAddr: number,
+    scanBoardAddr: number,
+    bBroadcast: boolean,
+    aBCDCode: number[] | Buffer,
+  ): Promise<void> {
+    if (aBCDCode.length !== (Math.imul(AddressMapping.ABCDCodeOccupancy, 2) | 0)) {
+      throw new RangeError('Invalid request arguments');
+    }
+    let array: Buffer | null = Buffer.alloc(AddressMapping.ABCDCodeOccupancy);
+    for (let i = 0; i < AddressMapping.ABCDCodeOccupancy; i++) {
+      array.writeUInt8(
+        (((setterPayload.at(aBCDCode, Math.imul(i, 2) | 0) & 15) +
+          ((setterPayload.at(aBCDCode, ((Math.imul(i, 2) | 0) + 1) | 0) & 15) << 4)) |
+          0) &
+          255 &
+          255,
+        i,
+      );
+    }
+    let num: number = (AddressMapping.ABCDCodeAddr >>> 16) & 65535;
+    let num2: number = AddressMapping.ABCDCodeAddr & 65535;
+    if (array.length !== AddressMapping.ABCDCodeOccupancy)
+      throw new RangeError('Invalid payload length');
+    const req = new Request(array, bBroadcast, 'SetABCDCode');
+    req.destination = addr;
+    req.deviceType = 1 & 255;
+    req.port = portAddr;
+    req.rcvIndex = scanBoardAddr;
+    req.address = num * 65536 + num2;
+    await this.connection.send(req);
+  }
   // #14587
   async ReadLineBias(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.LineBiasOccupancy, 'ReadLineBias');
@@ -7885,9 +10043,42 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ColorMatrixAddr;
     return (await this.connection.send(req)).data;
   }
-  SetColorMatrix = (): void => {
-    throw new TypeError('Not implemented');
-  };
+  // #14864
+  async SetColorMatrix(
+    addr: number,
+    portAddr: number,
+    scanBoardAddr: number,
+    bBroadcast: boolean,
+    colorMatrix: Array<number>,
+  ): Promise<void> {
+    if (colorMatrix === null) {
+      throw new RangeError('Invalid request arguments');
+    }
+    let array: Buffer | null = Buffer.alloc(
+      Math.imul(AddressMapping.ColorMatrixOccupancy, AddressMapping.ColorMatrixNum) | 0,
+    );
+    for (let i = 0; i < AddressMapping.ColorMatrixNum; i++) {
+      array.writeUInt8(setterPayload.at(colorMatrix, i) & 255 & 255, Math.imul(2, i) | 0);
+      array.writeUInt8(
+        (setterPayload.at(colorMatrix, i) >> 8) & 255 & 255,
+        ((Math.imul(2, i) | 0) + 1) | 0,
+      );
+    }
+    let num: number = (AddressMapping.ColorMatrixAddr >>> 16) & 65535;
+    let num2: number = AddressMapping.ColorMatrixAddr & 65535;
+    if (
+      array.length !==
+      (Math.imul(AddressMapping.ColorMatrixOccupancy, AddressMapping.ColorMatrixNum) | 0)
+    )
+      throw new RangeError('Invalid payload length');
+    const req = new Request(array, bBroadcast, 'SetColorMatrix');
+    req.destination = addr;
+    req.deviceType = 1 & 255;
+    req.port = portAddr;
+    req.rcvIndex = scanBoardAddr;
+    req.address = num * 65536 + num2;
+    await this.connection.send(req);
+  }
   // #14883
   async ReadStartPositionOfDataGroup(
     addr: number,
@@ -8014,9 +10205,41 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.NoCorrectionThresholdAddr;
     return (await this.connection.send(req)).data;
   }
-  SetNoCorrectionThreshold = (): void => {
-    throw new TypeError('Not implemented');
-  };
+  // #15038
+  async SetNoCorrectionThreshold(
+    addr: number,
+    portAddr: number,
+    scanBoardAddr: number,
+    bBroadcast: boolean,
+    threshold: Array<number>,
+  ): Promise<void> {
+    if (threshold === null || threshold.length === 0) {
+      throw new RangeError('Invalid request arguments');
+    }
+    let array: Buffer | null = Buffer.alloc(AddressMapping.NoCorrectionThresholdOccupancy);
+    let num: number;
+    for (let i = 0; i < threshold.length; i++) {
+      num = 0;
+      for (let j = 0; j < AddressMapping.OneNoCorrectionThresholdOccupancy; j++) {
+        array.writeUInt8(
+          (setterPayload.at(threshold, i) >> num) & 255 & 255,
+          ((Math.imul(i, AddressMapping.OneNoCorrectionThresholdOccupancy) | 0) + j) | 0,
+        );
+        num = (num + 8) | 0;
+      }
+    }
+    let num2: number = (AddressMapping.NoCorrectionThresholdAddr >>> 16) & 65535;
+    let num3: number = AddressMapping.NoCorrectionThresholdAddr & 65535;
+    if (array.length !== AddressMapping.NoCorrectionThresholdOccupancy)
+      throw new RangeError('Invalid payload length');
+    const req = new Request(array, bBroadcast, 'SetNoCorrectionThreshold');
+    req.destination = addr;
+    req.deviceType = 1 & 255;
+    req.port = portAddr;
+    req.rcvIndex = scanBoardAddr;
+    req.address = num2 * 65536 + num3;
+    await this.connection.send(req);
+  }
   // #15062
   async ReadNoCorrectionAttenuation(
     addr: number,
@@ -8034,9 +10257,41 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.NoCorrectionAttenuationAddr;
     return (await this.connection.send(req)).data;
   }
-  SetNoCorrectionAttenuation = (): void => {
-    throw new TypeError('Not implemented');
-  };
+  // #15087
+  async SetNoCorrectionAttenuation(
+    addr: number,
+    portAddr: number,
+    scanBoardAddr: number,
+    bBroadcast: boolean,
+    attenuation: Array<number>,
+  ): Promise<void> {
+    if (attenuation === null || attenuation.length === 0) {
+      throw new RangeError('Invalid request arguments');
+    }
+    let array: Buffer | null = Buffer.alloc(AddressMapping.NoCorrectionAttenuationOccupancy);
+    let num: number;
+    for (let i = 0; i < attenuation.length; i++) {
+      num = 0;
+      for (let j = 0; j < AddressMapping.OneNoCorrectionAttenuationOccupancy; j++) {
+        array.writeUInt8(
+          (setterPayload.at(attenuation, i) >> num) & 255 & 255,
+          ((Math.imul(i, AddressMapping.OneNoCorrectionAttenuationOccupancy) | 0) + j) | 0,
+        );
+        num = (num + 8) | 0;
+      }
+    }
+    let num2: number = (AddressMapping.NoCorrectionAttenuationAddr >>> 16) & 65535;
+    let num3: number = AddressMapping.NoCorrectionAttenuationAddr & 65535;
+    if (array.length !== AddressMapping.NoCorrectionAttenuationOccupancy)
+      throw new RangeError('Invalid payload length');
+    const req = new Request(array, bBroadcast, 'SetNoCorrectionAttenuation');
+    req.destination = addr;
+    req.deviceType = 1 & 255;
+    req.port = portAddr;
+    req.rcvIndex = scanBoardAddr;
+    req.address = num2 * 65536 + num3;
+    await this.connection.send(req);
+  }
   // #15111
   async ReadCtrlEndPoint(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.CtrlEndPointOccupancy, 'ReadCtrlEndPoint');
@@ -8111,9 +10366,38 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.NewOERamEnableAddr;
     await this.connection.send(req);
   }
-  SetNewOERamEnable_1 = (): void => {
-    throw new TypeError('Not implemented');
-  };
+  // #15234
+  async SetNewOERamEnable_1(
+    addr: number,
+    portAddr: number,
+    scanBoardAddr: number,
+    bBroadcast: boolean,
+    newOERamEnable: boolean,
+    lowGrayQuery: LowGrayQueryModeEnum,
+  ): Promise<void> {
+    let array: Buffer | null = Buffer.alloc(AddressMapping.NewOERamEnableOccupancy);
+    if (newOERamEnable) {
+      array.writeUInt8(setterPayload.at(array, 0) & 2 & 255 & 255, 0);
+    } else {
+      array.writeUInt8(setterPayload.at(array, 0) & 0 & 255 & 255, 0);
+    }
+    if (lowGrayQuery === LowGrayQueryModeEnum.GrayEnhance7) {
+      array.writeUInt8((setterPayload.at(array, 0) | 16) & 255 & 255, 0);
+    } else {
+      array.writeUInt8(setterPayload.at(array, 0) & 255, 0);
+    }
+    let num: number = (AddressMapping.NewOERamEnableAddr >>> 16) & 65535;
+    let num2: number = AddressMapping.NewOERamEnableAddr & 65535;
+    if (array.length !== AddressMapping.NewOERamEnableOccupancy)
+      throw new RangeError('Invalid payload length');
+    const req = new Request(array, bBroadcast, 'SetNewOERamEnable_1');
+    req.destination = addr;
+    req.deviceType = 1 & 255;
+    req.port = portAddr;
+    req.rcvIndex = scanBoardAddr;
+    req.address = num * 65536 + num2;
+    await this.connection.send(req);
+  }
   // #15260
   async ReadLowGrayCompensation(
     addr: number,
@@ -8565,12 +10849,60 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.PCMacAddrAddr;
     await this.connection.send(req);
   }
-  SetDVIEncryptAllInfo = (): void => {
-    throw new TypeError('Not implemented');
-  };
-  ResetDVIEncryptAllInfo = (): void => {
-    throw new TypeError('Not implemented');
-  };
+  // #15750
+  async SetDVIEncryptAllInfo(
+    addr: number,
+    portAddr: number,
+    scanBoardAddr: number,
+    bBroadcast: boolean,
+    isDviEncypt: boolean,
+    sendCardSn: number[] | Buffer,
+  ): Promise<void> {
+    let array: Buffer | null = Buffer.alloc(AddressMapping.DVIEncryptAllInfoOccupancy);
+    let num: number =
+      ((AddressMapping.DviEncyptEnAddr - AddressMapping.DVIEncryptAllInfoAddr) >>> 0) | 0;
+    if (isDviEncypt) {
+      array.writeUInt8(5 & 255, num);
+    } else {
+      array.writeUInt8(255 & 255, num);
+    }
+    num = ((AddressMapping.PCMacAddrAddr - AddressMapping.DVIEncryptAllInfoAddr) >>> 0) | 0;
+    setterPayload.copy(sendCardSn, 0, array, num, AddressMapping.PCMacAddrOccupancy);
+    let num2: number = (AddressMapping.DVIEncryptAllInfoAddr >>> 16) & 65535;
+    let num3: number = AddressMapping.DVIEncryptAllInfoAddr & 65535;
+    if (array.length !== AddressMapping.DVIEncryptAllInfoOccupancy)
+      throw new RangeError('Invalid payload length');
+    const req = new Request(array, bBroadcast, 'SetDVIEncryptAllInfo');
+    req.destination = addr;
+    req.deviceType = 1 & 255;
+    req.port = portAddr;
+    req.rcvIndex = scanBoardAddr;
+    req.address = num2 * 65536 + num3;
+    await this.connection.send(req);
+  }
+  // #15771
+  async ResetDVIEncryptAllInfo(
+    addr: number,
+    portAddr: number,
+    scanBoardAddr: number,
+    bBroadcast: boolean,
+  ): Promise<void> {
+    let array: Buffer | null = Buffer.alloc(AddressMapping.DVIEncryptAllInfoOccupancy);
+    for (let i = 0; i < AddressMapping.DVIEncryptAllInfoOccupancy; i++) {
+      array.writeUInt8(255 & 255, i);
+    }
+    let num: number = (AddressMapping.DVIEncryptAllInfoAddr >>> 16) & 65535;
+    let num2: number = AddressMapping.DVIEncryptAllInfoAddr & 65535;
+    if (array.length !== AddressMapping.DVIEncryptAllInfoOccupancy)
+      throw new RangeError('Invalid payload length');
+    const req = new Request(array, bBroadcast, 'ResetDVIEncryptAllInfo');
+    req.destination = addr;
+    req.deviceType = 1 & 255;
+    req.port = portAddr;
+    req.rcvIndex = scanBoardAddr;
+    req.address = num * 65536 + num2;
+    await this.connection.send(req);
+  }
   // #15785
   async ReadKillMode(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.KillModeOccupancy, 'ReadKillMode');
@@ -8818,9 +11150,36 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ColorAdjustMatrixAndEnableAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  SetColorAdjustMatrixAndEnable = (): void => {
-    throw new TypeError('Not implemented');
-  };
+  // #16102
+  async SetColorAdjustMatrixAndEnable(
+    addr: number,
+    portAddr: number,
+    scanBoardAddr: number,
+    bBroadcast: boolean,
+    isEnable: boolean,
+    colorMatrix: number[] | Buffer,
+  ): Promise<void> {
+    let colorAdjustMatrixAndEnableOccupancy: number =
+      AddressMapping.ColorAdjustMatrixAndEnableOccupancy;
+    let array: Buffer | null = Buffer.alloc(colorAdjustMatrixAndEnableOccupancy);
+    if (isEnable) {
+      array.writeUInt8(2 & 255, 0);
+    } else {
+      array.writeUInt8(255 & 255, 0);
+    }
+    setterPayload.copy(colorMatrix, 0, array, 1, colorMatrix.length);
+    let num: number = (AddressMapping.ColorAdjustMatrixAndEnableAddr >>> 16) & 65535;
+    let num2: number = AddressMapping.ColorAdjustMatrixAndEnableAddr & 65535;
+    if (array.length !== colorAdjustMatrixAndEnableOccupancy)
+      throw new RangeError('Invalid payload length');
+    const req = new Request(array, bBroadcast, 'SetColorAdjustMatrixAndEnable');
+    req.destination = addr;
+    req.deviceType = 1 & 255;
+    req.port = portAddr;
+    req.rcvIndex = scanBoardAddr;
+    req.address = num * 65536 + num2;
+    await this.connection.send(req);
+  }
   // #16122
   async SetColorAdjustMatrixAndEnableNew(
     addr: number,
@@ -8880,9 +11239,21 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScaleInfoAddr;
     await this.connection.send(req);
   }
-  SetNcpInfo = (): void => {
-    throw new TypeError('Not implemented');
-  };
+  // #16176
+  async SetNcpInfo(
+    addr: number,
+    portAddr: number,
+    scanBoardAddr: number,
+    bBroadcast: boolean,
+  ): Promise<void> {
+    const req = new Request([92], bBroadcast, 'SetNcpInfo');
+    req.destination = addr;
+    req.deviceType = 1;
+    req.port = portAddr;
+    req.rcvIndex = scanBoardAddr;
+    req.address = AddressMapping.NcpCabinetInfoAddr;
+    await this.connection.send(req);
+  }
   // #16186
   async SetScanerDirectModeEnable(
     addr: number,
@@ -8997,9 +11368,39 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScanBoardFunctionConfigAddr;
     return (await this.connection.send(req)).data;
   }
-  SetSender_ModuleFileData = (): void => {
-    throw new TypeError('Not implemented');
-  };
+  // #16339
+  async SetSender_ModuleFileData(
+    addr: number,
+    portAddr: number,
+    scanBoardAddr: number,
+    bBroadcast: boolean,
+    curPackIndex: number,
+    max_OnePackLen: number,
+    fileBytes: number[] | Buffer,
+  ): Promise<void> {
+    let array: Buffer | null;
+    let num: number = Math.imul(curPackIndex, max_OnePackLen) | 0;
+    if (num >= fileBytes.length) {
+      throw new RangeError('Invalid request arguments');
+    }
+    let num2: number = (AddressMapping.Module_McuProgramLengthAddr + num) >>> 0;
+    let num3: number = (num2 >>> 16) & 65535;
+    let num4: number = num2 & 65535;
+    if (((num + max_OnePackLen) | 0) <= fileBytes.length) {
+      array = Buffer.alloc(max_OnePackLen);
+      setterPayload.copy(fileBytes, num, array, 0, max_OnePackLen);
+    } else {
+      array = Buffer.alloc((fileBytes.length - num) | 0);
+      setterPayload.copy(fileBytes, num, array, 0, array.length);
+    }
+    const req = new Request(array, bBroadcast, 'SetSender_ModuleFileData');
+    req.destination = addr;
+    req.deviceType = 1 & 255;
+    req.port = portAddr;
+    req.rcvIndex = scanBoardAddr;
+    req.address = num3 * 65536 + num4;
+    await this.connection.send(req);
+  }
   // #16365
   async ReadModule_McuProgramLength(
     addr: number,
@@ -9060,15 +11461,18 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     data: number[] | Buffer,
     is22Bit: boolean,
   ): Promise<void> {
+    let num: number = (AddressMapping.RedGammaTableAddr >>> 16) & 65535;
+    let num2: number = AddressMapping.RedGammaTableAddr & 65535;
+    if (is22Bit) {
+      num = (AddressMapping.RedGammaTableAddr_22bit >>> 16) & 65535;
+      num2 = AddressMapping.RedGammaTableAddr_22bit & 65535;
+    }
     const req = new Request(data, bBroadcast, 'SetRedGammaTableData');
     req.destination = addr;
     req.deviceType = 1;
     req.port = portAddr;
     req.rcvIndex = scanBoardAddr;
-    req.address = AddressMapping.RedGammaTableAddr;
-    if (is22Bit) {
-      req.address = AddressMapping.RedGammaTableAddr_22bit;
-    }
+    req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
   // #16679
@@ -9080,15 +11484,18 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     data: number[] | Buffer,
     is22Bit: boolean,
   ): Promise<void> {
+    let num: number = (AddressMapping.ExtendRedGammaTableAddr >>> 16) & 65535;
+    let num2: number = AddressMapping.ExtendRedGammaTableAddr & 65535;
+    if (is22Bit) {
+      num = (AddressMapping.ExtendRedGammaTableAddr_22bit >>> 16) & 65535;
+      num2 = AddressMapping.ExtendRedGammaTableAddr_22bit & 65535;
+    }
     const req = new Request(data, bBroadcast, 'SetExtendRedGammaTableData');
     req.destination = addr;
     req.deviceType = 1;
     req.port = portAddr;
     req.rcvIndex = scanBoardAddr;
-    req.address = AddressMapping.ExtendRedGammaTableAddr;
-    if (is22Bit) {
-      req.address = AddressMapping.ExtendRedGammaTableAddr_22bit;
-    }
+    req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
   SetByteOETable = (): void => {
@@ -9129,22 +11536,54 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = registerAddr;
     return (await this.connection.send(req)).data;
   }
-  WriteSwitchCommand = (): void => {
-    throw new TypeError('Not implemented');
-  };
+  // #16968
+  async WriteSwitchCommand(
+    addr: number,
+    portAddr: number,
+    scanBoardAddr: number,
+    isOpen: boolean,
+    bBroadcast: boolean,
+  ): Promise<void> {
+    let array: Buffer | null;
+    array = !isOpen ? Buffer.from([27]) : Buffer.from([26]);
+    let num: number = (AddressMapping.SwitchAddr >>> 16) & 65535;
+    let num2: number = AddressMapping.SwitchAddr & 65535;
+    if (array.length !== AddressMapping.SwitchOccupancy)
+      throw new RangeError('Invalid payload length');
+    const req = new Request(array, bBroadcast, 'WriteSwitchCommand');
+    req.destination = addr;
+    req.deviceType = 1 & 255;
+    req.port = portAddr;
+    req.rcvIndex = scanBoardAddr;
+    req.address = num * 65536 + num2;
+    await this.connection.send(req);
+  }
   // #16979
   async ReadScanerBurningProgramPackage(
     addr: number,
     portAddr: number,
     scanBoardAddr: number,
     readLength: number,
+    burrnPackType?: BurrnPackTypeEnum,
   ): Promise<Buffer> {
+    let num: number = 0;
+    let num2: number = 0;
+    switch (burrnPackType) {
+      case BurrnPackTypeEnum.FPGA:
+        num = (AddressMapping.BurningProgramFPGAPackageAddr >>> 16) & 65535;
+        num2 = AddressMapping.BurningProgramFPGAPackageAddr & 65535;
+        break;
+      case BurrnPackTypeEnum.MCU:
+        num = (AddressMapping.BurningProgramMCUPackageAddr >>> 16) & 65535;
+        num2 = AddressMapping.BurningProgramMCUPackageAddr & 65535;
+        break;
+    }
     const req = new Request(readLength, 'ReadScanerBurningProgramPackage');
     req.destination = addr;
     req.deviceType = 1;
     req.port = portAddr;
     req.rcvIndex = scanBoardAddr;
-    req.address = 0;
+    req.address = num * 65536 + num2;
     return (await this.connection.send(req)).data;
   }
   // #17068
@@ -9329,9 +11768,39 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender3D_McuProgramInfoAddr;
     return (await this.connection.send(req)).data;
   }
-  SetSender_ScannerFPGAFileData = (): void => {
-    throw new TypeError('Not implemented');
-  };
+  // #17263
+  async SetSender_ScannerFPGAFileData(
+    addr: number,
+    portAddr: number,
+    scanBoardAddr: number,
+    bBroadcast: boolean,
+    curPackIndex: number,
+    max_OnePackLen: number,
+    fileBytes: number[] | Buffer,
+  ): Promise<void> {
+    let array: Buffer | null;
+    let num: number = Math.imul(curPackIndex, max_OnePackLen) | 0;
+    if (num >= fileBytes.length) {
+      throw new RangeError('Invalid request arguments');
+    }
+    let num2: number = (AddressMapping.Scanner_FPGAProgramLengthAddr + num) >>> 0;
+    let num3: number = (num2 >>> 16) & 65535;
+    let num4: number = num2 & 65535;
+    if (((num + max_OnePackLen) | 0) <= fileBytes.length) {
+      array = Buffer.alloc(max_OnePackLen);
+      setterPayload.copy(fileBytes, num, array, 0, max_OnePackLen);
+    } else {
+      array = Buffer.alloc((fileBytes.length - num) | 0);
+      setterPayload.copy(fileBytes, num, array, 0, array.length);
+    }
+    const req = new Request(array, bBroadcast, 'SetSender_ScannerFPGAFileData');
+    req.destination = addr;
+    req.deviceType = 1 & 255;
+    req.port = portAddr;
+    req.rcvIndex = scanBoardAddr;
+    req.address = num3 * 65536 + num4;
+    await this.connection.send(req);
+  }
   // #17289
   async ReadScanner_McuProgram(
     addr: number,
@@ -9456,9 +11925,39 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner_McuProgramRemarksAddr;
     await this.connection.send(req);
   }
-  SetSender_ScannerMcuFileData = (): void => {
-    throw new TypeError('Not implemented');
-  };
+  // #17418
+  async SetSender_ScannerMcuFileData(
+    addr: number,
+    portAddr: number,
+    scanBoardAddr: number,
+    bBroadcast: boolean,
+    curPackIndex: number,
+    max_OnePackLen: number,
+    fileBytes: number[] | Buffer,
+  ): Promise<void> {
+    let array: Buffer | null;
+    let num: number = Math.imul(curPackIndex, max_OnePackLen) | 0;
+    if (num >= fileBytes.length) {
+      throw new RangeError('Invalid request arguments');
+    }
+    let num2: number = (AddressMapping.Scanner_McuProgramLengthAddr + num) >>> 0;
+    let num3: number = (num2 >>> 16) & 65535;
+    let num4: number = num2 & 65535;
+    if (((num + max_OnePackLen) | 0) <= fileBytes.length) {
+      array = Buffer.alloc(max_OnePackLen);
+      setterPayload.copy(fileBytes, num, array, 0, max_OnePackLen);
+    } else {
+      array = Buffer.alloc((fileBytes.length - num) | 0);
+      setterPayload.copy(fileBytes, num, array, 0, array.length);
+    }
+    const req = new Request(array, bBroadcast, 'SetSender_ScannerMcuFileData');
+    req.destination = addr;
+    req.deviceType = 1 & 255;
+    req.port = portAddr;
+    req.rcvIndex = scanBoardAddr;
+    req.address = num3 * 65536 + num4;
+    await this.connection.send(req);
+  }
   // #17444
   async ReadScanner_McuProgramInfo(
     addr: number,
@@ -10542,9 +13041,28 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ConnectRelayTemperatureAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  SetConnectRelayTemperature = (): void => {
-    throw new TypeError('Not implemented');
-  };
+  // #18917
+  async SetConnectRelayTemperature(
+    addr: number,
+    portAddr: number,
+    scanBoardAddr: number,
+    bBroadcast: boolean,
+    connectRelayTemperature: number,
+  ): Promise<void> {
+    let data: number = Math.fround(Math.fround(connectRelayTemperature) * 2) | 0;
+    let bytes = setterPayload.patchInteger(AddressMapping.ConnectRelayTemperatureOccupancy, data);
+    let num: number = (AddressMapping.ConnectRelayTemperatureAddr >>> 16) & 65535;
+    let num2: number = AddressMapping.ConnectRelayTemperatureAddr & 65535;
+    if (bytes.length !== AddressMapping.ConnectRelayTemperatureOccupancy)
+      throw new RangeError('Invalid payload length');
+    const req = new Request(bytes, bBroadcast, 'SetConnectRelayTemperature');
+    req.destination = addr;
+    req.deviceType = 1 & 255;
+    req.port = portAddr;
+    req.rcvIndex = scanBoardAddr;
+    req.address = num * 65536 + num2;
+    await this.connection.send(req);
+  }
   // #18928
   async ReadDisConnectRelayTemperature(
     addr: number,
@@ -10562,9 +13080,31 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.DisConnectRelayTemperatureAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  SetDisConnectRelayTemperature = (): void => {
-    throw new TypeError('Not implemented');
-  };
+  // #18950
+  async SetDisConnectRelayTemperature(
+    addr: number,
+    portAddr: number,
+    scanBoardAddr: number,
+    bBroadcast: boolean,
+    disConnectRelayTemperature: number,
+  ): Promise<void> {
+    let data: number = Math.fround(Math.fround(disConnectRelayTemperature) * 2) | 0;
+    let bytes = setterPayload.patchInteger(
+      AddressMapping.DisConnectRelayTemperatureOccupancy,
+      data,
+    );
+    let num: number = (AddressMapping.DisConnectRelayTemperatureAddr >>> 16) & 65535;
+    let num2: number = AddressMapping.DisConnectRelayTemperatureAddr & 65535;
+    if (bytes.length !== AddressMapping.DisConnectRelayTemperatureOccupancy)
+      throw new RangeError('Invalid payload length');
+    const req = new Request(bytes, bBroadcast, 'SetDisConnectRelayTemperature');
+    req.destination = addr;
+    req.deviceType = 1 & 255;
+    req.port = portAddr;
+    req.rcvIndex = scanBoardAddr;
+    req.address = num * 65536 + num2;
+    await this.connection.send(req);
+  }
   // #18961
   async ReadFanSpeedGearCircuitInfo(
     addr: number,
@@ -10731,9 +13271,43 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScannerCabinetIDAddr;
     return (await this.connection.send(req)).data;
   }
-  SetScannerCabinetID = (): void => {
-    throw new TypeError('Not implemented');
-  };
+  // #19173
+  async SetScannerCabinetID(
+    addr: number,
+    portAddr: number,
+    scanBoardAddr: number,
+    bBroadcast: boolean,
+    scannerIDInfo: {
+      IsValid: boolean;
+      ScannerGUID: string;
+      UserModeID: string;
+    },
+  ): Promise<void> {
+    let num: number = (AddressMapping.ScannerCabinetIDAddr >>> 16) & 65535;
+    let num2: number = AddressMapping.ScannerCabinetIDAddr & 65535;
+    let array: Buffer | null = Buffer.alloc(AddressMapping.ScannerCabinetIDOccupancy);
+    if (scannerIDInfo.IsValid) {
+      array.writeUInt8(5 & 255, 0);
+    } else {
+      array.writeUInt8(0 & 255, 0);
+    }
+    let array2: Buffer | null = setterPayload.guidBytes(scannerIDInfo.ScannerGUID);
+    let num3: number = (array2.length + 1) | 0;
+    let bytes: Buffer | null = Buffer.from(scannerIDInfo.UserModeID.toWellFormed(), 'utf16le');
+    let length: number = Math.min(
+      bytes.length,
+      (AddressMapping.ScannerCabinetIDOccupancy - num3) | 0,
+    );
+    setterPayload.copy(array2, 0, array, 1, array2.length);
+    setterPayload.copy(bytes, 0, array, num3, length);
+    const req = new Request(array, bBroadcast, 'SetScannerCabinetID');
+    req.destination = addr;
+    req.deviceType = 1 & 255;
+    req.port = portAddr;
+    req.rcvIndex = scanBoardAddr;
+    req.address = num * 65536 + num2;
+    await this.connection.send(req);
+  }
   // #19197
   async ReadScannerCabinetCorrectLocationSize(
     addr: number,
@@ -10751,9 +13325,48 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScannerCabinetCorrectLocationSizeAddr;
     return (await this.connection.send(req)).data;
   }
-  SetScannerCabinetCorrectLocationSize = (): void => {
-    throw new TypeError('Not implemented');
-  };
+  // #19231
+  async SetScannerCabinetCorrectLocationSize(
+    addr: number,
+    portAddr: number,
+    scanBoardAddr: number,
+    bBroadcast: boolean,
+    scannerCabinetCorrectLocationSize: {
+      Height: number;
+      IsValid: boolean;
+      StartCol: number;
+      StartRow: number;
+      Width: number;
+    },
+  ): Promise<void> {
+    let num: number = (AddressMapping.ScannerCabinetCorrectLocationSizeAddr >>> 16) & 65535;
+    let num2: number = AddressMapping.ScannerCabinetCorrectLocationSizeAddr & 65535;
+    let array: Buffer | null = Buffer.alloc(
+      AddressMapping.ScannerCabinetCorrectLocationSizeOccupancy,
+    );
+    if (scannerCabinetCorrectLocationSize.IsValid) {
+      array.writeUInt8(5 & 255, 0);
+    } else {
+      array.writeUInt8(0 & 255, 0);
+    }
+    Buffer.alloc(4);
+    let bytes: Buffer | null;
+    bytes = setterPayload.patchInteger(4, scannerCabinetCorrectLocationSize.StartCol);
+    setterPayload.copy(bytes, 0, array, 1, bytes.length);
+    bytes = setterPayload.patchInteger(4, scannerCabinetCorrectLocationSize.StartRow);
+    setterPayload.copy(bytes, 0, array, (bytes.length + 1) | 0, bytes.length);
+    bytes = setterPayload.patchInteger(4, scannerCabinetCorrectLocationSize.Width);
+    setterPayload.copy(bytes, 0, array, ((Math.imul(bytes.length, 2) | 0) + 1) | 0, bytes.length);
+    bytes = setterPayload.patchInteger(4, scannerCabinetCorrectLocationSize.Height);
+    setterPayload.copy(bytes, 0, array, ((Math.imul(bytes.length, 3) | 0) + 1) | 0, bytes.length);
+    const req = new Request(array, bBroadcast, 'SetScannerCabinetCorrectLocationSize');
+    req.destination = addr;
+    req.deviceType = 1 & 255;
+    req.port = portAddr;
+    req.rcvIndex = scanBoardAddr;
+    req.address = num * 65536 + num2;
+    await this.connection.send(req);
+  }
   // #19258
   async ReadSpecialFrameRate(
     addr: number,
@@ -10768,9 +13381,26 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.SpecialFrameRateAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  SetSpecialFrameRate = (): void => {
-    throw new TypeError('Not implemented');
-  };
+  // #19279
+  async SetSpecialFrameRate(
+    addr: number,
+    portAddr: number,
+    scanBoardAddr: number,
+    bBroadcast: boolean,
+    FrameValue: number[] | Buffer,
+  ): Promise<void> {
+    let num: number = (AddressMapping.SpecialFrameRateAddr >>> 16) & 65535;
+    let num2: number = AddressMapping.SpecialFrameRateAddr & 65535;
+    let array: Buffer | null = Buffer.alloc(AddressMapping.SpecialFrameRateOccupancy);
+    setterPayload.copy(FrameValue, 0, array, 0, array.length);
+    const req = new Request(array, bBroadcast, 'SetSpecialFrameRate');
+    req.destination = addr;
+    req.deviceType = 1 & 255;
+    req.port = portAddr;
+    req.rcvIndex = scanBoardAddr;
+    req.address = num * 65536 + num2;
+    await this.connection.send(req);
+  }
   // #19290
   async ReadMoudleNumber(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.ScannerMoudleNumberOccupancy, 'ReadMoudleNumber');
@@ -11195,6 +13825,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     data: number[] | Buffer,
     dataLength: number,
   ): Promise<void> {
+    if (data.length !== dataLength) throw new TypeError(`Invalid buffer size: ${data.length}`);
     const req = new Request(data, bBroadcast, 'WriteMappingFrontToScaner');
     req.destination = addr;
     req.deviceType = 1;
@@ -11203,9 +13834,28 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.WriteScannerMappingFrontAddr;
     await this.connection.send(req);
   }
-  WriteScanerMapping = (): void => {
-    throw new TypeError('Not implemented');
-  };
+  // #19683
+  async WriteScanerMapping(
+    addr: number,
+    portAddr: number,
+    scanBoardAddr: number,
+    bBroadcast: boolean,
+    isOpen: boolean,
+  ): Promise<void> {
+    let array: Buffer | null;
+    array = !isOpen ? Buffer.from([1]) : Buffer.from([5]);
+    let num: number = (AddressMapping.ScannerMappingAddr >>> 16) & 65535;
+    let num2: number = AddressMapping.ScannerMappingAddr & 65535;
+    if (array.length !== AddressMapping.ScannerMappingOccupancy)
+      throw new RangeError('Invalid payload length');
+    const req = new Request(array, bBroadcast, 'WriteScanerMapping');
+    req.destination = addr;
+    req.deviceType = 1 & 255;
+    req.port = portAddr;
+    req.rcvIndex = scanBoardAddr;
+    req.address = num * 65536 + num2;
+    await this.connection.send(req);
+  }
   // #19694
   async SaveScannerFontLibToFlash(
     addr: number,
@@ -11231,6 +13881,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     length: number,
   ): Promise<void> {
     const $data = encodeUIntLE(!isOpen ? 4 : 5, AddressMapping.ResetEnPointOccupancy);
+    if ($data.length !== length) throw new TypeError(`Invalid buffer size: ${$data.length}`);
     const req = new Request($data, bBroadcast, 'WriteScannerResetEn');
     req.destination = addr;
     req.deviceType = 1;
@@ -11259,6 +13910,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     length: number,
   ): Promise<void> {
     const $data = encodeUIntLE(cycleNum, AddressMapping.ResetCycleNumPointOccupancy);
+    if ($data.length !== length) throw new TypeError(`Invalid buffer size: ${$data.length}`);
     const req = new Request($data, bBroadcast, 'WriteScannerResetCycleNum');
     req.destination = addr;
     req.deviceType = 1;
@@ -11381,9 +14033,34 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.GammaMaxValue2053Addr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  SetGammaMaxValue2053 = (): void => {
-    throw new TypeError('Not implemented');
-  };
+  // #19846
+  async SetGammaMaxValue2053(
+    addr: number,
+    portAddr: number,
+    scanBoardAddr: number,
+    bBroadcast: boolean,
+    GammaMaxValue2053: number,
+  ): Promise<void> {
+    let array: Buffer | null = Buffer.from([Math.fround(GammaMaxValue2053) & 255, 0]);
+    let num: number = Math.fround(
+      Math.fround(GammaMaxValue2053) - Math.fround(setterPayload.at(array, 0) | 0),
+    );
+    array.writeUInt8(
+      setterPayload.roundToEven(Math.fround(Math.fround(num) * 100), 1) & 255 & 255,
+      1,
+    );
+    let num2: number = (AddressMapping.GammaMaxValue2053Addr >>> 16) & 65535;
+    let num3: number = AddressMapping.GammaMaxValue2053Addr & 65535;
+    if (array.length !== AddressMapping.GammaMaxValue2053Occupancy)
+      throw new RangeError('Invalid payload length');
+    const req = new Request(array, bBroadcast, 'SetGammaMaxValue2053');
+    req.destination = addr;
+    req.deviceType = 1 & 255;
+    req.port = portAddr;
+    req.rcvIndex = scanBoardAddr;
+    req.address = num2 * 65536 + num3;
+    await this.connection.send(req);
+  }
   // #19862
   async ReadGammaMaxValue(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.GammaMaxValue2053Occupancy, 'ReadGammaMaxValue');
@@ -11425,9 +14102,32 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.EnhancedMode2053Addr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  SetEnhancedMode2053 = (): void => {
-    throw new TypeError('Not implemented');
-  };
+  // #19919
+  async SetEnhancedMode2053(
+    addr: number,
+    portAddr: number,
+    scanBoardAddr: number,
+    bBroadcast: boolean,
+    EnhancedModeSwitch2053: boolean,
+    EnhancedMode2053: number,
+  ): Promise<void> {
+    let array: Buffer | null = Buffer.from([0]);
+    if (EnhancedModeSwitch2053) {
+      array.writeUInt8((setterPayload.at(array, 0) | 128) & 255, 0);
+    }
+    array.writeUInt8((setterPayload.at(array, 0) + EnhancedMode2053) & 255, 0);
+    let num: number = (AddressMapping.EnhancedMode2053Addr >>> 16) & 65535;
+    let num2: number = AddressMapping.EnhancedMode2053Addr & 65535;
+    if (array.length !== AddressMapping.EnhancedMode2053Occupancy)
+      throw new RangeError('Invalid payload length');
+    const req = new Request(array, bBroadcast, 'SetEnhancedMode2053');
+    req.destination = addr;
+    req.deviceType = 1 & 255;
+    req.port = portAddr;
+    req.rcvIndex = scanBoardAddr;
+    req.address = num * 65536 + num2;
+    await this.connection.send(req);
+  }
   // #19934
   async SetScanBoardDataTo2000(
     addr: number,
@@ -11555,30 +14255,287 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScannerRGBColorAddr;
     await this.connection.send(req);
   }
-  SetScanner18bitGrayScale = (): void => {
-    throw new TypeError('Not implemented');
-  };
-  SetScanner18bitWhiteGrayScale = (): void => {
-    throw new TypeError('Not implemented');
-  };
-  SetScannerGrayScale = (): void => {
-    throw new TypeError('Not implemented');
-  };
-  SetScannerWhiteGrayScale = (): void => {
-    throw new TypeError('Not implemented');
-  };
-  SetScanner22bitGrayScale = (): void => {
-    throw new TypeError('Not implemented');
-  };
-  SetScannerGrayScaleCoef = (): void => {
-    throw new TypeError('Not implemented');
-  };
+  // #20047
+  async SetScanner18bitGrayScale(
+    addr: number,
+    portAddr: number,
+    scanBoardAddr: number,
+    bBroadcast: boolean,
+    data: number[] | Buffer,
+    colorType: number,
+    isLow: boolean,
+  ): Promise<void> {
+    let num: number;
+    let num2: number;
+    switch (colorType) {
+      case 0:
+        if (isLow) {
+          num = (AddressMapping.Scanner_18lowGrayScaleRedAddr >>> 16) & 65535;
+          num2 = AddressMapping.Scanner_18lowGrayScaleRedAddr & 65535;
+        } else {
+          num = (AddressMapping.Scanner_18HighGrayScaleRedAddr >>> 16) & 65535;
+          num2 = AddressMapping.Scanner_18HighGrayScaleRedAddr & 65535;
+        }
+        break;
+      case 1:
+        if (isLow) {
+          num = (AddressMapping.Scanner_18lowGrayScaleGreenAddr >>> 16) & 65535;
+          num2 = AddressMapping.Scanner_18lowGrayScaleGreenAddr & 65535;
+        } else {
+          num = (AddressMapping.Scanner_18HighGrayScaleGreenAddr >>> 16) & 65535;
+          num2 = AddressMapping.Scanner_18HighGrayScaleGreenAddr & 65535;
+        }
+        break;
+      case 2:
+        if (isLow) {
+          num = (AddressMapping.Scanner_18lowGrayScaleBlueAddr >>> 16) & 65535;
+          num2 = AddressMapping.Scanner_18lowGrayScaleBlueAddr & 65535;
+        } else {
+          num = (AddressMapping.Scanner_18HighGrayScaleBlueAddr >>> 16) & 65535;
+          num2 = AddressMapping.Scanner_18HighGrayScaleBlueAddr & 65535;
+        }
+        break;
+      default:
+        num = (AddressMapping.Scanner_GrayScaleRedAddr >>> 16) & 65535;
+        num2 = AddressMapping.Scanner_GrayScaleRedAddr & 65535;
+        break;
+    }
+    const req = new Request(data, bBroadcast, 'SetScanner18bitGrayScale');
+    req.destination = addr;
+    req.deviceType = 1;
+    req.port = portAddr;
+    req.rcvIndex = scanBoardAddr;
+    req.address = num * 65536 + num2;
+    await this.connection.send(req);
+  }
+  // #20099
+  async SetScanner18bitWhiteGrayScale(
+    addr: number,
+    portAddr: number,
+    scanBoardAddr: number,
+    bBroadcast: boolean,
+    data: number[] | Buffer,
+    colorType: number,
+    isLow: boolean,
+  ): Promise<void> {
+    let num: number;
+    let num2: number;
+    switch (colorType) {
+      case 0:
+        if (isLow) {
+          num = (AddressMapping.Scanner_18lowGrayScale22RedAddr >>> 16) & 65535;
+          num2 = AddressMapping.Scanner_18lowGrayScale22RedAddr & 65535;
+        } else {
+          num = (AddressMapping.Scanner_18HighGrayScale22RedAddr >>> 16) & 65535;
+          num2 = AddressMapping.Scanner_18HighGrayScale22RedAddr & 65535;
+        }
+        break;
+      case 1:
+        if (isLow) {
+          num = (AddressMapping.Scanner_18lowGrayScale22GreenAddr >>> 16) & 65535;
+          num2 = AddressMapping.Scanner_18lowGrayScale22GreenAddr & 65535;
+        } else {
+          num = (AddressMapping.Scanner_18HighGrayScale22GreenAddr >>> 16) & 65535;
+          num2 = AddressMapping.Scanner_18HighGrayScale22GreenAddr & 65535;
+        }
+        break;
+      case 2:
+        if (isLow) {
+          num = (AddressMapping.Scanner_18lowGrayScale22BlueAddr >>> 16) & 65535;
+          num2 = AddressMapping.Scanner_18lowGrayScale22BlueAddr & 65535;
+        } else {
+          num = (AddressMapping.Scanner_18HighGrayScale22BlueAddr >>> 16) & 65535;
+          num2 = AddressMapping.Scanner_18HighGrayScale22BlueAddr & 65535;
+        }
+        break;
+      default:
+        num = (AddressMapping.Scanner_18lowGrayScale22RedAddr >>> 16) & 65535;
+        num2 = AddressMapping.Scanner_18lowGrayScale22RedAddr & 65535;
+        break;
+    }
+    const req = new Request(data, bBroadcast, 'SetScanner18bitWhiteGrayScale');
+    req.destination = addr;
+    req.deviceType = 1;
+    req.port = portAddr;
+    req.rcvIndex = scanBoardAddr;
+    req.address = num * 65536 + num2;
+    await this.connection.send(req);
+  }
+  // #20151
+  async SetScannerGrayScale(
+    addr: number,
+    portAddr: number,
+    scanBoardAddr: number,
+    bBroadcast: boolean,
+    data: number[] | Buffer,
+    colorType: number,
+  ): Promise<void> {
+    let num: number;
+    let num2: number;
+    switch (colorType) {
+      case 0:
+        num = (AddressMapping.Scanner_GrayScaleRedAddr >>> 16) & 65535;
+        num2 = AddressMapping.Scanner_GrayScaleRedAddr & 65535;
+        break;
+      case 1:
+        num = (AddressMapping.Scanner_GrayScaleGreenAddr >>> 16) & 65535;
+        num2 = AddressMapping.Scanner_GrayScaleGreenAddr & 65535;
+        break;
+      case 2:
+        num = (AddressMapping.Scanner_GrayScaleBlueAddr >>> 16) & 65535;
+        num2 = AddressMapping.Scanner_GrayScaleBlueAddr & 65535;
+        break;
+      default:
+        num = (AddressMapping.Scanner_GrayScaleRedAddr >>> 16) & 65535;
+        num2 = AddressMapping.Scanner_GrayScaleRedAddr & 65535;
+        break;
+    }
+    const req = new Request(data, bBroadcast, 'SetScannerGrayScale');
+    req.destination = addr;
+    req.deviceType = 1;
+    req.port = portAddr;
+    req.rcvIndex = scanBoardAddr;
+    req.address = num * 65536 + num2;
+    await this.connection.send(req);
+  }
+  // #20179
+  async SetScannerWhiteGrayScale(
+    addr: number,
+    portAddr: number,
+    scanBoardAddr: number,
+    bBroadcast: boolean,
+    data: number[] | Buffer,
+    colorType: number,
+  ): Promise<void> {
+    let num: number;
+    let num2: number;
+    switch (colorType) {
+      case 0:
+        num = (AddressMapping.Scanner_WhiteGrayScaleRedAddr >>> 16) & 65535;
+        num2 = AddressMapping.Scanner_WhiteGrayScaleRedAddr & 65535;
+        break;
+      case 1:
+        num = (AddressMapping.Scanner_WhiteGrayScaleGreenAddr >>> 16) & 65535;
+        num2 = AddressMapping.Scanner_WhiteGrayScaleGreenAddr & 65535;
+        break;
+      case 2:
+        num = (AddressMapping.Scanner_WhiteGrayScaleBlueAddr >>> 16) & 65535;
+        num2 = AddressMapping.Scanner_WhiteGrayScaleBlueAddr & 65535;
+        break;
+      default:
+        num = (AddressMapping.Scanner_WhiteGrayScaleRedAddr >>> 16) & 65535;
+        num2 = AddressMapping.Scanner_WhiteGrayScaleRedAddr & 65535;
+        break;
+    }
+    const req = new Request(data, bBroadcast, 'SetScannerWhiteGrayScale');
+    req.destination = addr;
+    req.deviceType = 1;
+    req.port = portAddr;
+    req.rcvIndex = scanBoardAddr;
+    req.address = num * 65536 + num2;
+    await this.connection.send(req);
+  }
+  // #20207
+  async SetScanner22bitGrayScale(
+    addr: number,
+    portAddr: number,
+    scanBoardAddr: number,
+    bBroadcast: boolean,
+    data: number[] | Buffer,
+    colorType: number,
+  ): Promise<void> {
+    let num: number;
+    let num2: number;
+    switch (colorType) {
+      case 0:
+        num = (AddressMapping.Scanner_GrayScale22RedAddr >>> 16) & 65535;
+        num2 = AddressMapping.Scanner_GrayScale22RedAddr & 65535;
+        break;
+      case 1:
+        num = (AddressMapping.Scanner_GrayScale22GreenAddr >>> 16) & 65535;
+        num2 = AddressMapping.Scanner_GrayScale22GreenAddr & 65535;
+        break;
+      case 2:
+        num = (AddressMapping.Scanner_GrayScale22BlueAddr >>> 16) & 65535;
+        num2 = AddressMapping.Scanner_GrayScale22BlueAddr & 65535;
+        break;
+      default:
+        num = (AddressMapping.Scanner_GrayScale22RedAddr >>> 16) & 65535;
+        num2 = AddressMapping.Scanner_GrayScale22RedAddr & 65535;
+        break;
+    }
+    const req = new Request(data, bBroadcast, 'SetScanner22bitGrayScale');
+    req.destination = addr;
+    req.deviceType = 1;
+    req.port = portAddr;
+    req.rcvIndex = scanBoardAddr;
+    req.address = num * 65536 + num2;
+    await this.connection.send(req);
+  }
+  // #20235
+  async SetScannerGrayScaleCoef(
+    addr: number,
+    portAddr: number,
+    scanBoardAddr: number,
+    bBroadcast: boolean,
+    data: number[] | Buffer,
+    colorType: number,
+  ): Promise<void> {
+    let num: number;
+    let num2: number;
+    switch (colorType) {
+      case 0:
+        num = (AddressMapping.Scanner_GrayScaleRedCoefAddr >>> 16) & 65535;
+        num2 = AddressMapping.Scanner_GrayScaleRedCoefAddr & 65535;
+        break;
+      case 1:
+        num = (AddressMapping.Scanner_GrayScaleGreenCoefAddr >>> 16) & 65535;
+        num2 = AddressMapping.Scanner_GrayScaleGreenCoefAddr & 65535;
+        break;
+      case 2:
+        num = (AddressMapping.Scanner_GrayScaleBlueCoefAddr >>> 16) & 65535;
+        num2 = AddressMapping.Scanner_GrayScaleBlueCoefAddr & 65535;
+        break;
+      default:
+        num = (AddressMapping.Scanner_GrayScaleRedCoefAddr >>> 16) & 65535;
+        num2 = AddressMapping.Scanner_GrayScaleRedCoefAddr & 65535;
+        break;
+    }
+    const req = new Request(data, bBroadcast, 'SetScannerGrayScaleCoef');
+    req.destination = addr;
+    req.deviceType = 1;
+    req.port = portAddr;
+    req.rcvIndex = scanBoardAddr;
+    req.address = num * 65536 + num2;
+    await this.connection.send(req);
+  }
   // #20263
   async ReadScannerGrayScaleCoef(
     addr: number,
     portAddr: number,
     scanBoardAddr: number,
+    colorType?: number,
   ): Promise<Buffer> {
+    let num: number;
+    let num2: number;
+    switch (colorType) {
+      case 0:
+        num = (AddressMapping.Scanner_GrayScaleRedCoefAddr >>> 16) & 65535;
+        num2 = AddressMapping.Scanner_GrayScaleRedCoefAddr & 65535;
+        break;
+      case 1:
+        num = (AddressMapping.Scanner_GrayScaleGreenCoefAddr >>> 16) & 65535;
+        num2 = AddressMapping.Scanner_GrayScaleGreenCoefAddr & 65535;
+        break;
+      case 2:
+        num = (AddressMapping.Scanner_GrayScaleBlueCoefAddr >>> 16) & 65535;
+        num2 = AddressMapping.Scanner_GrayScaleBlueCoefAddr & 65535;
+        break;
+      default:
+        num = (AddressMapping.Scanner_GrayScaleRedCoefAddr >>> 16) & 65535;
+        num2 = AddressMapping.Scanner_GrayScaleRedCoefAddr & 65535;
+        break;
+    }
     const req = new Request(
       AddressMapping.ScannerGrayScaleBlueCoefOccupancy,
       'ReadScannerGrayScaleCoef',
@@ -11587,7 +14544,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.deviceType = 1;
     req.port = portAddr;
     req.rcvIndex = scanBoardAddr;
-    req.address = AddressMapping.Scanner_GrayScaleRedCoefAddr;
+    req.address = num * 65536 + num2;
     return (await this.connection.send(req)).data;
   }
   // #20291
@@ -11707,18 +14664,64 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     await this.connection.send(req);
   }
   // #20385
-  async ReadMGCoefData(addr: number, portAddr: number, scanBoardAddr: number): Promise<Buffer> {
-    const req = new Request(256, 'ReadMGCoefData');
+  async ReadMGCoefData(
+    addr: number,
+    portAddr: number,
+    scanBoardAddr: number,
+    rgbType?: number,
+  ): Promise<Buffer> {
+    let num: number = (AddressMapping.MagicGrayLutAddr >>> 16) & 65535;
+    let num2: number = AddressMapping.MagicGrayLutAddr & 65535;
+    let num3: number = 256;
+    switch (rgbType) {
+      case 1:
+        num = (AddressMapping.MagicGrayLut1Addr >>> 16) & 65535;
+        num2 = AddressMapping.MagicGrayLut1Addr & 65535;
+        num3 = 6144;
+        break;
+      case 2:
+        num = (AddressMapping.MagicGrayLut2Addr >>> 16) & 65535;
+        num2 = AddressMapping.MagicGrayLut2Addr & 65535;
+        num3 = 7680;
+        break;
+    }
+    const req = new Request(num3, 'ReadMGCoefData');
     req.destination = addr;
     req.deviceType = 1;
     req.port = portAddr;
     req.rcvIndex = scanBoardAddr;
-    req.address = AddressMapping.MagicGrayLutAddr;
+    req.address = num * 65536 + num2;
     return (await this.connection.send(req)).data;
   }
-  SetScanner_MGCoefData = (): void => {
-    throw new TypeError('Not implemented');
-  };
+  // #20429
+  async SetScanner_MGCoefData(
+    addr: number,
+    portAddr: number,
+    scanBoardAddr: number,
+    bBroadcast: boolean,
+    mgCoef: number[] | Buffer,
+    rgbType: number,
+  ): Promise<void> {
+    let num: number = (AddressMapping.MagicGrayLutAddr >>> 16) & 65535;
+    let num2: number = AddressMapping.MagicGrayLutAddr & 65535;
+    switch (rgbType) {
+      case 1:
+        num = (AddressMapping.MagicGrayLut1Addr >>> 16) & 65535;
+        num2 = AddressMapping.MagicGrayLut1Addr & 65535;
+        break;
+      case 2:
+        num = (AddressMapping.MagicGrayLut2Addr >>> 16) & 65535;
+        num2 = AddressMapping.MagicGrayLut2Addr & 65535;
+        break;
+    }
+    const req = new Request(mgCoef, bBroadcast, 'SetScanner_MGCoefData');
+    req.destination = addr;
+    req.deviceType = 1;
+    req.port = portAddr;
+    req.rcvIndex = scanBoardAddr;
+    req.address = num * 65536 + num2;
+    await this.connection.send(req);
+  }
   // #20449
   async ReadMGParmData(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.MGParmccupancy, 'ReadMGParmData');
@@ -11873,9 +14876,39 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScannerClearViewAddr;
     return (await this.connection.send(req)).data;
   }
-  SetClearViewInfo = (): void => {
-    throw new TypeError('Not implemented');
-  };
+  // #20623
+  async SetClearViewInfo(
+    addr: number,
+    portAddr: number,
+    scanBoardAddr: number,
+    bBroadcast: boolean,
+    info: {
+      Enable: boolean;
+      MasterValue: number;
+      SlaveValue: number;
+    },
+  ): Promise<void> {
+    let num: number = (AddressMapping.ScannerClearViewAddr >>> 16) & 65535;
+    let num2: number = AddressMapping.ScannerClearViewAddr & 65535;
+    let array: Buffer | null = Buffer.alloc(AddressMapping.ScannerClearViewOccupancy);
+    if (info.Enable) {
+      array.writeUInt8(5 & 255, 0);
+    } else {
+      array.writeUInt8(0 & 255, 0);
+    }
+    array.writeUInt8(info.MasterValue & 255 & 255, 1);
+    array.writeUInt8(Math.abs(info.SlaveValue) & 255 & 255, 2);
+    if (info.SlaveValue < 0) {
+      array.writeUInt8((setterPayload.at(array, 2) | 128) & 255 & 255, 2);
+    }
+    const req = new Request(array, bBroadcast, 'SetClearViewInfo');
+    req.destination = addr;
+    req.deviceType = 1 & 255;
+    req.port = portAddr;
+    req.rcvIndex = scanBoardAddr;
+    req.address = num * 65536 + num2;
+    await this.connection.send(req);
+  }
   // #20647
   async ReadClearViewEnableInfo(
     addr: number,
@@ -13070,12 +16103,139 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_TimeOnFuncCardAddr;
     return (await this.connection.send(req)).data;
   }
-  FuncCard_SetTimeOnFuncCard = (): void => {
-    throw new TypeError('Not implemented');
-  };
-  FuncCard_SetTimeOnFuncCard_1 = (): void => {
-    throw new TypeError('Not implemented');
-  };
+  // #22116
+  async FuncCard_SetTimeOnFuncCard(
+    addr: number,
+    bBroadcast: boolean,
+    timeOnfuncCard: Date,
+  ): Promise<void> {
+    let data: Buffer | null;
+    data = (($timeOnfuncCard1: Date) => {
+      let $data1: Buffer | null;
+      $data1 = Buffer.alloc(AddressMapping.FuncCard_TimeOnFuncCardOccupancy);
+      $data1.writeUInt8(
+        (($data2: number) => ((((($data2 / 10) | 0) << 4) + (($data2 % 10) | 0)) | 0) & 255)(
+          ($timeOnfuncCard1.getFullYear() - 2000) | 0,
+        ) & 255,
+        AddressMapping.FuncCard_TimeYearStartIndex,
+      );
+      $data1.writeUInt8(
+        (($data3: number) => ((((($data3 / 10) | 0) << 4) + (($data3 % 10) | 0)) | 0) & 255)(
+          $timeOnfuncCard1.getMonth() + 1,
+        ) & 255,
+        AddressMapping.FuncCard_TimeMonthStartIndex,
+      );
+      $data1.writeUInt8(
+        (($data4: number) => ((((($data4 / 10) | 0) << 4) + (($data4 % 10) | 0)) | 0) & 255)(
+          $timeOnfuncCard1.getDate(),
+        ) & 255,
+        AddressMapping.FuncCard_TimeDayStartIndex,
+      );
+      $data1.writeUInt8(
+        (($data5: number) => ((((($data5 / 10) | 0) << 4) + (($data5 % 10) | 0)) | 0) & 255)(
+          ($timeOnfuncCard1.getDay() + 1) | 0 | 0,
+        ) & 255,
+        AddressMapping.FuncCard_TimeWeekDayStartIndex,
+      );
+      $data1.writeUInt8(
+        (($data6: number) => ((((($data6 / 10) | 0) << 4) + (($data6 % 10) | 0)) | 0) & 255)(
+          $timeOnfuncCard1.getHours(),
+        ) & 255,
+        AddressMapping.FuncCard_TimeHourStartIndex,
+      );
+      $data1.writeUInt8(
+        (($data7: number) => ((((($data7 / 10) | 0) << 4) + (($data7 % 10) | 0)) | 0) & 255)(
+          $timeOnfuncCard1.getMinutes(),
+        ) & 255,
+        AddressMapping.FuncCard_TimeMinuteStartIndex,
+      );
+      $data1.writeUInt8(
+        (($data8: number) => ((((($data8 / 10) | 0) << 4) + (($data8 % 10) | 0)) | 0) & 255)(
+          $timeOnfuncCard1.getSeconds(),
+        ) & 255,
+        AddressMapping.FuncCard_TimeSecondStartIndex,
+      );
+      if ($data1 === null) throw new RangeError('Invalid MakeTimeOnFuncCardBytes argument');
+      return $data1;
+    })(timeOnfuncCard);
+    let num: number = (AddressMapping.FuncCard_TimeOnFuncCardAddr >>> 16) & 65535;
+    let num2: number = AddressMapping.FuncCard_TimeOnFuncCardAddr & 65535;
+    if (data.length !== AddressMapping.FuncCard_TimeOnFuncCardOccupancy)
+      throw new RangeError('Invalid payload length');
+    const req = new Request(data, bBroadcast, 'FuncCard_SetTimeOnFuncCard');
+    req.destination = addr;
+    req.address = num * 65536 + num2;
+    await this.connection.send(req);
+  }
+  // #22127
+  async FuncCard_SetTimeOnFuncCard_1(
+    addr: number,
+    portAddr: number,
+    funcCardAddr: number,
+    bBroadcast: boolean,
+    timeOnfuncCard: Date,
+  ): Promise<void> {
+    let data: Buffer | null;
+    data = (($timeOnfuncCard1: Date) => {
+      let $data1: Buffer | null;
+      $data1 = Buffer.alloc(AddressMapping.FuncCard_TimeOnFuncCardOccupancy);
+      $data1.writeUInt8(
+        (($data2: number) => ((((($data2 / 10) | 0) << 4) + (($data2 % 10) | 0)) | 0) & 255)(
+          ($timeOnfuncCard1.getFullYear() - 2000) | 0,
+        ) & 255,
+        AddressMapping.FuncCard_TimeYearStartIndex,
+      );
+      $data1.writeUInt8(
+        (($data3: number) => ((((($data3 / 10) | 0) << 4) + (($data3 % 10) | 0)) | 0) & 255)(
+          $timeOnfuncCard1.getMonth() + 1,
+        ) & 255,
+        AddressMapping.FuncCard_TimeMonthStartIndex,
+      );
+      $data1.writeUInt8(
+        (($data4: number) => ((((($data4 / 10) | 0) << 4) + (($data4 % 10) | 0)) | 0) & 255)(
+          $timeOnfuncCard1.getDate(),
+        ) & 255,
+        AddressMapping.FuncCard_TimeDayStartIndex,
+      );
+      $data1.writeUInt8(
+        (($data5: number) => ((((($data5 / 10) | 0) << 4) + (($data5 % 10) | 0)) | 0) & 255)(
+          ($timeOnfuncCard1.getDay() + 1) | 0 | 0,
+        ) & 255,
+        AddressMapping.FuncCard_TimeWeekDayStartIndex,
+      );
+      $data1.writeUInt8(
+        (($data6: number) => ((((($data6 / 10) | 0) << 4) + (($data6 % 10) | 0)) | 0) & 255)(
+          $timeOnfuncCard1.getHours(),
+        ) & 255,
+        AddressMapping.FuncCard_TimeHourStartIndex,
+      );
+      $data1.writeUInt8(
+        (($data7: number) => ((((($data7 / 10) | 0) << 4) + (($data7 % 10) | 0)) | 0) & 255)(
+          $timeOnfuncCard1.getMinutes(),
+        ) & 255,
+        AddressMapping.FuncCard_TimeMinuteStartIndex,
+      );
+      $data1.writeUInt8(
+        (($data8: number) => ((((($data8 / 10) | 0) << 4) + (($data8 % 10) | 0)) | 0) & 255)(
+          $timeOnfuncCard1.getSeconds(),
+        ) & 255,
+        AddressMapping.FuncCard_TimeSecondStartIndex,
+      );
+      if ($data1 === null) throw new RangeError('Invalid MakeTimeOnFuncCardBytes argument');
+      return $data1;
+    })(timeOnfuncCard);
+    let num: number = (AddressMapping.FuncCard_TimeOnFuncCardAddr >>> 16) & 65535;
+    let num2: number = AddressMapping.FuncCard_TimeOnFuncCardAddr & 65535;
+    if (data.length !== AddressMapping.FuncCard_TimeOnFuncCardOccupancy)
+      throw new RangeError('Invalid payload length');
+    const req = new Request(data, bBroadcast, 'FuncCard_SetTimeOnFuncCard_1');
+    req.destination = addr;
+    req.deviceType = 2 & 255;
+    req.port = portAddr;
+    req.rcvIndex = funcCardAddr;
+    req.address = num * 65536 + num2;
+    await this.connection.send(req);
+  }
   // #22138
   async FuncCard_ReadPowerPortCtrl(addr: number, powerIndex: number): Promise<number> {
     const req = new Request(
@@ -13170,12 +16330,95 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_PowerPortCtrlAddr;
     return (await this.connection.send(req)).data;
   }
-  FuncCard_SetAllPowerPortCtrl = (): void => {
-    throw new TypeError('Not implemented');
-  };
-  FuncCard_SetAllPowerPortCtrl_1 = (): void => {
-    throw new TypeError('Not implemented');
-  };
+  // #22236
+  async FuncCard_SetAllPowerPortCtrl(
+    addr: number,
+    bBroadcast: boolean,
+    powerIndex: number,
+    powerCtrleList: Array<PowerOperateTypeEnum>,
+  ): Promise<void> {
+    let data: Buffer;
+    data = (($powerCtrleList1: Array<PowerOperateTypeEnum>) => {
+      let $data1: Buffer | null;
+      $data1 = Buffer.alloc($powerCtrleList1.length);
+      if ($powerCtrleList1 !== null) {
+        for (let $i1 = 0; $i1 < $powerCtrleList1.length; $i1++) {
+          $data1.writeUInt8(setterPayload.at($powerCtrleList1, $i1) & 255 & 255, $i1);
+        }
+      }
+      if ($data1 === null) throw new RangeError('Invalid MakeCtrlModeBytes argument');
+      return $data1;
+    })(powerCtrleList);
+    let num: number =
+      ((AddressMapping.FuncCard_PowerPortCtrlAddr +
+        (Math.imul(powerIndex, AddressMapping.FuncCard_PowerPortCtrlOccupancy) | 0)) >>
+        16) &
+      65535;
+    let num2: number =
+      (AddressMapping.FuncCard_PowerPortCtrlAddr +
+        (Math.imul(powerIndex, AddressMapping.FuncCard_PowerPortCtrlOccupancy) | 0)) &
+      65535;
+    if (
+      data.length !==
+      (Math.imul(
+        AddressMapping.FuncCard_PowerPortCtrlOccupancy,
+        AddressMapping.FuncCard_PowerPortCtrlNum,
+      ) |
+        0)
+    )
+      throw new RangeError('Invalid payload length');
+    const req = new Request(data, bBroadcast, 'FuncCard_SetAllPowerPortCtrl');
+    req.destination = addr;
+    req.address = num * 65536 + num2;
+    await this.connection.send(req);
+  }
+  // #22246
+  async FuncCard_SetAllPowerPortCtrl_1(
+    addr: number,
+    portAddr: number,
+    funcCardAddr: number,
+    bBroadcast: boolean,
+    powerIndex: number,
+    powerCtrleList: Array<PowerOperateTypeEnum>,
+  ): Promise<void> {
+    let data: Buffer;
+    data = (($powerCtrleList1: Array<PowerOperateTypeEnum>) => {
+      let $data1: Buffer | null;
+      $data1 = Buffer.alloc($powerCtrleList1.length);
+      if ($powerCtrleList1 !== null) {
+        for (let $i1 = 0; $i1 < $powerCtrleList1.length; $i1++) {
+          $data1.writeUInt8(setterPayload.at($powerCtrleList1, $i1) & 255 & 255, $i1);
+        }
+      }
+      if ($data1 === null) throw new RangeError('Invalid MakeCtrlModeBytes argument');
+      return $data1;
+    })(powerCtrleList);
+    let num: number =
+      ((AddressMapping.FuncCard_PowerPortCtrlAddr +
+        (Math.imul(powerIndex, AddressMapping.FuncCard_PowerPortCtrlOccupancy) | 0)) >>
+        16) &
+      65535;
+    let num2: number =
+      (AddressMapping.FuncCard_PowerPortCtrlAddr +
+        (Math.imul(powerIndex, AddressMapping.FuncCard_PowerPortCtrlOccupancy) | 0)) &
+      65535;
+    if (
+      data.length !==
+      (Math.imul(
+        AddressMapping.FuncCard_PowerPortCtrlOccupancy,
+        AddressMapping.FuncCard_PowerPortCtrlNum,
+      ) |
+        0)
+    )
+      throw new RangeError('Invalid payload length');
+    const req = new Request(data, bBroadcast, 'FuncCard_SetAllPowerPortCtrl_1');
+    req.destination = addr;
+    req.deviceType = 2 & 255;
+    req.port = portAddr;
+    req.rcvIndex = funcCardAddr;
+    req.address = num * 65536 + num2;
+    await this.connection.send(req);
+  }
   // #22256
   async FuncCard_ReadPowerOperTime(addr: number): Promise<Buffer> {
     const req = new Request(
@@ -13203,12 +16446,173 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_PowerOperTimeAddr;
     return (await this.connection.send(req)).data;
   }
-  FuncCard_SetPowerOperTime = (): void => {
-    throw new TypeError('Not implemented');
-  };
-  FuncCard_SetPowerOperTime_1 = (): void => {
-    throw new TypeError('Not implemented');
-  };
+  // #22300
+  async FuncCard_SetPowerOperTime(
+    addr: number,
+    bBroadcast: boolean,
+    powerOperTime: Array<{
+      CloseTime: Date;
+      OpenTime: Date;
+    }>,
+  ): Promise<void> {
+    let data: Buffer | null;
+    data = ((
+      $powerOperTime1: Array<{
+        CloseTime: Date;
+        OpenTime: Date;
+      }>,
+    ) => {
+      let $data1: Buffer | null;
+      $data1 = Buffer.alloc(AddressMapping.FuncCard_OperPowerOccupancy);
+      if (
+        $powerOperTime1 === null ||
+        $powerOperTime1.length < AddressMapping.FuncCard_OperPowerNum
+      ) {
+        throw new RangeError('Invalid request arguments');
+      }
+      let $num1: number = 0;
+      for (let $i1 = 0; $i1 < AddressMapping.FuncCard_OperPowerNum; $i1++) {
+        $data1.writeUInt8(
+          (($data2: number) => ((((($data2 / 10) | 0) << 4) + (($data2 % 10) | 0)) | 0) & 255)(
+            setterPayload.at($powerOperTime1, $i1).OpenTime.getHours(),
+          ) & 255,
+          ($num1 + AddressMapping.FuncCard_OpenTimeHourIndex) | 0,
+        );
+        $data1.writeUInt8(
+          (($data3: number) => ((((($data3 / 10) | 0) << 4) + (($data3 % 10) | 0)) | 0) & 255)(
+            setterPayload.at($powerOperTime1, $i1).OpenTime.getMinutes(),
+          ) & 255,
+          ($num1 + AddressMapping.FuncCard_OpenTimeMinuteIndex) | 0,
+        );
+        $data1.writeUInt8(
+          (($data4: number) => ((((($data4 / 10) | 0) << 4) + (($data4 % 10) | 0)) | 0) & 255)(
+            setterPayload.at($powerOperTime1, $i1).OpenTime.getSeconds(),
+          ) & 255,
+          ($num1 + AddressMapping.FuncCard_OpenTimeSecondIndex) | 0,
+        );
+        $data1.writeUInt8(
+          (($data5: number) => ((((($data5 / 10) | 0) << 4) + (($data5 % 10) | 0)) | 0) & 255)(
+            setterPayload.at($powerOperTime1, $i1).CloseTime.getHours(),
+          ) & 255,
+          ($num1 + AddressMapping.FuncCard_CloseTimeHourIndex) | 0,
+        );
+        $data1.writeUInt8(
+          (($data6: number) => ((((($data6 / 10) | 0) << 4) + (($data6 % 10) | 0)) | 0) & 255)(
+            setterPayload.at($powerOperTime1, $i1).CloseTime.getMinutes(),
+          ) & 255,
+          ($num1 + AddressMapping.FuncCard_CloseTimeMinuteIndex) | 0,
+        );
+        $data1.writeUInt8(
+          (($data7: number) => ((((($data7 / 10) | 0) << 4) + (($data7 % 10) | 0)) | 0) & 255)(
+            setterPayload.at($powerOperTime1, $i1).CloseTime.getSeconds(),
+          ) & 255,
+          ($num1 + AddressMapping.FuncCard_CloseTimeSecondIndex) | 0,
+        );
+        $num1 =
+          ($num1 +
+            ((AddressMapping.FuncCard_OpenPowerTimeOccupancy +
+              AddressMapping.FuncCard_ClosePowerTimeOccupancy) |
+              0)) |
+          0;
+      }
+      if ($data1 === null) throw new RangeError('Invalid MakePowerOperTime argument');
+      return $data1;
+    })(powerOperTime);
+    let num: number = (AddressMapping.FuncCard_PowerOperTimeAddr >>> 16) & 65535;
+    let num2: number = AddressMapping.FuncCard_PowerOperTimeAddr & 65535;
+    if (data.length !== AddressMapping.FuncCard_OperPowerOccupancy)
+      throw new RangeError('Invalid payload length');
+    const req = new Request(data, bBroadcast, 'FuncCard_SetPowerOperTime');
+    req.destination = addr;
+    req.address = num * 65536 + num2;
+    await this.connection.send(req);
+  }
+  // #22314
+  async FuncCard_SetPowerOperTime_1(
+    addr: number,
+    portAddr: number,
+    funcCardAddr: number,
+    bBroadcast: boolean,
+    powerOperTime: Array<{
+      CloseTime: Date;
+      OpenTime: Date;
+    }>,
+  ): Promise<void> {
+    let data: Buffer | null;
+    data = ((
+      $powerOperTime1: Array<{
+        CloseTime: Date;
+        OpenTime: Date;
+      }>,
+    ) => {
+      let $data1: Buffer | null;
+      $data1 = Buffer.alloc(AddressMapping.FuncCard_OperPowerOccupancy);
+      if (
+        $powerOperTime1 === null ||
+        $powerOperTime1.length < AddressMapping.FuncCard_OperPowerNum
+      ) {
+        throw new RangeError('Invalid request arguments');
+      }
+      let $num1: number = 0;
+      for (let $i1 = 0; $i1 < AddressMapping.FuncCard_OperPowerNum; $i1++) {
+        $data1.writeUInt8(
+          (($data2: number) => ((((($data2 / 10) | 0) << 4) + (($data2 % 10) | 0)) | 0) & 255)(
+            setterPayload.at($powerOperTime1, $i1).OpenTime.getHours(),
+          ) & 255,
+          ($num1 + AddressMapping.FuncCard_OpenTimeHourIndex) | 0,
+        );
+        $data1.writeUInt8(
+          (($data3: number) => ((((($data3 / 10) | 0) << 4) + (($data3 % 10) | 0)) | 0) & 255)(
+            setterPayload.at($powerOperTime1, $i1).OpenTime.getMinutes(),
+          ) & 255,
+          ($num1 + AddressMapping.FuncCard_OpenTimeMinuteIndex) | 0,
+        );
+        $data1.writeUInt8(
+          (($data4: number) => ((((($data4 / 10) | 0) << 4) + (($data4 % 10) | 0)) | 0) & 255)(
+            setterPayload.at($powerOperTime1, $i1).OpenTime.getSeconds(),
+          ) & 255,
+          ($num1 + AddressMapping.FuncCard_OpenTimeSecondIndex) | 0,
+        );
+        $data1.writeUInt8(
+          (($data5: number) => ((((($data5 / 10) | 0) << 4) + (($data5 % 10) | 0)) | 0) & 255)(
+            setterPayload.at($powerOperTime1, $i1).CloseTime.getHours(),
+          ) & 255,
+          ($num1 + AddressMapping.FuncCard_CloseTimeHourIndex) | 0,
+        );
+        $data1.writeUInt8(
+          (($data6: number) => ((((($data6 / 10) | 0) << 4) + (($data6 % 10) | 0)) | 0) & 255)(
+            setterPayload.at($powerOperTime1, $i1).CloseTime.getMinutes(),
+          ) & 255,
+          ($num1 + AddressMapping.FuncCard_CloseTimeMinuteIndex) | 0,
+        );
+        $data1.writeUInt8(
+          (($data7: number) => ((((($data7 / 10) | 0) << 4) + (($data7 % 10) | 0)) | 0) & 255)(
+            setterPayload.at($powerOperTime1, $i1).CloseTime.getSeconds(),
+          ) & 255,
+          ($num1 + AddressMapping.FuncCard_CloseTimeSecondIndex) | 0,
+        );
+        $num1 =
+          ($num1 +
+            ((AddressMapping.FuncCard_OpenPowerTimeOccupancy +
+              AddressMapping.FuncCard_ClosePowerTimeOccupancy) |
+              0)) |
+          0;
+      }
+      if ($data1 === null) throw new RangeError('Invalid MakePowerOperTime argument');
+      return $data1;
+    })(powerOperTime);
+    let num: number = (AddressMapping.FuncCard_PowerOperTimeAddr >>> 16) & 65535;
+    let num2: number = AddressMapping.FuncCard_PowerOperTimeAddr & 65535;
+    if (data.length !== AddressMapping.FuncCard_OperPowerOccupancy)
+      throw new RangeError('Invalid payload length');
+    const req = new Request(data, bBroadcast, 'FuncCard_SetPowerOperTime_1');
+    req.destination = addr;
+    req.deviceType = 2 & 255;
+    req.port = portAddr;
+    req.rcvIndex = funcCardAddr;
+    req.address = num * 65536 + num2;
+    await this.connection.send(req);
+  }
   // #22328
   async FuncCard_ReadPowerCtrlMode(addr: number): Promise<number> {
     const req = new Request(
@@ -13443,12 +16847,225 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_ReadOutDeviceAddr;
     return (await this.connection.send(req)).data;
   }
-  FuncCard_SetOutDevice = (): void => {
-    throw new TypeError('Not implemented');
-  };
-  FuncCard_SetOutDevice_1 = (): void => {
-    throw new TypeError('Not implemented');
-  };
+  // #22630
+  async FuncCard_SetOutDevice(
+    addr: number,
+    bBroadcast: boolean,
+    outDeviceAddr: number,
+    baudType: BaudRateTypeEnum,
+    deviceMode: OutDeviceTypeEnum,
+  ): Promise<void> {
+    let data: Buffer | null;
+    data = ((
+      $outDeviceAddr1: number,
+      $baudType1: BaudRateTypeEnum,
+      $deviceMode1: OutDeviceTypeEnum,
+    ) => {
+      let $data1: Buffer | null;
+      switch ($deviceMode1) {
+        case OutDeviceTypeEnum.LightSensor:
+          $data1 = Buffer.alloc(AddressMapping.FuncCard_WriteOutDeviceOccupancy);
+          $data1.writeUInt8($outDeviceAddr1 & 255, 0);
+          $data1.writeUInt8($baudType1 & 255 & 255, 1);
+          $data1.writeUInt8(0 & 255, 2);
+          setterPayload.copy(
+            Buffer.from([85, 170, 1, 2, 128, 255, 129]),
+            0,
+            $data1,
+            AddressMapping.FuncCard_WriteOutDeviceHeaderOccupancy,
+            AddressMapping.FuncCard_WriteOutDeviceProtocolOccupancy,
+          );
+          break;
+        case OutDeviceTypeEnum.TemAndHumSesor:
+          $data1 = Buffer.alloc(AddressMapping.FuncCard_WriteTAndHumDeviceOccupancy);
+          $data1.writeUInt8($outDeviceAddr1 & 255, 0);
+          $data1.writeUInt8($baudType1 & 255 & 255, 1);
+          $data1.writeUInt8(1 & 255, 2);
+          setterPayload.copy(
+            Buffer.from([85, 170, 130]),
+            0,
+            $data1,
+            AddressMapping.FuncCard_WriteOutDeviceHeaderOccupancy,
+            AddressMapping.FuncCard_WriteTAndHumDeviceProtocolOccupancy,
+          );
+          break;
+        case OutDeviceTypeEnum.Emitter_3D:
+          $data1 = Buffer.alloc(AddressMapping.FuncCard_WriteOutDeviceOccupancy);
+          $data1.writeUInt8($outDeviceAddr1 & 255, 0);
+          $data1.writeUInt8($baudType1 & 255 & 255, 1);
+          $data1.writeUInt8(2 & 255, 2);
+          setterPayload.copy(
+            Buffer.from([85, 170, 1, 2, 128, 255, 129]),
+            0,
+            $data1,
+            AddressMapping.FuncCard_WriteOutDeviceHeaderOccupancy,
+            AddressMapping.FuncCard_WriteOutDeviceProtocolOccupancy,
+          );
+          break;
+        case OutDeviceTypeEnum.TemperatureSensor:
+          $data1 = Buffer.alloc(AddressMapping.FuncCard_WriteOutDeviceOccupancy);
+          $data1.writeUInt8($outDeviceAddr1 & 255, 0);
+          $data1.writeUInt8($baudType1 & 255 & 255, 1);
+          $data1.writeUInt8(3 & 255, 2);
+          setterPayload.copy(
+            Buffer.from([85, 170, 1, 2, 128, 255, 129]),
+            0,
+            $data1,
+            AddressMapping.FuncCard_WriteOutDeviceHeaderOccupancy,
+            AddressMapping.FuncCard_WriteOutDeviceProtocolOccupancy,
+          );
+          break;
+        case OutDeviceTypeEnum.HumiditySensor:
+          $data1 = Buffer.alloc(AddressMapping.FuncCard_WriteOutDeviceOccupancy);
+          $data1.writeUInt8($outDeviceAddr1 & 255, 0);
+          $data1.writeUInt8($baudType1 & 255 & 255, 1);
+          $data1.writeUInt8(4 & 255, 2);
+          setterPayload.copy(
+            Buffer.from([85, 170, 1, 2, 128, 255, 129]),
+            0,
+            $data1,
+            AddressMapping.FuncCard_WriteOutDeviceHeaderOccupancy,
+            AddressMapping.FuncCard_WriteOutDeviceProtocolOccupancy,
+          );
+          break;
+        default:
+          throw new RangeError('Invalid request arguments');
+      }
+      if ($data1 === null) throw new RangeError('Invalid MakeOutDeviceBytes argument');
+      return $data1;
+    })(outDeviceAddr, baudType, deviceMode);
+    let num: number = (AddressMapping.FuncCard_WriteOutDeviceAddr >>> 16) & 65535;
+    let num2: number = AddressMapping.FuncCard_WriteOutDeviceAddr & 65535;
+    let num3: number = 0;
+    switch (deviceMode) {
+      case OutDeviceTypeEnum.LightSensor:
+      case OutDeviceTypeEnum.Emitter_3D:
+      case OutDeviceTypeEnum.TemperatureSensor:
+      case OutDeviceTypeEnum.HumiditySensor:
+        num3 = AddressMapping.FuncCard_WriteOutDeviceOccupancy;
+        break;
+      case OutDeviceTypeEnum.TemAndHumSesor:
+        num3 = AddressMapping.FuncCard_WriteTAndHumDeviceOccupancy;
+        break;
+    }
+    if (data.length !== num3) throw new RangeError('Invalid payload length');
+    const req = new Request(data, bBroadcast, 'FuncCard_SetOutDevice');
+    req.destination = addr;
+    req.address = num * 65536 + num2;
+    await this.connection.send(req);
+  }
+  // #22657
+  async FuncCard_SetOutDevice_1(
+    addr: number,
+    portAddr: number,
+    funcCardAddr: number,
+    bBroadcast: boolean,
+    outDeviceAddr: number,
+    baudType: BaudRateTypeEnum,
+    deviceMode: OutDeviceTypeEnum,
+  ): Promise<void> {
+    let data: Buffer | null;
+    data = ((
+      $outDeviceAddr1: number,
+      $baudType1: BaudRateTypeEnum,
+      $deviceMode1: OutDeviceTypeEnum,
+    ) => {
+      let $data1: Buffer | null;
+      switch ($deviceMode1) {
+        case OutDeviceTypeEnum.LightSensor:
+          $data1 = Buffer.alloc(AddressMapping.FuncCard_WriteOutDeviceOccupancy);
+          $data1.writeUInt8($outDeviceAddr1 & 255, 0);
+          $data1.writeUInt8($baudType1 & 255 & 255, 1);
+          $data1.writeUInt8(0 & 255, 2);
+          setterPayload.copy(
+            Buffer.from([85, 170, 1, 2, 128, 255, 129]),
+            0,
+            $data1,
+            AddressMapping.FuncCard_WriteOutDeviceHeaderOccupancy,
+            AddressMapping.FuncCard_WriteOutDeviceProtocolOccupancy,
+          );
+          break;
+        case OutDeviceTypeEnum.TemAndHumSesor:
+          $data1 = Buffer.alloc(AddressMapping.FuncCard_WriteTAndHumDeviceOccupancy);
+          $data1.writeUInt8($outDeviceAddr1 & 255, 0);
+          $data1.writeUInt8($baudType1 & 255 & 255, 1);
+          $data1.writeUInt8(1 & 255, 2);
+          setterPayload.copy(
+            Buffer.from([85, 170, 130]),
+            0,
+            $data1,
+            AddressMapping.FuncCard_WriteOutDeviceHeaderOccupancy,
+            AddressMapping.FuncCard_WriteTAndHumDeviceProtocolOccupancy,
+          );
+          break;
+        case OutDeviceTypeEnum.Emitter_3D:
+          $data1 = Buffer.alloc(AddressMapping.FuncCard_WriteOutDeviceOccupancy);
+          $data1.writeUInt8($outDeviceAddr1 & 255, 0);
+          $data1.writeUInt8($baudType1 & 255 & 255, 1);
+          $data1.writeUInt8(2 & 255, 2);
+          setterPayload.copy(
+            Buffer.from([85, 170, 1, 2, 128, 255, 129]),
+            0,
+            $data1,
+            AddressMapping.FuncCard_WriteOutDeviceHeaderOccupancy,
+            AddressMapping.FuncCard_WriteOutDeviceProtocolOccupancy,
+          );
+          break;
+        case OutDeviceTypeEnum.TemperatureSensor:
+          $data1 = Buffer.alloc(AddressMapping.FuncCard_WriteOutDeviceOccupancy);
+          $data1.writeUInt8($outDeviceAddr1 & 255, 0);
+          $data1.writeUInt8($baudType1 & 255 & 255, 1);
+          $data1.writeUInt8(3 & 255, 2);
+          setterPayload.copy(
+            Buffer.from([85, 170, 1, 2, 128, 255, 129]),
+            0,
+            $data1,
+            AddressMapping.FuncCard_WriteOutDeviceHeaderOccupancy,
+            AddressMapping.FuncCard_WriteOutDeviceProtocolOccupancy,
+          );
+          break;
+        case OutDeviceTypeEnum.HumiditySensor:
+          $data1 = Buffer.alloc(AddressMapping.FuncCard_WriteOutDeviceOccupancy);
+          $data1.writeUInt8($outDeviceAddr1 & 255, 0);
+          $data1.writeUInt8($baudType1 & 255 & 255, 1);
+          $data1.writeUInt8(4 & 255, 2);
+          setterPayload.copy(
+            Buffer.from([85, 170, 1, 2, 128, 255, 129]),
+            0,
+            $data1,
+            AddressMapping.FuncCard_WriteOutDeviceHeaderOccupancy,
+            AddressMapping.FuncCard_WriteOutDeviceProtocolOccupancy,
+          );
+          break;
+        default:
+          throw new RangeError('Invalid request arguments');
+      }
+      if ($data1 === null) throw new RangeError('Invalid MakeOutDeviceBytes argument');
+      return $data1;
+    })(outDeviceAddr, baudType, deviceMode);
+    let num: number = (AddressMapping.FuncCard_WriteOutDeviceAddr >>> 16) & 65535;
+    let num2: number = AddressMapping.FuncCard_WriteOutDeviceAddr & 65535;
+    let num3: number = 0;
+    switch (deviceMode) {
+      case OutDeviceTypeEnum.LightSensor:
+      case OutDeviceTypeEnum.Emitter_3D:
+      case OutDeviceTypeEnum.TemperatureSensor:
+      case OutDeviceTypeEnum.HumiditySensor:
+        num3 = AddressMapping.FuncCard_WriteOutDeviceOccupancy;
+        break;
+      case OutDeviceTypeEnum.TemAndHumSesor:
+        num3 = AddressMapping.FuncCard_WriteTAndHumDeviceOccupancy;
+        break;
+    }
+    if (data.length !== num3) throw new RangeError('Invalid payload length');
+    const req = new Request(data, bBroadcast, 'FuncCard_SetOutDevice_1');
+    req.destination = addr;
+    req.deviceType = 2 & 255;
+    req.port = portAddr;
+    req.rcvIndex = funcCardAddr;
+    req.address = num * 65536 + num2;
+    await this.connection.send(req);
+  }
   // #22684
   async FuncCard_SetOutDevice_2(
     addr: number,
@@ -13482,12 +17099,28 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_WriteOutDeviceAddr;
     await this.connection.send(req);
   }
-  FuncCard_SaveToHWOutDevice = (): void => {
-    throw new TypeError('Not implemented');
-  };
-  FuncCard_SaveToHWOutDevice_1 = (): void => {
-    throw new TypeError('Not implemented');
-  };
+  // #22712
+  async FuncCard_SaveToHWOutDevice(addr: number, bBroadcast: boolean): Promise<void> {
+    const req = new Request(Buffer.alloc(1), bBroadcast, 'FuncCard_SaveToHWOutDevice');
+    req.destination = addr;
+    req.address = AddressMapping.FuncCard_SaveToHWOutDeviceAddr;
+    await this.connection.send(req);
+  }
+  // #22722
+  async FuncCard_SaveToHWOutDevice_1(
+    addr: number,
+    portAddr: number,
+    funcCardAddr: number,
+    bBroadcast: boolean,
+  ): Promise<void> {
+    const req = new Request(Buffer.alloc(1), bBroadcast, 'FuncCard_SaveToHWOutDevice_1');
+    req.destination = addr;
+    req.deviceType = 2;
+    req.port = portAddr;
+    req.rcvIndex = funcCardAddr;
+    req.address = AddressMapping.FuncCard_SaveToHWOutDeviceAddr;
+    await this.connection.send(req);
+  }
   // #22732
   async FuncCard_ReadAudioFrequency(addr: number): Promise<number> {
     const req = new Request(
@@ -14290,6 +17923,46 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     portIndex: number,
     cardType: CardTypeEnum,
   ): Promise<number> {
+    let num: number;
+    let num2: number;
+    portIndex = (portIndex % 8) | 0;
+    if (portIndex > 3) {
+      portIndex = (portIndex - 4) | 0;
+      num =
+        (((AddressMapping.DistributeNumberOfCardOrBoardInPortAddr +
+          (Math.imul(portIndex, AddressMapping.DistributeNumOfCardAndBoardInPortOccupancy) | 0) +
+          AddressMapping.DistributePortAddr +
+          (Math.imul(cardType | 0, AddressMapping.DistributeNumberOfCardOrBoardInPortOccupancy) |
+            0)) |
+          0) >>
+          16) &
+        65535;
+      num2 =
+        ((((AddressMapping.DistributeNumberOfCardOrBoardInPortAddr +
+          AddressMapping.DistributePortAddr) >>>
+          0) +
+          (Math.imul(portIndex, AddressMapping.DistributeNumOfCardAndBoardInPortOccupancy) | 0) +
+          (Math.imul(cardType | 0, AddressMapping.DistributeNumberOfCardOrBoardInPortOccupancy) |
+            0)) |
+          0) &
+        65535;
+    } else {
+      num =
+        (((AddressMapping.DistributeNumberOfCardOrBoardInPortAddr +
+          (Math.imul(portIndex, AddressMapping.DistributeNumOfCardAndBoardInPortOccupancy) | 0) +
+          (Math.imul(cardType | 0, AddressMapping.DistributeNumberOfCardOrBoardInPortOccupancy) |
+            0)) |
+          0) >>
+          16) &
+        65535;
+      num2 =
+        ((AddressMapping.DistributeNumberOfCardOrBoardInPortAddr +
+          (Math.imul(portIndex, AddressMapping.DistributeNumOfCardAndBoardInPortOccupancy) | 0) +
+          (Math.imul(cardType | 0, AddressMapping.DistributeNumberOfCardOrBoardInPortOccupancy) |
+            0)) |
+          0) &
+        65535;
+    }
     const req = new Request(
       AddressMapping.DistributeNumberOfCardOrBoardInPortOccupancy,
       'ReadDistributeNumberOfCardOrScanBoardInPort',
@@ -14298,19 +17971,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.deviceType = 3;
     req.port = portAddr;
     req.rcvIndex = distributeAddr;
-    req.address = 0;
-    if (portIndex > 3) {
-      req.address =
-        AddressMapping.DistributeNumberOfCardOrBoardInPortAddr +
-        AddressMapping.DistributePortAddr +
-        portIndex * AddressMapping.DistributeNumOfCardAndBoardInPortOccupancy +
-        cardType * AddressMapping.DistributeNumberOfCardOrBoardInPortOccupancy;
-    } else {
-      req.address =
-        AddressMapping.DistributeNumberOfCardOrBoardInPortAddr +
-        portIndex * AddressMapping.DistributeNumOfCardAndBoardInPortOccupancy +
-        cardType * AddressMapping.DistributeNumberOfCardOrBoardInPortOccupancy;
-    }
+    req.address = num * 65536 + num2;
     return decodeUIntLE(await this.connection.send(req));
   }
   // #23629
@@ -14324,29 +17985,82 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     cardType: CardTypeEnum,
   ): Promise<void> {
     const $data = encodeUIntLE(number, AddressMapping.DistributeNumberOfCardOrBoardInPortOccupancy);
+    let num: number;
+    let num2: number;
+    portIndex = (portIndex % 8) | 0;
+    if (portIndex > 3) {
+      portIndex = (portIndex - 4) | 0;
+      num =
+        (((AddressMapping.DistributeNumberOfCardOrBoardInPortAddr +
+          (Math.imul(portIndex, AddressMapping.DistributeNumOfCardAndBoardInPortOccupancy) | 0) +
+          AddressMapping.DistributePortAddr +
+          (Math.imul(cardType | 0, AddressMapping.DistributeNumberOfCardOrBoardInPortOccupancy) |
+            0)) |
+          0) >>
+          16) &
+        65535;
+      num2 =
+        ((((AddressMapping.DistributeNumberOfCardOrBoardInPortAddr +
+          AddressMapping.DistributePortAddr) >>>
+          0) +
+          (Math.imul(portIndex, AddressMapping.DistributeNumOfCardAndBoardInPortOccupancy) | 0) +
+          (Math.imul(cardType | 0, AddressMapping.DistributeNumberOfCardOrBoardInPortOccupancy) |
+            0)) |
+          0) &
+        65535;
+    } else {
+      num =
+        (((AddressMapping.DistributeNumberOfCardOrBoardInPortAddr +
+          (Math.imul(portIndex, AddressMapping.DistributeNumOfCardAndBoardInPortOccupancy) | 0) +
+          (Math.imul(cardType | 0, AddressMapping.DistributeNumberOfCardOrBoardInPortOccupancy) |
+            0)) |
+          0) >>
+          16) &
+        65535;
+      num2 =
+        ((AddressMapping.DistributeNumberOfCardOrBoardInPortAddr +
+          (Math.imul(portIndex, AddressMapping.DistributeNumOfCardAndBoardInPortOccupancy) | 0) +
+          (Math.imul(cardType | 0, AddressMapping.DistributeNumberOfCardOrBoardInPortOccupancy) |
+            0)) |
+          0) &
+        65535;
+    }
     const req = new Request($data, bBroadcast, 'SetDistributeNumberOfCardOrScanBoardInPort');
     req.destination = addr;
     req.deviceType = 3;
     req.port = portAddr;
     req.rcvIndex = distributeAddr;
-    req.address = 0;
-    if (portIndex > 3) {
-      req.address =
-        AddressMapping.DistributeNumberOfCardOrBoardInPortAddr +
-        AddressMapping.DistributePortAddr +
-        portIndex * AddressMapping.DistributeNumOfCardAndBoardInPortOccupancy +
-        cardType * AddressMapping.DistributeNumberOfCardOrBoardInPortOccupancy;
-    } else {
-      req.address =
-        AddressMapping.DistributeNumberOfCardOrBoardInPortAddr +
-        portIndex * AddressMapping.DistributeNumOfCardAndBoardInPortOccupancy +
-        cardType * AddressMapping.DistributeNumberOfCardOrBoardInPortOccupancy;
-    }
+    req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
-  WriteGroupSwapInfo = (): void => {
-    throw new TypeError('Not implemented');
-  };
+  // #23899
+  async WriteGroupSwapInfo(
+    addr: number,
+    portAddr: number,
+    scanBoardAddr: number,
+    bBroadcast: boolean,
+    isEnable: boolean,
+    groupSwapInfo: number[] | Buffer,
+  ): Promise<void> {
+    let num: number = (groupSwapInfo.length + 1) | 0;
+    let array: Buffer | null = Buffer.alloc(num);
+    if (isEnable) {
+      array.writeUInt8(5 & 255, 0);
+    } else {
+      array.writeUInt8(0 & 255, 0);
+    }
+    setterPayload.copy(groupSwapInfo, 0, array, 1, groupSwapInfo.length);
+    let num2: number = (AddressMapping.GroupSwapInfoAndEnAddr >>> 16) & 65535;
+    let num3: number = AddressMapping.GroupSwapInfoAndEnAddr & 65535;
+    if (array.length !== num) throw new RangeError('Invalid payload length');
+    const req = new Request(array, bBroadcast, 'WriteGroupSwapInfo');
+    req.destination = addr;
+    req.deviceType = 1 & 255;
+    req.port = portAddr;
+    req.rcvIndex = scanBoardAddr;
+    req.address = num2 * 65536 + num3;
+    await this.connection.send(req);
+  }
   // #23941
   async ReadGroupSwapInfo_1(
     addr: number,
@@ -14362,9 +18076,40 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.GroupSwapInfoAndEnAddr;
     return (await this.connection.send(req)).data;
   }
-  WriteMonitorDataSwapInfo = (): void => {
-    throw new TypeError('Not implemented');
-  };
+  // #23950
+  async WriteMonitorDataSwapInfo(
+    addr: number,
+    portAddr: number,
+    scanBoardAddr: number,
+    bBroadcast: boolean,
+    isEnable: boolean,
+    groupSwapInfo: number[] | Buffer,
+  ): Promise<void> {
+    let num: number = (groupSwapInfo.length + 4) | 0;
+    let array: Buffer | null = Buffer.alloc(num);
+    if (isEnable) {
+      array.writeUInt8(5 & 255, 0);
+      array.writeUInt8(0 & 255, 1);
+      array.writeUInt8(0 & 255, 2);
+      array.writeUInt8(0 & 255, 3);
+    } else {
+      array.writeUInt8(0 & 255, 0);
+      array.writeUInt8(0 & 255, 1);
+      array.writeUInt8(0 & 255, 2);
+      array.writeUInt8(0 & 255, 3);
+    }
+    setterPayload.copy(groupSwapInfo, 0, array, 4, groupSwapInfo.length);
+    let num2: number = (AddressMapping.MonitorGroupSwapInfoAndEnAddr >>> 16) & 65535;
+    let num3: number = AddressMapping.MonitorGroupSwapInfoAndEnAddr & 65535;
+    if (array.length !== num) throw new RangeError('Invalid payload length');
+    const req = new Request(array, bBroadcast, 'WriteMonitorDataSwapInfo');
+    req.destination = addr;
+    req.deviceType = 1 & 255;
+    req.port = portAddr;
+    req.rcvIndex = scanBoardAddr;
+    req.address = num2 * 65536 + num3;
+    await this.connection.send(req);
+  }
   // #23998
   async ReadMonitorDataSwapInfo(
     addr: number,
@@ -14757,12 +18502,38 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.XbitGammaModeAddr;
     await this.connection.send(req);
   }
-  SendFunctionToHW = (): void => {
-    throw new TypeError('Not implemented');
-  };
-  SaveFunctionToHW = (): void => {
-    throw new TypeError('Not implemented');
-  };
+  // #24295
+  async SendFunctionToHW(
+    addr: number,
+    portAddr: number,
+    scanBoardAddr: number,
+    bBroadcast: boolean,
+    funParas: number[] | Buffer,
+  ): Promise<void> {
+    const req = new Request(funParas, bBroadcast, 'SendFunctionToHW');
+    req.destination = addr;
+    req.deviceType = 1;
+    req.port = portAddr;
+    req.rcvIndex = scanBoardAddr;
+    req.address = 33554940;
+    await this.connection.send(req);
+  }
+  // #24305
+  async SaveFunctionToHW(
+    addr: number,
+    portAddr: number,
+    scanBoardAddr: number,
+    bBroadcast: boolean,
+    saveToHW: number[] | Buffer,
+  ): Promise<void> {
+    const req = new Request(saveToHW, bBroadcast, 'SaveFunctionToHW');
+    req.destination = addr;
+    req.deviceType = 1;
+    req.port = portAddr;
+    req.rcvIndex = scanBoardAddr;
+    req.address = 16777233;
+    await this.connection.send(req);
+  }
   // #24534
   async ReadScanerCountOfSenderCard(addr: number): Promise<Buffer> {
     const req = new Request(

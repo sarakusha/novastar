@@ -13,7 +13,7 @@ using static System.Console;
 
 namespace gen
 {
-    internal static class Program
+    internal static partial class Program
     {
         private static readonly Func<string, string> Common = path => $"common.{path}";
 
@@ -161,16 +161,13 @@ namespace gen
         private static Dictionary<string, int> GenConstEnum(string outDir, TypeDeclarationSyntax node,
             Boolean removeConstMod = false)
         {
-            var query = from member in node.Members
-                where IsPublic(member.Modifiers) && (IsStatic(member.Modifiers) || IsConst(member.Modifiers)) &&
-                      member.Kind() == SyntaxKind.FieldDeclaration
-                let field = (FieldDeclarationSyntax)member
-                where field.Declaration.Type.Kind() == SyntaxKind.PredefinedType
-                let type = (PredefinedTypeSyntax)field.Declaration.Type
-                where type.Keyword.ValueText is "uint" or "int" or "byte" or "ushort" or "short" or "sbyte"
-                select field;
-            var staticFields = query.ToArray();
-            if (staticFields.Length == 0) return null;
+            var members = node.Members.Where(member => IsPublic(member.Modifiers) &&
+                    (IsStatic(member.Modifiers) || IsConst(member.Modifiers)) &&
+                    (member is FieldDeclarationSyntax || member is PropertyDeclarationSyntax
+                        { ExpressionBody.Expression: LiteralExpressionSyntax }) &&
+                    GetType(member).ToString() is "uint" or "int" or "byte" or "ushort" or "short" or "sbyte")
+                .ToArray();
+            if (members.Length == 0) return null;
 
             var dict = new Dictionary<string, int>();
             var name = node.Identifier.ValueText;
@@ -178,14 +175,11 @@ namespace gen
                     node.GetLocation().GetLineSpan()))
                 { ($"{(removeConstMod ? string.Empty : "const ")}enum {name} {{", null) };
 
-            foreach (var member in staticFields)
+            foreach (var member in members)
             {
-                var initializer = GetInitializer(member);
-                var expr = initializer.Kind() switch
-                {
-                    SyntaxKind.CastExpression => ((CastExpressionSyntax)initializer.Value).Expression,
-                    _ => initializer.Value
-                };
+                var initial = member is PropertyDeclarationSyntax property ? property.ExpressionBody.Expression
+                    : GetInitializer(member).Value;
+                var expr = initial is CastExpressionSyntax cast ? cast.Expression : initial;
                 var memberName = GetName(member);
                 var value = GetDefaultValue(expr.ToString(), GetTypeName(GetType(member)));
                 string comment = string.Empty;
@@ -644,13 +638,6 @@ namespace gen
                 select ns;
         }
 
-        private static ClassDeclarationSyntax FindClass(SyntaxNode root, string name)
-        {
-            return root.DescendantNodes()
-                .OfType<ClassDeclarationSyntax>()
-                .SingleOrDefault(node => node.Identifier.ValueText == name);
-        }
-
         private static string GetInputType(TypeSyntax type)
         {
             var isArray = false;
@@ -683,18 +670,6 @@ namespace gen
             return parent.IsKind(kind) ? parent : GetParentNode(kind, parent);
         }
 
-        private static string FindAddressDeclarations(string lowAddress, string highAddress, BlockSyntax node,
-            SeparatedSyntaxList<ParameterSyntax> parameters, List<ParameterSyntax> inputs) =>
-            node?.Statements.Where(statement =>
-                    statement.Kind() == SyntaxKind.LocalDeclarationStatement)
-                .Select(statement => (LocalDeclarationStatementSyntax)statement)
-                .SelectMany(st => st.Declaration.Variables)
-                .Where(decl => decl.Identifier.ValueText == lowAddress || decl.Identifier.ValueText == highAddress)
-                .Select(variable => variable.Initializer?.Value)
-                .Where(exp => exp != null)
-                .Select(exp => ParseExpressionStatement(exp, parameters, inputs))
-                .LastOrDefault();
-
         private static string GetValueAssignment(IEnumerable<StatementSyntax> statements, string name,
             SeparatedSyntaxList<ParameterSyntax> parameters, List<ParameterSyntax> inputs)
         {
@@ -717,16 +692,23 @@ namespace gen
             SeparatedSyntaxList<ParameterSyntax> parameters, List<ParameterSyntax> inputs)
         {
             if (statements == null) return Enumerable.Empty<string>();
-            var regex = new Regex($"{name}\\[(\\d+)\\]");
-            var x = from exp in statements
-                where exp.Kind() == SyntaxKind.ExpressionStatement
-                let st = (ExpressionStatementSyntax)exp
-                where st.Expression.Kind() == SyntaxKind.SimpleAssignmentExpression
-                let assign = (AssignmentExpressionSyntax)st.Expression
-                let index = regex.Match(assign.Left.ToString()).Groups[1].Value
-                where !string.IsNullOrEmpty(index)
-                select (index, ParseExpressionStatement(assign.Right, parameters, inputs, false));
-            return x.OrderBy(item => item.Item1).Select(item => item.Item2);
+            var writes = statements.OfType<ExpressionStatementSyntax>()
+                .Select(st => st.Expression).OfType<AssignmentExpressionSyntax>()
+                .Where(a => a.Left is ElementAccessExpressionSyntax index && index.Expression.ToString() == name)
+                .ToArray();
+            // A sequence of writes can be emitted as an array literal only if every slot is
+            // initialized once. Leave sparse or repeated writes to the statement translator.
+            var values = new string[writes.Length];
+            foreach (var write in writes)
+            {
+                var index = ((ElementAccessExpressionSyntax)write.Left).ArgumentList.Arguments;
+                if (!write.IsKind(SyntaxKind.SimpleAssignmentExpression) || index.Count != 1 ||
+                    index[0].Expression is not LiteralExpressionSyntax { Token.Value: int slot } ||
+                    slot < 0 || slot >= values.Length || values[slot] != null)
+                    throw new NotSupportedException("Sequential array writes");
+                values[slot] = ParseExpressionStatement(write.Right, parameters, inputs, false);
+            }
+            return values;
         }
 
         private static string MakeArrayInit(ICollection<string> values) =>
@@ -789,7 +771,7 @@ namespace gen
                 let leftSt = GetValueAssignment(((BlockSyntax)ifSt.Statement).Statements, name, parameters, inputs)
                 let rightSt = GetValueAssignment(((BlockSyntax)ifSt.Else?.Statement)?.Statements, name, parameters,
                     inputs)
-                where leftSt.Length > 0
+                where !string.IsNullOrEmpty(leftSt)
                 select (ifSt.Condition, leftSt, rightSt);
             var ternary = query.FirstOrDefault();
             if (ternary.leftSt != null)
@@ -820,6 +802,17 @@ namespace gen
             return initial;
         }
 
+
+        private static ExpressionSyntax StaticLiteral(TypeDeclarationSyntax owner, string name)
+        {
+            var value = owner?.Members.OfType<FieldDeclarationSyntax>()
+                .Where(field => IsStatic(field.Modifiers) || IsConst(field.Modifiers))
+                .SelectMany(field => field.Declaration.Variables)
+                .SingleOrDefault(variable => variable.Identifier.ValueText == name)?.Initializer?.Value;
+            return value is LiteralExpressionSyntax || value is ArrayCreationExpressionSyntax
+                { Initializer: not null } array && array.Type.ElementType.ToString() == "byte" &&
+                array.Initializer.Expressions.All(e => e.IsKind(SyntaxKind.NumericLiteralExpression)) ? value : null;
+        }
 
         private static string ParseExpressionStatement(ExpressionSyntax node,
             SeparatedSyntaxList<ParameterSyntax> parameters, List<ParameterSyntax> inputs,
@@ -864,7 +857,6 @@ namespace gen
                 case SyntaxKind.LeftShiftExpression:
                 case SyntaxKind.BitwiseOrExpression:
                 case SyntaxKind.BitwiseAndExpression:
-                case SyntaxKind.BitwiseNotExpression:
                 case SyntaxKind.NotEqualsExpression:
                 case SyntaxKind.EqualsExpression:
                     var bin = (BinaryExpressionSyntax)node;
@@ -893,20 +885,27 @@ namespace gen
                     var input = parameters.SingleOrDefault(p => p.Identifier.ValueText == name);
                     if (input == null)
                     {
-                        if (GetParentNode(SyntaxKind.Block, node) is not BlockSyntax block)
+                        if (GetParentNode(SyntaxKind.Block, node) is not BlockSyntax)
                             throw new Exception($"Unknown parameters: {node}");
-                        var initializer = block.Statements
-                            .Where(st => st.Kind() == SyntaxKind.LocalDeclarationStatement)
-                            .Select(st => (LocalDeclarationStatementSyntax)st)
-                            .SelectMany(st => st.Declaration.Variables)
-                            .Single(decl => decl.Identifier.ValueText == name).Initializer;
+                        var local = node.Ancestors().OfType<BlockSyntax>().SelectMany(scope => scope.Statements
+                            .OfType<LocalDeclarationStatementSyntax>().SelectMany(st => st.Declaration.Variables))
+                            .FirstOrDefault(decl => decl.Identifier.ValueText == name && decl.SpanStart < node.SpanStart);
+                        if (local == null)
+                        {
+                            var initial = StaticLiteral(node.FirstAncestorOrSelf<ClassDeclarationSyntax>(), name);
+                            if (initial != null)
+                                return ParseExpressionStatementImpl(initial, parameters, inputs, skipRightShift);
+                            throw new Exception($"Unknown value: {name}");
+                        }
+
+                        var initializer = local.Initializer;
 
                         var res = initializer == null
                             ? null
                             : ParseExpressionStatementImpl(initializer.Value, parameters, inputs, skipRightShift);
                         var type = ((VariableDeclarationSyntax)initializer?.Parent?.Parent)?.Type;
                         return (res is null or "null") && type?.Kind() == SyntaxKind.ArrayType
-                            ? ParseArrayInitIf(block, name, null, parameters, inputs)
+                            ? ParseArrayInitIf(local.FirstAncestorOrSelf<BlockSyntax>(), name, null, parameters, inputs)
                             : res;
                     }
                     else
@@ -938,7 +937,7 @@ namespace gen
                             st.Kind() != SyntaxKind.LocalDeclarationStatement &&
                             st.Kind() != SyntaxKind.ReturnStatement) == 0;
                         if (onlyDeclarations)
-                            return $"Buffer.alloc({arrayExp.Type.RankSpecifiers[0].Rank})";
+                            return $"Buffer.alloc({ParseExpressionStatement(arrayExp.Type.RankSpecifiers[0].Sizes.Single(), parameters, inputs)})";
 
                         var switchQuery = from st in block.Statements
                             where st.Kind() == SyntaxKind.SwitchStatement
@@ -988,13 +987,16 @@ namespace gen
                     return
                         $"{ParseExpressionStatement(conditional.Condition, parameters, inputs)} ? {ParseExpressionStatement(conditional.WhenTrue, parameters, inputs)} : {ParseExpressionStatement(conditional.WhenFalse, parameters, inputs)}";
 
+                case SyntaxKind.BitwiseNotExpression:
+                    return $"~({ParseExpressionStatement(((PrefixUnaryExpressionSyntax)node).Operand, parameters, inputs)})";
+
                 case SyntaxKind.LogicalNotExpression:
                     var not = (PrefixUnaryExpressionSyntax)node;
                     return $"!{ParseExpressionStatement(not.Operand, parameters, inputs)}";
 
                 case SyntaxKind.ElementAccessExpression:
-                    var access = node.ToString();
-                    return access == "array[0]" ? "0" : access;
+                    // Local arrays may already have been mutated earlier in the method.
+                    throw new NotSupportedException($"Indexed operand: {node}");
 
                 case SyntaxKind.InvocationExpression:
                     var inv = (InvocationExpressionSyntax)node;
@@ -1010,35 +1012,6 @@ namespace gen
             }
         }
 
-        private static string ParseAddressBlock(string lowAddress, string highAddress, BlockSyntax node,
-            SeparatedSyntaxList<ParameterSyntax> parameters, List<ParameterSyntax> inputs)
-        {
-            var query = from st in node.Statements
-                where st.Kind() == SyntaxKind.ExpressionStatement
-                let exp = (ExpressionStatementSyntax)st
-                where exp.Expression.Kind() == SyntaxKind.SimpleAssignmentExpression
-                let assign = (AssignmentExpressionSyntax)exp.Expression
-                where assign.Left.Kind() == SyntaxKind.IdentifierName
-                let ident = (IdentifierNameSyntax)assign.Left
-                where ident.Identifier.ValueText == lowAddress || ident.Identifier.ValueText == highAddress
-                select ParseExpressionStatement(assign.Right, parameters, inputs);
-
-            var addresses = query.ToArray();
-            switch (addresses.Length)
-            {
-                case > 2:
-                    WriteLine($"WARNING: to many addresses: {addresses.Length}");
-                    break;
-                case 2:
-                    if (addresses[0] != addresses[1])
-                        WriteLine($"WARNING: different addresses:\n{addresses[0]}\n{addresses[1]}");
-                    return addresses[1];
-                case 1: return addresses[0];
-            }
-
-            throw new Exception($"Unknown address");
-        }
-
         private static void CheckInput(string name,
             SeparatedSyntaxList<ParameterSyntax> parameters, List<ParameterSyntax> inputs)
         {
@@ -1049,55 +1022,10 @@ namespace gen
             }
         }
 
-        private static ICollection<string> ParseAddressIf(string lowAddress, string highAddress, IfStatementSyntax node,
-            SeparatedSyntaxList<ParameterSyntax> parameters, List<ParameterSyntax> inputs, bool els = false)
-        {
-            List<string> lines = new();
-            string condition;
-            if (node.Condition.Kind() == SyntaxKind.IdentifierName)
-            {
-                var identifier = (IdentifierNameSyntax)node.Condition;
-                CheckInput(identifier.Identifier.ValueText, parameters, inputs);
-                condition = $"    {(els ? "else if(" : "if(")}{identifier}) {{";
-            }
-            else
-            {
-                var exp = (BinaryExpressionSyntax)node.Condition;
-                var left = ParseExpressionStatement(exp.Left, parameters, inputs);
-                var right = ParseExpressionStatement(exp.Right, parameters, inputs);
-                condition = $"    {(els ? "} else if(" : "if (")}{left} {exp.OperatorToken} {right}) {{";
-            }
-
-            lines.Add(condition);
-            lines.Add(
-                $"      req.address = {ParseAddressBlock(highAddress, lowAddress, (BlockSyntax)node.Statement, parameters, inputs)};");
-            if (node.Else == null)
-            {
-                lines.Add("    }");
-            }
-            else if (node.Else.Statement.Kind() == SyntaxKind.IfStatement)
-            {
-                lines.AddRange(ParseAddressIf(lowAddress, highAddress, (IfStatementSyntax)node.Else.Statement,
-                    parameters, inputs,
-                    true));
-            }
-            else if (node.Else.Statement.Kind() == SyntaxKind.Block)
-            {
-                lines.Add("    } else {");
-                lines.Add(
-                    $"      req.address = {ParseAddressBlock(highAddress, lowAddress, (BlockSyntax)node.Else.Statement, parameters, inputs)};");
-                lines.Add("    }");
-            }
-
-
-            return lines;
-        }
-
         private static ICollection<string> GenGetter(MethodDeclarationSyntax method,
-            IReadOnlyDictionary<string, int> dict, ICollection<string> names)
+            IReadOnlyDictionary<string, int> dict, string name)
         {
             var lines = new List<string>();
-            var name = method.Identifier.ValueText;
             var ret = method.Body?.Statements.Where(st => st.Kind() == SyntaxKind.ReturnStatement)
                 .Select(st => (ReturnStatementSyntax)st)
                 .SingleOrDefault();
@@ -1106,12 +1034,6 @@ namespace gen
             var argList = ((ObjectCreationExpressionSyntax)ret.Expression).ArgumentList;
             if (argList?.Arguments.Count != 14) throw new Exception($"Unknown return type: {name}");
             // WriteLine($"<<< {name}");
-            var overloads = names.Count(n => n == name);
-            names.Add(name);
-            if (overloads > 0)
-            {
-                name = $"{name}_{overloads}";
-            }
 
             var parameters = method.ParameterList.Parameters;
             var inputs = new List<ParameterSyntax>();
@@ -1122,29 +1044,10 @@ namespace gen
             var port = ParseExpressionStatement(arguments[4].Expression, parameters, inputs);
             var rcvIndex = ParseExpressionStatement(arguments[5].Expression, parameters, inputs);
             var size = ParseExpressionStatement(arguments[11].Expression, parameters, inputs);
-            var highAddressName = arguments[6].ToString();
-            var lowAddressName = arguments[7].ToString();
-            var highAddress = ParseExpressionStatement(arguments[6].Expression, parameters, inputs);
-            var lowAddress = ParseExpressionStatement(arguments[7].Expression, parameters, inputs);
-
-            var address = FindAddressDeclarations(lowAddressName, highAddressName, method.Body, parameters, inputs);
-            ICollection<string> ifAddress = null;
-            // if (string.IsNullOrEmpty(address))
-            {
-                var ifStat = method.Body?.Statements.Where(st => st.Kind() == SyntaxKind.IfStatement)
-                    .Select(st => (IfStatementSyntax)st).SingleOrDefault();
-                if (ifStat != null)
-                {
-                    try
-                    {
-                        ifAddress = ParseAddressIf(lowAddressName, highAddressName, ifStat, parameters, inputs);
-                    }
-                    catch
-                    {
-                        // ignored
-                    }
-                }
-            }
+            var setup = new List<string>();
+            var optionalSelectors = new HashSet<string>();
+            var address = GetRequestAddress(method, arguments[6], arguments[7], inputs, setup,
+                arguments[11], ref size, optionalSelectors);
 
             var iSize = dict != null && dict.ContainsKey(size) ? dict[size] : 0;
             if (iSize == 0) int.TryParse(size, out iSize);
@@ -1153,39 +1056,22 @@ namespace gen
             lines.Add($"\n  // #{method.GetLocation().GetLineSpan().StartLinePosition.Line}");
             lines.Add($"  async {name}(");
             lines.AddRange(inputs.Select(param =>
-                $"    {param.Identifier.ValueText}: {GetInputType(param.Type)},"));
+                $"    {param.Identifier.ValueText}{(optionalSelectors.Contains(param.Identifier.ValueText) ? "?" : "")}: {GetInputType(param.Type)},"));
 
             lines.Add($"  ): Promise<{(isNumber ? "number" : "Buffer")}> {{");
             // lines.Add("    this.checkConnection();");
+            lines.AddRange(setup);
             lines.Add($"    const req = new Request({size}, '{name}');");
             if (destination != "0") lines.Add($"    req.destination = {destination};");
             if (deviceType != "0") lines.Add($"    req.deviceType = {deviceType};");
             if (port != "0") lines.Add($"    req.port = {port};");
             if (rcvIndex != "0") lines.Add($"    req.rcvIndex = {rcvIndex};");
-            var addressInitialized = true;
-            if (uint.TryParse(highAddress, out var high) && uint.TryParse(lowAddress, out var low))
-                lines.Add($"    req.address = 0x{((high << 16) + low):X8};");
-            else if (!string.IsNullOrEmpty(address)) lines.Add($"    req.address = {address};");
-            else addressInitialized = false;
-
-            if (ifAddress != null)
-            {
-                lines.AddRange(ifAddress);
-                addressInitialized = true;
-            }
-
-            if (!addressInitialized &&
-                !string.IsNullOrEmpty(highAddress) && !string.IsNullOrEmpty(lowAddress))
-            {
-                lines.Add(
-                    $"    req.address = {(highAddress == lowAddress ? highAddress : $"({highAddress} << 16) + {lowAddress}")};");
-            }
+            lines.Add($"    req.address = {address};");
 
             lines.Add(isNumber
                 ? "    return decodeUIntLE(await this.connection.send(req));"
                 : "    return (await this.connection.send(req)).data;");
             lines.Add("  }");
-            // names.Add(method.Identifier.ValueText);
 
             return lines;
         }
@@ -1250,24 +1136,16 @@ namespace gen
         }
 
 
-        private static ICollection<string> GenSetter(MethodDeclarationSyntax method,
-            ICollection<string> names)
+        private static ICollection<string> GenSetter(MethodDeclarationSyntax method, string name)
         {
             var lines = new List<string>();
-            var name = method.Identifier.ValueText;
             var ret = method.Body?.Statements.Where(st => st.Kind() == SyntaxKind.ReturnStatement)
                 .Select(st => (ReturnStatementSyntax)st)
                 .SingleOrDefault();
-            if (ret == null || ret.Expression?.Kind() != SyntaxKind.ObjectCreationExpression) return lines;
+            if (ret?.Expression is not ObjectCreationExpressionSyntax) throw new Exception("Invalid write request");
             var argList = ((ObjectCreationExpressionSyntax)ret.Expression).ArgumentList;
             if (argList?.Arguments.Count != 16) throw new Exception($"Unknown return type: {name}");
             // WriteLine($">>> {name}");
-            var overloads = names.Count(n => n == name);
-            names.Add(name);
-            if (overloads > 0)
-            {
-                name = $"{name}_{overloads}";
-            }
 
             var parameters = method.ParameterList.Parameters;
             var inputs = new List<ParameterSyntax>();
@@ -1284,33 +1162,17 @@ namespace gen
                   ParseExpressionStatement(arguments[12].Expression, parameters, inputs)
                 : "$data";
             var size = ParseExpressionStatement(arguments[13].Expression, parameters, inputs);
-            var highAddress = ParseExpressionStatement(arguments[6].Expression, parameters, inputs);
-            var lowAddress = ParseExpressionStatement(arguments[7].Expression, parameters, inputs);
-            var highAddressName = arguments[6].ToString();
-            var lowAddressName = arguments[7].ToString();
+            var setup = new List<string>();
+            var address = GetRequestAddress(method, arguments[6], arguments[7], inputs, setup, null, ref size);
 
-            var address = FindAddressDeclarations(lowAddressName, highAddressName, method.Body, parameters, inputs);
-            ICollection<string> ifAddress = null;
-            var ifStat = method.Body?.Statements.Where(st => st.Kind() == SyntaxKind.IfStatement)
-                .Select(st => (IfStatementSyntax)st).SingleOrDefault();
-            if (ifStat != null)
-            {
-                try
-                {
-                    ifAddress = ParseAddressIf(lowAddressName, highAddressName, ifStat, parameters, inputs);
-                }
-                catch
-                {
-                    // ignored
-                }
-            }
-
-            if ((parameters.Count - 5) > inputs.Count)
-            {
-                var total = parameters.Count;
-                var skipped = parameters.Skip(4).Take(total - 6).Where(arg => !inputs.Contains(arg));
-                throw new Exception($"Unused parameters: {string.Join(", ", skipped)} in {name}");
-            }
+            // Session and Connection supply the port, timeout, tag and lifecycle callbacks.
+            var transport = new[] { 0, 9, 10, 14, 15 }.Select(i => arguments[i].Expression.ToString());
+            var usedNames = method.Body.DescendantNodes().OfType<IdentifierNameSyntax>()
+                .Select(id => id.Identifier.ValueText).ToHashSet();
+            var skipped = parameters.Where(p => usedNames.Contains(p.Identifier.ValueText) &&
+                !transport.Contains(p.Identifier.ValueText) && !inputs.Contains(p)).ToArray();
+            if (skipped.Length != 0)
+                throw new Exception($"Unused parameters: {string.Join(", ", skipped.Select(p => p.ToString()))}");
 
             lines.Add($"\n  // #{method.GetLocation().GetLineSpan().StartLinePosition.Line}");
             lines.Add($"  async {name}(");
@@ -1321,29 +1183,19 @@ namespace gen
             // lines.Add("    this.checkConnection();");
             if (value == "null") throw new Exception("Unknown array");
             if (!string.IsNullOrEmpty(data)) lines.Add($"    const $data = {data};");
-            else if (!size.StartsWith(value) && !size.EndsWith(".Length") && !value.Contains("Buffer.alloc") &&
+            if ((data == null || parameters.Any(p => p.Identifier.Text == size)) &&
+                     !size.EndsWith(".Length") && !value.Contains("Buffer.alloc") &&
                      !value.StartsWith("[") &&
                      !value.StartsWith("(") && !value.Contains('?'))
                 lines.Add(
                     $"    if ({value}.length !== {size}) throw new TypeError(`Invalid buffer size: ${{{value}.length}}`);");
+            lines.AddRange(setup);
             lines.Add($"    const req = new Request({value}, {broadcast}, '{name}');");
             if (destination != "0") lines.Add($"    req.destination = {destination};");
             if (deviceType != "0") lines.Add($"    req.deviceType = {deviceType};");
             if (port != "0") lines.Add($"    req.port = {port};");
             if (rcvIndex != "0") lines.Add($"    req.rcvIndex = {rcvIndex};");
-            if (!string.IsNullOrEmpty(address)) lines.Add($"    req.address = {address};");
-            if (ifAddress != null /* && ifAddress.Any(s => s.Contains("AddressMapping"))*/)
-                lines.AddRange(ifAddress);
-
-            if (string.IsNullOrEmpty(address) && ifAddress == null &&
-                !string.IsNullOrEmpty(highAddress) && !string.IsNullOrEmpty(lowAddress))
-            {
-                if (uint.TryParse(highAddress, out var high) && uint.TryParse(lowAddress, out var low))
-                    lines.Add($"    req.address = {(high << 16) + low};");
-                else
-                    lines.Add(
-                        $"    req.address = {(highAddress == lowAddress ? highAddress : $"({highAddress} << 16) + {lowAddress}")};");
-            }
+            lines.Add($"    req.address = {address};");
 
             lines.Add("    await this.connection.send(req);");
             lines.Add("  }");
@@ -1415,7 +1267,7 @@ namespace gen
 "
             };
 
-            var names = new List<string>();
+            var overloads = new Dictionary<string, int>();
             var methods = from member in node.Members
                 where member.Kind() == SyntaxKind.MethodDeclaration
                 let method = (MethodDeclarationSyntax)member
@@ -1430,18 +1282,25 @@ namespace gen
             var errs = new List<string>();
             foreach (var (method, isSetter) in methods)
             {
+                var original = method.Identifier.ValueText;
+                var overload = overloads.GetValueOrDefault(original);
+                overloads[original] = overload + 1;
+                var name = overload == 0 ? original : $"{original}_{overload}";
                 try
                 {
-                    lines.AddRange(isSetter ? GenSetter(method, names) : GenGetter(method, dict, names));
+                    lines.AddRange(isSetter ? GenSetter(method, name) : GenGetter(method, dict, name));
                 }
                 catch (Exception err)
                 {
-                    WriteLine($"***** {method.Identifier.ValueText} => {err.Message}");
+                    string reason = err.Message;
+                    if (isSetter && TryGenSetterBody(method, name, out var converted, out reason))
+                    {
+                        lines.AddRange(converted);
+                        continue;
+                    }
+                    WriteLine($"***** {name} => {reason}");
                     unrecognized++;
-                    errs.Add(err.Message);
-                    var original = names.Last();
-                    var count = names.Count(name => name == original);
-                    var name = $"{original}{(count > 1 ? $"_{count - 1}" : "")}";
+                    errs.Add(reason);
                     lines.Add(
                         $"\n  {name} = (): void => {{ throw new TypeError('Not implemented'); }};");
                 }
@@ -1457,13 +1316,16 @@ namespace gen
                 WriteLine($"{grp.err} => {grp.count}");
             }
 
-            WriteLine($"GenSession: {names.Count}/{unrecognized}");
+            var total = overloads.Values.Sum();
+            WriteLine($"GenSession: {total - unrecognized}/{total} methods generated, {unrecognized} unsupported");
 
             lines.Add("}");
 
             var index = lines.FindLastIndex(line => line.StartsWith("import ")) + 1;
-            var regex = new Regex(@": (\w+)Enum[^\w\d]");
-            localImports.AddRange(lines.SelectMany(line => regex.Matches(line)).Select(match => match.Groups[1].Value)
+            if (lines.Any(line => line.Contains("setterPayload.")))
+                localImports.Add("import * as setterPayload from '../lib/common/setterPayload';");
+            var regex = new Regex(@"\b(\w+)Enum\b");
+            localImports.AddRange(lines.Where(line => !line.TrimStart().StartsWith("//")).SelectMany(line => regex.Matches(line)).Select(match => match.Groups[1].Value)
                 .Where(type => !string.IsNullOrEmpty(type))
                 .Select(type => $"import {{ {type}Enum }} from './{type}';"));
             localImports.Sort((a, b) =>
@@ -1487,7 +1349,6 @@ namespace gen
                 return -1;
             }
 
-            var total = 0;
             var currentDir = AppDomain.CurrentDomain.BaseDirectory;
             var rootDir = Directory.GetParent(currentDir)?.Parent?.Parent?.Parent?.FullName ?? currentDir;
             var argIndex = args[0].Contains("gen.dll") ? 1 : 0;
@@ -1518,62 +1379,37 @@ namespace gen
                 var source = File.ReadAllText(file);
                 var tree = CSharpSyntaxTree.ParseText(source, null, file);
                 var root = tree.GetCompilationUnitRoot();
-                // var scopes = FindNamespaces(root, "Nova.GigabitController", "Nova.LCT.GigabitSystem.Common",
-                //     "Nova.Equipment.Protocol.TGProtocol", "Nova.LCT.GigabitSystem.CommonInfoAccessor",
-                //     "Nova.LCT.GigabitSystem.HWConfigAccessorBase", "Nova.LCT.GigabitSystem.ChipDataClass",
-                //     "Nova.LCT.GigabitSystem.ChipDataClass.ChipInterface",
-                //     "Nova.LCT.GigabitSystem.ChipDataClass.ChipCommonData");
-                // foreach (var ns in scopes)
-                // {
-                    classesCollector.Visit(root);
-                    enumsCollector.Visit(root);
-                // }
-
-                var addressMapping = FindClass(root, "AddressMapping");
-                Dictionary<string, int> addressMappingDictionary = null;
-                if (addressMapping != null)
-                {
-                    addressMappingDictionary = GenConstEnum(outDir, addressMapping, true);
-                    ++total;
-                }
-
-                var tgProtocolParser = FindClass(root, "TGProtocolParser");
-                if (tgProtocolParser != null)
-                {
-                    GenApi(outDir, tgProtocolParser, addressMappingDictionary);
-                    ++total;
-                }
+                classesCollector.Visit(root);
+                enumsCollector.Visit(root);
             }
 
-            /*
-            var config =
-                serializableCollector.Classes.Single(node => node.Identifier.ValueText == "SystemParameterConfig");
+            var addressMapping = classesCollector.Classes.OfType<ClassDeclarationSyntax>()
+                .SingleOrDefault(c => c.Identifier.ValueText == "AddressMapping");
+            var parser = classesCollector.Classes.OfType<ClassDeclarationSyntax>()
+                .SingleOrDefault(c => c.Identifier.ValueText == "TGProtocolParser");
+            if (addressMapping != null && parser != null)
+            {
+                var addresses = GenConstEnum(outDir, addressMapping, true);
+                SetterBody.RegisterTypes(enumsCollector.Enums, addressMapping, classesCollector.Classes);
+                GenApi(outDir, parser, addresses);
+            }
 
-            var visited = new List<BaseTypeDeclarationSyntax> { config };
-            GetRecursiveImports(
-                new List<BaseTypeDeclarationSyntax>(serializableCollector.Classes).Concat(enumsCollector.Enums)
-                    .ToList(), visited);
-                    */
-            // var all =
-            //     new List<BaseTypeDeclarationSyntax>(classesCollector.SerializableClasses).Concat(enumsCollector
-            //         .Enums);
-
-            // using StreamWriter indexFile = new(Path.Join(outDir, "index.ts"));
-            // indexFile.WriteLine("// Automatically generated!\n");
             var index = new SortedSet<string> { "Session" };
+            var enums = enumsCollector.Enums.Select(item => item.Identifier.ValueText != "OldChipType" ? item.Identifier.ValueText : "ChipType").ToArray();
+            var emittedTypes = new HashSet<string>(enums) { "AddressMapping" };
 
-            int GenDeepType(TypeDeclarationSyntax node, ICollection<string> baseClasses,
+            void GenDeepType(TypeDeclarationSyntax node, ICollection<string> baseClasses,
                 ICollection<string> enums)
             {
-                int count = 1;
                 var typeName = node.Identifier.ValueText;
 
                 index.Add(typeName);
+                emittedTypes.Add(typeName);
                 var imports = GenType(outDir, node, baseClasses, enums);
                 var extras = imports.Where(item => !baseClasses.Contains(item));
                 foreach (var extra in extras)
                 {
-                    if (File.Exists(Path.Join(outDir, $"{extra}.ts"))) continue;
+                    if (emittedTypes.Contains(extra)) continue;
                     var found = classesCollector.Classes.SingleOrDefault(item => item.Identifier.ValueText == extra);
                     if (found == null)
                     {
@@ -1581,26 +1417,21 @@ namespace gen
                     }
                     else
                     {
-                        count += GenDeepType(found, baseClasses, enums);
+                        GenDeepType(found, baseClasses, enums);
                     }
                 }
-
-                return count;
             }
 
             foreach (var node in enumsCollector.Enums)
             {
                 GenEnum(outDir, node);
                 index.Add(node.Identifier.ValueText);
-                // indexFile.WriteLine($"export * from './{node.Identifier.ValueText}';");
-                ++total;
             }
 
             var baseClasses = classesCollector.SerializableClasses.Select(node => node.Identifier.ValueText)
                 .ToArray();
 
-            var enums = enumsCollector.Enums.Select(item => item.Identifier.ValueText != "OldChipType" ? item.Identifier.ValueText : "ChipType").ToArray();
-            total += classesCollector.SerializableClasses.Sum(node => GenDeepType(node, baseClasses, enums));
+            foreach (var node in classesCollector.SerializableClasses) GenDeepType(node, baseClasses, enums);
 
             var map = new Dictionary<string, ICollection<string>>();
             for (var super = baseClasses; super.Length > 0;)
@@ -1610,7 +1441,7 @@ namespace gen
                     .Where(tuple => tuple.Item2 != null).ToArray();
 
                 super = subs.Select(tuple => tuple.node.Identifier.ValueText).ToArray();
-                total += subs.Select(tuple => tuple.node).Sum(node => GenDeepType(node, baseClasses, enums));
+                foreach (var (node, _) in subs) GenDeepType(node, baseClasses, enums);
 
                 foreach (var (child, parent) in subs)
                 {
@@ -1657,7 +1488,6 @@ namespace gen
             foreach (var node in classesCollector.StaticClasses)
             {
                 GenConstEnum(outDir, node, true);
-                ++total;
             }
 
             index.Add("api");
@@ -1671,7 +1501,7 @@ namespace gen
                     $"export {(export == "Session" ? $"{{ default as {export}}}" : "*")} from './{export}';");
             }
 
-            WriteLine($"Generated {total} files");
+            WriteLine($"C# output: {Directory.GetFiles(outDir, "*.ts", SearchOption.AllDirectories).Length} TypeScript files");
 
             // foreach (var (baseType, derived) in GetUnions(classesCollector))
             // {

@@ -7,13 +7,18 @@ declare module '@novastar/codec' {
   }
 }
 export default function createReadMirrorMode(addr: number, isPreposition: boolean): Request {
+  let num: number;
+  let num2: number;
+  if (isPreposition) {
+    num = (AddressMapping.MirrorModeFirAddr >>> 16) & 65535;
+    num2 = AddressMapping.MirrorModeFirAddr & 65535;
+  } else {
+    num = (AddressMapping.MirrorModeSecAddr >>> 16) & 65535;
+    num2 = AddressMapping.MirrorModeSecAddr & 65535;
+  }
   const req = new Request(AddressMapping.MirrorModeOccupancy, 'ReadMirrorMode');
   req.destination = addr;
-  if (isPreposition) {
-    req.address = AddressMapping.MirrorModeFirAddr;
-  } else {
-    req.address = AddressMapping.MirrorModeSecAddr;
-  }
+  req.address = num * 65536 + num2;
   return req;
 }
 Session.prototype.ReadMirrorMode = async function ReadMirrorMode(

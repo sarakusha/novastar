@@ -18,24 +18,73 @@ export default function createSetPortOffsetY<Broadcast extends boolean>(
   index: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(portOffsetY, AddressMapping.PortOffsetYOccupancy);
+  let num: number;
+  let num2: number;
+  if (index >= AddressMapping.New32PortOccupancy) {
+    num =
+      ((AddressMapping.PortOffsetYNew32Addr +
+        (Math.imul(AddressMapping.PortOccupancy, (index - AddressMapping.New32PortOccupancy) | 0) |
+          0)) >>
+        16) &
+      65535;
+    num2 =
+      (AddressMapping.PortOffsetYNew32Addr +
+        (Math.imul(AddressMapping.PortOccupancy, (index - AddressMapping.New32PortOccupancy) | 0) |
+          0)) &
+      65535;
+  } else {
+    if (index >= AddressMapping.New16PortOccupancy) {
+      num =
+        ((AddressMapping.PortOffsetYNew16Addr +
+          (Math.imul(
+            AddressMapping.PortOccupancy,
+            (index - AddressMapping.New16PortOccupancy) | 0,
+          ) |
+            0)) >>
+          16) &
+        65535;
+      num2 =
+        (AddressMapping.PortOffsetYNew16Addr +
+          (Math.imul(
+            AddressMapping.PortOccupancy,
+            (index - AddressMapping.New16PortOccupancy) | 0,
+          ) |
+            0)) &
+        65535;
+    } else {
+      if (index >= AddressMapping.NewPortOccupancy) {
+        num =
+          ((AddressMapping.PortOffsetYNewAddr +
+            (Math.imul(
+              AddressMapping.PortOccupancy,
+              (index - AddressMapping.NewPortOccupancy) | 0,
+            ) |
+              0)) >>
+            16) &
+          65535;
+        num2 =
+          (AddressMapping.PortOffsetYNewAddr +
+            (Math.imul(
+              AddressMapping.PortOccupancy,
+              (index - AddressMapping.NewPortOccupancy) | 0,
+            ) |
+              0)) &
+          65535;
+      } else {
+        num =
+          ((AddressMapping.PortOffsetYAddr +
+            (Math.imul(AddressMapping.PortOccupancy, index) | 0)) >>
+            16) &
+          65535;
+        num2 =
+          (AddressMapping.PortOffsetYAddr + (Math.imul(AddressMapping.PortOccupancy, index) | 0)) &
+          65535;
+      }
+    }
+  }
   const req = new Request($data, bBroadcast, 'SetPortOffsetY');
   req.destination = addr;
-  req.address = 0;
-  if (index >= AddressMapping.New32PortOccupancy) {
-    req.address =
-      AddressMapping.PortOffsetYNew32Addr +
-      AddressMapping.PortOccupancy * (index - AddressMapping.New32PortOccupancy);
-  } else if (index >= AddressMapping.New16PortOccupancy) {
-    req.address =
-      AddressMapping.PortOffsetYNew16Addr +
-      AddressMapping.PortOccupancy * (index - AddressMapping.New16PortOccupancy);
-  } else if (index >= AddressMapping.NewPortOccupancy) {
-    req.address =
-      AddressMapping.PortOffsetYNewAddr +
-      AddressMapping.PortOccupancy * (index - AddressMapping.NewPortOccupancy);
-  } else {
-    req.address = AddressMapping.PortOffsetYAddr + AddressMapping.PortOccupancy * index;
-  }
+  req.address = num * 65536 + num2;
   return req;
 }
 Session.prototype.SetPortOffsetY = async function SetPortOffsetY(

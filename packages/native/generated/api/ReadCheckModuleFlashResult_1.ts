@@ -27,7 +27,9 @@ export default function createReadCheckModuleFlashResult_1(
   req.deviceType = 1;
   req.port = portAddr;
   req.rcvIndex = scanBoardAddr;
-  req.address = AddressMapping.CheckModuleFlashResultAddr + 16;
+  req.address =
+    ((AddressMapping.CheckModuleFlashResultAddr >>> 16) & 65535) * 65536 +
+    ((AddressMapping.CheckModuleFlashResultAddr + 16) & 65535);
   return req;
 }
 Session.prototype.ReadCheckModuleFlashResult_1 = async function ReadCheckModuleFlashResult_1(

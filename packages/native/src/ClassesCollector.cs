@@ -29,7 +29,7 @@ namespace gen
 
         public override void VisitStructDeclaration(StructDeclarationSyntax node)
         {
-            if (Program.IsPublic(node.Modifiers) && Program.IsSerializable(node)) this.Classes.Add(node);
+            if (Program.IsPublic(node.Modifiers)) Classes.Add(node);
         }
 
         private static bool IsSerializableClass(BaseTypeDeclarationSyntax node)

@@ -279,17 +279,29 @@ const extendSession = (node: ts.MethodDeclaration): void => {
   const tryName = broadcast !== true && `try${name}`;
   if (tryName)
     methods.push(makeMethodSignature(tryName, tryParams, isReading ? tryReadType : tryWriteType));
-  const enumImports = [...nodeText(methodSignature).matchAll(/:\s*(\w+)Enum[^\w\d]/g)]
-    .map(item => item[1])
-    .filter(item => !!item)
-    .filter(unique)
-    .sort();
+  const enumImports = new Set<string>();
+  const collectEnumImports = (child: ts.Node): void => {
+    const ref = ts.isTypeReferenceNode(child) ? child.typeName
+      : ts.isPropertyAccessExpression(child) ? child.expression : undefined;
+    if (ref && ts.isIdentifier(ref) && ref.text.endsWith('Enum')) {
+      enumImports.add(ref.text.slice(0, -4));
+    }
+    ts.forEachChild(child, collectEnumImports);
+  };
+  collectEnumImports(node);
   const bodyText = nodeText(body);
   const imports = bodyText.match(/(decodeUIntLE)|(encodeUIntLE)/g);
   const makeBytes = bodyText.indexOf('makeOutDeviceBytes') !== -1;
   const commonImports = makeBytes
     ? [makeImport('../../lib/common/makeOutDeviceBytes', 'makeOutDeviceBytes')]
     : [];
+  if (bodyText.includes('setterPayload.')) {
+    commonImports.push(factory.createImportDeclaration(
+      undefined,
+      factory.createImportClause(false, undefined, factory.createNamespaceImport(factory.createIdentifier('setterPayload'))),
+      factory.createStringLiteral('../../lib/common/setterPayload', true),
+    ));
+  }
   const constants = bodyText.match(/(AddressMapping)|(MaxValueInfo)/g);
   const constantImports = constants
     ? constants.filter(unique).map(typeName => makeImport(`../${typeName}`, typeName))
@@ -347,7 +359,7 @@ const extendSession = (node: ts.MethodDeclaration): void => {
       ...(imports?.filter(unique) ?? []),
     ),
     ...constantImports,
-    ...enumImports.map(src => makeImport(`../${src}`, undefined, `${src}Enum`)),
+    ...[...enumImports].sort().map(src => makeImport(`../${src}`, undefined, `${src}Enum`)),
     ...commonImports,
     makeModuleDeclaration(
       '@novastar/codec',

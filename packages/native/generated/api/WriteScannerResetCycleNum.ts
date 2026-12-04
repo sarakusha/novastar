@@ -28,6 +28,7 @@ export default function createWriteScannerResetCycleNum<Broadcast extends boolea
   length: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(cycleNum, AddressMapping.ResetCycleNumPointOccupancy);
+  if ($data.length !== length) throw new TypeError(`Invalid buffer size: ${$data.length}`);
   const req = new Request($data, bBroadcast, 'WriteScannerResetCycleNum');
   req.destination = addr;
   req.deviceType = 1;

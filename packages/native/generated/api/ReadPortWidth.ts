@@ -7,24 +7,72 @@ declare module '@novastar/codec' {
   }
 }
 export default function createReadPortWidth(addr: number, index: number): Request {
+  let num: number;
+  let num2: number;
+  if (index >= AddressMapping.New32PortOccupancy) {
+    num =
+      ((AddressMapping.PortWidthNew32Addr +
+        (Math.imul(AddressMapping.PortOccupancy, (index - AddressMapping.New32PortOccupancy) | 0) |
+          0)) >>
+        16) &
+      65535;
+    num2 =
+      (AddressMapping.PortWidthNew32Addr +
+        (Math.imul(AddressMapping.PortOccupancy, (index - AddressMapping.New32PortOccupancy) | 0) |
+          0)) &
+      65535;
+  } else {
+    if (index >= AddressMapping.New16PortOccupancy) {
+      num =
+        ((AddressMapping.PortWidthNew16Addr +
+          (Math.imul(
+            AddressMapping.PortOccupancy,
+            (index - AddressMapping.New16PortOccupancy) | 0,
+          ) |
+            0)) >>
+          16) &
+        65535;
+      num2 =
+        (AddressMapping.PortWidthNew16Addr +
+          (Math.imul(
+            AddressMapping.PortOccupancy,
+            (index - AddressMapping.New16PortOccupancy) | 0,
+          ) |
+            0)) &
+        65535;
+    } else {
+      if (index >= AddressMapping.NewPortOccupancy) {
+        num =
+          ((AddressMapping.PortWidthNewAddr +
+            (Math.imul(
+              AddressMapping.PortOccupancy,
+              (index - AddressMapping.NewPortOccupancy) | 0,
+            ) |
+              0)) >>
+            16) &
+          65535;
+        num2 =
+          (AddressMapping.PortWidthNewAddr +
+            (Math.imul(
+              AddressMapping.PortOccupancy,
+              (index - AddressMapping.NewPortOccupancy) | 0,
+            ) |
+              0)) &
+          65535;
+      } else {
+        num =
+          ((AddressMapping.PortWidthAddr + (Math.imul(AddressMapping.PortOccupancy, index) | 0)) >>
+            16) &
+          65535;
+        num2 =
+          (AddressMapping.PortWidthAddr + (Math.imul(AddressMapping.PortOccupancy, index) | 0)) &
+          65535;
+      }
+    }
+  }
   const req = new Request(AddressMapping.PortWidthOccupancy, 'ReadPortWidth');
   req.destination = addr;
-  req.address = 0;
-  if (index >= AddressMapping.New32PortOccupancy) {
-    req.address =
-      AddressMapping.PortWidthNew32Addr +
-      AddressMapping.PortOccupancy * (index - AddressMapping.New32PortOccupancy);
-  } else if (index >= AddressMapping.New16PortOccupancy) {
-    req.address =
-      AddressMapping.PortWidthNew16Addr +
-      AddressMapping.PortOccupancy * (index - AddressMapping.New16PortOccupancy);
-  } else if (index >= AddressMapping.NewPortOccupancy) {
-    req.address =
-      AddressMapping.PortWidthNewAddr +
-      AddressMapping.PortOccupancy * (index - AddressMapping.NewPortOccupancy);
-  } else {
-    req.address = AddressMapping.PortWidthAddr + AddressMapping.PortOccupancy * index;
-  }
+  req.address = num * 65536 + num2;
   return req;
 }
 Session.prototype.ReadPortWidth = async function ReadPortWidth(

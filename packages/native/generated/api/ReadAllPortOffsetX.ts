@@ -9,7 +9,9 @@ declare module '@novastar/codec' {
 export default function createReadAllPortOffsetX(addr: number, index: number): Request {
   const req = new Request(AddressMapping.Sender_AllDataSpaceOccupancy, 'ReadAllPortOffsetX');
   req.destination = addr;
-  req.address = AddressMapping.Sender_AllDataAddr + AddressMapping.PortOccupancy * index;
+  req.address =
+    ((AddressMapping.Sender_AllDataAddr >>> 16) & 65535) * 65536 +
+    ((AddressMapping.Sender_AllDataAddr + AddressMapping.PortOccupancy * index) & 65535);
   return req;
 }
 Session.prototype.ReadAllPortOffsetX = async function ReadAllPortOffsetX(

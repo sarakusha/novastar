@@ -21,13 +21,18 @@ export default function createSetMirrorMode<Broadcast extends boolean>(
   mirrorModeData: number,
   isPreposition: boolean,
 ): Request<Broadcast> {
+  let num: number;
+  let num2: number;
+  if (isPreposition) {
+    num = (AddressMapping.MirrorModeFirAddr >>> 16) & 65535;
+    num2 = AddressMapping.MirrorModeFirAddr & 65535;
+  } else {
+    num = (AddressMapping.MirrorModeSecAddr >>> 16) & 65535;
+    num2 = AddressMapping.MirrorModeSecAddr & 65535;
+  }
   const req = new Request([mirrorModeData], bBroadcast, 'SetMirrorMode');
   req.destination = addr;
-  if (isPreposition) {
-    req.address = AddressMapping.MirrorModeFirAddr;
-  } else {
-    req.address = AddressMapping.MirrorModeSecAddr;
-  }
+  req.address = num * 65536 + num2;
   return req;
 }
 Session.prototype.SetMirrorMode = async function SetMirrorMode(

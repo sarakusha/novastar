@@ -27,6 +27,7 @@ export default function createWriteMappingFrontToScaner<Broadcast extends boolea
   data: number[] | Buffer,
   dataLength: number,
 ): Request<Broadcast> {
+  if (data.length !== dataLength) throw new TypeError(`Invalid buffer size: ${data.length}`);
   const req = new Request(data, bBroadcast, 'WriteMappingFrontToScaner');
   req.destination = addr;
   req.deviceType = 1;

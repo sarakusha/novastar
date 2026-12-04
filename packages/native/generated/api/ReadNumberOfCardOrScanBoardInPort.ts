@@ -20,23 +20,44 @@ export default function createReadNumberOfCardOrScanBoardInPort(
   portIndex: number,
   cardType: CardTypeEnum,
 ): Request {
+  let num: number;
+  let num2: number;
+  if (portIndex < AddressMapping.New16PortOccupancy) {
+    num =
+      (((AddressMapping.NumberOfCardOrBoardInPortAddr +
+        (Math.imul(portIndex, AddressMapping.NumOfCardAndBoardInPortOccupancy) | 0) +
+        (Math.imul(cardType | 0, AddressMapping.NumberOfCardOrBoardInPortOccupancy) | 0)) |
+        0) >>
+        16) &
+      65535;
+    num2 =
+      ((AddressMapping.NumberOfCardOrBoardInPortAddr +
+        (Math.imul(portIndex, AddressMapping.NumOfCardAndBoardInPortOccupancy) | 0) +
+        (Math.imul(cardType | 0, AddressMapping.NumberOfCardOrBoardInPortOccupancy) | 0)) |
+        0) &
+      65535;
+  } else {
+    portIndex = (portIndex - 8) | 0;
+    num =
+      (((AddressMapping.NumberOfCardOrBoardInPort16Addr +
+        (Math.imul(portIndex, AddressMapping.NumOfCardAndBoardInPortOccupancy) | 0) +
+        (Math.imul(cardType | 0, AddressMapping.NumberOfCardOrBoardInPortOccupancy) | 0)) |
+        0) >>
+        16) &
+      65535;
+    num2 =
+      ((AddressMapping.NumberOfCardOrBoardInPort16Addr +
+        (Math.imul(portIndex, AddressMapping.NumOfCardAndBoardInPortOccupancy) | 0) +
+        (Math.imul(cardType | 0, AddressMapping.NumberOfCardOrBoardInPortOccupancy) | 0)) |
+        0) &
+      65535;
+  }
   const req = new Request(
     AddressMapping.NumberOfCardOrBoardInPortOccupancy,
     'ReadNumberOfCardOrScanBoardInPort',
   );
   req.destination = addr;
-  req.address = 0;
-  if (portIndex < AddressMapping.New16PortOccupancy) {
-    req.address =
-      AddressMapping.NumberOfCardOrBoardInPortAddr +
-      portIndex * AddressMapping.NumOfCardAndBoardInPortOccupancy +
-      cardType * AddressMapping.NumberOfCardOrBoardInPortOccupancy;
-  } else {
-    req.address =
-      AddressMapping.NumberOfCardOrBoardInPort16Addr +
-      portIndex * AddressMapping.NumOfCardAndBoardInPortOccupancy +
-      cardType * AddressMapping.NumberOfCardOrBoardInPortOccupancy;
-  }
+  req.address = num * 65536 + num2;
   return req;
 }
 Session.prototype.ReadNumberOfCardOrScanBoardInPort =

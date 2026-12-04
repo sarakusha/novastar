@@ -1,6 +1,7 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
 import { CorrectTypeEnum } from '../CorrectType';
+import * as setterPayload from '../../lib/common/setterPayload';
 declare module '@novastar/codec' {
   interface API {
     SetCorrectionOnROELine_1(
@@ -31,18 +32,24 @@ export default function createSetCorrectionOnROELine_1<Broadcast extends boolean
   type: CorrectTypeEnum,
   retainClrInfo: boolean,
 ): Request<Broadcast> {
-  const req = new Request(
-    isOpenCorrect
-      ? [0 | 64]
-      : [0, 0 | (isOpenCorrect ? 1 : 0), 0 | (type << 1), 0 | (!retainClrInfo ? 4 : 0)],
-    bBroadcast,
-    'SetCorrectionOnROELine_1',
-  );
+  let array: Buffer | null = Buffer.alloc(AddressMapping.CorrectionOnOccupancy);
+  array.writeUInt8(0 & 255, 0);
+  array.writeUInt8((setterPayload.at(array, 0) | (isOpenCorrect ? 1 : 0)) & 255 & 255, 0);
+  array.writeUInt8((setterPayload.at(array, 0) | ((type | 0) << 1)) & 255 & 255, 0);
+  array.writeUInt8((setterPayload.at(array, 0) | (!retainClrInfo ? 4 : 0)) & 255 & 255, 0);
+  if (isOpenCorrect) {
+    array.writeUInt8((setterPayload.at(array, 0) | 64) & 255 & 255, 0);
+  }
+  let num: number = (AddressMapping.CorrectionOnAddr >>> 16) & 65535;
+  let num2: number = AddressMapping.CorrectionOnAddr & 65535;
+  if (array.length !== AddressMapping.CorrectionOnOccupancy)
+    throw new RangeError('Invalid payload length');
+  const req = new Request(array, bBroadcast, 'SetCorrectionOnROELine_1');
   req.destination = addr;
-  req.deviceType = 1;
+  req.deviceType = 1 & 255;
   req.port = portAddr;
   req.rcvIndex = scanBoardAddr;
-  req.address = AddressMapping.CorrectionOnAddr;
+  req.address = num * 65536 + num2;
   return req;
 }
 Session.prototype.SetCorrectionOnROELine_1 = async function SetCorrectionOnROELine_1(

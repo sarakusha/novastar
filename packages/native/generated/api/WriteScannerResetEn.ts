@@ -28,6 +28,7 @@ export default function createWriteScannerResetEn<Broadcast extends boolean>(
   length: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(!isOpen ? 4 : 5, AddressMapping.ResetEnPointOccupancy);
+  if ($data.length !== length) throw new TypeError(`Invalid buffer size: ${$data.length}`);
   const req = new Request($data, bBroadcast, 'WriteScannerResetEn');
   req.destination = addr;
   req.deviceType = 1;

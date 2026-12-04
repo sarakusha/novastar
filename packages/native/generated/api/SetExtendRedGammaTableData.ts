@@ -27,15 +27,18 @@ export default function createSetExtendRedGammaTableData<Broadcast extends boole
   data: number[] | Buffer,
   is22Bit: boolean,
 ): Request<Broadcast> {
+  let num: number = (AddressMapping.ExtendRedGammaTableAddr >>> 16) & 65535;
+  let num2: number = AddressMapping.ExtendRedGammaTableAddr & 65535;
+  if (is22Bit) {
+    num = (AddressMapping.ExtendRedGammaTableAddr_22bit >>> 16) & 65535;
+    num2 = AddressMapping.ExtendRedGammaTableAddr_22bit & 65535;
+  }
   const req = new Request(data, bBroadcast, 'SetExtendRedGammaTableData');
   req.destination = addr;
   req.deviceType = 1;
   req.port = portAddr;
   req.rcvIndex = scanBoardAddr;
-  req.address = AddressMapping.ExtendRedGammaTableAddr;
-  if (is22Bit) {
-    req.address = AddressMapping.ExtendRedGammaTableAddr_22bit;
-  }
+  req.address = num * 65536 + num2;
   return req;
 }
 Session.prototype.SetExtendRedGammaTableData = async function SetExtendRedGammaTableData(
