@@ -15,83 +15,22 @@ import {
   isValidStandardLedModuleProp,
 } from './CommonCalculator';
 import ScannerCapabilityICN2053 from './ScannerCapabilityICN2053';
-import { notEmpty } from './common';
 
 export const OneParameterLen = 16;
 
 export const AllParameterNumberLen = 128;
 
+const baseRates = [50, 60, 75, 120, 48, 30, 85, 100, 24, 72, 25, 240, 144];
+const rateOffsets = [0, -0.05, -0.1, 0.05, 0.1, 0.15, 0.2, 0.25];
+
+/**
+ * Decode the base refresh rate and the adjustment for its group of 16 mode codes.
+ * @see Nova.LCT.GigabitSystem.LEDConfigAccessorBase.dll — HWConfigAccessorBase.HWAccessorCalculator.GetRateFromRateType
+ */
 export const GetRateFromRateType = (rateType: AutoAdjustRefreshRateTypeEnum): number => {
-  let rateFromRateType: number;
-  switch (rateType % 16) {
-    case 0:
-      rateFromRateType = 50;
-      break;
-    case 1:
-      rateFromRateType = 60;
-      break;
-    case 2:
-      rateFromRateType = 75;
-      break;
-    case 3:
-      rateFromRateType = 120;
-      break;
-    case 4:
-      rateFromRateType = 48;
-      break;
-    case 5:
-      rateFromRateType = 30;
-      break;
-    case 6:
-      rateFromRateType = 85;
-      break;
-    case 7:
-      rateFromRateType = 100;
-      break;
-    case 8:
-      rateFromRateType = 24;
-      break;
-    case 9:
-      rateFromRateType = 72;
-      break;
-    case 10:
-      rateFromRateType = 25;
-      break;
-    case 11:
-      rateFromRateType = 240;
-      break;
-    case 12:
-      rateFromRateType = 144;
-      break;
-    default:
-      rateFromRateType = 60;
-  }
-  switch (rateType / 16) {
-    case 1:
-      rateFromRateType -= 0.05;
-      break;
-    case 2:
-      rateFromRateType -= 0.1;
-      break;
-    case 3:
-      rateFromRateType += 0.05;
-      break;
-    case 4:
-      rateFromRateType += 0.1;
-      break;
-    case 5:
-      rateFromRateType += 0.15;
-      break;
-    case 6:
-      rateFromRateType += 0.2;
-      break;
-    case 7:
-      rateFromRateType += 0.25;
-      break;
-    default:
-      throw new TypeError('Invalid AutoAdjustRefreshRateTypeEnum');
-  }
-  return rateFromRateType;
+  const baseRate = baseRates[rateType % 16] ?? 60;
+  const offset = rateOffsets[Math.trunc(rateType / 16)] ?? 0;
+  return baseRate + offset;
 };
 
 export const CheckIsModeSupport = (
@@ -130,8 +69,7 @@ export const SetVariousScanBdRefreshRate = (
   if (chipType === undefined || scanType === undefined)
     throw new TypeError('Invalid ScanBoardProperty');
   return Object.values(AutoAdjustRefreshRateTypeEnum)
-    .map(Number)
-    .filter<AutoAdjustRefreshRateTypeEnum>(notEmpty)
+    .filter((value): value is AutoAdjustRefreshRateTypeEnum => typeof value === 'number')
     .map((rateType) => {
       let prop: ScanBoardProperty | undefined;
       const rateFromRateType = GetRateFromRateType(rateType);
