@@ -10,20 +10,21 @@ import GetDeviceTypeLanguage from './GetDeviceTypeLanguage';
 import { SessionAPI } from './Session';
 
 /**
- * ControllerProcessor:637
- * @param session
- * @param index
+ * Read the negotiated payload limit for this sender. NovaLCT falls back to 256 bytes.
+ * @see Nova.LCT.Message.Server.ControllerProcessor.ReadMaxPackageSize
  */
 async function readMaxPackageSize(session: SessionAPI, index: number): Promise<number> {
   const req = new Request(1);
   req.address = 6;
   req.destination = index;
   const res = await session.connection.trySend(req);
-  if (res && res.data[0] === 0xa8) {
+  if (res?.ack === ErrorType.Succeeded && res.data.length === 1 && res.data[0] === 0xa8) {
     const req1 = new Request(2);
     req1.address = 7;
+    req1.destination = index;
     const res1 = await session.connection.trySend(req1);
-    if (res1) return decodeUIntLE(res1);
+    if (res1?.ack === ErrorType.Succeeded && res1.data.length === 2)
+      return decodeUIntLE(res1) || 256;
   }
   return 256;
 }
@@ -61,14 +62,13 @@ async function readDeviceInfo(session: SessionAPI, index: number): Promise<Devic
       portCount: 2,
     };
 
-    /**
-     * ControllerProcessor:604
-     */
+    // ControllerProcessor.ReadEquipmentType reads this sender's 88-byte UTF-8 name record.
     if (deviceInfo.model !== NSCardTypeEnum.FunctionCard) {
       const req = new Request(88);
       req.address = 0x1400_0000;
+      req.destination = index;
       const res = await session.connection.trySend(req);
-      if (res && res.ack === 0 && res.data[0] === 0xa8) {
+      if (res?.ack === ErrorType.Succeeded && res.data.length === 88 && res.data[0] === 0xa8) {
         const len = res.data[17];
         deviceInfo.name = res.data.slice(18, 18 + len).toString();
       }
