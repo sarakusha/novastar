@@ -1,4 +1,4 @@
-// cspell:ignore RCCB
+// cspell:ignore RCCB Borad
 import { ExtractType, Struct } from 'typed-struct';
 
 import { ScanBdRecordNoSendParams, SendParam } from './ScanBdRecordNoSendParams';
@@ -9,7 +9,8 @@ export const ScannerBinDataFlag = 'RCCB';
 const scannerBinSignature = Buffer.from(ScannerBinDataFlag, 'ascii');
 
 /**
- * RCCB
+ * The fixed RCCB header and register records stored after it.
+ * @see `Nova.LCT.GigabitSystem.LEDScreenConfig.dll`, `BackUpFileSaver.GetScannerBinData`.
  */
 export const ScannerBinData = new Struct('ScannerBinData')
   .String('header', 'ascii', ScannerBinDataFlag.length)
@@ -22,9 +23,17 @@ export const ScannerBinData = new Struct('ScannerBinData')
 
 export type ScannerBinData = ExtractType<typeof ScannerBinData, false>;
 
+/**
+ * Validate and decode RCCB records in file order, including their encoded delays.
+ * @see `Nova.LCT.GigabitSystem.LEDConfigAccessor.dll`, `ScanBoradParamAccessor.SendConfigArray`.
+ * @see `NcpManager.dll`, `NCPFileHelper.SendConfigArray` for polling metadata.
+ */
 export const decodeScannerBinData = (buffer: Buffer): SendParam[] => {
   // typed-struct initializes string decoding asynchronously.
-  if (!buffer.subarray(0, scannerBinSignature.length).equals(scannerBinSignature)) {
+  if (
+    buffer.length < ScannerBinData.baseSize ||
+    !buffer.subarray(0, scannerBinSignature.length).equals(scannerBinSignature)
+  ) {
     throw new Error('Invalid ScannerBinData header');
   }
   const { crc: binCrc, length, data } = new ScannerBinData(buffer);
@@ -33,6 +42,9 @@ export const decodeScannerBinData = (buffer: Buffer): SendParam[] => {
   const params: SendParam[] = [];
   const dataLength = length - ScannerBinData.baseSize;
   for (let offset = 0; offset < dataLength;) {
+    if (dataLength - offset < ScanBdRecordNoSendParams.baseSize) {
+      throw new Error('Invalid ScannerBinData record');
+    }
     const {
       address,
       data: paramData,
@@ -42,7 +54,11 @@ export const decodeScannerBinData = (buffer: Buffer): SendParam[] => {
       pollingWaitTime,
       size,
     } = new ScanBdRecordNoSendParams(data.slice(offset));
-    if (size !== ScanBdRecordNoSendParams.baseSize + paramLength || offset + size > dataLength) {
+    if (
+      size !== ScanBdRecordNoSendParams.baseSize + paramLength ||
+      offset + size > dataLength ||
+      address + paramLength > 0x1_0000_0000
+    ) {
       throw new Error('Invalid ScannerBinData record');
     }
     const name = findKnownAddresses(address);

@@ -37,6 +37,25 @@ export {
 } from './screenConfigFile';
 export type { ScrConfig } from './screenConfigFile';
 
+export {
+  decodeSystemConfig,
+  loadSystemConfig,
+  encodeSystemConfig,
+  saveSystemConfig,
+} from './SystemConfigFile';
+export type { SystemParameterConfig } from '@novastar/native/SystemParameterConfig';
+export {
+  ReceivingCardConfig,
+  decodeReceivingCardConfig,
+  loadReceivingCardConfig,
+  encodeReceivingCardConfig,
+  saveReceivingCardConfig,
+  getReceivingCardParameters,
+} from './ReceivingCardConfig';
+export type { ReceivingCardConfigSaveOptions } from './ReceivingCardConfig';
+export type { SendParam } from './ScanBdRecordNoSendParams';
+export { loadScanBoardConfig } from './configs';
+
 export { getScreenLocation } from './getScreenLocation';
 
 export { default as getCabinetPosition } from './getCabinetPosition';

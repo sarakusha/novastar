@@ -15,6 +15,7 @@ import {
 import { decodeScreenAdjustInfo, encodeScreenAdjustInfo } from './ScreenAdjustInfo';
 import { decodeScreenInfo, encodeScreenInfo, ScreenInfo } from './ScreenInfo';
 import { crc16 } from './common';
+import { writeConfigFile } from './writeConfigFile';
 
 const source = Symbol('SCR file sections');
 type Sections = { header: Buffer; dvi: Buffer; screen: Buffer; adjust: Buffer; modulation: Buffer };
@@ -135,5 +136,5 @@ export function encodeScreenConfig(config: ScrConfig): Buffer {
 
 /** Write the encoded .scr file synchronously. Encoding completes before the destination is opened. */
 export function saveScreenConfig(pathname: string, config: ScrConfig): void {
-  fs.writeFileSync(pathname, encodeScreenConfig(config));
+  writeConfigFile(pathname, encodeScreenConfig(config));
 }
