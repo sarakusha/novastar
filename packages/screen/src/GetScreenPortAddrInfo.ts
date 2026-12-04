@@ -9,6 +9,7 @@ import {
   isStandardScreen,
   LEDDisplayInfo,
   notEmpty,
+  unassignedSenderIndex,
 } from './common';
 
 const GroupKeys = ['SenderIndex', 'PortIndex'] as const;
@@ -39,7 +40,9 @@ export default function GetScreenPortAddrInfo(scr: LEDDisplayInfo) {
     });
   }
   const list = (isStandardScreen(scr) ? scr.ScannerRegionList : scr.ScanBoardRegionInfoList) ?? [];
-  const filtered = list.filter(notEmptySenderPort).filter(({ SenderIndex }) => SenderIndex !== 255);
+  const filtered = list
+    .filter(notEmptySenderPort)
+    .filter(({ SenderIndex }) => SenderIndex !== unassignedSenderIndex);
   return groupBySenderPort(filtered).map(([group, regions]) => {
     const connections = regions.map(({ ConnectIndex }) => ConnectIndex).filter(notEmpty);
     return makeStruct(ScreenPortAddrInfo, {

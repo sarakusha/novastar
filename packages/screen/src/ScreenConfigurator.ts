@@ -22,6 +22,7 @@ import type { SenderModulationInfo } from '@novastar/native/SenderModulationInfo
 import type { SenderRedundancyInfo } from '@novastar/native/SenderRedundancyInfo';
 import { SimpleLEDDisplayInfo } from '@novastar/native/SimpleLEDDisplayInfo';
 import SoftwareSpaceBaseAddress from '@novastar/native/SoftwareSpaceBaseAddress';
+import SystemAddress from '@novastar/native/SystemAddress';
 import { TestModeEnum } from '@novastar/native/TestMode';
 import { VirtualModeTypeEnum } from '@novastar/native/VirtualModeType';
 import createSetReturnFactoryValues from '@novastar/native/api/SetReturnFactoryValues';
@@ -48,7 +49,8 @@ import {
   ReduFlag,
   RedundancyInfo,
 } from './RedundancyInfo';
-import { applyReceivingCardConfig, type ReceivingCardTarget } from './RcfgxSender';
+import { applyReceivingCardConfig } from './RcfgxSender';
+import type { ReceivingCardTarget } from './ReceivingCardTarget';
 import type { ReceivingCardConfig } from './ReceivingCardConfig';
 import { ScreenConfigInfo } from './ScreenConfigInfo';
 import Session, { SessionAPI } from './Session';
@@ -73,9 +75,9 @@ import packAndSortCabinets from './packAndSortCabinets';
 import splitScreensByDevice from './splitScreensByDevice';
 
 const debug = debugFactory('novastar:screen');
-export const AllSenders = 0xff;
-export const AllPorts = 0xff;
-export const AllScanBoards = 0xffff;
+export const AllSenders = SystemAddress.SENDER_BROADCAST_ADDRESS;
+export const AllPorts = SystemAddress.PORT_BROADCAST_ADDRESS;
+export const AllScanBoards = SystemAddress.SCANBOARD_BROADCAST_ADDRESS;
 
 type ConsolidatedResult = null | boolean;
 
@@ -383,7 +385,7 @@ export default class ScreenConfigurator {
               PortIndex,
               SlaveSenderIndex,
               SlavePortIndex,
-              ScanIndex: 0xffff,
+              ScanIndex: AllScanBoards,
             };
       },
     );
@@ -637,9 +639,9 @@ export default class ScreenConfigurator {
     _scanBdProperty: Readonly<ScanBoardProperty>,
     _isSmartMode = false,
     _isSmartNoSend = true,
-    _senderIndex = 255,
-    _portIndex = 255,
-    _scanBdIndex = 0xffff,
+    _senderIndex: number = AllSenders,
+    _portIndex: number = AllPorts,
+    _scanBdIndex: number = AllScanBoards,
   ): Promise<void> {
     throw new Error('Sending XML-derived receiving-card settings requires a compiled RCCB');
   }

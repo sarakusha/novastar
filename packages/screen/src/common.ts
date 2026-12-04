@@ -8,6 +8,12 @@ import { StandardLEDDisplayInfo } from '@novastar/native/StandardLEDDisplayInfo'
 import groupBy from 'lodash/groupBy.js';
 
 /**
+ * A standard screen cabinet with no sender assignment in the stored topology.
+ * @see Nova.LCT.GigabitSystem.CommonInfoAccessor.dll — NewScreenDataConvertor.GetDeviceScreenData
+ */
+export const unassignedSenderIndex = 0xff;
+
+/**
  * 'Not Empty' type guard
  * @param value
  */

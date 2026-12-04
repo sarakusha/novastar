@@ -1,13 +1,12 @@
 import { delay, DeviceType, ErrorType, Request, ResponseError } from '@novastar/codec';
+import AddressMapping from '@novastar/native/AddressMapping';
+import SystemAddress from '@novastar/native/SystemAddress';
 
 import type { NcpCabinetConfig } from './NcpConfig';
+import { assertReceivingCardTarget, type ReceivingCardTarget } from './ReceivingCardTarget';
 import type { SessionAPI } from './Session';
 
-export interface NcpTarget {
-  sender: number;
-  port: number;
-  receivingCard: number;
-}
+export interface NcpTarget extends ReceivingCardTarget {}
 
 export interface NcpSendProgress {
   completed: number;
@@ -24,16 +23,14 @@ export interface NcpSendOptions {
   onProgress?: (progress: NcpSendProgress) => void;
 }
 
-const scannerBusyAddress = 0x0200_0001;
+/**
+ * NcpManager.dll — NCPFileHelper.CheckScannerBusy_2 reads 16 bytes starting at the global
+ * brightness register. It tests the acknowledgement and ignores the brightness data.
+ */
+const readinessProbe = { address: AddressMapping.GlobalBrightnessAddr, length: 16 } as const;
 const pollingRetryDelay = 200;
 const pollingWaitFlag = 0x8000;
 const pollingCompletionDelay = 1000;
-
-const assertUInt = (name: string, value: number, max: number): void => {
-  if (!Number.isInteger(value) || value < 0 || value > max) {
-    throw new RangeError(`Invalid ${name}: ${value}`);
-  }
-};
 
 const waitForReceivingCard = async (
   session: SessionAPI,
@@ -42,8 +39,8 @@ const waitForReceivingCard = async (
 ): Promise<void> => {
   const deadline = Date.now() + timeout + 10_000;
   while (true) {
-    const request = new Request(16, 'NCP:poll');
-    request.address = scannerBusyAddress;
+    const request = new Request(readinessProbe.length, 'NCP:poll');
+    request.address = readinessProbe.address;
     request.deviceType = DeviceType.ReceivingCard;
     request.destination = target.sender;
     request.port = target.port;
@@ -76,15 +73,9 @@ export const sendNcpCabinetConfig = async (
   target: NcpTarget,
   options: NcpSendOptions = {},
 ): Promise<void> => {
-  assertUInt('sender', target.sender, 0xfe);
-  assertUInt('port', target.port, 0xfe);
-  assertUInt('receivingCard', target.receivingCard, 0xfffe);
+  assertReceivingCardTarget(target);
   const readinessTargets = options.readinessTargets ?? [target];
-  readinessTargets.forEach((readinessTarget) => {
-    assertUInt('sender', readinessTarget.sender, 0xfe);
-    assertUInt('port', readinessTarget.port, 0xfe);
-    assertUInt('receivingCard', readinessTarget.receivingCard, 0xfffe);
-  });
+  readinessTargets.forEach(assertReceivingCardTarget);
   const { parameters } = cabinet;
   const totalBytes = parameters.reduce((sum, parameter) => sum + parameter.data.length, 0);
   let completedBytes = 0;
@@ -93,9 +84,13 @@ export const sendNcpCabinetConfig = async (
     const request = new Request(parameter.data, parameter.name ?? 'NCP');
     request.address = parameter.address;
     request.deviceType = DeviceType.ReceivingCard;
-    request.destination = options.allReceivingCards ? 0xff : target.sender;
-    request.port = options.allReceivingCards ? 0xff : target.port;
-    request.rcvIndex = options.allReceivingCards ? 0xffff : target.receivingCard;
+    request.destination = options.allReceivingCards
+      ? SystemAddress.SENDER_BROADCAST_ADDRESS
+      : target.sender;
+    request.port = options.allReceivingCards ? SystemAddress.PORT_BROADCAST_ADDRESS : target.port;
+    request.rcvIndex = options.allReceivingCards
+      ? SystemAddress.SCANBOARD_BROADCAST_ADDRESS
+      : target.receivingCard;
     const chunks = Request.makeChunks(request, session.connection.maxLength);
     for (let chunkIndex = 0; chunkIndex < chunks.length; chunkIndex += 1) {
       const chunk = chunks[chunkIndex];

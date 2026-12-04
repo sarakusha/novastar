@@ -85,4 +85,4 @@ export { sendNcpCabinetConfig } from './NcpSender';
 export type { NcpSendOptions, NcpSendProgress, NcpTarget } from './NcpSender';
 
 export { applyReceivingCardConfig } from './RcfgxSender';
-export type { ReceivingCardTarget } from './RcfgxSender';
+export type { ReceivingCardTarget } from './ReceivingCardTarget';

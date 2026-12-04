@@ -1,7 +1,9 @@
+import AddressMapping from '@novastar/native/AddressMapping';
+import AddressMappingScanner from '@novastar/native/AddressMappingScanner';
+
 import type { NcpCabinetConfig } from './NcpConfig';
-const dataGroupMappingAddress = 0x2800_0000;
-const pointTableAddress = 0x0400_0000;
-const scanBoardDataAddress = 0x0200_0000;
+
+// ScanboardData.IsSupportHighLoad selects 32-bit entries in the run-line table.
 const highLoadOffset = 251;
 const highLoadMask = 0x10;
 const unusedDataGroup = 0xff;
@@ -30,7 +32,9 @@ export interface NcpDataGroupMapping {
 export const getNcpDataGroupMapping = (
   cabinet: Pick<NcpCabinetConfig, 'parameters'>,
 ): NcpDataGroupMapping | undefined => {
-  const parameter = cabinet.parameters.find(({ address }) => address === dataGroupMappingAddress);
+  const parameter = cabinet.parameters.find(
+    ({ address }) => address === AddressMapping.IrRegular_DataGroupOutputInfoAddr,
+  );
   if (!parameter) return undefined;
 
   const blocks: NcpDataGroupBlock[] = [];
@@ -92,8 +96,12 @@ export const reorderNcpDataGroupBlocks = (
     throw new TypeError('NCP DATA group blocks have different sizes and cannot be reordered');
   }
 
-  const pointTable = cabinet.parameters.find(({ address }) => address === pointTableAddress);
-  const scanBoardData = cabinet.parameters.find(({ address }) => address === scanBoardDataAddress);
+  const pointTable = cabinet.parameters.find(
+    ({ address }) => address === AddressMapping.ScanBoardRunLineTableAddr,
+  );
+  const scanBoardData = cabinet.parameters.find(
+    ({ address }) => address === AddressMappingScanner.Scanner_ParamAddr,
+  );
   if (!pointTable || !scanBoardData || scanBoardData.data.length <= highLoadOffset) {
     throw new TypeError('NCP cabinet does not contain a compatible DATA group run-line table');
   }
@@ -104,7 +112,7 @@ export const reorderNcpDataGroupBlocks = (
   }
 
   const parameters = cabinet.parameters.map((parameter) => {
-    if (parameter.address === dataGroupMappingAddress) {
+    if (parameter.address === AddressMapping.IrRegular_DataGroupOutputInfoAddr) {
       const data = Buffer.from(parameter.data);
       mapping.blocks.forEach((target, targetIndex) => {
         const source = mapping.blocks[order[targetIndex]];
@@ -112,7 +120,7 @@ export const reorderNcpDataGroupBlocks = (
       });
       return { ...parameter, data };
     }
-    if (parameter.address === pointTableAddress) {
+    if (parameter.address === AddressMapping.ScanBoardRunLineTableAddr) {
       const data = Buffer.from(parameter.data);
       mapping.blocks.forEach((target, targetIndex) => {
         const source = mapping.blocks[order[targetIndex]];

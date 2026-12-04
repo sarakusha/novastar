@@ -2,6 +2,7 @@
 import { decodeUIntLE, ErrorType, Request, TimeoutError } from '@novastar/codec';
 import { HDEnableModeEnum } from '@novastar/native/HDEnableMode';
 import { NSCardTypeEnum } from '@novastar/native/NSCardType';
+import SystemAddress from '@novastar/native/SystemAddress';
 import { VedioSelectModeEnum } from '@novastar/native/VedioSelectMode';
 
 import { GetPortNumber } from './CustomTransform';
@@ -9,18 +10,28 @@ import { DeviceInfo } from './DeviceInfo';
 import GetDeviceTypeLanguage from './GetDeviceTypeLanguage';
 import { SessionAPI } from './Session';
 
+// ControllerProcessor.ReadMaxPackageSize and ReadEquipmentType address these sender registers directly.
+const maxPackageSizeFlagAddress = 6;
+const maxPackageSizeAddress = 7;
+const senderNameAddress = 0x1400_0000;
+const senderInfoMarker = 0xa8;
+
 /**
  * Read the negotiated payload limit for this sender. NovaLCT falls back to 256 bytes.
  * @see Nova.LCT.Message.Server.ControllerProcessor.ReadMaxPackageSize
  */
 async function readMaxPackageSize(session: SessionAPI, index: number): Promise<number> {
   const req = new Request(1);
-  req.address = 6;
+  req.address = maxPackageSizeFlagAddress;
   req.destination = index;
   const res = await session.connection.trySend(req);
-  if (res?.ack === ErrorType.Succeeded && res.data.length === 1 && res.data[0] === 0xa8) {
+  if (
+    res?.ack === ErrorType.Succeeded &&
+    res.data.length === 1 &&
+    res.data[0] === senderInfoMarker
+  ) {
     const req1 = new Request(2);
-    req1.address = 7;
+    req1.address = maxPackageSizeAddress;
     req1.destination = index;
     const res1 = await session.connection.trySend(req1);
     if (res1?.ack === ErrorType.Succeeded && res1.data.length === 2)
@@ -65,10 +76,14 @@ async function readDeviceInfo(session: SessionAPI, index: number): Promise<Devic
     // ControllerProcessor.ReadEquipmentType reads this sender's 88-byte UTF-8 name record.
     if (deviceInfo.model !== NSCardTypeEnum.FunctionCard) {
       const req = new Request(88);
-      req.address = 0x1400_0000;
+      req.address = senderNameAddress;
       req.destination = index;
       const res = await session.connection.trySend(req);
-      if (res?.ack === ErrorType.Succeeded && res.data.length === 88 && res.data[0] === 0xa8) {
+      if (
+        res?.ack === ErrorType.Succeeded &&
+        res.data.length === 88 &&
+        res.data[0] === senderInfoMarker
+      ) {
         const len = res.data[17];
         deviceInfo.name = res.data.slice(18, 18 + len).toString();
       }
@@ -91,8 +106,7 @@ export default async function enumerateDevices(session: SessionAPI): Promise<Dev
   const devices: DeviceInfo[] = [];
   session.pushTimeout(1500);
   try {
-    const destination = 255;
-    await session.SetSortOrder(destination, true, 0);
+    await session.SetSortOrder(SystemAddress.SENDER_BROADCAST_ADDRESS, true, 0);
     for (let i = 0; ; i += 1) {
       const info = await readDeviceInfo(session, i);
       if (!info) break;

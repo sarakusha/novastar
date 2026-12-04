@@ -51,6 +51,12 @@ describe('sendNcpCabinetConfig', () => {
     expect(trySend).not.toHaveBeenCalled();
     await jest.advanceTimersByTimeAsync(1);
     expect(trySend).toHaveBeenCalledTimes(1);
+    expect(trySend.mock.calls[0][0]).toMatchObject({
+      address: 0x0200_0001,
+      length: 16,
+      deviceType: 1,
+      timeout: 5000,
+    });
     await jest.advanceTimersByTimeAsync(199);
     expect(trySend).toHaveBeenCalledTimes(1);
     await jest.advanceTimersByTimeAsync(1);

@@ -2,6 +2,8 @@ import { LEDDisplyTypeEnum } from '@novastar/native/LEDDisplyType';
 import { ScreenDataInSoftSpace } from '@novastar/native/ScreenDataInSoftSpace';
 import sortBy from 'lodash/sortBy.js';
 
+import { unassignedSenderIndex } from './common';
+
 /**
  * ScreenInfoAccessor:NewSoftSpaceReadCompeleteCallBack
  */
@@ -18,7 +20,10 @@ export default function packAndSortCabinets(
         const cabinets = item.CabinetInDevice.map((cabinet) => ({
           ...cabinet,
           DevID:
-            item.ScrType === LEDDisplyTypeEnum.StandardType && cabinet.DevID === 255 ? 255 : sender,
+            item.ScrType === LEDDisplyTypeEnum.StandardType &&
+            cabinet.DevID === unassignedSenderIndex
+              ? unassignedSenderIndex
+              : sender,
         }));
         const previous = screens.get(item.UUID);
         if (previous) previous.CabinetInDevice.push(...cabinets);
