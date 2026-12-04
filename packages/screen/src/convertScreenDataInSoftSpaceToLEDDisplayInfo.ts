@@ -14,6 +14,7 @@ export default function convertScreenDataInSoftSpaceToLEDDisplayInfo(
   switch (scr.ScrType) {
     case LEDDisplyTypeEnum.SimpleSingleType:
       return makeStruct(SimpleLEDDisplayInfo, {
+        UUID: scr.UUID,
         Type: LEDDisplyTypeEnum.SimpleSingleType,
         VirtualMode: scr.VirMode,
         X: scr.ScrX,
@@ -38,6 +39,7 @@ export default function convertScreenDataInSoftSpaceToLEDDisplayInfo(
       if ((scr.CabinetCol ?? 0) * (scr.CabinetRow ?? 0) !== (scr.CabinetInDevice?.length ?? 0))
         throw new TypeError('Invalid CabinetInDevice');
       return makeStruct(StandardLEDDisplayInfo, {
+        UUID: scr.UUID,
         Type: LEDDisplyTypeEnum.StandardType,
         VirtualMode: scr.VirMode,
         X: scr.ScrX,
@@ -63,6 +65,7 @@ export default function convertScreenDataInSoftSpaceToLEDDisplayInfo(
       });
     case LEDDisplyTypeEnum.ComplexType:
       return makeStruct(ComplexLEDDisplayInfo, {
+        UUID: scr.UUID,
         Type: LEDDisplyTypeEnum.ComplexType,
         VirtualMode: scr.VirMode,
         ScanBoardRegionInfoList: scr.CabinetInDevice?.map(

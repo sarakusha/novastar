@@ -1,45 +1,33 @@
 import { LEDDisplyTypeEnum } from '@novastar/native/LEDDisplyType';
 import { ScreenDataInSoftSpace } from '@novastar/native/ScreenDataInSoftSpace';
-import { UInt32, UInt8 } from '@novastar/native/common';
 import sortBy from 'lodash/sortBy.js';
 
 /**
  * ScreenInfoAccessor:NewSoftSpaceReadCompeleteCallBack
  */
 export default function packAndSortCabinets(
-  screenList: ScreenDataInSoftSpace[],
-  index: number,
+  sections: Map<number, ScreenDataInSoftSpace[]>,
 ): ScreenDataInSoftSpace[] {
-  return sortBy(
-    Object.values(
-      screenList.reduce<Record<string, ScreenDataInSoftSpace>>((acc, screen) => {
-        const copy: ScreenDataInSoftSpace = { ...screen };
-        if (!copy.UUID) throw new TypeError('Unknown screen UUID');
-        switch (copy.ScrType) {
-          case LEDDisplyTypeEnum.SimpleSingleType:
-            if (UInt8.is(index)) copy.DeviceID = index;
-            break;
-          case LEDDisplyTypeEnum.StandardType:
-          case LEDDisplyTypeEnum.ComplexType:
-            copy.CabinetInDevice = copy.CabinetInDevice?.map(({ DevID, ...cabinet }) => ({
-              ...cabinet,
-              DevID: DevID !== 255 && UInt32.is(index) ? index : DevID,
-            }));
-            break;
-          default:
-            throw new TypeError('Unknown screen type');
-        }
-        const { [copy.UUID]: prev, ...other } = acc;
-        if (prev && copy.CabinetInDevice) {
-          if (!prev.CabinetInDevice) prev.CabinetInDevice = copy.CabinetInDevice;
-          else prev.CabinetInDevice.push(...copy.CabinetInDevice);
-        }
-        return { [copy.UUID]: prev ?? copy, ...other };
-      }, {}),
-    ).map(({ CabinetInDevice: cabs, ...screen }) => ({
-      CabinetInDevice: cabs && sortBy(cabs, ['YPos', 'XPos']),
-      ...screen,
-    })),
-    'ScreenIndex',
-  );
+  const screens = new Map<string, ScreenDataInSoftSpace>();
+  for (const [sender, items] of sections) {
+    for (const item of items) {
+      if (!item.UUID) throw new TypeError('Unknown screen UUID');
+      if (item.ScrType === LEDDisplyTypeEnum.SimpleSingleType) {
+        screens.set(item.UUID, { ...item, DeviceID: sender });
+      } else {
+        const cabinets = item.CabinetInDevice.map((cabinet) => ({
+          ...cabinet,
+          DevID:
+            item.ScrType === LEDDisplyTypeEnum.StandardType && cabinet.DevID === 255 ? 255 : sender,
+        }));
+        const previous = screens.get(item.UUID);
+        if (previous) previous.CabinetInDevice.push(...cabinets);
+        else screens.set(item.UUID, { ...item, CabinetInDevice: cabinets });
+      }
+    }
+  }
+  for (const screen of screens.values()) {
+    screen.CabinetInDevice = sortBy(screen.CabinetInDevice, ['YPos', 'XPos']);
+  }
+  return sortBy(Array.from(screens.values()), 'ScreenIndex');
 }

@@ -25,9 +25,6 @@ import { TestModeEnum } from '@novastar/native/TestMode';
 import { VirtualModeTypeEnum } from '@novastar/native/VirtualModeType';
 import { makeStruct, UInt16 } from '@novastar/native/common';
 import debugFactory from 'debug';
-import { isLeft } from 'fp-ts/lib/Either.js';
-import * as t from 'io-ts';
-import { PathReporter } from 'io-ts/lib/PathReporter.js';
 import range from 'lodash/range.js';
 
 import { isValidScanBdProp, isValidStandardLedModuleProp } from './CommonCalculator';
@@ -35,13 +32,6 @@ import ConfigurationError from './ConfigurationError';
 import { GetSmartMode, IsSystemController } from './CustomTransform';
 import { DeviceInfo } from './DeviceInfo';
 import { DviScreenConfigInfo, DviScreenInfoFlag } from './DviScreenConfigInfo';
-import {
-  FILE_COMPRESS_AREA_START_ADDR,
-  FileInfoObject,
-  FileInfoObjectList,
-  ScreenFileType,
-  ScreenFileVersion,
-} from './FileInfo';
 import GetScreenPortAddrInfo from './GetScreenPortAddrInfo';
 import GetScreenSenderAddrInfo from './GetScreenSenderAddrInfo';
 import { GetAutoRefreshRateBytesSeq, SetVariousScanBdRefreshRate } from './HWAccessorCalculator';
@@ -60,15 +50,9 @@ import {
 } from './RedundancyInfo';
 import { ScreenConfigInfo } from './ScreenConfigInfo';
 import Session, { SessionAPI } from './Session';
-import {
-  ParamSize,
-  SoftwareSpaceHeader,
-  SoftwareSpaceHeaderFlag,
-  SoftwareSpaceHeaderVersion,
-} from './SoftwareSpaceHeader';
+import { prepareScreenSoftSpace, readSoftSpaceScreens } from './ScreenSoftSpace';
 import {
   AllowedNames,
-  crc16,
   crc8,
   isHorizontalConnection,
   isLeftConnection,
@@ -77,8 +61,6 @@ import {
   itFirstNotNull,
   LEDDisplayInfo,
   minimax,
-  pack,
-  unpack,
 } from './common';
 import { decodeScreenConfig } from './configs';
 import convertLEDDisplayInfoToScreenDataInSoftSpace from './convertLEDDisplayInfoToScreenDataInSoftSpace';
@@ -92,23 +74,6 @@ const debug = debugFactory('novastar:screen');
 export const AllSenders = 0xff;
 export const AllPorts = 0xff;
 export const AllScanBoards = 0xffff;
-
-// const DVIDataVer = 1001;
-// const ScrAdjustParamsVer = 1002;
-/**
- * RedundancyInfoAccessor
- */
-// const ReduHeaderInfoLen = 10;
-/**
- * SenderModulationInfoAccessor
- */
-
-const ParamAddress = 0x0500_0200;
-const FileInfoCompressedAddress = 0x0500_0400;
-
-const ScreenDataInSoftSpaceList = t.type({
-  ScreenDataInSoftSpace: t.array(ScreenDataInSoftSpace),
-});
 
 type ConsolidatedResult = null | boolean;
 
@@ -526,81 +491,59 @@ export default class ScreenConfigurator {
    */
   protected async reloadImpl(): Promise<void> {
     this.reset();
-    this.#devices = await enumerateDevices(this.session);
-    debug(`devices: ${JSON.stringify(this.devices)}`);
-    // if (this.devices.length > 1) throw new Error('An unexpected number of devices!');
-    await series(this.devices, async ({ maxPackageSize, model }, index): Promise<void> => {
-      if (!IsSystemController(model)) return;
-      this.session.connection.maxLength = maxPackageSize;
-      await this.readBase(index);
-      await this.readRedundancy(index);
-      await this.readModulation(index);
-    });
+    const previousLength = this.session.connection.maxLength;
+    const sections = new Map<number, ScreenDataInSoftSpace[]>();
+    try {
+      this.#devices = await enumerateDevices(this.session);
+      await series(this.devices, async ({ maxPackageSize, model }, index) => {
+        if (!IsSystemController(model)) return;
+        this.session.connection.maxLength = maxPackageSize;
+        await this.readBase(index, sections);
+        await this.readRedundancy(index);
+        await this.readModulation(index);
+      });
+      this.#screens.push(
+        ...packAndSortCabinets(sections).map(convertScreenDataInSoftSpaceToLEDDisplayInfo),
+      );
+    } catch (error) {
+      this.reset();
+      throw error;
+    } finally {
+      this.session.connection.maxLength = previousLength;
+    }
   }
 
-  // TODO: Not Impl
-  /**
-   * Nova.LCT.GigabitSystem.CommonInfoAccessor.dll
-   *
-   * Nova.LCT.GigabitSystem.CommonInfoAccessor::ScreenInfoAccessor::SaveDviScreenInfoToHW
-   * @protected
-   */
+  /** ScreenInfoAccessor.SaveDviScreenInfoToHW and NewSoftSpaceBasicAccessor. */
   protected async saveImpl(): Promise<void> {
-    // Only one device expected
-    // SetScreenConfigFalg
-    await series(this.devices, async ({ maxPackageSize }, index) => {
-      this.session.connection.maxLength = maxPackageSize;
-      await this.session.SetSender_ScreenConfigFlagSpace(index, false, [85, 0]);
-    });
-    const items = splitScreensByDevice(
+    const groups = splitScreensByDevice(
       this.screens.map(convertLEDDisplayInfoToScreenDataInSoftSpace),
     );
-    if (items.length !== this.devices.length) throw new Error('Invalid number of devices');
-    // NewSoftSpaceBasicAccessor::CompressFile
-    await series(items, async (screens, index) => {
-      const src = JSON.stringify(
-        ScreenDataInSoftSpaceList.encode({
-          ScreenDataInSoftSpace: screens,
-        }),
-      );
-      const [props, fileCompressDataArea] = await pack(src);
-      const info: FileInfoObject = {
-        FileType: ScreenFileType,
-        Version: ScreenFileVersion,
-        Addr: FILE_COMPRESS_AREA_START_ADDR,
-        SrcLength: src.length,
-        DestLength: fileCompressDataArea.length,
-        DecompressProps: props,
-        CheckSum: crc16(fileCompressDataArea, 0x55aa),
-      };
-      // NewSoftSpaceBasicAccessor::CompressFileInfo
-      const srcInfo = Buffer.from(
-        JSON.stringify({
-          SectionFormat: [info],
-        }),
-      );
-      const [infoProps, fileInfoCompressDataArea] = await pack(srcInfo);
-      const nonCompressDataArea = Buffer.alloc(ParamSize);
-      nonCompressDataArea.writeUInt16LE(infoProps.length);
-      nonCompressDataArea.write(infoProps, 2, 'binary');
-      // NewSoftSpaceBasicAccessor::ConstructSpaceHeader
-      const ss = new SoftwareSpaceHeader();
-      ss.header = SoftwareSpaceHeaderFlag;
-      ss.version = SoftwareSpaceHeaderVersion;
-      ss.paramSize = ParamSize;
-      ss.paramCRC = crc16(nonCompressDataArea, 0x55aa);
-      ss.compressedSize = fileInfoCompressDataArea.length;
-      ss.fileInfoSize = srcInfo.length;
-      ss.fileInfoCRC = crc16(fileInfoCompressDataArea, 0x55aa);
-      const raw = SoftwareSpaceHeader.raw(ss);
-      ss.crc = crc16(raw.slice(SoftwareSpaceHeader.getOffsetOf('crc') + 2), 0x55aa);
-      const spaceData = Buffer.alloc(0x2000 + fileCompressDataArea.length);
-      raw.copy(spaceData);
-      nonCompressDataArea.copy(spaceData, 512);
-      fileInfoCompressDataArea.copy(spaceData, 1024);
-      fileCompressDataArea.copy(spaceData, 0x2000);
-      await this.WriteData(index, AddressMapping.Sender_SoftwareSpaceAddr, spaceData);
+    const targets = Array.from(groups, ([sender, screens]) => {
+      const device = this.devices[sender];
+      if (
+        !Number.isInteger(sender) ||
+        sender >= AllSenders ||
+        !device ||
+        !IsSystemController(device.model)
+      )
+        throw new RangeError(`Invalid topology sender: ${sender}`);
+      return { sender, screens, maxLength: device.maxPackageSize };
     });
+    const previousLength = this.session.connection.maxLength;
+    try {
+      const images = await series(targets, async ({ sender, screens, maxLength }) => {
+        this.session.connection.maxLength = maxLength;
+        return prepareScreenSoftSpace(this.session, sender, screens);
+      });
+      await series(targets, async ({ sender, maxLength }, index) => {
+        this.session.connection.maxLength = maxLength;
+        const image = images[index];
+        await this.session.SetSender_ScreenConfigFlagSpace(sender, false, [85, 0]);
+        await this.session.SetSender_SoftwareSpace(sender, false, image, image.length, 0);
+      });
+    } finally {
+      this.session.connection.maxLength = previousLength;
+    }
   }
 
   protected async saveRedundancy(index: number): Promise<void> {
@@ -716,7 +659,7 @@ export default class ScreenConfigurator {
     if (header.header !== SenderModulationFlag || header.length === 0) return;
     const total = header.length + ModulationInfoHeader.baseSize;
     const buf = await this.session.ReadSender_SoftwareSpace(
-      0,
+      index,
       total,
       SoftwareSpaceBaseAddress.MODULATION_BASE_ADDRESS,
     );
@@ -736,7 +679,7 @@ export default class ScreenConfigurator {
     );
   }
 
-  private async readBase(index: number) {
+  private async readBase(index: number, sections: Map<number, ScreenDataInSoftSpace[]>) {
     debug(`try readBase:${index}`);
     const spaceHeader = await this.session.ReadSender_SoftwareSpace(
       index,
@@ -750,7 +693,8 @@ export default class ScreenConfigurator {
     debug(`readBase: ${header}`);
     switch (header) {
       case 'NSSD': // after sendConfig;
-        return this.ReadSoftSpaceData(spaceHeader, index);
+        sections.set(index, await readSoftSpaceScreens(this.session, index, spaceHeader));
+        return;
       case DviScreenInfoFlag:
         return this.ReadDviScreenInfo(spaceHeader, index);
       case '\x00\x00\x00\x00': // Quick Config
@@ -882,7 +826,7 @@ export default class ScreenConfigurator {
             ScanBdRows,
             PortCols: portCols,
             PortRows: portRows,
-            SenderIndex: 0,
+            SenderIndex: index,
             X,
             Y,
             VirtualMode: VirtualModeTypeEnum.Disable,
@@ -908,71 +852,5 @@ export default class ScreenConfigurator {
         throw new TypeError('Invalid screen config type');
     }
     debug(`screens: ${JSON.stringify(this.screens)}`);
-  }
-
-  private async ReadData(index: number, address: number, length: number): Promise<Buffer> {
-    const req = new Request(length);
-    req.address = address;
-    req.destination = index;
-    const { data } = await this.session.connection.send(req);
-    return data;
-  }
-
-  private async WriteData(index: number, address: number, data: Buffer): Promise<void> {
-    const req = new Request(data);
-    req.address = address;
-    req.destination = index;
-    await this.session.connection.send(req);
-  }
-
-  private async ReadSoftSpaceData(spaceHeader: Buffer, index: number): Promise<void> {
-    debug('NSSD: ReadSoftSpaceData');
-    const ss = new SoftwareSpaceHeader(spaceHeader);
-    if (crc16(spaceHeader.slice(SoftwareSpaceHeader.getOffsetOf('crc') + 2), 0x55aa) !== ss.crc)
-      throw new Error('Invalid space header crc');
-    if (ss.paramSize !== ParamSize) throw new Error('Invalid uncompressedSize');
-    const paramData = await this.ReadData(index, ParamAddress, ss.paramSize);
-    if (ss.paramCRC !== crc16(paramData, 0x55aa)) throw new Error('Param crc error');
-    const fileInfoCompressData = await this.ReadData(
-      index,
-      FileInfoCompressedAddress,
-      ss.compressedSize,
-    );
-    if (ss.fileInfoCRC !== crc16(fileInfoCompressData, 0x55aa))
-      throw new Error('FileInfoCRC error');
-    const fileInfoListV = FileInfoObjectList.decode(
-      JSON.parse(await unpack(paramData.slice(2), ss.fileInfoSize, fileInfoCompressData)),
-    );
-    if (isLeft(fileInfoListV))
-      throw new Error(`Invalid fileInfoList: ${PathReporter.report(fileInfoListV)}`);
-    const fileInfoList = fileInfoListV.right;
-    debug(`fileInfoList: ${JSON.stringify(fileInfoList)}`);
-    // console.log(inspect(fileInfoList, false, null));
-    const screens = (
-      await series(fileInfoList.SectionFormat, async (info): Promise<ScreenDataInSoftSpace[]> => {
-        const fi = await this.ReadData(index, info.Addr, info.DestLength);
-        const list = JSON.parse(await unpack(info.DecompressProps, info.SrcLength, fi));
-        // console.log(inspect(list, false, null));
-        const screenListV = ScreenDataInSoftSpaceList.decode(list);
-        if (isLeft(screenListV)) {
-          console.error(PathReporter.report(screenListV));
-          throw new Error('Invalid screenList');
-        }
-        // console.log('screenList:', inspect(screenListV.right, false, null));
-        return packAndSortCabinets(screenListV.right.ScreenDataInSoftSpace, index);
-      })
-    )
-      .flat(1)
-      .map(convertScreenDataInSoftSpaceToLEDDisplayInfo);
-
-    // console.log('packed:', screensByDevices.length, inspect(screensByDevices, false, null));
-    this.#screens = index === 0 ? screens : this.#screens.concat(screens);
-    debug(`screens: ${JSON.stringify(this.screens)}`);
-    // console.log('screens:', inspect(this.#screens, false, null));
-    // this.screens.forEach((screen, i) => {
-    //   console.log('ports', inspect(GetScreenPortAddrInfo(screen), false, null));
-    //   console.log('scr:', inspect(GetScreenSenderAddrInfo(screen), false, null));
-    //   console.log('all:', inspect(this.GetScreenAllPort(i), false, null));
-    // });
   }
 }

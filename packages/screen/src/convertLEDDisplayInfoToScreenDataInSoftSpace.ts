@@ -19,7 +19,7 @@ export default function convertLEDDisplayInfoToScreenDataInSoftSpace(
   scr: LEDDisplayInfo,
   index: number,
 ): ScreenDataInSoftSpace {
-  const UUID = randomUUID();
+  const UUID = scr.UUID || randomUUID();
   if (isSimpleScreen(scr)) {
     return makeStruct(ScreenDataInSoftSpace, {
       UUID,
