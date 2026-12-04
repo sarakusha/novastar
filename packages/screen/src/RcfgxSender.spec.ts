@@ -58,6 +58,22 @@ describe('applyReceivingCardConfig', () => {
     }
   });
 
+  it('keeps the card address selected when a transfer was queued', async () => {
+    const config = configs.loadReceivingCardConfig(fixture);
+    const { send, session } = transport();
+    const selected = { ...target };
+    const controller = new ScreenConfigurator(session);
+    jest.useFakeTimers();
+    const sending = controller.applyReceivingCardConfig(selected, config);
+    selected.receivingCard += 1;
+    await jest.runAllTimersAsync();
+    await sending;
+    expect(send.mock.calls.length).toBeGreaterThan(0);
+    expect(send.mock.calls.every(([request]) => request.rcvIndex === target.receivingCard)).toBe(
+      true,
+    );
+  });
+
   it('skips embedded kill mode, card function and empty records and respects the BIN delays', async () => {
     const config = configs.loadReceivingCardConfig(fixture);
     jest

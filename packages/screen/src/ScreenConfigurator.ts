@@ -162,9 +162,13 @@ export default class ScreenConfigurator {
    * A device error stops the sequence. Earlier writes may already be active.
    * @see Nova.LCT.GigabitSystem.LEDConfigAccessor.dll — ScanBoradParamAccessor.SendConfigArray
    */
-  applyReceivingCardConfig = this.queue(
-    (target: ReceivingCardTarget, config: ReceivingCardConfig) =>
-      applyReceivingCardConfig(this.session, target, config),
+  applyReceivingCardConfig = (
+    target: ReceivingCardTarget,
+    config: ReceivingCardConfig,
+  ): Promise<void> => this.#applyToCard({ ...target }, config);
+
+  #applyToCard = this.queue((target: ReceivingCardTarget, config: ReceivingCardConfig) =>
+    applyReceivingCardConfig(this.session, target, config),
   );
 
   /**
