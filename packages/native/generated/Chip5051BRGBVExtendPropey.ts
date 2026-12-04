@@ -13,15 +13,15 @@ export const Chip5051BRGBVExtendPropeyBase: t.Type<
   [
     Chip5152ExtendPropertyBase,
     t.partial({
-      RedProperty: Chip5051BExtendPropey, // #43100
-      GreenProperty: Chip5051BExtendPropey, // #43102
-      BlueProperty: Chip5051BExtendPropey, // #43104
-      VRedProperty: Chip5051BExtendPropey, // #43106
-      RedRegValueConfigThird: common.UInt16, // #43118
-      GreenRegValueConfigThird: common.UInt16, // #43131
-      BlueRegValueConfigThird: common.UInt16, // #43144
-      VRedRegValueConfigThird: common.UInt16, // #43157
-      FailureLEDElimination: common.Bool, // #43170
+      RedProperty: Chip5051BExtendPropey, // #45491
+      GreenProperty: Chip5051BExtendPropey, // #45493
+      BlueProperty: Chip5051BExtendPropey, // #45495
+      VRedProperty: Chip5051BExtendPropey, // #45497
+      RedRegValueConfigThird: common.UInt16, // #45509
+      GreenRegValueConfigThird: common.UInt16, // #45522
+      BlueRegValueConfigThird: common.UInt16, // #45535
+      VRedRegValueConfigThird: common.UInt16, // #45548
+      FailureLEDElimination: common.Bool, // #45561
     }),
   ],
   'Chip5051BRGBVExtendPropeyBase',
@@ -29,7 +29,7 @@ export const Chip5051BRGBVExtendPropeyBase: t.Type<
 /**
  * Codec for {@link Chip5051BRGBVExtendPropey}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:43099
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:45490
  */
 export const Chip5051BRGBVExtendPropey: t.Type<
   Chip5051BRGBVExtendPropey,

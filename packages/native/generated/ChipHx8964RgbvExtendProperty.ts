@@ -16,27 +16,27 @@ export const ChipHx8964RgbvExtendPropertyBase: t.Type<
       REG_LENGTH: common.Int32_13,
     }),
     t.partial({
-      RedProperty: ChipHX8964ExtendProperty, // #3480
-      GreenProperty: ChipHX8964ExtendProperty, // #3482
-      BlueProperty: ChipHX8964ExtendProperty, // #3484
-      VRedProperty: ChipHX8964ExtendProperty, // #3486
-      IsAdvancedMode: common.Bool, // #3505
-      SubField: common.UInt8, // #3517
-      GrayDepth: common.UInt8, // #3538
-      IsUseNewModule: common.Bool, // #3562
-      SpecialDataLen: common.Int32, // #3564
-      SpecialRegisterAddr: common.UInt32, // #3566
-      RemoveBadPoint: common.Bool, // #3568
-      M: common.UInt8, // #3582
-      N: common.UInt8, // #3603
-      P: common.UInt8, // #3624
-      StaticPower: common.Bool, // #3638
-      MoverPower: common.Bool, // #3652
-      FirstDataLen: common.Int32, // #3738
-      FirstStartIndex: common.Int32, // #3740
-      FirstRegisterAddr: common.Int32, // #3742
-      ErrRedGain: common.Int32, // #3744
-      ErrGreenGain: common.Int32, // #3756
+      RedProperty: ChipHX8964ExtendProperty, // #3490
+      GreenProperty: ChipHX8964ExtendProperty, // #3492
+      BlueProperty: ChipHX8964ExtendProperty, // #3494
+      VRedProperty: ChipHX8964ExtendProperty, // #3496
+      IsAdvancedMode: common.Bool, // #3515
+      SubField: common.UInt8, // #3527
+      GrayDepth: common.UInt8, // #3548
+      IsUseNewModule: common.Bool, // #3572
+      SpecialDataLen: common.Int32, // #3574
+      SpecialRegisterAddr: common.UInt32, // #3576
+      RemoveBadPoint: common.Bool, // #3578
+      M: common.UInt8, // #3592
+      N: common.UInt8, // #3613
+      P: common.UInt8, // #3634
+      StaticPower: common.Bool, // #3648
+      MoverPower: common.Bool, // #3662
+      FirstDataLen: common.Int32, // #3748
+      FirstStartIndex: common.Int32, // #3750
+      FirstRegisterAddr: common.Int32, // #3752
+      ErrRedGain: common.Int32, // #3754
+      ErrGreenGain: common.Int32, // #3766
       ErrBlueGain: common.Int32,
     }),
   ],
@@ -45,7 +45,7 @@ export const ChipHx8964RgbvExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipHx8964RgbvExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipHX8964.decompiled.cs:3471
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipHX8964.decompiled.cs:3481
  */
 export const ChipHx8964RgbvExtendProperty: t.Type<
   ChipHx8964RgbvExtendProperty,

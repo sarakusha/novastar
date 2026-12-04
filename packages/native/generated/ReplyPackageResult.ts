@@ -25,6 +25,6 @@ export enum ReplyPackageResultEnum {
 /**
  * Codec for {@link ReplyPackageResultEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.CorrectionProtocol.decompiled.cs:179
+ * @see Automatically generated from ../decompiled/Nova.LCT.CorrectionProtocol.decompiled.cs:189
  */
 export const ReplyPackageResult = EnumFromString(ReplyPackageResultEnum, 'ReplyPackageResult');

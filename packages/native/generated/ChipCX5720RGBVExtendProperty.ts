@@ -16,22 +16,22 @@ export const ChipCX5720RGBVExtendPropertyBase: t.Type<
       REG_LENGTH: common.Int32_3,
     }),
     t.partial({
-      RedProperty: ChipCX5720ExtendProperty, // #1721
-      GreenProperty: ChipCX5720ExtendProperty, // #1723
-      BlueProperty: ChipCX5720ExtendProperty, // #1725
-      VRedProperty: ChipCX5720ExtendProperty, // #1727
-      ChannelEnergySaveSettingModel: common.Bool, // #1729
-      SuperSaveSettingModel: common.Bool, // #1743
-      IsUseNewModule: common.Bool, // #1757
-      ChipLibVersion: common.UInt8, // #1759
-      ScanCount: common.UInt8, // #1761
-      GrayScaleEnhancementEn: common.Bool, // #1775
-      SpwmGrayMode: common.Bool, // #1789
-      GCLK_MultiFrequent: common.Bool, // #1803
-      DoubleMultiRefresh: common.Bool, // #1817
-      IsAdvancedMode: common.Bool, // #1831
-      TestGain: common.UInt8, // #1843
-      SpecialDataLen: common.Int32, // #1855
+      RedProperty: ChipCX5720ExtendProperty, // #1725
+      GreenProperty: ChipCX5720ExtendProperty, // #1727
+      BlueProperty: ChipCX5720ExtendProperty, // #1729
+      VRedProperty: ChipCX5720ExtendProperty, // #1731
+      ChannelEnergySaveSettingModel: common.Bool, // #1733
+      SuperSaveSettingModel: common.Bool, // #1747
+      IsUseNewModule: common.Bool, // #1761
+      ChipLibVersion: common.UInt8, // #1763
+      ScanCount: common.UInt8, // #1765
+      GrayScaleEnhancementEn: common.Bool, // #1779
+      SpwmGrayMode: common.Bool, // #1793
+      GCLK_MultiFrequent: common.Bool, // #1807
+      DoubleMultiRefresh: common.Bool, // #1821
+      IsAdvancedMode: common.Bool, // #1835
+      TestGain: common.UInt8, // #1847
+      SpecialDataLen: common.Int32, // #1859
       SpecialRegisterAddr: common.UInt32,
     }),
   ],
@@ -40,7 +40,7 @@ export const ChipCX5720RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipCX5720RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCX5720.decompiled.cs:1716
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCX5720.decompiled.cs:1720
  */
 export const ChipCX5720RGBVExtendProperty: t.Type<
   ChipCX5720RGBVExtendProperty,

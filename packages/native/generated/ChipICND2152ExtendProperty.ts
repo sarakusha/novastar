@@ -1,6 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipICND2152ExtendPropertyBase: t.Type<
   ChipICND2152ExtendPropertyBase,
   ChipICND2152ExtendPropertyBaseEncoded,
@@ -55,8 +55,22 @@ export interface ChipICND2152ExtendPropertyBase extends ChipBaseExtendPropey {
   SlowSpeedOpen?: number;
   CurrentGain?: number;
 }
-export type ChipICND2152ExtendPropertyBaseEncoded = ChipICND2152ExtendPropertyBase;
+export interface ChipICND2152ExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RegLength: number;
+  RegValue: number[];
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  BlankingLevel?: number;
+  BlankingEnhance?: boolean;
+  CrossBoardCouplingOptimization?: boolean;
+  TheFirstLineDarkCompensation?: number;
+  InflectionPointVoltage?: number;
+  SlowSpeedOpen?: number;
+  CurrentGain?: number;
+}
 export interface ChipICND2152ExtendProperty extends ChipICND2152ExtendPropertyBase {
   '@_xsi:type'?: 'ChipICND2152ExtendProperty';
 }
-export type ChipICND2152ExtendPropertyEncoded = ChipICND2152ExtendProperty;
+export interface ChipICND2152ExtendPropertyEncoded extends ChipICND2152ExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipICND2152ExtendProperty';
+}

@@ -16,6 +16,6 @@ export enum NetFreamResultsEnum {
 /**
  * Codec for {@link NetFreamResultsEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.CorrectionProtocol.decompiled.cs:165
+ * @see Automatically generated from ../decompiled/Nova.LCT.CorrectionProtocol.decompiled.cs:175
  */
 export const NetFreamResults = EnumFromString(NetFreamResultsEnum, 'NetFreamResults');

@@ -3,17 +3,17 @@ import * as common from '../lib/common';
 /**
  * Codec for interface {@link CabinetInfomation}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:38399
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:40633
  */
 export const CabinetInfomation = t.partial(
   {
-    Weight: common.Numeric, // #38400
-    Power: common.Numeric, // #38402
-    Voltage: common.Numeric, // #38404
-    Width: common.Numeric, // #38406
-    Height: common.Numeric, // #38408
-    PixelWidth: common.Int32, // #38410
-    PixelHeight: common.Int32, // #38412
+    Weight: common.Numeric, // #40634
+    Power: common.Numeric, // #40636
+    Voltage: common.Numeric, // #40638
+    Width: common.Numeric, // #40640
+    Height: common.Numeric, // #40642
+    PixelWidth: common.Int32, // #40644
+    PixelHeight: common.Int32, // #40646
   },
   'CabinetInfomation',
 );

@@ -1,6 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipRT5965ExtendPropertyBase: t.Type<
   ChipRT5965ExtendPropertyBase,
   ChipRT5965ExtendPropertyBaseEncoded,
@@ -61,8 +61,26 @@ export interface ChipRT5965ExtendPropertyBase extends ChipBaseExtendPropey {
   PowerSavingModeEn?: boolean;
   ChannelPowerSavingModeEn?: boolean;
 }
-export type ChipRT5965ExtendPropertyBaseEncoded = ChipRT5965ExtendPropertyBase;
+export interface ChipRT5965ExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  FirstReg?: number;
+  SecondReg?: number;
+  ThirdReg?: number;
+  CurrentGain?: number;
+  CouplingEliminationLevel?: number;
+  CouplingEliminationEn?: boolean;
+  FirstScanDarkEliminationLevel?: number;
+  LowCompsentionOne?: number;
+  LowCompsentionTwo?: number;
+  GhostEliminationLevel?: number;
+  ShadowEhancedModeEn?: boolean;
+  SlowOpen?: boolean;
+  OpenCircuitDetectionLevel?: number;
+  PowerSavingModeEn?: boolean;
+  ChannelPowerSavingModeEn?: boolean;
+}
 export interface ChipRT5965ExtendProperty extends ChipRT5965ExtendPropertyBase {
   '@_xsi:type'?: 'ChipRT5965ExtendProperty';
 }
-export type ChipRT5965ExtendPropertyEncoded = ChipRT5965ExtendProperty;
+export interface ChipRT5965ExtendPropertyEncoded extends ChipRT5965ExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipRT5965ExtendProperty';
+}

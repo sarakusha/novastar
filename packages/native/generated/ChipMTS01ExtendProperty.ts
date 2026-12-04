@@ -1,6 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipMTS01ExtendPropertyBase: t.Type<
   ChipMTS01ExtendPropertyBase,
   ChipMTS01ExtendPropertyBaseEncoded,
@@ -58,8 +58,25 @@ export interface ChipMTS01ExtendPropertyBase extends ChipBaseExtendPropey {
   LowGrayTimePclkList?: number;
   GainElimination?: number;
 }
-export type ChipMTS01ExtendPropertyBaseEncoded = ChipMTS01ExtendPropertyBase;
+export interface ChipMTS01ExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  REG_LENGTH: number;
+  RegisterArray: number[];
+  OpenTestLevel?: number;
+  ShortTestLevel?: number;
+  CurrentGain?: number;
+  ImprovementPlanEn?: boolean;
+  FrontToBackEn?: boolean;
+  DischargeLevel?: number;
+  PrechargeLevel?: number;
+  FirstSweepEliminationEn?: number;
+  FirstSweepEliminationPclk?: number;
+  LowGrayTimePclk?: number;
+  LowGrayTimePclkList?: number;
+  GainElimination?: number;
+}
 export interface ChipMTS01ExtendProperty extends ChipMTS01ExtendPropertyBase {
   '@_xsi:type'?: 'ChipMTS01ExtendProperty';
 }
-export type ChipMTS01ExtendPropertyEncoded = ChipMTS01ExtendProperty;
+export interface ChipMTS01ExtendPropertyEncoded extends ChipMTS01ExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipMTS01ExtendProperty';
+}

@@ -24,7 +24,6 @@ export default function createSetScanner_DMSecond<Broadcast extends boolean>(
   bBroadcast: Broadcast,
   DMSecond: number[] | Buffer,
 ): Request<Broadcast> {
-  if (DMSecond.length !== 0) throw new TypeError(`Invalid buffer size: ${DMSecond.length}`);
   const req = new Request(DMSecond, bBroadcast, 'SetScanner_DMSecond');
   req.destination = addr;
   req.deviceType = 1;

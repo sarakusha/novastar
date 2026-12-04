@@ -13,38 +13,38 @@ export const ChipDP3265SeriesRGBVExtendPropertyBase: t.Type<
   [
     ChipBaseExtendPropey,
     t.type({
-      AsynchronousRefresh: common.Int32_64, // #5356
-      AsynchronousMaxRefresh: common.Int32_256, // #5358
-      LowGrayHighRefresh: common.Int32_64, // #5424
-      GammaStepSize: common.UInt8_1, // #5436
+      AsynchronousRefresh: common.Int32_64, // #5359
+      AsynchronousMaxRefresh: common.Int32_256, // #5361
+      LowGrayHighRefresh: common.Int32_64, // #5427
+      GammaStepSize: common.UInt8_1, // #5439
       GammaMaxRatio: common.Numeric_1,
     }),
     t.partial({
-      RedProperty: ChipDP3265SeriesExtendProperty, // #5313
-      GreenProperty: ChipDP3265SeriesExtendProperty, // #5315
-      BlueProperty: ChipDP3265SeriesExtendProperty, // #5317
-      VRedProperty: ChipDP3265SeriesExtendProperty, // #5319
-      SpecialRegisterAddr: common.UInt32, // #5325
-      IsUseNewModule: common.Bool, // #5327
-      ChipLibVersion: common.UInt8, // #5329
-      ScanType: common.UInt8, // #5331
-      DisplayRefreshRate: common.UInt16, // #5360
-      LowGrayHighRefreshMax: common.Int32, // #5362
-      LineGraydepth: common.UInt16, // #5364
-      GclkFrequencyCoefficient: common.UInt8, // #5376
-      HighGrayIndependentRefresh: common.UInt8, // #5388
-      BlackScreenDynamicConserveEnergy: common.UInt8, // #5400
-      RemoveBadPoints: common.Bool, // #5412
-      IsGammaDllMode: common.Bool, // #5438
-      IsAdvancedMode: common.Bool, // #5440
-      FourthDataLen: common.Int32, // #5452
-      FourthStartIndex: common.Int32, // #5454
-      FourthRegisterAddr: common.Int32, // #5456
-      SpecialDataLen: common.Int32, // #5458
-      SepcialRegisterAddr: common.UInt32, // #5460
-      RomoveBadPointsRedGain: common.Int32, // #5514
-      RomoveBadPointsGreenGain: common.Int32, // #5516
-      RomoveBadPointsBlueGain: common.Int32, // #5518
+      RedProperty: ChipDP3265SeriesExtendProperty, // #5316
+      GreenProperty: ChipDP3265SeriesExtendProperty, // #5318
+      BlueProperty: ChipDP3265SeriesExtendProperty, // #5320
+      VRedProperty: ChipDP3265SeriesExtendProperty, // #5322
+      SpecialRegisterAddr: common.UInt32, // #5328
+      IsUseNewModule: common.Bool, // #5330
+      ChipLibVersion: common.UInt8, // #5332
+      ScanType: common.UInt8, // #5334
+      DisplayRefreshRate: common.UInt16, // #5363
+      LowGrayHighRefreshMax: common.Int32, // #5365
+      LineGraydepth: common.UInt16, // #5367
+      GclkFrequencyCoefficient: common.UInt8, // #5379
+      HighGrayIndependentRefresh: common.UInt8, // #5391
+      BlackScreenDynamicConserveEnergy: common.UInt8, // #5403
+      RemoveBadPoints: common.Bool, // #5415
+      IsGammaDllMode: common.Bool, // #5441
+      IsAdvancedMode: common.Bool, // #5443
+      FourthDataLen: common.Int32, // #5455
+      FourthStartIndex: common.Int32, // #5457
+      FourthRegisterAddr: common.Int32, // #5459
+      SpecialDataLen: common.Int32, // #5461
+      SepcialRegisterAddr: common.UInt32, // #5463
+      RomoveBadPointsRedGain: common.Int32, // #5517
+      RomoveBadPointsGreenGain: common.Int32, // #5519
+      RomoveBadPointsBlueGain: common.Int32, // #5521
       RomoveBadPointsVRedGain: common.Int32,
     }),
   ],
@@ -53,7 +53,7 @@ export const ChipDP3265SeriesRGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipDP3265SeriesRGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipDP3265Series.decompiled.cs:5312
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipDP3265Series.decompiled.cs:5315
  */
 export const ChipDP3265SeriesRGBVExtendProperty: t.Type<
   ChipDP3265SeriesRGBVExtendProperty,

@@ -1,6 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipDP3365SExtendPropertyBase: t.Type<
   ChipDP3365SExtendPropertyBase,
   ChipDP3365SExtendPropertyBaseEncoded,
@@ -107,8 +107,48 @@ export interface ChipDP3365SExtendPropertyBase extends ChipBaseExtendPropey {
   GammaTwoEnable?: boolean;
   CurrentGainTwo?: number;
 }
-export type ChipDP3365SExtendPropertyBaseEncoded = ChipDP3365SExtendPropertyBase;
+export interface ChipDP3365SExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RegValue: number[];
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  EliminateShadowMoment?: number;
+  OpenAdd?: boolean;
+  OpenFaster?: number;
+  EliminateShadowTime?: number;
+  CouplingOptimizationCoefficient?: string;
+  GammaSmoothR?: number;
+  GammaSmoothG?: number;
+  GammaSmoothB?: number;
+  GammaSmooth?: number;
+  GammaSmoothLow?: number;
+  GammaSmoothLowR?: number;
+  GammaSmoothLowG?: number;
+  GammaSmoothLowB?: number;
+  CurrentGain?: number;
+  CurrentGainNo?: number;
+  CouplingOptimizationOne?: number;
+  CouplingOptimizationOneEnable?: boolean;
+  CouplingOptimizationLevelEn?: boolean;
+  CouplingOptimizationEnhance?: boolean;
+  CouplingOptimizationTwoEnable?: boolean;
+  CouplingOptimizationTwo?: number;
+  EliminateShadowLevelEnable?: boolean;
+  CouplingOptimizationEnable?: boolean;
+  DoublePin?: boolean;
+  Beip?: boolean;
+  LowGrayPittingOptimization?: number;
+  LowGrayDisplayEffectEnhance?: boolean;
+  LowGray?: number;
+  ConstantCurrentOutputInflectPointLevel?: number;
+  EliminateShadowLevel?: number;
+  RemoveBadPoints?: boolean;
+  CouplingOptimizationLevel?: number;
+  GammaTwoEnable?: boolean;
+  CurrentGainTwo?: number;
+}
 export interface ChipDP3365SExtendProperty extends ChipDP3365SExtendPropertyBase {
   '@_xsi:type'?: 'ChipDP3365SExtendProperty';
 }
-export type ChipDP3365SExtendPropertyEncoded = ChipDP3365SExtendProperty;
+export interface ChipDP3365SExtendPropertyEncoded extends ChipDP3365SExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipDP3365SExtendProperty';
+}

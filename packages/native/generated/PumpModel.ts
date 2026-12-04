@@ -8,6 +8,6 @@ export enum PumpModelEnum {
 /**
  * Codec for {@link PumpModelEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:29157
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:30705
  */
 export const PumpModel = EnumFromString(PumpModelEnum, 'PumpModel');

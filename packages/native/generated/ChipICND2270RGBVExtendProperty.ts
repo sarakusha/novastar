@@ -16,27 +16,27 @@ export const ChipICND2270RGBVExtendPropertyBase: t.Type<
       REG_LENGTH: common.Int32_256,
     }),
     t.partial({
-      ScanPropertyRegister: ChipICND2270ExtendProperty, // #4399
-      IsUseNewModule: common.Bool, // #4401
-      ChipLibVersion: common.UInt8, // #4403
-      P: common.UInt8, // #4405
-      M: common.UInt8, // #4417
-      N: common.UInt8, // #4429
-      SubFieldss: common.UInt8, // #4441
-      SubField: common.UInt8, // #4443
-      SubFields: common.UInt8, // #4445
-      GclkNumberEn: common.Bool, // #4490
-      Exp_timeR: common.UInt8, // #4502
-      Exp_timeG: common.UInt8, // #4514
-      Exp_timeB: common.UInt8, // #4526
-      A: common.UInt8, // #4538
-      OpenHighRef: common.UInt8, // #4550
-      SubFieldsAuto: common.UInt8, // #4562
-      IsOpenICCorrect: common.Bool, // #4574
-      FirstDataLen: common.Int32, // #4576
-      FirstStartIndex: common.Int32, // #4578
-      FirstRegisterAddr: common.Int32, // #4580
-      SpecialDataLen: common.Int32, // #4582
+      ScanPropertyRegister: ChipICND2270ExtendProperty, // #4409
+      IsUseNewModule: common.Bool, // #4411
+      ChipLibVersion: common.UInt8, // #4413
+      P: common.UInt8, // #4415
+      M: common.UInt8, // #4427
+      N: common.UInt8, // #4439
+      SubFieldss: common.UInt8, // #4451
+      SubField: common.UInt8, // #4453
+      SubFields: common.UInt8, // #4455
+      GclkNumberEn: common.Bool, // #4500
+      Exp_timeR: common.UInt8, // #4512
+      Exp_timeG: common.UInt8, // #4524
+      Exp_timeB: common.UInt8, // #4536
+      A: common.UInt8, // #4548
+      OpenHighRef: common.UInt8, // #4560
+      SubFieldsAuto: common.UInt8, // #4572
+      IsOpenICCorrect: common.Bool, // #4584
+      FirstDataLen: common.Int32, // #4586
+      FirstStartIndex: common.Int32, // #4588
+      FirstRegisterAddr: common.Int32, // #4590
+      SpecialDataLen: common.Int32, // #4592
       SpecialRegisterAddr: common.UInt32,
     }),
   ],
@@ -45,7 +45,7 @@ export const ChipICND2270RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipICND2270RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICN2270.decompiled.cs:4390
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICN2270.decompiled.cs:4400
  */
 export const ChipICND2270RGBVExtendProperty: t.Type<
   ChipICND2270RGBVExtendProperty,

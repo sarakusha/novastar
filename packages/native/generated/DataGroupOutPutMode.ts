@@ -9,6 +9,6 @@ export enum DataGroupOutPutModeEnum {
 /**
  * Codec for {@link DataGroupOutPutModeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2263
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2361
  */
 export const DataGroupOutPutMode = EnumFromString(DataGroupOutPutModeEnum, 'DataGroupOutPutMode');

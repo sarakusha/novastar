@@ -13,23 +13,23 @@ export const ChipSCL8080RGBVExtendPropertyBase: t.Type<
   [
     ChipBaseExtendPropey,
     t.partial({
-      RedProperty: ChipSCL8080ExtendProperty, // #386
-      GreenProperty: ChipSCL8080ExtendProperty, // #388
-      BlueProperty: ChipSCL8080ExtendProperty, // #390
-      VRedProperty: ChipSCL8080ExtendProperty, // #392
-      ScanType: common.UInt8, // #398
-      ChipLibVersion: common.UInt8, // #417
-      IsAdvancedMode: common.Bool, // #419
-      FirstDataLen: common.Int32, // #421
-      FirstStartIndex: common.Int32, // #423
-      FirstRegisterAddr: common.Int32, // #425
-      SecondDataLen: common.Int32, // #427
-      SecondStartIndex: common.Int32, // #429
-      SecondRegisterAddr: common.Int32, // #431
-      ThirdRegisterAddr: common.Int32, // #433
-      ThirdDataLen: common.Int32, // #435
-      ThirdDataStartIndex: common.Int32, // #437
-      IsUseNewModule: common.Bool, // #439
+      RedProperty: ChipSCL8080ExtendProperty, // #379
+      GreenProperty: ChipSCL8080ExtendProperty, // #381
+      BlueProperty: ChipSCL8080ExtendProperty, // #383
+      VRedProperty: ChipSCL8080ExtendProperty, // #385
+      ScanType: common.UInt8, // #391
+      ChipLibVersion: common.UInt8, // #410
+      IsAdvancedMode: common.Bool, // #412
+      FirstDataLen: common.Int32, // #414
+      FirstStartIndex: common.Int32, // #416
+      FirstRegisterAddr: common.Int32, // #418
+      SecondDataLen: common.Int32, // #420
+      SecondStartIndex: common.Int32, // #422
+      SecondRegisterAddr: common.Int32, // #424
+      ThirdRegisterAddr: common.Int32, // #426
+      ThirdDataLen: common.Int32, // #428
+      ThirdDataStartIndex: common.Int32, // #430
+      IsUseNewModule: common.Bool, // #432
     }),
   ],
   'ChipSCL8080RGBVExtendPropertyBase',
@@ -37,7 +37,7 @@ export const ChipSCL8080RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipSCL8080RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipSCL8080.decompiled.cs:383
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipSCL8080.decompiled.cs:376
  */
 export const ChipSCL8080RGBVExtendProperty: t.Type<
   ChipSCL8080RGBVExtendProperty,

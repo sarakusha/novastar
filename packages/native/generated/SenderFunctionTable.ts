@@ -31,6 +31,6 @@ export enum SenderFunctionTableEnum {
 /**
  * Codec for {@link SenderFunctionTableEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2489
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2614
  */
 export const SenderFunctionTable = EnumFromString(SenderFunctionTableEnum, 'SenderFunctionTable');

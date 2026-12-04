@@ -1,5 +1,5 @@
 import * as t from 'io-ts';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipTLC5945ExtendPropertyBase: t.Type<
   ChipTLC5945ExtendPropertyBase,
   ChipTLC5945ExtendPropertyBaseEncoded,
@@ -22,8 +22,10 @@ export const ChipTLC5945ExtendProperty: t.Type<
   'ChipTLC5945ExtendProperty',
 );
 export interface ChipTLC5945ExtendPropertyBase extends ChipBaseExtendPropey {}
-export type ChipTLC5945ExtendPropertyBaseEncoded = ChipTLC5945ExtendPropertyBase;
+export interface ChipTLC5945ExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {}
 export interface ChipTLC5945ExtendProperty extends ChipTLC5945ExtendPropertyBase {
   '@_xsi:type'?: 'ChipTLC5945ExtendProperty';
 }
-export type ChipTLC5945ExtendPropertyEncoded = ChipTLC5945ExtendProperty;
+export interface ChipTLC5945ExtendPropertyEncoded extends ChipTLC5945ExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipTLC5945ExtendProperty';
+}

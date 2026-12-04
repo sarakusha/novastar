@@ -13,28 +13,28 @@ export const ChipICND2159RGBVExtendPropertyBase: t.Type<
   [
     ChipBaseExtendPropey,
     t.partial({
-      RedProperty: ChipICND2159ExtendProperty, // #3303
-      GreenProperty: ChipICND2159ExtendProperty, // #3305
-      BlueProperty: ChipICND2159ExtendProperty, // #3307
-      VRedProperty: ChipICND2159ExtendProperty, // #3309
-      IsUseNewModule: common.Bool, // #3317
-      PartNumRef: common.UInt8, // #3336
-      IsAdvancedMode: common.Bool, // #3358
-      IsRemoveBad: common.Bool, // #3370
-      IsRemoveBadEnhancedMode: common.Bool, // #3384
-      EnhancedModeGrade: common.UInt8, // #3396
-      FirstDataLen: common.Int32, // #3408
-      FirstStartIndex: common.Int32, // #3410
-      FirstRegisterAddr: common.Int32, // #3412
-      SecondDataLen: common.Int32, // #3414
-      SecondStartIndex: common.Int32, // #3416
-      SecondRegisterAddr: common.Int32, // #3418
-      ThirdDataLen: common.Int32, // #3420
-      ThirdDataStartIndex: common.Int32, // #3422
-      ThirdRegisterAddr: common.Int32, // #3424
-      FourthDataLen: common.Int32, // #3426
-      FourthStartIndex: common.Int32, // #3428
-      FourthRegisterAddr: common.Int32, // #3430
+      RedProperty: ChipICND2159ExtendProperty, // #3312
+      GreenProperty: ChipICND2159ExtendProperty, // #3314
+      BlueProperty: ChipICND2159ExtendProperty, // #3316
+      VRedProperty: ChipICND2159ExtendProperty, // #3318
+      IsUseNewModule: common.Bool, // #3326
+      PartNumRef: common.UInt8, // #3345
+      IsAdvancedMode: common.Bool, // #3367
+      IsRemoveBad: common.Bool, // #3379
+      IsRemoveBadEnhancedMode: common.Bool, // #3393
+      EnhancedModeGrade: common.UInt8, // #3405
+      FirstDataLen: common.Int32, // #3417
+      FirstStartIndex: common.Int32, // #3419
+      FirstRegisterAddr: common.Int32, // #3421
+      SecondDataLen: common.Int32, // #3423
+      SecondStartIndex: common.Int32, // #3425
+      SecondRegisterAddr: common.Int32, // #3427
+      ThirdDataLen: common.Int32, // #3429
+      ThirdDataStartIndex: common.Int32, // #3431
+      ThirdRegisterAddr: common.Int32, // #3433
+      FourthDataLen: common.Int32, // #3435
+      FourthStartIndex: common.Int32, // #3437
+      FourthRegisterAddr: common.Int32, // #3439
     }),
   ],
   'ChipICND2159RGBVExtendPropertyBase',
@@ -42,7 +42,7 @@ export const ChipICND2159RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipICND2159RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND2159.decompiled.cs:3300
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND2159.decompiled.cs:3309
  */
 export const ChipICND2159RGBVExtendProperty: t.Type<
   ChipICND2159RGBVExtendProperty,

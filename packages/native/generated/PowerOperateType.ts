@@ -7,6 +7,6 @@ export enum PowerOperateTypeEnum {
 /**
  * Codec for {@link PowerOperateTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2039
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2103
  */
 export const PowerOperateType = EnumFromString(PowerOperateTypeEnum, 'PowerOperateType');

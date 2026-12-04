@@ -1,6 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipMBI5754ExtendPropertyBase: t.Type<
   ChipMBI5754ExtendPropertyBase,
   ChipMBI5754ExtendPropertyBaseEncoded,
@@ -9,23 +9,23 @@ export const ChipMBI5754ExtendPropertyBase: t.Type<
   [
     ChipBaseExtendPropey,
     t.type({
-      REG_LENGTH: common.Int32_16, // #52
+      REG_LENGTH: common.Int32_16, // #45
       RegisterArray: common.XMLArray(common.UInt16, 'ushort'),
     }),
     t.partial({
-      DarkBlockCompensationOne: common.UInt8, // #60
-      DarkBlockCompensationTwo: common.UInt8, // #72
-      DarkBlockCompensationThree: common.UInt8, // #84
-      FirstSweepElimination: common.UInt8, // #96
-      UnderEliminateGhost: common.UInt8, // #108
-      GrayHorizontalStripesEliminateEn: common.Bool, // #120
-      LowAshColorCastCompensation: common.UInt8, // #132
-      AdvancedRLowAshColorCastCompensation1: common.UInt8, // #144
-      AdvancedRLowAshColorCastCompensation2: common.UInt8, // #156
-      AdvancedRLowAshColorCastCompensation3: common.UInt8, // #168
-      GradientCompensation: common.UInt8, // #180
-      GradientCompensation1: common.UInt8, // #192
-      DislodgeBadPointsGrade: common.UInt8, // #204
+      DarkBlockCompensationOne: common.UInt8, // #53
+      DarkBlockCompensationTwo: common.UInt8, // #65
+      DarkBlockCompensationThree: common.UInt8, // #77
+      FirstSweepElimination: common.UInt8, // #89
+      UnderEliminateGhost: common.UInt8, // #101
+      GrayHorizontalStripesEliminateEn: common.Bool, // #113
+      LowAshColorCastCompensation: common.UInt8, // #125
+      AdvancedRLowAshColorCastCompensation1: common.UInt8, // #137
+      AdvancedRLowAshColorCastCompensation2: common.UInt8, // #149
+      AdvancedRLowAshColorCastCompensation3: common.UInt8, // #161
+      GradientCompensation: common.UInt8, // #173
+      GradientCompensation1: common.UInt8, // #185
+      DislodgeBadPointsGrade: common.UInt8, // #197
       CurrentGain: common.UInt8,
     }),
   ],
@@ -34,7 +34,7 @@ export const ChipMBI5754ExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipMBI5754ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMBI5754.decompiled.cs:51
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMBI5754.decompiled.cs:44
  */
 export const ChipMBI5754ExtendProperty: t.Type<
   ChipMBI5754ExtendProperty,
@@ -65,8 +65,27 @@ export interface ChipMBI5754ExtendPropertyBase extends ChipBaseExtendPropey {
   DislodgeBadPointsGrade?: number;
   CurrentGain?: number;
 }
-export type ChipMBI5754ExtendPropertyBaseEncoded = ChipMBI5754ExtendPropertyBase;
+export interface ChipMBI5754ExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  REG_LENGTH: number;
+  RegisterArray: number[];
+  DarkBlockCompensationOne?: number;
+  DarkBlockCompensationTwo?: number;
+  DarkBlockCompensationThree?: number;
+  FirstSweepElimination?: number;
+  UnderEliminateGhost?: number;
+  GrayHorizontalStripesEliminateEn?: boolean;
+  LowAshColorCastCompensation?: number;
+  AdvancedRLowAshColorCastCompensation1?: number;
+  AdvancedRLowAshColorCastCompensation2?: number;
+  AdvancedRLowAshColorCastCompensation3?: number;
+  GradientCompensation?: number;
+  GradientCompensation1?: number;
+  DislodgeBadPointsGrade?: number;
+  CurrentGain?: number;
+}
 export interface ChipMBI5754ExtendProperty extends ChipMBI5754ExtendPropertyBase {
   '@_xsi:type'?: 'ChipMBI5754ExtendProperty';
 }
-export type ChipMBI5754ExtendPropertyEncoded = ChipMBI5754ExtendProperty;
+export interface ChipMBI5754ExtendPropertyEncoded extends ChipMBI5754ExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipMBI5754ExtendProperty';
+}

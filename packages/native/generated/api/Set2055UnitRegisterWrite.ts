@@ -27,8 +27,6 @@ export default function createSet2055UnitRegisterWrite<Broadcast extends boolean
   data: number[] | Buffer,
   unit: number,
 ): Request<Broadcast> {
-  if (data.length !== AddressMapping.Config2055UnitRegisterOccupancy)
-    throw new TypeError(`Invalid buffer size: ${data.length}`);
   const req = new Request(data, bBroadcast, 'Set2055UnitRegisterWrite');
   req.destination = addr;
   req.deviceType = 1;

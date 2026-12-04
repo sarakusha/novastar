@@ -13,18 +13,18 @@ export const ChipCFD555ARGBVExtendPropertyBase: t.Type<
   [
     ChipBaseExtendPropey,
     t.partial({
-      RedProperty: ChipCFD555AExtendProperty, // #4915
-      GreenProperty: ChipCFD555AExtendProperty, // #4917
-      BlueProperty: ChipCFD555AExtendProperty, // #4919
-      VRedProperty: ChipCFD555AExtendProperty, // #4921
-      SubField: common.UInt8, // #4946
-      GrayDepth: common.UInt8, // #4967
-      IsAdvancedMode: common.Bool, // #4991
-      IsUseNewModule: common.Bool, // #5003
-      PLLFreqDivision: common.UInt8, // #5005
-      PLLFreqDoubling: common.UInt8, // #5019
-      SpecialDataLen: common.Int32, // #5104
-      SpecialRegisterAddr: common.UInt32, // #5106
+      RedProperty: ChipCFD555AExtendProperty, // #4927
+      GreenProperty: ChipCFD555AExtendProperty, // #4929
+      BlueProperty: ChipCFD555AExtendProperty, // #4931
+      VRedProperty: ChipCFD555AExtendProperty, // #4933
+      SubField: common.UInt8, // #4958
+      GrayDepth: common.UInt8, // #4979
+      IsAdvancedMode: common.Bool, // #5003
+      IsUseNewModule: common.Bool, // #5015
+      PLLFreqDivision: common.UInt8, // #5017
+      PLLFreqDoubling: common.UInt8, // #5031
+      SpecialDataLen: common.Int32, // #5116
+      SpecialRegisterAddr: common.UInt32, // #5118
     }),
   ],
   'ChipCFD555ARGBVExtendPropertyBase',
@@ -32,7 +32,7 @@ export const ChipCFD555ARGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipCFD555ARGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCFD555A.decompiled.cs:4910
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCFD555A.decompiled.cs:4922
  */
 export const ChipCFD555ARGBVExtendProperty: t.Type<
   ChipCFD555ARGBVExtendProperty,

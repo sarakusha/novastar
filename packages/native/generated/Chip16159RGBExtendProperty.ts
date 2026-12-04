@@ -13,25 +13,25 @@ export const Chip16159RGBExtendPropertyBase: t.Type<
   [
     CustomRegExtendPropertyBaseBase,
     t.type({
-      RedRegValueConfigFirst: common.UInt16_32569, // #63790
-      GreenRegValueConfigFirst: common.UInt16_32569, // #63803
-      BlueRegValueConfigFirst: common.UInt16_32569, // #63816
-      VRedRegValueConfigFirst: common.UInt16_32569, // #63829
-      RedRegValueConfigSecond: common.UInt16_62465, // #63842
-      GreenRegValueConfigSecond: common.UInt16_58369, // #63855
-      BlueRegValueConfigSecond: common.UInt16_58369, // #63868
-      VRedRegValueConfigSecond: common.UInt16_62465, // #63881
-      RedRegValueConfigThird: common.UInt16_30976, // #63894
-      GreenRegValueConfigThird: common.UInt16_30976, // #63907
-      BlueRegValueConfigThird: common.UInt16_30976, // #63920
+      RedRegValueConfigFirst: common.UInt16_32569, // #66181
+      GreenRegValueConfigFirst: common.UInt16_32569, // #66194
+      BlueRegValueConfigFirst: common.UInt16_32569, // #66207
+      VRedRegValueConfigFirst: common.UInt16_32569, // #66220
+      RedRegValueConfigSecond: common.UInt16_62465, // #66233
+      GreenRegValueConfigSecond: common.UInt16_58369, // #66246
+      BlueRegValueConfigSecond: common.UInt16_58369, // #66259
+      VRedRegValueConfigSecond: common.UInt16_62465, // #66272
+      RedRegValueConfigThird: common.UInt16_30976, // #66285
+      GreenRegValueConfigThird: common.UInt16_30976, // #66298
+      BlueRegValueConfigThird: common.UInt16_30976, // #66311
       VRedRegValueConfigThird: common.UInt16_30976,
     }),
     t.partial({
-      RedProperty: Chip16159ExtendProperty, // #63728
-      GreenProperty: Chip16159ExtendProperty, // #63730
-      BlueProperty: Chip16159ExtendProperty, // #63732
-      VRedProperty: Chip16159ExtendProperty, // #63734
-      IsOpenTest: common.Bool, // #63764
+      RedProperty: Chip16159ExtendProperty, // #66119
+      GreenProperty: Chip16159ExtendProperty, // #66121
+      BlueProperty: Chip16159ExtendProperty, // #66123
+      VRedProperty: Chip16159ExtendProperty, // #66125
+      IsOpenTest: common.Bool, // #66155
       OpenTestGrade: common.UInt8,
     }),
   ],
@@ -40,7 +40,7 @@ export const Chip16159RGBExtendPropertyBase: t.Type<
 /**
  * Codec for {@link Chip16159RGBExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:63727
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:66118
  */
 export const Chip16159RGBExtendProperty: t.Type<
   Chip16159RGBExtendProperty,

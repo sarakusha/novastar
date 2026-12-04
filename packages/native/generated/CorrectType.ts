@@ -7,6 +7,6 @@ export enum CorrectTypeEnum {
 /**
  * Codec for {@link CorrectTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2133
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2204
  */
 export const CorrectType = EnumFromString(CorrectTypeEnum, 'CorrectType');

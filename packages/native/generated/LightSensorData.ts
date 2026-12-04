@@ -4,15 +4,15 @@ import { EnLightSensorSite, EnLightSensorSiteEnum } from './EnLightSensorSite'; 
 /**
  * Codec for interface {@link LightSensorData}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:465
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:479
  */
 export const LightSensorData = t.intersection(
   [
     t.type({
-      POS_STORAGE_SPACE: common.Int32_16, // #474
-      LightSensorSite: common.withDefault(EnLightSensorSite, 'None'), // #476
-      FunctionCardPosSite: common.UInt16_65535, // #488
-      PortAddrPosSite: common.UInt8_255, // #500
+      POS_STORAGE_SPACE: common.Int32_16, // #488
+      LightSensorSite: common.withDefault(EnLightSensorSite, 'None'), // #490
+      FunctionCardPosSite: common.UInt16_65535, // #502
+      PortAddrPosSite: common.UInt8_255, // #514
       PosInFunctionCardAddr: common.UInt8_255,
     }),
     t.partial({}),

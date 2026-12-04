@@ -1,6 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipMBI6033ExtendPropertyBase: t.Type<
   ChipMBI6033ExtendPropertyBase,
   ChipMBI6033ExtendPropertyBaseEncoded,
@@ -41,8 +41,16 @@ export interface ChipMBI6033ExtendPropertyBase extends ChipBaseExtendPropey {
   IsUseNewModule?: boolean;
   ChipLibVersion?: number;
 }
-export type ChipMBI6033ExtendPropertyBaseEncoded = ChipMBI6033ExtendPropertyBase;
+export interface ChipMBI6033ExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  FirstReg?: number;
+  SecondReg?: number;
+  ThirdReg?: number;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+}
 export interface ChipMBI6033ExtendProperty extends ChipMBI6033ExtendPropertyBase {
   '@_xsi:type'?: 'ChipMBI6033ExtendProperty';
 }
-export type ChipMBI6033ExtendPropertyEncoded = ChipMBI6033ExtendProperty;
+export interface ChipMBI6033ExtendPropertyEncoded extends ChipMBI6033ExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipMBI6033ExtendProperty';
+}

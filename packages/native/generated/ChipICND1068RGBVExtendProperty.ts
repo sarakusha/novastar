@@ -35,11 +35,12 @@ export const ChipICND1068RGBVExtendPropertyBase: t.Type<
       IsAdvancedMode: common.Bool, // #712
       GclkNumberEn: common.Bool, // #724
       FractionalFrequencyProEn: common.Bool, // #736
-      LowGrayRefHighModeEn: common.UInt8, // #751
-      TakePhotoHoriGrainOptimize: common.UInt8, // #766
-      SlowSpeedOpenEnhanceMode: common.UInt8, // #781
-      InflectionPointVoltageEnhanceMode: common.UInt8, // #796
-      SpecialDataLen: common.Int32, // #811
+      IsPWMModeEnhanceEn: common.Bool, // #751
+      LowGrayRefHighModeEn: common.UInt8, // #763
+      TakePhotoHoriGrainOptimize: common.UInt8, // #778
+      SlowSpeedOpenEnhanceMode: common.UInt8, // #793
+      InflectionPointVoltageEnhanceMode: common.UInt8, // #808
+      SpecialDataLen: common.Int32, // #823
       SpecialRegisterAddr: common.UInt32,
     }),
   ],
@@ -81,6 +82,7 @@ export interface ChipICND1068RGBVExtendPropertyBase extends ChipBaseExtendPropey
   IsAdvancedMode?: boolean;
   GclkNumberEn?: boolean;
   FractionalFrequencyProEn?: boolean;
+  IsPWMModeEnhanceEn?: boolean;
   LowGrayRefHighModeEn?: number;
   TakePhotoHoriGrainOptimize?: number;
   SlowSpeedOpenEnhanceMode?: number;
@@ -108,6 +110,7 @@ export interface ChipICND1068RGBVExtendPropertyBaseEncoded extends ChipBaseExten
   IsAdvancedMode?: boolean;
   GclkNumberEn?: boolean;
   FractionalFrequencyProEn?: boolean;
+  IsPWMModeEnhanceEn?: boolean;
   LowGrayRefHighModeEn?: number;
   TakePhotoHoriGrainOptimize?: number;
   SlowSpeedOpenEnhanceMode?: number;

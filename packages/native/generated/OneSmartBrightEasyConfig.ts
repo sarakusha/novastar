@@ -5,22 +5,22 @@ import { SmartBrightAdjustType, SmartBrightAdjustTypeEnum } from './SmartBrightA
 /**
  * Codec for interface {@link OneSmartBrightEasyConfig}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:73228
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:75851
  */
 export const OneSmartBrightEasyConfig = t.intersection(
   [
     t.type({
-      IsConfigEnable: common.Bool_true, // #73340
+      IsConfigEnable: common.Bool_true, // #75963
       CustomDayCollection: common.XMLArray(t.string, 'DayOfWeek'),
     }),
     t.partial({
-      StartTime: DateFromISOString, // #73262
-      ScheduleType: SmartBrightAdjustType, // #73275
-      IsColorTemp: common.Bool, // #73288
-      ColorTempValue: t.string, // #73301
-      BrightPercent: common.Numeric, // #73314
-      IsEnableGamma: common.Bool, // #73327
-      GammaValue: common.Numeric, // #73353
+      StartTime: DateFromISOString, // #75885
+      ScheduleType: SmartBrightAdjustType, // #75898
+      IsColorTemp: common.Bool, // #75911
+      ColorTempValue: t.string, // #75924
+      BrightPercent: common.Numeric, // #75937
+      IsEnableGamma: common.Bool, // #75950
+      GammaValue: common.Numeric, // #75976
       IsHasAdjusted: common.Bool,
     }),
   ],

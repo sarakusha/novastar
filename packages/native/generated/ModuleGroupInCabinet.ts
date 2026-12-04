@@ -3,12 +3,12 @@ import * as common from '../lib/common';
 /**
  * Codec for interface {@link ModuleGroupInCabinet}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:27552
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:28989
  */
 export const ModuleGroupInCabinet = t.intersection(
   [
     t.type({
-      groupIndex: common.withDefault(common.Int32, -1), // #27555
+      groupIndex: common.withDefault(common.Int32, -1), // #28992
       hubIndex: common.withDefault(common.Int32, -1),
     }),
     t.partial({

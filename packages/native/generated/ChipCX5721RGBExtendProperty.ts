@@ -16,25 +16,25 @@ export const ChipCX5721RGBExtendPropertyBase: t.Type<
       REG_LENGTH: common.Int32_5,
     }),
     t.partial({
-      RedProperty: ChipCX5721ExtendProperty, // #283
-      GreenProperty: ChipCX5721ExtendProperty, // #285
-      BlueProperty: ChipCX5721ExtendProperty, // #287
-      VRedProperty: ChipCX5721ExtendProperty, // #289
-      IsUseNewModule: common.Bool, // #295
-      ChipLibVersion: common.UInt8, // #297
-      GrayScaleEnhancementEn: common.Bool, // #299
-      PartNumRef: common.UInt8, // #313
-      ScanCount: common.UInt8, // #329
-      GrayCutting64Sections: common.UInt8, // #343
-      GradientOptimizationSwitchEn: common.Bool, // #357
-      LowGrayHighRef: common.UInt8, // #371
-      OpenOrShortMode: common.Bool, // #385
-      ShortGrade: common.UInt8, // #399
-      OpenGrade: common.UInt8, // #413
-      EnableShortMode: common.Bool, // #427
-      EnableOpenMode: common.Bool, // #441
-      IsAdvancedMode: common.Bool, // #455
-      SpecialDataLen: common.Int32, // #467
+      RedProperty: ChipCX5721ExtendProperty, // #284
+      GreenProperty: ChipCX5721ExtendProperty, // #286
+      BlueProperty: ChipCX5721ExtendProperty, // #288
+      VRedProperty: ChipCX5721ExtendProperty, // #290
+      IsUseNewModule: common.Bool, // #296
+      ChipLibVersion: common.UInt8, // #298
+      GrayScaleEnhancementEn: common.Bool, // #300
+      PartNumRef: common.UInt8, // #314
+      ScanCount: common.UInt8, // #330
+      GrayCutting64Sections: common.UInt8, // #344
+      GradientOptimizationSwitchEn: common.Bool, // #358
+      LowGrayHighRef: common.UInt8, // #372
+      OpenOrShortMode: common.Bool, // #386
+      ShortGrade: common.UInt8, // #400
+      OpenGrade: common.UInt8, // #414
+      EnableShortMode: common.Bool, // #428
+      EnableOpenMode: common.Bool, // #442
+      IsAdvancedMode: common.Bool, // #456
+      SpecialDataLen: common.Int32, // #468
       SpecialRegisterAddr: common.UInt32,
     }),
   ],
@@ -43,7 +43,7 @@ export const ChipCX5721RGBExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipCX5721RGBExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCX5721.decompiled.cs:280
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCX5721.decompiled.cs:281
  */
 export const ChipCX5721RGBExtendProperty: t.Type<
   ChipCX5721RGBExtendProperty,

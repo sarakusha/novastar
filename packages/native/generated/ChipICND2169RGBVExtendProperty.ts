@@ -4,6 +4,7 @@ import {
   ChipICND2169ExtendProperty,
   ChipICND2169ExtendPropertyEncoded,
 } from './ChipICND2169ExtendProperty'; // import
+import { PointDetectParameter } from './PointDetectParameter'; // import
 import { ScanType, ScanTypeEnum } from './ScanType'; // import
 import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipICND2169RGBVExtendPropertyBase: t.Type<
@@ -17,25 +18,26 @@ export const ChipICND2169RGBVExtendPropertyBase: t.Type<
       REG_LENGTH: common.Int32_48,
     }),
     t.partial({
-      RedProperty: ChipICND2169ExtendProperty, // #5618
-      BlueProperty: ChipICND2169ExtendProperty, // #5620
-      GreenProperty: ChipICND2169ExtendProperty, // #5622
-      VRedProperty: ChipICND2169ExtendProperty, // #5626
-      IsUseNewModule: common.Bool, // #5630
-      ChipLibVersion: common.UInt8, // #5632
-      GclkNum: common.UInt16, // #5634
-      RefNumPerVs: common.UInt16, // #5649
-      ScanType, // #5664
-      GclkFreqP: common.UInt8, // #5683
-      GclkFreqM: common.UInt8, // #5698
-      GclkFreqN: common.UInt8, // #5713
-      InterMode: common.UInt8, // #5728
-      InterModeG: common.UInt8, // #5730
-      InterModeB: common.UInt8, // #5732
-      IsAdvancedMode: common.Bool, // #5734
-      GclkNumberEn: common.Bool, // #5746
-      FractionalFrequencyProEn: common.Bool, // #5758
-      SpecialDataLen: common.Int32, // #5770
+      RedProperty: ChipICND2169ExtendProperty, // #5587
+      BlueProperty: ChipICND2169ExtendProperty, // #5589
+      GreenProperty: ChipICND2169ExtendProperty, // #5591
+      VRedProperty: ChipICND2169ExtendProperty, // #5595
+      IsUseNewModule: common.Bool, // #5599
+      ChipLibVersion: common.UInt8, // #5601
+      GclkNum: common.UInt16, // #5603
+      RefNumPerVs: common.UInt16, // #5618
+      ScanType, // #5633
+      GclkFreqP: common.UInt8, // #5652
+      GclkFreqM: common.UInt8, // #5667
+      GclkFreqN: common.UInt8, // #5682
+      InterMode: common.UInt8, // #5697
+      InterModeG: common.UInt8, // #5699
+      InterModeB: common.UInt8, // #5701
+      IsAdvancedMode: common.Bool, // #5703
+      GclkNumberEn: common.Bool, // #5715
+      FractionalFrequencyProEn: common.Bool, // #5727
+      PointDetectParameter, // #5739
+      SpecialDataLen: common.Int32, // #5741
       SpecialRegisterAddr: common.UInt32,
     }),
   ],
@@ -44,7 +46,7 @@ export const ChipICND2169RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipICND2169RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND2169.decompiled.cs:5617
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND2169.decompiled.cs:5586
  */
 export const ChipICND2169RGBVExtendProperty: t.Type<
   ChipICND2169RGBVExtendProperty,
@@ -77,6 +79,7 @@ export interface ChipICND2169RGBVExtendPropertyBase extends ChipBaseExtendPropey
   IsAdvancedMode?: boolean;
   GclkNumberEn?: boolean;
   FractionalFrequencyProEn?: boolean;
+  PointDetectParameter?: PointDetectParameter;
   SpecialDataLen?: number;
   SpecialRegisterAddr?: number;
 }
@@ -100,6 +103,7 @@ export interface ChipICND2169RGBVExtendPropertyBaseEncoded extends ChipBaseExten
   IsAdvancedMode?: boolean;
   GclkNumberEn?: boolean;
   FractionalFrequencyProEn?: boolean;
+  PointDetectParameter?: t.OutputOf<typeof PointDetectParameter>;
   SpecialDataLen?: number;
   SpecialRegisterAddr?: number;
 }

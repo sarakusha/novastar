@@ -56,6 +56,8 @@ export enum NSCardTypeEnum {
   DS_D40T01_N = 38445, // 0x962D
   T4 = 38412, // 0x960C
   T40 = 38427, // 0x961B
+  TB40Plus = 38468, // 0x9644
+  TB40N = 38469, // 0x9645
   DS_D40T02_N = 38434, // 0x9622
   DS_D43T02_N = 38435, // 0x9623
   T50 = 38428, // 0x961C
@@ -66,6 +68,10 @@ export enum NSCardTypeEnum {
   T4A = 38420, // 0x9614
   TCC70 = 38419, // 0x9613
   TCC160 = 38455, // 0x9637
+  TCC80 = 38470, // 0x9646
+  N4H = 38471, // 0x9647
+  TN65 = 38467, // 0x9643
+  T16Pro = 38459, // 0x963B
   LCC70 = 38421, // 0x9615
   JT20 = 38430, // 0x961E
   TCC60_YJ = 38415, // 0x960F
@@ -123,6 +129,7 @@ export enum NSCardTypeEnum {
   E8000_2 = 30279, // 0x7647
   E8000_3 = 30280, // 0x7648
   V960 = 24870, // 0x6126
+  V980 = 25166, // 0x624E
   V1060 = 25095, // 0x6207
   UTA3000 = 25098, // 0x620A
   TVSend_4K = 8450, // 0x2102
@@ -141,6 +148,7 @@ export enum NSCardTypeEnum {
   V10 = 25121, // 0x6221
   V12 = 25122, // 0x6222
   V16 = 25123, // 0x6223
+  V20 = 25168, // 0x6250
   V24 = 25124, // 0x6224
   V32 = 25125, // 0x6225
   V40 = 25126, // 0x6226
@@ -149,7 +157,9 @@ export enum NSCardTypeEnum {
   VX400Pro = 25129, // 0x6229
   VX600Pro = 25130, // 0x622A
   VX1000Pro = 25131, // 0x622B
+  VX1000Plus = 25143, // 0x6237
   VX2000Pro = 25132, // 0x622C
+  HC20Pro = 25142, // 0x6236
   V1260n = 25108, // 0x6214
   VC16 = 25134, // 0x622E
   VC10 = 25109, // 0x6215
@@ -203,16 +213,21 @@ export enum NSCardTypeEnum {
   TU20Pro = 8456, // 0x2108
   TU15Pro = 8458, // 0x210A
   TU15 = 8459, // 0x210B
+  TV4 = 8473, // 0x2119
   TU20 = 8460, // 0x210C
   TU30 = 8469, // 0x2115
   TU30Pro = 8468, // 0x2114
   TU40 = 8471, // 0x2117
   TU40Pro = 8470, // 0x2116
+  TU4K = 8475, // 0x211B
+  TU4KPro = 8476, // 0x211C
+  SMP20Pro = 8478, // 0x211E
   SMP4Pro = 8462, // 0x210E
   SMP6Pro = 8463, // 0x210F
   AMPS200N = 8457, // 0x2109
   KT16E = 4371, // 0x1113
   KT8E = 4368, // 0x1110
+  KT20L = 8477, // 0x211D
   K4S_N = 24873, // 0x6129
   VX4S_N = 24874, // 0x612A
   H_20 = 31560, // 0x7B48
@@ -241,7 +256,11 @@ export enum NSCardTypeEnum {
   TwoInOne = 39321, // 0x9999
   MSD700_1 = 4873, // 0x1309
   MGT1000 = 32065, // 0x7D41
-  T10 = 38440, // 0x9628
+  T10_O = 38440, // 0x9628
+  T10 = 38462, // 0x963E
+  T10N = 38472, // 0x9648
+  T10Plus_GL = 38474, // 0x964A
+  LYD_NTB10 = 38465, // 0x9641
   DS80L = 33029, // 0x8105
   CVT8_5G = 29194, // 0x720A
   DS80Pro = 29195, // 0x720B
@@ -250,6 +269,11 @@ export enum NSCardTypeEnum {
   DS_D43V32 = 25104, // 0x6210
   T30_J = 38441, // 0x9629
   H_4xFiber = 31562, // 0x7B4A
+  P_4xFiber = 36938, // 0x904A
+  H_8xFiber = 31567, // 0x7B4F
+  AL_4xFiber = 37185, // 0x9141
+  TAISHAN_8xFiber = 33280, // 0x8200
+  TAISHAN_4xFiber = 33281, // 0x8201
   T50_J = 38442, // 0x962A
   T60_J = 38443, // 0x962B
   DS_D43T01_N = 38447, // 0x962F
@@ -261,20 +285,35 @@ export enum NSCardTypeEnum {
   SGS600 = 32079, // 0x7D4F
   SGS1600 = 32074, // 0x7D4A
   MGT2000 = 32075, // 0x7D4B
+  SGS3400_10 = 25137, // 0x6231
+  SGS3400_20 = 25138, // 0x6232
+  PD3_S10 = 25139, // 0x6233
+  PD3_S20 = 25140, // 0x6234
   SGS2000 = 32076, // 0x7D4C
   ASD200 = 4869, // 0x1305
   E510 = 4872, // 0x1308
   MCTRL2000 = 4373, // 0x1115
+  MCTRL700Pro = 4374, // 0x1116
   ArtMorph_PLAY = 8464, // 0x2110
   T10Plus = 38457, // 0x9639
-  T20 = 38458, // 0x963A
+  T20_O = 38458, // 0x963A
+  T20 = 38463, // 0x963F
+  T20N = 38473, // 0x9649
+  LYD_NTB20 = 38466, // 0x9642
   CMS130 = 25135, // 0x622F
   CMS260 = 25136, // 0x6230
+  VC4S = 25141, // 0x6235
+  JT50Plus = 38460, // 0x963C
+  CMS650 = 25144, // 0x6238
+  CMS390 = 25145, // 0x6239
+  VC24Pro = 25162, // 0x624A
+  VC16Pro = 25163, // 0x624B
+  AD30 = 38475, // 0x964B
   Unknown = 65535,
 }
 /**
  * Codec for {@link NSCardTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:76386
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:79341
  */
 export const NSCardType = EnumFromString(NSCardTypeEnum, 'NSCardType');

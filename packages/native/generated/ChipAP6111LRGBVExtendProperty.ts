@@ -1,6 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipAP6111LRGBVExtendPropertyBase: t.Type<
   ChipAP6111LRGBVExtendPropertyBase,
   ChipAP6111LRGBVExtendPropertyBaseEncoded,
@@ -73,8 +73,31 @@ export interface ChipAP6111LRGBVExtendPropertyBase extends ChipBaseExtendPropey 
   WakeUpMode?: boolean;
   SleepUpMode?: boolean;
 }
-export type ChipAP6111LRGBVExtendPropertyBaseEncoded = ChipAP6111LRGBVExtendPropertyBase;
+export interface ChipAP6111LRGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RedFirstReg1?: number;
+  GreenFirstReg1?: number;
+  BlueFirstReg1?: number;
+  VRedFirstReg1?: number;
+  RedFirstReg2?: number;
+  GreenFirstReg2?: number;
+  BlueFirstReg2?: number;
+  VRedFirstReg2?: number;
+  IsOpenChannelCheck: boolean;
+  IsUseNewModule?: boolean;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  FirstRegisterAddr?: number;
+  SecondDataLen?: number;
+  SecondStartIndex?: number;
+  SecondRegisterAddr?: number;
+  IsAdvancedMode?: boolean;
+  ExecuteCommand?: boolean;
+  WakeUpMode?: boolean;
+  SleepUpMode?: boolean;
+}
 export interface ChipAP6111LRGBVExtendProperty extends ChipAP6111LRGBVExtendPropertyBase {
   '@_xsi:type'?: 'ChipAP6111LRGBVExtendProperty';
 }
-export type ChipAP6111LRGBVExtendPropertyEncoded = ChipAP6111LRGBVExtendProperty;
+export interface ChipAP6111LRGBVExtendPropertyEncoded extends ChipAP6111LRGBVExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipAP6111LRGBVExtendProperty';
+}

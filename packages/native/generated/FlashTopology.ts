@@ -5,7 +5,7 @@ import { FlashTopologyAndMeaasge } from './FlashTopologyAndMeaasge'; // import
 /**
  * Codec for interface {@link FlashTopology}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:66745
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:69136
  */
 export const FlashTopology = t.intersection(
   [
@@ -13,7 +13,7 @@ export const FlashTopology = t.intersection(
       FlashTopologyAndMeaasges: common.XMLArray(FlashTopologyAndMeaasge, 'FlashTopologyAndMeaasge'),
     }),
     t.partial({
-      FlashPubTopology: FlashPublicTopology, // #66762
+      FlashPubTopology: FlashPublicTopology, // #69153
       FlashWriteSpeed: common.Numeric,
     }),
   ],

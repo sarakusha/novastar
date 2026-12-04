@@ -9,6 +9,6 @@ export enum RotateAngleEnum {
 /**
  * Codec for {@link RotateAngleEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2165
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2236
  */
 export const RotateAngle = EnumFromString(RotateAngleEnum, 'RotateAngle');

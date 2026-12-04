@@ -13,18 +13,18 @@ export const ChipCNS7263RGBVExtendPropertyBase: t.Type<
   [
     ChipBaseExtendPropey,
     t.type({
-      REG_LENGTH: common.Int32_4, // #2385
-      IsAdvancedMode: common.Bool_true, // #2406
+      REG_LENGTH: common.Int32_4, // #2389
+      IsAdvancedMode: common.Bool_true, // #2410
       MTTime: common.Int32_0,
     }),
     t.partial({
-      RedProperty: ChipCNS7263ExtendProperty, // #2369
-      GreenProperty: ChipCNS7263ExtendProperty, // #2371
-      BlueProperty: ChipCNS7263ExtendProperty, // #2373
-      VRedProperty: ChipCNS7263ExtendProperty, // #2375
-      IsUseNewModule: common.Bool, // #2404
-      IsStarSwipPoint: common.Bool, // #2420
-      SpecialDataLen: common.Int32, // #2432
+      RedProperty: ChipCNS7263ExtendProperty, // #2373
+      GreenProperty: ChipCNS7263ExtendProperty, // #2375
+      BlueProperty: ChipCNS7263ExtendProperty, // #2377
+      VRedProperty: ChipCNS7263ExtendProperty, // #2379
+      IsUseNewModule: common.Bool, // #2408
+      IsStarSwipPoint: common.Bool, // #2424
+      SpecialDataLen: common.Int32, // #2436
       SpecialRegisterAddr: common.UInt32,
     }),
   ],
@@ -33,7 +33,7 @@ export const ChipCNS7263RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipCNS7263RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCNS7263.decompiled.cs:2364
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCNS7263.decompiled.cs:2368
  */
 export const ChipCNS7263RGBVExtendProperty: t.Type<
   ChipCNS7263RGBVExtendProperty,

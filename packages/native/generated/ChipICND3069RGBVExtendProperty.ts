@@ -4,6 +4,7 @@ import {
   ChipICND3069ExtendProperty,
   ChipICND3069ExtendPropertyEncoded,
 } from './ChipICND3069ExtendProperty'; // import
+import { PointDetectParameter } from './PointDetectParameter'; // import
 import { ScanType, ScanTypeEnum } from './ScanType'; // import
 import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipICND3069RGBVExtendPropertyBase: t.Type<
@@ -14,30 +15,31 @@ export const ChipICND3069RGBVExtendPropertyBase: t.Type<
   [
     ChipBaseExtendPropey,
     t.partial({
-      RedProperty: ChipICND3069ExtendProperty, // #5013
-      BlueProperty: ChipICND3069ExtendProperty, // #5015
-      GreenProperty: ChipICND3069ExtendProperty, // #5017
-      VRedProperty: ChipICND3069ExtendProperty, // #5019
-      IsUseNewModule: common.Bool, // #5021
-      ChipLibVersion: common.UInt8, // #5023
-      RefNumPerVs: common.UInt16, // #5025
-      SubField: common.UInt16, // #5040
-      ScanType, // #5054
-      SaveSetSubfieldByMySelfToConfigfile: common.Bool, // #5073
-      GclkFreqP: common.UInt8, // #5085
-      GclkFreqM: common.UInt8, // #5100
-      DisplayGrayQ: common.UInt8, // #5115
-      GclkNumberEn: common.Bool, // #5129
-      ToCalcBrightEffectWith0x09BitSevenToFour: common.UInt8, // #5141
-      ToCalcBrightEffectWith0x09BitTwoToZero: common.UInt8, // #5155
-      IsAdvancedMode: common.Bool, // #5169
-      BadPointEnhanceMode: common.UInt8, // #5181
-      BadPixelGainR: common.UInt16, // #5193
-      BadPixelGainG: common.UInt16, // #5205
-      BadPixelGainB: common.UInt16, // #5217
-      SpecialDataLen: common.Int32, // #5229
-      SpecialRegisterAddr: common.UInt32, // #5231
-      IrefGain: common.Int32, // #5285
+      RedProperty: ChipICND3069ExtendProperty, // #5229
+      BlueProperty: ChipICND3069ExtendProperty, // #5231
+      GreenProperty: ChipICND3069ExtendProperty, // #5233
+      VRedProperty: ChipICND3069ExtendProperty, // #5235
+      IsUseNewModule: common.Bool, // #5237
+      ChipLibVersion: common.UInt8, // #5239
+      PointDetectParameter, // #5241
+      RefNumPerVs: common.UInt16, // #5243
+      SubField: common.UInt16, // #5258
+      ScanType, // #5272
+      SaveSetSubfieldByMySelfToConfigfile: common.Bool, // #5291
+      GclkFreqP: common.UInt8, // #5303
+      GclkFreqM: common.UInt8, // #5318
+      DisplayGrayQ: common.UInt8, // #5333
+      GclkNumberEn: common.Bool, // #5347
+      ToCalcBrightEffectWith0x09BitSevenToFour: common.UInt8, // #5359
+      ToCalcBrightEffectWith0x09BitTwoToZero: common.UInt8, // #5361
+      IsAdvancedMode: common.Bool, // #5363
+      BadPointEnhanceMode: common.UInt8, // #5375
+      BadPixelGainR: common.UInt16, // #5387
+      BadPixelGainG: common.UInt16, // #5399
+      BadPixelGainB: common.UInt16, // #5411
+      SpecialDataLen: common.Int32, // #5423
+      SpecialRegisterAddr: common.UInt32, // #5425
+      IrefGain: common.Int32, // #5479
     }),
   ],
   'ChipICND3069RGBVExtendPropertyBase',
@@ -45,7 +47,7 @@ export const ChipICND3069RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipICND3069RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND3069.decompiled.cs:5008
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND3069.decompiled.cs:5224
  */
 export const ChipICND3069RGBVExtendProperty: t.Type<
   ChipICND3069RGBVExtendProperty,
@@ -65,6 +67,7 @@ export interface ChipICND3069RGBVExtendPropertyBase extends ChipBaseExtendPropey
   VRedProperty?: ChipICND3069ExtendProperty;
   IsUseNewModule?: boolean;
   ChipLibVersion?: number;
+  PointDetectParameter?: PointDetectParameter;
   RefNumPerVs?: number;
   SubField?: number;
   ScanType?: ScanTypeEnum;
@@ -91,6 +94,7 @@ export interface ChipICND3069RGBVExtendPropertyBaseEncoded extends ChipBaseExten
   VRedProperty?: ChipICND3069ExtendPropertyEncoded;
   IsUseNewModule?: boolean;
   ChipLibVersion?: number;
+  PointDetectParameter?: t.OutputOf<typeof PointDetectParameter>;
   RefNumPerVs?: number;
   SubField?: number;
   ScanType?: keyof typeof ScanTypeEnum;

@@ -8,6 +8,6 @@ export enum LowGrayQueryModeEnum {
 /**
  * Codec for {@link LowGrayQueryModeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:1989
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2053
  */
 export const LowGrayQueryMode = EnumFromString(LowGrayQueryModeEnum, 'LowGrayQueryMode');

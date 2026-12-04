@@ -10,11 +10,11 @@ export const ChipMY9221ExtendPropertyBase: t.Type<
   [
     ChipBaseExtendPropey,
     t.type({
-      DriverSpeed: common.withDefault(DriverCurrentSpeedType, 'Fast'), // #58201
-      IsCurrentBreakUp: common.Bool_true, // #58213
-      IsInternalOscillator: common.Bool_true, // #58225
-      IsDriverLED: common.Bool_true, // #58237
-      IsAutoRefreshPicture: common.Bool_true, // #58249
+      DriverSpeed: common.withDefault(DriverCurrentSpeedType, 'Fast'), // #60592
+      IsCurrentBreakUp: common.Bool_true, // #60604
+      IsInternalOscillator: common.Bool_true, // #60616
+      IsDriverLED: common.Bool_true, // #60628
+      IsAutoRefreshPicture: common.Bool_true, // #60640
       IsPictrueRepeat: common.Bool_true,
     }),
     t.partial({}),
@@ -24,7 +24,7 @@ export const ChipMY9221ExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipMY9221ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:58188
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:60579
  */
 export const ChipMY9221ExtendProperty: t.Type<
   ChipMY9221ExtendProperty,

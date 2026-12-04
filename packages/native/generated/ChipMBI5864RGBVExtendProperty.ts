@@ -20,10 +20,10 @@ export const ChipMBI5864RGBVExtendPropertyBase: t.Type<
       GLOBAL: common.withDefault(t.string, 'Global'), // #247
       R: common.withDefault(t.string, 'R'), // #249
       G: common.withDefault(t.string, 'G'), // #251
-      B: common.withDefault(t.string, 'B'), // #527
-      WaiteTime: common.Int32_1, // #539
-      CapabilityWaiteTime: common.UInt8_1, // #551
-      Tvsync_dead: common.Int32_1, // #563
+      B: common.withDefault(t.string, 'B'), // #506
+      WaiteTime: common.Int32_1, // #518
+      CapabilityWaiteTime: common.UInt8_1, // #530
+      Tvsync_dead: common.Int32_1, // #542
       Tgclktotal: common.Int32_1,
     }),
     t.partial({
@@ -46,19 +46,19 @@ export const ChipMBI5864RGBVExtendPropertyBase: t.Type<
       VsyncDead: common.UInt16, // #468
       AllExtraGclk: common.UInt8, // #480
       ExtraGclkDummy: common.UInt8, // #492
-      LowGray: common.UInt8, // #506
-      LineScanMode: common.Bool, // #575
-      SpecialDataLen: common.Int32, // #587
-      SpecialRegisterAddr: common.UInt32, // #589
-      SecondDataLen: common.Int32, // #591
-      SecondStartIndex: common.Int32, // #593
-      SecondRegisterAddr: common.Int32, // #595
-      ThirdDataLen: common.Int32, // #597
-      ThirdDataStartIndex: common.Int32, // #599
-      ThirdRegisterAddr: common.Int32, // #601
-      FourthDataLen: common.Int32, // #603
-      FourthStartIndex: common.Int32, // #605
-      FourthRegisterAddr: common.Int32,
+      LineScanMode: common.Bool, // #554
+      SpecialDataLen: common.Int32, // #566
+      SpecialRegisterAddr: common.UInt32, // #568
+      SecondDataLen: common.Int32, // #570
+      SecondStartIndex: common.Int32, // #572
+      SecondRegisterAddr: common.Int32, // #574
+      ThirdDataLen: common.Int32, // #576
+      ThirdDataStartIndex: common.Int32, // #578
+      ThirdRegisterAddr: common.Int32, // #580
+      FourthDataLen: common.Int32, // #582
+      FourthStartIndex: common.Int32, // #584
+      FourthRegisterAddr: common.Int32, // #586
+      LowGray: common.UInt8,
     }),
   ],
   'ChipMBI5864RGBVExtendPropertyBase',
@@ -107,7 +107,6 @@ export interface ChipMBI5864RGBVExtendPropertyBase extends ChipBaseExtendPropey 
   VsyncDead?: number;
   AllExtraGclk?: number;
   ExtraGclkDummy?: number;
-  LowGray?: number;
   LineScanMode?: boolean;
   WaiteTime: number;
   CapabilityWaiteTime: number;
@@ -124,6 +123,7 @@ export interface ChipMBI5864RGBVExtendPropertyBase extends ChipBaseExtendPropey 
   FourthDataLen?: number;
   FourthStartIndex?: number;
   FourthRegisterAddr?: number;
+  LowGray?: number;
 }
 export interface ChipMBI5864RGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
   REG_LENGTH: number;
@@ -153,7 +153,6 @@ export interface ChipMBI5864RGBVExtendPropertyBaseEncoded extends ChipBaseExtend
   VsyncDead?: number;
   AllExtraGclk?: number;
   ExtraGclkDummy?: number;
-  LowGray?: number;
   LineScanMode?: boolean;
   WaiteTime: number;
   CapabilityWaiteTime: number;
@@ -170,6 +169,7 @@ export interface ChipMBI5864RGBVExtendPropertyBaseEncoded extends ChipBaseExtend
   FourthDataLen?: number;
   FourthStartIndex?: number;
   FourthRegisterAddr?: number;
+  LowGray?: number;
 }
 export interface ChipMBI5864RGBVExtendProperty extends ChipMBI5864RGBVExtendPropertyBase {
   '@_xsi:type'?: 'ChipMBI5864RGBVExtendProperty';

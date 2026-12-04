@@ -13,29 +13,29 @@ export const ChipFM6363RGBVExtendPropertyBase: t.Type<
   [
     ChipBaseExtendPropey,
     t.partial({
-      RedProperty: ChipFM6363ExtendProperty, // #1186
-      GreenProperty: ChipFM6363ExtendProperty, // #1188
-      BlueProperty: ChipFM6363ExtendProperty, // #1190
-      VRedProperty: ChipFM6363ExtendProperty, // #1192
-      ScanCount: common.UInt8, // #1198
-      LowAshPitsImprove: common.UInt8, // #1212
-      IsAberrationOptimize: common.Bool, // #1226
-      IsStarSwipPoint: common.Bool, // #1240
-      IsAdvancedModel: common.Bool, // #1254
-      IsUseNewModule: common.Bool, // #1266
-      ChipLibVersion: common.UInt8, // #1268
-      ThirdDataLen: common.Int32, // #1398
-      ThirdDataStartIndex: common.Int32, // #1400
-      ThirdRegisterAddr: common.Int32, // #1402
-      FourthDataLen: common.Int32, // #1404
-      FourthStartIndex: common.Int32, // #1406
-      FourthRegisterAddr: common.Int32, // #1408
-      FifthDataLen: common.Int32, // #1410
-      FifthStartIndex: common.Int32, // #1412
-      FifthRegisterAddr: common.Int32, // #1414
-      SixthDataLen: common.Int32, // #1416
-      SixthStartIndex: common.Int32, // #1418
-      SixthRegisterAddr: common.Int32, // #1420
+      RedProperty: ChipFM6363ExtendProperty, // #1185
+      GreenProperty: ChipFM6363ExtendProperty, // #1187
+      BlueProperty: ChipFM6363ExtendProperty, // #1189
+      VRedProperty: ChipFM6363ExtendProperty, // #1191
+      ScanCount: common.UInt8, // #1197
+      LowAshPitsImprove: common.UInt8, // #1211
+      IsAberrationOptimize: common.Bool, // #1225
+      IsStarSwipPoint: common.Bool, // #1239
+      IsAdvancedModel: common.Bool, // #1253
+      IsUseNewModule: common.Bool, // #1265
+      ChipLibVersion: common.UInt8, // #1267
+      ThirdDataLen: common.Int32, // #1397
+      ThirdDataStartIndex: common.Int32, // #1399
+      ThirdRegisterAddr: common.Int32, // #1401
+      FourthDataLen: common.Int32, // #1403
+      FourthStartIndex: common.Int32, // #1405
+      FourthRegisterAddr: common.Int32, // #1407
+      FifthDataLen: common.Int32, // #1409
+      FifthStartIndex: common.Int32, // #1411
+      FifthRegisterAddr: common.Int32, // #1413
+      SixthDataLen: common.Int32, // #1415
+      SixthStartIndex: common.Int32, // #1417
+      SixthRegisterAddr: common.Int32, // #1419
     }),
   ],
   'ChipFM6363RGBVExtendPropertyBase',
@@ -43,7 +43,7 @@ export const ChipFM6363RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipFM6363RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipFM6363.decompiled.cs:1181
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipFM6363.decompiled.cs:1180
  */
 export const ChipFM6363RGBVExtendProperty: t.Type<
   ChipFM6363RGBVExtendProperty,

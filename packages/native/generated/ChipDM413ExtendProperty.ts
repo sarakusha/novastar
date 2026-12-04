@@ -1,6 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipDM413ExtendPropertyBase: t.Type<
   ChipDM413ExtendPropertyBase,
   ChipDM413ExtendPropertyBaseEncoded,
@@ -34,8 +34,14 @@ export interface ChipDM413ExtendPropertyBase extends ChipBaseExtendPropey {
   IsUseNewModule?: boolean;
   ChipLibVersion?: number;
 }
-export type ChipDM413ExtendPropertyBaseEncoded = ChipDM413ExtendPropertyBase;
+export interface ChipDM413ExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  FirstReg?: number;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+}
 export interface ChipDM413ExtendProperty extends ChipDM413ExtendPropertyBase {
   '@_xsi:type'?: 'ChipDM413ExtendProperty';
 }
-export type ChipDM413ExtendPropertyEncoded = ChipDM413ExtendProperty;
+export interface ChipDM413ExtendPropertyEncoded extends ChipDM413ExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipDM413ExtendProperty';
+}

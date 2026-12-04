@@ -8,6 +8,6 @@ export enum PriorityModeEnum {
 /**
  * Codec for {@link PriorityModeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2354
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2453
  */
 export const PriorityMode = EnumFromString(PriorityModeEnum, 'PriorityMode');

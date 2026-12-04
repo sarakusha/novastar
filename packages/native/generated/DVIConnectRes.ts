@@ -8,6 +8,6 @@ export enum DVIConnectResEnum {
 /**
  * Codec for {@link DVIConnectResEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.CorrectionProtocol.decompiled.cs:1639
+ * @see Automatically generated from ../decompiled/Nova.LCT.CorrectionProtocol.decompiled.cs:1680
  */
 export const DVIConnectRes = EnumFromString(DVIConnectResEnum, 'DVIConnectRes');

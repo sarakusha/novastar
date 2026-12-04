@@ -16,27 +16,27 @@ export const ChipHX8128RGBVExtendPropertyBase: t.Type<
       REG_LENGTH: common.Int32_13,
     }),
     t.partial({
-      RedProperty: ChipHX8128ExtendProperty, // #3111
-      GreenProperty: ChipHX8128ExtendProperty, // #3113
-      BlueProperty: ChipHX8128ExtendProperty, // #3115
-      VRedProperty: ChipHX8128ExtendProperty, // #3117
-      IsAdvancedMode: common.Bool, // #3140
-      IsAdvancedFre: common.Bool, // #3152
-      SubField: common.UInt8, // #3164
-      GrayDepth: common.UInt8, // #3176
-      IsUseNewModule: common.Bool, // #3188
-      SpecialDataLen: common.Int32, // #3190
-      SpecialRegisterAddr: common.UInt32, // #3192
-      OpenDetection: common.Bool, // #3194
-      RemoveBadPoint: common.Bool, // #3209
-      M: common.UInt8, // #3224
-      N: common.UInt8, // #3241
-      P: common.UInt8, // #3258
-      FirstDataLen: common.Int32, // #3351
-      FirstStartIndex: common.Int32, // #3353
-      FirstRegisterAddr: common.Int32, // #3355
-      ErrRedGain: common.Int32, // #3357
-      ErrGreenGain: common.Int32, // #3369
+      RedProperty: ChipHX8128ExtendProperty, // #3143
+      GreenProperty: ChipHX8128ExtendProperty, // #3145
+      BlueProperty: ChipHX8128ExtendProperty, // #3147
+      VRedProperty: ChipHX8128ExtendProperty, // #3149
+      IsAdvancedMode: common.Bool, // #3172
+      IsAdvancedFre: common.Bool, // #3184
+      SubField: common.UInt8, // #3196
+      GrayDepth: common.UInt8, // #3208
+      IsUseNewModule: common.Bool, // #3220
+      SpecialDataLen: common.Int32, // #3222
+      SpecialRegisterAddr: common.UInt32, // #3224
+      OpenDetection: common.Bool, // #3226
+      RemoveBadPoint: common.Bool, // #3241
+      M: common.UInt8, // #3256
+      N: common.UInt8, // #3273
+      P: common.UInt8, // #3290
+      FirstDataLen: common.Int32, // #3383
+      FirstStartIndex: common.Int32, // #3385
+      FirstRegisterAddr: common.Int32, // #3387
+      ErrRedGain: common.Int32, // #3389
+      ErrGreenGain: common.Int32, // #3401
       ErrBlueGain: common.Int32,
     }),
   ],
@@ -45,7 +45,7 @@ export const ChipHX8128RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipHX8128RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipHX8128.decompiled.cs:3106
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipHX8128.decompiled.cs:3138
  */
 export const ChipHX8128RGBVExtendProperty: t.Type<
   ChipHX8128RGBVExtendProperty,

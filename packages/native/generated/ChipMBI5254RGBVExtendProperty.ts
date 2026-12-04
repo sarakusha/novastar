@@ -16,24 +16,24 @@ export const ChipMBI5254RGBVExtendPropertyBase: t.Type<
       REG_LENGTH: common.Int32_14,
     }),
     t.partial({
-      RedProperty: ChipMBI5254ExtendProperty, // #1343
-      GreenProperty: ChipMBI5254ExtendProperty, // #1345
-      BlueProperty: ChipMBI5254ExtendProperty, // #1347
-      VRedProperty: ChipMBI5254ExtendProperty, // #1349
-      IsUseNewModule: common.Bool, // #1359
-      ChipLibVersion: common.UInt8, // #1361
-      FailureLEDElimination: common.Bool, // #1363
-      GclkAddedNumer: common.UInt8, // #1377
-      EnGCLKMutiRate: common.Bool, // #1391
-      SubField: common.UInt8, // #1405
-      GrayDepth: common.UInt8, // #1419
-      ScanCount: common.UInt8, // #1443
-      IsAdvancedMode: common.Bool, // #1460
-      SpecialDataLen: common.Int32, // #1472
-      SpecialRegisterAddr: common.UInt32, // #1474
-      FirstDataLen: common.Int32, // #1476
-      FirstStartIndex: common.Int32, // #1478
-      FirstRegisterAddr: common.Int32, // #1480
+      RedProperty: ChipMBI5254ExtendProperty, // #1336
+      GreenProperty: ChipMBI5254ExtendProperty, // #1338
+      BlueProperty: ChipMBI5254ExtendProperty, // #1340
+      VRedProperty: ChipMBI5254ExtendProperty, // #1342
+      IsUseNewModule: common.Bool, // #1352
+      ChipLibVersion: common.UInt8, // #1354
+      FailureLEDElimination: common.Bool, // #1356
+      GclkAddedNumer: common.UInt8, // #1370
+      EnGCLKMutiRate: common.Bool, // #1384
+      SubField: common.UInt8, // #1398
+      GrayDepth: common.UInt8, // #1412
+      ScanCount: common.UInt8, // #1436
+      IsAdvancedMode: common.Bool, // #1453
+      SpecialDataLen: common.Int32, // #1465
+      SpecialRegisterAddr: common.UInt32, // #1467
+      FirstDataLen: common.Int32, // #1469
+      FirstStartIndex: common.Int32, // #1471
+      FirstRegisterAddr: common.Int32, // #1473
       ThirdDataLen: common.Int32,
     }),
   ],
@@ -42,7 +42,7 @@ export const ChipMBI5254RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipMBI5254RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMBI5254.decompiled.cs:1340
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMBI5254.decompiled.cs:1333
  */
 export const ChipMBI5254RGBVExtendProperty: t.Type<
   ChipMBI5254RGBVExtendProperty,

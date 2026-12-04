@@ -7,6 +7,6 @@ export enum StandbyModeEnum {
 /**
  * Codec for {@link StandbyModeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2221
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2311
  */
 export const StandbyMode = EnumFromString(StandbyModeEnum, 'StandbyMode');

@@ -17,27 +17,27 @@ export const ChipSM16389SFRGBVExtendPropertyBase: t.Type<
       REG_LENGTH: common.Int32_34,
     }),
     t.partial({
-      RedProperty: ChipSM16389SFExtendProperty, // #393
-      GreenProperty: ChipSM16389SFExtendProperty, // #395
-      BlueProperty: ChipSM16389SFExtendProperty, // #397
-      VRedProperty: ChipSM16389SFExtendProperty, // #399
-      IsUseNewModule: common.Bool, // #405
-      ChipLibVersion: common.UInt8, // #407
-      IsAdvancedMode: common.Bool, // #425
-      TestGain: common.UInt8, // #437
-      IsErrOpen: common.Bool, // #449
-      SpecialDataLen: common.Int32, // #461
-      SpecialRegisterAddr: common.UInt32, // #463
-      LittlePeriodCount: common.UInt8, // #465
-      RefreshMagnificationP1: common.UInt8, // #483
-      RefreshMagnificationP2: common.UInt8, // #505
-      RefreshMagnificationP3: common.UInt8, // #527
-      LineScanGrayScale: common.Int32, // #558
-      IsGammaDllMode: common.Bool, // #579
-      ErrRedGain: common.Int32, // #673
-      ErrGreenGain: common.Int32, // #685
-      ErrBlueGain: common.Int32, // #697
-      ErrVRedGain: common.Int32, // #709
+      RedProperty: ChipSM16389SFExtendProperty, // #395
+      GreenProperty: ChipSM16389SFExtendProperty, // #397
+      BlueProperty: ChipSM16389SFExtendProperty, // #399
+      VRedProperty: ChipSM16389SFExtendProperty, // #401
+      IsUseNewModule: common.Bool, // #407
+      ChipLibVersion: common.UInt8, // #409
+      IsAdvancedMode: common.Bool, // #427
+      TestGain: common.UInt8, // #439
+      IsErrOpen: common.Bool, // #451
+      SpecialDataLen: common.Int32, // #463
+      SpecialRegisterAddr: common.UInt32, // #465
+      LittlePeriodCount: common.UInt8, // #467
+      RefreshMagnificationP1: common.UInt8, // #485
+      RefreshMagnificationP2: common.UInt8, // #507
+      RefreshMagnificationP3: common.UInt8, // #529
+      LineScanGrayScale: common.Int32, // #560
+      IsGammaDllMode: common.Bool, // #581
+      ErrRedGain: common.Int32, // #675
+      ErrGreenGain: common.Int32, // #687
+      ErrBlueGain: common.Int32, // #699
+      ErrVRedGain: common.Int32, // #711
       PointDetectParameter,
     }),
   ],
@@ -46,7 +46,7 @@ export const ChipSM16389SFRGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipSM16389SFRGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipSM16389SF.decompiled.cs:390
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipSM16389SF.decompiled.cs:392
  */
 export const ChipSM16389SFRGBVExtendProperty: t.Type<
   ChipSM16389SFRGBVExtendProperty,

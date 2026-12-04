@@ -1,6 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipCX5720ExtendPropertyBase: t.Type<
   ChipCX5720ExtendPropertyBase,
   ChipCX5720ExtendPropertyBaseEncoded,
@@ -9,22 +9,22 @@ export const ChipCX5720ExtendPropertyBase: t.Type<
   [
     ChipBaseExtendPropey,
     t.partial({
-      FirstRegValue: common.UInt16, // #1523
-      SecondRegValue: common.UInt16, // #1525
-      ThirdRegValue: common.UInt16, // #1527
-      GhostShadowEliminationLevel: common.UInt8, // #1529
-      ShadowEhancedModeEn: common.Bool, // #1541
-      CoupledEliminationLevel: common.UInt8, // #1553
-      CoupledElimination: common.Bool, // #1565
-      FirstLineDark: common.UInt8, // #1577
-      LowAshCompensationOne: common.UInt8, // #1589
-      LowAshCompensationTwo: common.UInt8, // #1601
-      SlowMotionEffect: common.Bool, // #1613
-      OpenCircuitDetectionResult: common.Bool, // #1625
-      ShortCircuitDetectionResult: common.Bool, // #1637
-      OpenCircuitDetectionLevel: common.Int32, // #1649
-      ShortCircuitDetectionLevel: common.UInt8, // #1661
-      ChipCurrentGain1: common.UInt8, // #1673
+      FirstRegValue: common.UInt16, // #1527
+      SecondRegValue: common.UInt16, // #1529
+      ThirdRegValue: common.UInt16, // #1531
+      GhostShadowEliminationLevel: common.UInt8, // #1533
+      ShadowEhancedModeEn: common.Bool, // #1545
+      CoupledEliminationLevel: common.UInt8, // #1557
+      CoupledElimination: common.Bool, // #1569
+      FirstLineDark: common.UInt8, // #1581
+      LowAshCompensationOne: common.UInt8, // #1593
+      LowAshCompensationTwo: common.UInt8, // #1605
+      SlowMotionEffect: common.Bool, // #1617
+      OpenCircuitDetectionResult: common.Bool, // #1629
+      ShortCircuitDetectionResult: common.Bool, // #1641
+      OpenCircuitDetectionLevel: common.Int32, // #1653
+      ShortCircuitDetectionLevel: common.UInt8, // #1665
+      ChipCurrentGain1: common.UInt8, // #1677
     }),
   ],
   'ChipCX5720ExtendPropertyBase',
@@ -32,7 +32,7 @@ export const ChipCX5720ExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipCX5720ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCX5720.decompiled.cs:1522
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCX5720.decompiled.cs:1526
  */
 export const ChipCX5720ExtendProperty: t.Type<
   ChipCX5720ExtendProperty,
@@ -63,8 +63,27 @@ export interface ChipCX5720ExtendPropertyBase extends ChipBaseExtendPropey {
   ShortCircuitDetectionLevel?: number;
   ChipCurrentGain1?: number;
 }
-export type ChipCX5720ExtendPropertyBaseEncoded = ChipCX5720ExtendPropertyBase;
+export interface ChipCX5720ExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  FirstRegValue?: number;
+  SecondRegValue?: number;
+  ThirdRegValue?: number;
+  GhostShadowEliminationLevel?: number;
+  ShadowEhancedModeEn?: boolean;
+  CoupledEliminationLevel?: number;
+  CoupledElimination?: boolean;
+  FirstLineDark?: number;
+  LowAshCompensationOne?: number;
+  LowAshCompensationTwo?: number;
+  SlowMotionEffect?: boolean;
+  OpenCircuitDetectionResult?: boolean;
+  ShortCircuitDetectionResult?: boolean;
+  OpenCircuitDetectionLevel?: number;
+  ShortCircuitDetectionLevel?: number;
+  ChipCurrentGain1?: number;
+}
 export interface ChipCX5720ExtendProperty extends ChipCX5720ExtendPropertyBase {
   '@_xsi:type'?: 'ChipCX5720ExtendProperty';
 }
-export type ChipCX5720ExtendPropertyEncoded = ChipCX5720ExtendProperty;
+export interface ChipCX5720ExtendPropertyEncoded extends ChipCX5720ExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipCX5720ExtendProperty';
+}

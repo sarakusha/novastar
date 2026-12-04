@@ -13,16 +13,16 @@ export const Chip5125RGBVExtendPropeyBase: t.Type<
   [
     ChipBaseExtendPropey,
     t.type({
-      OEPlusWidth: common.Int32_1, // #57791
+      OEPlusWidth: common.Int32_1, // #60182
       HardwareResetOne: common.Bool_true,
     }),
     t.partial({
-      RedProperty: ChipMBI525ExtendProperty, // #57760
-      GreenProperty: ChipMBI525ExtendProperty, // #57762
-      BlueProperty: ChipMBI525ExtendProperty, // #57764
-      VRedProperty: ChipMBI525ExtendProperty, // #57766
-      IsAdvancedMode: common.Bool, // #57804
-      HardwareResetTwo: common.Int32, // #57817
+      RedProperty: ChipMBI525ExtendProperty, // #60151
+      GreenProperty: ChipMBI525ExtendProperty, // #60153
+      BlueProperty: ChipMBI525ExtendProperty, // #60155
+      VRedProperty: ChipMBI525ExtendProperty, // #60157
+      IsAdvancedMode: common.Bool, // #60195
+      HardwareResetTwo: common.Int32, // #60208
       SoftwareReset: common.Int32,
     }),
   ],
@@ -31,7 +31,7 @@ export const Chip5125RGBVExtendPropeyBase: t.Type<
 /**
  * Codec for {@link Chip5125RGBVExtendPropey}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:57759
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:60150
  */
 export const Chip5125RGBVExtendPropey: t.Type<
   Chip5125RGBVExtendPropey,

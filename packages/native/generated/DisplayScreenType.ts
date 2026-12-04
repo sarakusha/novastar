@@ -8,6 +8,6 @@ export enum DisplayScreenTypeEnum {
 /**
  * Codec for {@link DisplayScreenTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.CorrectionProtocol.decompiled.cs:202
+ * @see Automatically generated from ../decompiled/Nova.LCT.CorrectionProtocol.decompiled.cs:212
  */
 export const DisplayScreenType = EnumFromString(DisplayScreenTypeEnum, 'DisplayScreenType');

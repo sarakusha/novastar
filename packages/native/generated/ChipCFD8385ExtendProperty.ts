@@ -1,6 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipCFD8385ExtendPropertyBase: t.Type<
   ChipCFD8385ExtendPropertyBase,
   ChipCFD8385ExtendPropertyBaseEncoded,
@@ -9,37 +9,38 @@ export const ChipCFD8385ExtendPropertyBase: t.Type<
   [
     ChipBaseExtendPropey,
     t.partial({
-      IsUseNewModule: common.Bool, // #3247
-      ChipLibVersion: common.UInt8, // #3249
-      FirstRegValue: common.UInt16, // #3251
-      SecondRegValue: common.UInt16, // #3253
-      ThirdRegValue: common.UInt16, // #3255
-      FourthRegValue: common.UInt16, // #3257
-      FifthRegValue: common.UInt16, // #3259
-      SixthRegValue: common.UInt16, // #3261
-      LowAshEnhanceUniformity: common.UInt8, // #3263
-      SubField: common.UInt8, // #3275
-      CurrentGain: common.UInt8, // #3287
-      WrapBlankGrade: common.UInt8, // #3299
-      CoupBlankGrade: common.UInt8, // #3311
-      LineBlankrange: common.UInt8, // #3323
-      OpenProtectEnable: common.Int32, // #3335
-      OpenCircuitDetectionSuspends: common.Int32, // #3347
-      CurrentGear: common.UInt8, // #3359
-      ConstantCurrentInflectionPoint: common.UInt8, // #3371
-      OpentestVoltage: common.UInt8, // #3383
-      CouplingOptimizationMode: common.Int32, // #3395
-      CouplingOptimizationStrength: common.UInt8, // #3407
-      LowGrayCompsentionTime: common.Int32, // #3419
-      LowGrayCompsentionStrength: common.Int32, // #3431
-      CouplingOptimizationTime: common.Int32, // #3443
-      DynamicEnergySavingEn: common.Bool, // #3455
-      ScanMode: common.Bool, // #3467
-      CouplingOptimizationEn: common.UInt8, // #3483
-      CompsentionSetting: common.UInt8, // #3495
-      CouplingBlankMode: common.Int32, // #3507
-      LineFeedBlankMode: common.Int32, // #3519
-      GrayStrength: common.Bool, // #3531
+      IsUseNewModule: common.Bool, // #3274
+      ChipLibVersion: common.UInt8, // #3276
+      FirstRegValue: common.UInt16, // #3278
+      SecondRegValue: common.UInt16, // #3280
+      ThirdRegValue: common.UInt16, // #3282
+      FourthRegValue: common.UInt16, // #3284
+      FifthRegValue: common.UInt16, // #3286
+      SixthRegValue: common.UInt16, // #3288
+      LowAshEnhanceUniformity: common.UInt8, // #3290
+      SubField: common.UInt8, // #3302
+      CurrentGain: common.UInt8, // #3314
+      OpenLowGrayOptimize: common.Bool, // #3326
+      WrapBlankGrade: common.UInt8, // #3338
+      CoupBlankGrade: common.UInt8, // #3350
+      LineBlankrange: common.UInt8, // #3362
+      OpenProtectEnable: common.Int32, // #3374
+      OpenCircuitDetectionSuspends: common.Int32, // #3386
+      CurrentGear: common.UInt8, // #3398
+      ConstantCurrentInflectionPoint: common.UInt8, // #3410
+      OpentestVoltage: common.UInt8, // #3422
+      CouplingOptimizationMode: common.Int32, // #3434
+      CouplingOptimizationStrength: common.UInt8, // #3446
+      LowGrayCompsentionTime: common.Int32, // #3458
+      LowGrayCompsentionStrength: common.Int32, // #3470
+      CouplingOptimizationTime: common.Int32, // #3482
+      DynamicEnergySavingEn: common.Bool, // #3494
+      ScanMode: common.Bool, // #3506
+      CouplingOptimizationEn: common.UInt8, // #3522
+      CompsentionSetting: common.UInt8, // #3534
+      CouplingBlankMode: common.Int32, // #3546
+      LineFeedBlankMode: common.Int32, // #3558
+      GrayStrength: common.Bool, // #3570
     }),
   ],
   'ChipCFD8385ExtendPropertyBase',
@@ -47,7 +48,7 @@ export const ChipCFD8385ExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipCFD8385ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCFD8385.decompiled.cs:3246
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCFD8385.decompiled.cs:3273
  */
 export const ChipCFD8385ExtendProperty: t.Type<
   ChipCFD8385ExtendProperty,
@@ -72,6 +73,7 @@ export interface ChipCFD8385ExtendPropertyBase extends ChipBaseExtendPropey {
   LowAshEnhanceUniformity?: number;
   SubField?: number;
   CurrentGain?: number;
+  OpenLowGrayOptimize?: boolean;
   WrapBlankGrade?: number;
   CoupBlankGrade?: number;
   LineBlankrange?: number;
@@ -93,8 +95,43 @@ export interface ChipCFD8385ExtendPropertyBase extends ChipBaseExtendPropey {
   LineFeedBlankMode?: number;
   GrayStrength?: boolean;
 }
-export type ChipCFD8385ExtendPropertyBaseEncoded = ChipCFD8385ExtendPropertyBase;
+export interface ChipCFD8385ExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  FirstRegValue?: number;
+  SecondRegValue?: number;
+  ThirdRegValue?: number;
+  FourthRegValue?: number;
+  FifthRegValue?: number;
+  SixthRegValue?: number;
+  LowAshEnhanceUniformity?: number;
+  SubField?: number;
+  CurrentGain?: number;
+  OpenLowGrayOptimize?: boolean;
+  WrapBlankGrade?: number;
+  CoupBlankGrade?: number;
+  LineBlankrange?: number;
+  OpenProtectEnable?: number;
+  OpenCircuitDetectionSuspends?: number;
+  CurrentGear?: number;
+  ConstantCurrentInflectionPoint?: number;
+  OpentestVoltage?: number;
+  CouplingOptimizationMode?: number;
+  CouplingOptimizationStrength?: number;
+  LowGrayCompsentionTime?: number;
+  LowGrayCompsentionStrength?: number;
+  CouplingOptimizationTime?: number;
+  DynamicEnergySavingEn?: boolean;
+  ScanMode?: boolean;
+  CouplingOptimizationEn?: number;
+  CompsentionSetting?: number;
+  CouplingBlankMode?: number;
+  LineFeedBlankMode?: number;
+  GrayStrength?: boolean;
+}
 export interface ChipCFD8385ExtendProperty extends ChipCFD8385ExtendPropertyBase {
   '@_xsi:type'?: 'ChipCFD8385ExtendProperty';
 }
-export type ChipCFD8385ExtendPropertyEncoded = ChipCFD8385ExtendProperty;
+export interface ChipCFD8385ExtendPropertyEncoded extends ChipCFD8385ExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipCFD8385ExtendProperty';
+}

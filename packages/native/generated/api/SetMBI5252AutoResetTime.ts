@@ -24,7 +24,6 @@ export default function createSetMBI5252AutoResetTime<Broadcast extends boolean>
   bBroadcast: Broadcast,
   mutiChipRamA: number[] | Buffer,
 ): Request<Broadcast> {
-  if (mutiChipRamA.length !== 0) throw new TypeError(`Invalid buffer size: ${mutiChipRamA.length}`);
   const req = new Request(mutiChipRamA, bBroadcast, 'SetMBI5252AutoResetTime');
   req.destination = addr;
   req.deviceType = 1;

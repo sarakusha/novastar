@@ -1,6 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipTBSCommonExtendPropertyBase: t.Type<
   ChipTBSCommonExtendPropertyBase,
   ChipTBSCommonExtendPropertyBaseEncoded,
@@ -89,8 +89,39 @@ export interface ChipTBSCommonExtendPropertyBase extends ChipBaseExtendPropey {
   ShortDetectionVoltage?: number;
   CurrentGain?: number;
 }
-export type ChipTBSCommonExtendPropertyBaseEncoded = ChipTBSCommonExtendPropertyBase;
+export interface ChipTBSCommonExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  REGLENTH: number;
+  REMOVEBADPOINTSREGLENGTH: number;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  RegValue: number[];
+  RemoveBadPointsRegValue: number[];
+  ShadowEliminationElectric?: number;
+  BlankTime?: number;
+  GhostEliminationGearSetting?: number;
+  IsShadowingEnhancement?: boolean;
+  LowGrayCompsentionOne?: number;
+  LowGrayCompsentionTwo?: number;
+  LowAshColorCastCompensation3?: number;
+  LowgrayBrightCompensationTime?: number;
+  LowgrayBrightCompensationTimeEn?: boolean;
+  LowGrayBrightComps1?: number;
+  CouplingOptimization1?: number;
+  EnableCouplingToAdjust2?: number;
+  EnableCouplingToAdjust3?: number;
+  EnableCouplingToAdjust4?: boolean;
+  CouplingOptimization5?: boolean;
+  KneeVoltage?: number;
+  CouplingOptimizationEnModel?: number;
+  GradualTransitionOptimization2?: number;
+  GradualTransitionOptimization3?: number;
+  OpenDetectionVoltage?: number;
+  ShortDetectionVoltage?: number;
+  CurrentGain?: number;
+}
 export interface ChipTBSCommonExtendProperty extends ChipTBSCommonExtendPropertyBase {
   '@_xsi:type'?: 'ChipTBSCommonExtendProperty';
 }
-export type ChipTBSCommonExtendPropertyEncoded = ChipTBSCommonExtendProperty;
+export interface ChipTBSCommonExtendPropertyEncoded extends ChipTBSCommonExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipTBSCommonExtendProperty';
+}

@@ -13,16 +13,16 @@ export const ChipICND2100RGBVExtendPropertyBase: t.Type<
   [
     ChipBaseExtendPropey,
     t.partial({
-      RedProperty: ChipICND2100ExtendProperty, // #1362
-      GreenProperty: ChipICND2100ExtendProperty, // #1364
-      BlueProperty: ChipICND2100ExtendProperty, // #1366
-      VRedProperty: ChipICND2100ExtendProperty, // #1368
-      ChipLibVersion: common.UInt8, // #1420
-      IsUseNewModule: common.Bool, // #1422
-      ShifNum: common.Int32, // #1424
-      IsSupportGhostClear: common.Bool, // #1514
-      FirstDataLen: common.Int32, // #1601
-      FirstStartIndex: common.Int32, // #1610
+      RedProperty: ChipICND2100ExtendProperty, // #1355
+      GreenProperty: ChipICND2100ExtendProperty, // #1357
+      BlueProperty: ChipICND2100ExtendProperty, // #1359
+      VRedProperty: ChipICND2100ExtendProperty, // #1361
+      ChipLibVersion: common.UInt8, // #1413
+      IsUseNewModule: common.Bool, // #1415
+      ShifNum: common.Int32, // #1417
+      IsSupportGhostClear: common.Bool, // #1507
+      FirstDataLen: common.Int32, // #1594
+      FirstStartIndex: common.Int32, // #1603
     }),
   ],
   'ChipICND2100RGBVExtendPropertyBase',
@@ -30,7 +30,7 @@ export const ChipICND2100RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipICND2100RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND2100.decompiled.cs:1353
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND2100.decompiled.cs:1346
  */
 export const ChipICND2100RGBVExtendProperty: t.Type<
   ChipICND2100RGBVExtendProperty,

@@ -1,6 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipGS8208RGBVExtendPropertyBase: t.Type<
   ChipGS8208RGBVExtendPropertyBase,
   ChipGS8208RGBVExtendPropertyBaseEncoded,
@@ -99,8 +99,45 @@ export interface ChipGS8208RGBVExtendPropertyBase extends ChipBaseExtendPropey {
   GS8208_T?: number;
   CommonGain?: number;
 }
-export type ChipGS8208RGBVExtendPropertyBaseEncoded = ChipGS8208RGBVExtendPropertyBase;
+export interface ChipGS8208RGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RedFirstReg1?: number;
+  GreenFirstReg1?: number;
+  BlueFirstReg1?: number;
+  VRedFirstReg1?: number;
+  RedFirstReg2?: number;
+  GreenFirstReg2?: number;
+  BlueFirstReg2?: number;
+  VRedFirstReg2?: number;
+  RedFirstReg3?: number;
+  GreenFirstReg3?: number;
+  BlueFirstReg3?: number;
+  VRedFirstReg3?: number;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  FirstRegisterAddr?: number;
+  SecondDataLen?: number;
+  SecondStartIndex?: number;
+  SecondRegisterAddr?: number;
+  ThirdDataLen?: number;
+  ThirdDataStartIndex?: number;
+  ThirdRegisterAddr?: number;
+  IsAdvancedMode?: boolean;
+  RedGian?: number;
+  GreenGian?: number;
+  BlueGian?: number;
+  BitLevel?: number;
+  OpenGain?: boolean;
+  IsOpenDoubleChannel?: boolean;
+  GS8208_T1L?: number;
+  GS8208_T0L?: number;
+  GS8208_T?: number;
+  CommonGain?: number;
+}
 export interface ChipGS8208RGBVExtendProperty extends ChipGS8208RGBVExtendPropertyBase {
   '@_xsi:type'?: 'ChipGS8208RGBVExtendProperty';
 }
-export type ChipGS8208RGBVExtendPropertyEncoded = ChipGS8208RGBVExtendProperty;
+export interface ChipGS8208RGBVExtendPropertyEncoded extends ChipGS8208RGBVExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipGS8208RGBVExtendProperty';
+}

@@ -10,6 +10,25 @@ namespace gen
 {
     internal static partial class Program
     {
+        private static bool IsAddressMapping(string type) => type is "AddressMapping" or "AddressMappingScanner";
+
+        // Some setters assign the array length to a local after declaring it as zero.
+        // Fold only a single unconditional assignment that measures the actual payload.
+        private static bool UsesAssignedPayloadLength(MethodDeclarationSyntax method, ExpressionSyntax payload,
+            ExpressionSyntax length)
+        {
+            if (length is not IdentifierNameSyntax count || payload is not IdentifierNameSyntax buffer) return false;
+            var writes = method.Body.DescendantNodes().OfType<AssignmentExpressionSyntax>()
+                .Where(a => a.Left is IdentifierNameSyntax id && id.Identifier.ValueText == count.Identifier.ValueText).ToArray();
+            return writes.Length == 1 && writes[0].IsKind(SyntaxKind.SimpleAssignmentExpression) &&
+                writes[0].Parent?.Parent == method.Body &&
+                writes[0].Right is BinaryExpressionSyntax coalesce && coalesce.IsKind(SyntaxKind.CoalesceExpression) &&
+                coalesce.Right is LiteralExpressionSyntax { Token.Value: 0 } &&
+                coalesce.Left is ConditionalAccessExpressionSyntax { Expression: IdentifierNameSyntax owner } access &&
+                owner.Identifier.ValueText == buffer.Identifier.ValueText &&
+                access.WhenNotNull is MemberBindingExpressionSyntax binding && binding.Name.Identifier.ValueText == "Length";
+        }
+
         // Some setters assemble their request across several statements. Translate the whole
         // body in source order so a supported expression cannot hide an unsupported mutation.
         private static bool TryGenSetterBody(MethodDeclarationSyntax method, string name,
@@ -90,6 +109,21 @@ namespace gen
                 return TsType(parameter.Type.ToString());
             }
 
+            public string RoutingArgument(ArgumentSyntax argument, List<ParameterSyntax> inputs)
+            {
+                var parameters = method.ParameterList.Parameters;
+                if (argument.Expression is MemberAccessExpressionSyntax { Expression: IdentifierNameSyntax owner } member &&
+                    parameters.Any(p => p.Identifier.ValueText == owner.Identifier.ValueText))
+                {
+                    CheckInput(owner.Identifier.ValueText, parameters, inputs);
+                    return Expr(member);
+                }
+                return ParseExpressionStatement(argument.Expression, parameters, inputs);
+            }
+
+            public string RoutingInputType(ParameterSyntax parameter) =>
+                propertiesUsed.ContainsKey(parameter.Type.ToString()) ? InputType(parameter) : GetInputType(parameter.Type);
+
             private string TsType(string type)
             {
                 var element = ElementType(type);
@@ -110,16 +144,17 @@ namespace gen
             private static readonly Dictionary<string, string> addressFieldTypes = new();
             private static bool IsEnum(string type) => enumNames.Contains(type);
 
-            internal static void RegisterTypes(IEnumerable<EnumDeclarationSyntax> enums, TypeDeclarationSyntax addresses,
-                IEnumerable<TypeDeclarationSyntax> models)
+            internal static void RegisterTypes(IEnumerable<EnumDeclarationSyntax> enums, IEnumerable<TypeDeclarationSyntax> models)
             {
                 enumNames.UnionWith(enums.Select(e => e.Identifier.ValueText));
                 foreach (var group in models.GroupBy(m => m.Identifier.ValueText).Where(g => g.Count() == 1))
                     modelTypes[group.Key] = group.Single();
-                if (addresses == null) return;
-                foreach (var field in addresses.Members.OfType<FieldDeclarationSyntax>())
-                    foreach (var v in field.Declaration.Variables)
-                        addressFieldTypes[v.Identifier.ValueText] = field.Declaration.Type.ToString();
+                foreach (var mapping in models.Where(m => IsAddressMapping(m.Identifier.ValueText)))
+                {
+                    foreach (var field in mapping.Members.OfType<FieldDeclarationSyntax>())
+                        foreach (var v in field.Declaration.Variables)
+                            addressFieldTypes[$"{mapping.Identifier.ValueText}.{v.Identifier.ValueText}"] = field.Declaration.Type.ToString();
+                }
             }
 
             private static string ElementType(string type) => type.EndsWith("[]") ? type[..^2]
@@ -177,7 +212,7 @@ namespace gen
                     case BinaryExpressionSyntax binary: return Binary(binary);
                     case MemberAccessExpressionSyntax member:
                         var owner = member.Expression.ToString();
-                        if (owner is "AddressMapping" or "MaxValueInfo") return member.ToString();
+                        if (IsAddressMapping(owner) || owner == "MaxValueInfo") return member.ToString();
                         if (owner == "byte" && member.Name.ToString() == "MaxValue") return "255";
                         if (owner == "ushort" && member.Name.ToString() == "MaxValue") return "65535";
                         var memberName = member.Name.ToString();
@@ -231,8 +266,7 @@ namespace gen
                 LiteralExpressionSyntax literal => literal.Token.Value switch { float => "float", double => "double", uint => "uint", _ => "int" },
                 ElementAccessExpressionSyntax access => ElementType(TypeOf(access.Expression)) ?? "unknown",
                 MemberAccessExpressionSyntax m when ModelFieldType(TypeOf(m.Expression), m.Name.ToString()) is string t => t,
-                MemberAccessExpressionSyntax member when member.Expression.ToString() == "AddressMapping" &&
-                    addressFieldTypes.TryGetValue(member.Name.ToString(), out var fieldType) => fieldType,
+                MemberAccessExpressionSyntax member when addressFieldTypes.TryGetValue(member.ToString(), out var fieldType) => fieldType,
                 BinaryExpressionSyntax binary => PromotedType(binary),
                 _ => "int"
             };

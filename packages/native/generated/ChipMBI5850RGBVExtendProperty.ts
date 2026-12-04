@@ -14,10 +14,10 @@ export const ChipMBI5850RGBVExtendPropertyBase: t.Type<
       IsAdvancedMode: common.Bool_true,
     }),
     t.partial({
-      ChipMBI5850ExtendProperty, // #285
-      ChipMBI5850CustomExtendProperty, // #287
-      IsUseNewModule: common.Bool, // #306
-      SpecialDataLen: common.Int32, // #308
+      ChipMBI5850ExtendProperty, // #278
+      ChipMBI5850CustomExtendProperty, // #280
+      IsUseNewModule: common.Bool, // #299
+      SpecialDataLen: common.Int32, // #301
       SpecialRegisterAddr: common.UInt32,
     }),
   ],
@@ -26,7 +26,7 @@ export const ChipMBI5850RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipMBI5850RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMBI5850.decompiled.cs:284
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMBI5850.decompiled.cs:277
  */
 export const ChipMBI5850RGBVExtendProperty: t.Type<
   ChipMBI5850RGBVExtendProperty,

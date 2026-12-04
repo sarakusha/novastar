@@ -1,6 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipSUM2028ExtendPropertyBase: t.Type<
   ChipSUM2028ExtendPropertyBase,
   ChipSUM2028ExtendPropertyBaseEncoded,
@@ -9,13 +9,13 @@ export const ChipSUM2028ExtendPropertyBase: t.Type<
   [
     ChipBaseExtendPropey,
     t.type({
-      ColorCompensate: common.Int32_4, // #62548
-      UpdataType: common.Bool_true, // #62561
-      OEType: common.Bool_true, // #62587
+      ColorCompensate: common.Int32_4, // #64939
+      UpdataType: common.Bool_true, // #64952
+      OEType: common.Bool_true, // #64978
       SetDisapparate: common.UInt8_1,
     }),
     t.partial({
-      SetFrequency: common.UInt8, // #62574
+      SetFrequency: common.UInt8, // #64965
       SetConstantCurrent: common.UInt8,
     }),
   ],
@@ -24,7 +24,7 @@ export const ChipSUM2028ExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipSUM2028ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:62522
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:64913
  */
 export const ChipSUM2028ExtendProperty: t.Type<
   ChipSUM2028ExtendProperty,
@@ -45,8 +45,17 @@ export interface ChipSUM2028ExtendPropertyBase extends ChipBaseExtendPropey {
   SetConstantCurrent?: number;
   SetDisapparate: number;
 }
-export type ChipSUM2028ExtendPropertyBaseEncoded = ChipSUM2028ExtendPropertyBase;
+export interface ChipSUM2028ExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  ColorCompensate: number;
+  SetFrequency?: number;
+  UpdataType: boolean;
+  OEType: boolean;
+  SetConstantCurrent?: number;
+  SetDisapparate: number;
+}
 export interface ChipSUM2028ExtendProperty extends ChipSUM2028ExtendPropertyBase {
   '@_xsi:type'?: 'ChipSUM2028ExtendProperty';
 }
-export type ChipSUM2028ExtendPropertyEncoded = ChipSUM2028ExtendProperty;
+export interface ChipSUM2028ExtendPropertyEncoded extends ChipSUM2028ExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipSUM2028ExtendProperty';
+}

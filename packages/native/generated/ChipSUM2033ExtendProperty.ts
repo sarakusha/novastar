@@ -16,26 +16,26 @@ export const ChipSUM2033ExtendPropertyBase: t.Type<
   [
     Chip5152ExtendPropertyBase,
     t.type({
-      RedVanishingRating: common.UInt8_15, // #64362
-      GreenVanishingRating: common.withDefault(common.UInt8, 13), // #64375
-      BlueVanishingRating: common.UInt8_5, // #64388
-      VRedVanishingRating: common.UInt8_15, // #64466
-      RedRegValueConfigFourth: common.UInt16_7168, // #64479
-      GreenRegValueConfigFourth: common.UInt16_7168, // #64492
-      BlueRegValueConfigFourth: common.UInt16_7168, // #64505
+      RedVanishingRating: common.UInt8_15, // #66753
+      GreenVanishingRating: common.withDefault(common.UInt8, 13), // #66766
+      BlueVanishingRating: common.UInt8_5, // #66779
+      VRedVanishingRating: common.UInt8_15, // #66857
+      RedRegValueConfigFourth: common.UInt16_7168, // #66870
+      GreenRegValueConfigFourth: common.UInt16_7168, // #66883
+      BlueRegValueConfigFourth: common.UInt16_7168, // #66896
       VRedRegValueConfigFourth: common.UInt16_7168,
     }),
     t.partial({
-      RedProperty: ChipSUM2033BaseExtendProperty, // #64300
-      GreenProperty: ChipSUM2033BaseExtendProperty, // #64302
-      BlueProperty: ChipSUM2033BaseExtendProperty, // #64304
-      VRedProperty: ChipSUM2033BaseExtendProperty, // #64306
-      UsingBright: common.Bool, // #64338
-      UsingSUM2033Gamma: common.Bool, // #64401
-      IsDoubleRate: common.Bool, // #64414
-      RedRegValueConfigThird: common.UInt16, // #64427
-      GreenRegValueConfigThird: common.UInt16, // #64440
-      BlueRegValueConfigThird: common.UInt16, // #64453
+      RedProperty: ChipSUM2033BaseExtendProperty, // #66691
+      GreenProperty: ChipSUM2033BaseExtendProperty, // #66693
+      BlueProperty: ChipSUM2033BaseExtendProperty, // #66695
+      VRedProperty: ChipSUM2033BaseExtendProperty, // #66697
+      UsingBright: common.Bool, // #66729
+      UsingSUM2033Gamma: common.Bool, // #66792
+      IsDoubleRate: common.Bool, // #66805
+      RedRegValueConfigThird: common.UInt16, // #66818
+      GreenRegValueConfigThird: common.UInt16, // #66831
+      BlueRegValueConfigThird: common.UInt16, // #66844
       VRedRegValueConfigThird: common.UInt16,
     }),
   ],
@@ -44,7 +44,7 @@ export const ChipSUM2033ExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipSUM2033ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:64299
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:66690
  */
 export const ChipSUM2033ExtendProperty: t.Type<
   ChipSUM2033ExtendProperty,

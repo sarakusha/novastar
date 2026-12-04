@@ -5,17 +5,18 @@ import { SubpixelLightPointMode, SubpixelLightPointModeEnum } from './SubpixelLi
 /**
  * Codec for interface {@link VirtualModeParams}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:71553
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:74125
  */
 export const VirtualModeParams = t.intersection(
   [
     t.type({
-      SubpixelModeNew: common.Int32_1, // #71602
+      SubpixelModeNew: common.Int32_1, // #74188
       SubpixelLightPointLayout: common.withDefault(SubpixelLightPointLayout, 'RBG'),
     }),
     t.partial({
-      VirtualMapNew: common.Int32, // #71577
-      RGBModeNew: common.Int32, // #71589
+      IsVirtualScreen: common.Bool, // #74138
+      VirtualMapNew: common.Int32, // #74163
+      RGBModeNew: common.Int32, // #74175
       SubpixelLightPointMode,
     }),
   ],

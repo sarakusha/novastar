@@ -1,0 +1,66 @@
+// Syntax input for the generator. These declarations are from the NovaLCT 5.6
+// Nova.Equipment.Protocol.TGProtocol.dll checked in at 265d3bb. NovaLCT 5.9.4
+// removed them from the vendor parser, but our earlier releases exposed them.
+public static class AddressMapping
+{
+    public static readonly uint ScannerLowGrayAddr = 100664266u;
+    public static readonly int ScannerLowGreyOccupancy = 1;
+}
+
+public static class TGProtocolParser
+{
+    public static uint ParameterStore2SpiFlashAddr = 16777233u;
+    public static uint IOFunctionAddr = 33554940u;
+
+    // The old request read eight bytes. NovaLCT 5.9.4 reuses the occupancy constant for two bytes.
+    public static PackageRequestReadData ReadResolutionExtend(string portName, byte addr, int timeout, string tag, BeginPackageRequestEventHandler beginRequestEvent, CompletePackageRequestEventHandler recvReplyEvent)
+    {
+        ushort num = (ushort)(AddressMapping.Sender_ResolutionExtendAddr >> 16);
+        ushort num2 = (ushort)AddressMapping.Sender_ResolutionExtendAddr;
+        return new PackageRequestReadData(portName, ComputerAddr, addr, (byte)0, (byte)0, (ushort)0, num, num2, (byte)0, timeout, tag, 8, beginRequestEvent, recvReplyEvent);
+    }
+
+    public static PackageRequestReadData GetLowGrayPull(string portName, byte addr, byte portAddr, ushort scanBoardAddr, int timeout, string tag, BeginPackageRequestEventHandler beginRequestEvent, CompletePackageRequestEventHandler recvReplyEvent)
+    {
+        ushort num = (ushort)(AddressMapping.ScannerLowGrayAddr >> 16);
+        ushort num2 = (ushort)AddressMapping.ScannerLowGrayAddr;
+        return new PackageRequestReadData(portName, ComputerAddr, addr, (byte)1, portAddr, scanBoardAddr, num, num2, (byte)0, timeout, tag, AddressMapping.ScannerLowGreyOccupancy, beginRequestEvent, recvReplyEvent);
+    }
+
+    public static PackageRequestReadData ReadRedBrightness(string portName, byte addr, byte portAddr, ushort scanBoardAddr, int timeout, string tag, BeginPackageRequestEventHandler beginRequestEvent, CompletePackageRequestEventHandler recvReplyEvent)
+    {
+        ushort num = (ushort)(AddressMapping.RedBrightnessAddr >> 16);
+        ushort num2 = (ushort)AddressMapping.RedBrightnessAddr;
+        return new PackageRequestReadData(portName, ComputerAddr, addr, (byte)1, portAddr, scanBoardAddr, num, num2, (byte)0, timeout, tag, AddressMapping.RedBrightnessOccupancy, beginRequestEvent, recvReplyEvent);
+    }
+
+    public static PackageRequestReadData ReadGreenBrightness(string portName, byte addr, byte portAddr, ushort scanBoardAddr, int timeout, string tag, BeginPackageRequestEventHandler beginRequestEvent, CompletePackageRequestEventHandler recvReplyEvent)
+    {
+        ushort num = (ushort)(AddressMapping.GreenBrightnessAddr >> 16);
+        ushort num2 = (ushort)AddressMapping.GreenBrightnessAddr;
+        return new PackageRequestReadData(portName, ComputerAddr, addr, (byte)1, portAddr, scanBoardAddr, num, num2, (byte)0, timeout, tag, AddressMapping.GreenBrightnessOccupancy, beginRequestEvent, recvReplyEvent);
+    }
+
+    public static PackageRequestReadData ReadBlueBrightness(string portName, byte addr, byte portAddr, ushort scanBoardAddr, int timeout, string tag, BeginPackageRequestEventHandler beginRequestEvent, CompletePackageRequestEventHandler recvReplyEvent)
+    {
+        ushort num = (ushort)(AddressMapping.BlueBrightnessAddr >> 16);
+        ushort num2 = (ushort)AddressMapping.BlueBrightnessAddr;
+        return new PackageRequestReadData(portName, ComputerAddr, addr, (byte)1, portAddr, scanBoardAddr, num, num2, (byte)0, timeout, tag, AddressMapping.BlueBrightnessOccupancy, beginRequestEvent, recvReplyEvent);
+    }
+
+    public static PackageRequestWriteData SendFunctionToHW(string portName, byte addr, byte portAddr, ushort scanBoardAddr, int timeout, string tag, bool bBroadcast, byte[] funParas, BeginPackageRequestEventHandler beginRequestEvent, CompletePackageRequestEventHandler recvReplyEvent)
+    {
+        int num = funParas.Length;
+        ushort num2 = (ushort)(IOFunctionAddr >> 16);
+        ushort num3 = (ushort)IOFunctionAddr;
+        return new PackageRequestWriteData(portName, ComputerAddr, addr, (byte)1, portAddr, scanBoardAddr, num2, num3, (byte)0, timeout, tag, bBroadcast, funParas, num, beginRequestEvent, recvReplyEvent);
+    }
+
+    public static PackageRequestWriteData SaveFunctionToHW(string portName, byte addr, byte portAddr, ushort scanBoardAddr, int timeout, string tag, bool bBroadcast, byte[] saveToHW, BeginPackageRequestEventHandler beginRequestEvent, CompletePackageRequestEventHandler recvReplyEvent)
+    {
+        int num = saveToHW.Length;
+        ushort num2 = (ushort)(ParameterStore2SpiFlashAddr >> 16);
+        ushort num3 = (ushort)ParameterStore2SpiFlashAddr;
+        return new PackageRequestWriteData(portName, ComputerAddr, addr, (byte)1, portAddr, scanBoardAddr, num2, num3, (byte)0, timeout, tag, bBroadcast, saveToHW, num, beginRequestEvent, recvReplyEvent);
+    }
+}

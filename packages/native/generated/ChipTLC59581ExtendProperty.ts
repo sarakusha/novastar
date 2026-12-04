@@ -1,6 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipTLC59581ExtendPropertyBase: t.Type<
   ChipTLC59581ExtendPropertyBase,
   ChipTLC59581ExtendPropertyBaseEncoded,
@@ -9,32 +9,32 @@ export const ChipTLC59581ExtendPropertyBase: t.Type<
   [
     ChipBaseExtendPropey,
     t.type({
-      GlobalBrightness: common.UInt8_4, // #61302
-      RedGain: common.UInt16_256, // #61315
-      GreenGain: common.UInt16_256, // #61328
-      BlueGain: common.UInt16_256, // #61406
-      SetTD0: common.UInt8_1, // #61445
-      GamaValue: common.UInt8_255, // #61458
-      RedNegVoltageCtrl: common.UInt8_3, // #61470
-      GreenNegVoltageCtrl: common.UInt8_3, // #61483
+      GlobalBrightness: common.UInt8_4, // #63693
+      RedGain: common.UInt16_256, // #63706
+      GreenGain: common.UInt16_256, // #63719
+      BlueGain: common.UInt16_256, // #63797
+      SetTD0: common.UInt8_1, // #63836
+      GamaValue: common.UInt8_255, // #63849
+      RedNegVoltageCtrl: common.UInt8_3, // #63861
+      GreenNegVoltageCtrl: common.UInt8_3, // #63874
       BlueNegVoltageCtrl: common.UInt8_3,
     }),
     t.partial({
-      RedInhibitoryControlEMI: common.Bool, // #61354
-      GreenInhibitoryControlEMI: common.Bool, // #61367
-      BlueInhibitoryControlEMI: common.Bool, // #61380
-      PrechargeModeControl: common.UInt8, // #61393
-      CaterpillarElimination: common.UInt8, // #61419
-      EdgeSetGCLK: common.UInt8, // #61432
-      PWMModelSelecte: common.Bool, // #61496
-      RedInterference: common.UInt8, // #61509
-      GreenInterference: common.UInt8, // #61522
-      BlueInterference: common.UInt8, // #61535
-      HardwarePar: common.UInt8, // #61548
-      PowerSavingModeSettings: common.Bool, // #61561
-      RedLowGrayscaleUniformity: common.UInt8, // #61574
-      GreenLowGrayscaleUniformity: common.UInt8, // #61587
-      BlueLowGrayscaleUniformity: common.UInt8, // #61600
+      RedInhibitoryControlEMI: common.Bool, // #63745
+      GreenInhibitoryControlEMI: common.Bool, // #63758
+      BlueInhibitoryControlEMI: common.Bool, // #63771
+      PrechargeModeControl: common.UInt8, // #63784
+      CaterpillarElimination: common.UInt8, // #63810
+      EdgeSetGCLK: common.UInt8, // #63823
+      PWMModelSelecte: common.Bool, // #63887
+      RedInterference: common.UInt8, // #63900
+      GreenInterference: common.UInt8, // #63913
+      BlueInterference: common.UInt8, // #63926
+      HardwarePar: common.UInt8, // #63939
+      PowerSavingModeSettings: common.Bool, // #63952
+      RedLowGrayscaleUniformity: common.UInt8, // #63965
+      GreenLowGrayscaleUniformity: common.UInt8, // #63978
+      BlueLowGrayscaleUniformity: common.UInt8, // #63991
       HighLightInterference: common.Bool,
     }),
   ],
@@ -43,7 +43,7 @@ export const ChipTLC59581ExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipTLC59581ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:61251
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:63642
  */
 export const ChipTLC59581ExtendProperty: t.Type<
   ChipTLC59581ExtendProperty,
@@ -83,8 +83,36 @@ export interface ChipTLC59581ExtendPropertyBase extends ChipBaseExtendPropey {
   BlueLowGrayscaleUniformity?: number;
   HighLightInterference?: boolean;
 }
-export type ChipTLC59581ExtendPropertyBaseEncoded = ChipTLC59581ExtendPropertyBase;
+export interface ChipTLC59581ExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  GlobalBrightness: number;
+  RedGain: number;
+  GreenGain: number;
+  BlueGain: number;
+  RedInhibitoryControlEMI?: boolean;
+  GreenInhibitoryControlEMI?: boolean;
+  BlueInhibitoryControlEMI?: boolean;
+  PrechargeModeControl?: number;
+  CaterpillarElimination?: number;
+  SetTD0: number;
+  EdgeSetGCLK?: number;
+  PWMModelSelecte?: boolean;
+  GamaValue: number;
+  RedNegVoltageCtrl: number;
+  GreenNegVoltageCtrl: number;
+  BlueNegVoltageCtrl: number;
+  RedInterference?: number;
+  GreenInterference?: number;
+  BlueInterference?: number;
+  HardwarePar?: number;
+  PowerSavingModeSettings?: boolean;
+  RedLowGrayscaleUniformity?: number;
+  GreenLowGrayscaleUniformity?: number;
+  BlueLowGrayscaleUniformity?: number;
+  HighLightInterference?: boolean;
+}
 export interface ChipTLC59581ExtendProperty extends ChipTLC59581ExtendPropertyBase {
   '@_xsi:type'?: 'ChipTLC59581ExtendProperty';
 }
-export type ChipTLC59581ExtendPropertyEncoded = ChipTLC59581ExtendProperty;
+export interface ChipTLC59581ExtendPropertyEncoded extends ChipTLC59581ExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipTLC59581ExtendProperty';
+}

@@ -1,0 +1,50 @@
+// Retired in NovaLCT 5.9.4. Keep the values from the previous ProtocolEnum assembly.
+public enum VideoSource
+{
+    Bit8 = 0,
+    Bit10 = 1,
+    Bit10HDR = 2,
+    unkown = 3
+}
+
+// Fields from earlier NovaLCT XML serialization models removed in 5.9.4.
+public class ScanBoardProperty
+{
+    public byte LowGray { get; set; } = 2;
+}
+
+public class ChipHG2248RGBVExtendProperty
+{
+    public ushort RZ_T1L { get; set; }
+}
+
+public class ChipICND1065LRGBVExtendProperty
+{
+    public byte CustomSubField { get; set; }
+}
+
+public class ChipMBI5864RGBVExtendProperty
+{
+    public byte LowGray { get; set; }
+}
+
+public class ChipTBS2218RGBVExtendProperty
+{
+    public byte DummyTime { get; set; }
+}
+
+public class ChipTBS5266ARGBVExtendProperty
+{
+    public byte DummyTime { get; set; }
+}
+
+public class ChipTBS5266BRGBVExtendProperty
+{
+    public byte DummyTime { get; set; }
+}
+
+// Keep the numeric value used in older display configuration files.
+public enum LEDDisplyType
+{
+    CommonIrregularType = 3
+}

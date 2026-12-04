@@ -8,6 +8,6 @@ export enum OEPolarityTypeEnum {
 /**
  * Codec for {@link OEPolarityTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:1712
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:1744
  */
 export const OEPolarityType = EnumFromString(OEPolarityTypeEnum, 'OEPolarityType');

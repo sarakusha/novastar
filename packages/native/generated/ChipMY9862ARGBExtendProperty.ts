@@ -14,7 +14,7 @@ export const ChipMY9862ARGBExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipMY9862ARGBExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:56722
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:59113
  */
 export const ChipMY9862ARGBExtendProperty: t.Type<
   ChipMY9862ARGBExtendProperty,

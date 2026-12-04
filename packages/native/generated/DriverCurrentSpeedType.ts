@@ -7,7 +7,7 @@ export enum DriverCurrentSpeedTypeEnum {
 /**
  * Codec for {@link DriverCurrentSpeedTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2243
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2341
  */
 export const DriverCurrentSpeedType = EnumFromString(
   DriverCurrentSpeedTypeEnum,

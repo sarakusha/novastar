@@ -5,13 +5,13 @@ import { ChipBaseExtendPropey } from './unions/ChipBaseExtendPropey'; // import
 /**
  * Codec for interface {@link SingleRefreshRateParam}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:30348
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:31903
  */
 export const SingleRefreshRateParam = t.partial(
   {
-    AutoAdjustFreqType, // #30349
-    RefreshRateParam: ChipBaseExtendPropey, // #30351
-    IsConfigCurrentField: common.Bool, // #30353
+    AutoAdjustFreqType, // #31904
+    RefreshRateParam: ChipBaseExtendPropey, // #31906
+    IsConfigCurrentField: common.Bool, // #31908
   },
   'SingleRefreshRateParam',
 );

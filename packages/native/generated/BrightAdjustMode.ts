@@ -7,6 +7,6 @@ export enum BrightAdjustModeEnum {
 /**
  * Codec for {@link BrightAdjustModeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:73046
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:75669
  */
 export const BrightAdjustMode = EnumFromString(BrightAdjustModeEnum, 'BrightAdjustMode');

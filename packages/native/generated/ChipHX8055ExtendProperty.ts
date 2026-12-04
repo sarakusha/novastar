@@ -1,6 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipHX8055ExtendPropertyBase: t.Type<
   ChipHX8055ExtendPropertyBase,
   ChipHX8055ExtendPropertyBaseEncoded,
@@ -40,8 +40,15 @@ export interface ChipHX8055ExtendPropertyBase extends ChipBaseExtendPropey {
   RegThird: number;
   RegFourth: number;
 }
-export type ChipHX8055ExtendPropertyBaseEncoded = ChipHX8055ExtendPropertyBase;
+export interface ChipHX8055ExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RegFirst: number;
+  RegSecond: number;
+  RegThird: number;
+  RegFourth: number;
+}
 export interface ChipHX8055ExtendProperty extends ChipHX8055ExtendPropertyBase {
   '@_xsi:type'?: 'ChipHX8055ExtendProperty';
 }
-export type ChipHX8055ExtendPropertyEncoded = ChipHX8055ExtendProperty;
+export interface ChipHX8055ExtendPropertyEncoded extends ChipHX8055ExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipHX8055ExtendProperty';
+}

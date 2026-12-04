@@ -134,6 +134,6 @@ export enum ScanTypeEnum {
 /**
  * Codec for {@link ScanTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:1791
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:1855
  */
 export const ScanType = EnumFromString(ScanTypeEnum, 'ScanType');

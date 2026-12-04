@@ -7,6 +7,6 @@ export enum SmartSetModeEnum {
 /**
  * Codec for {@link SmartSetModeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2056
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2120
  */
 export const SmartSetMode = EnumFromString(SmartSetModeEnum, 'SmartSetMode');

@@ -13,32 +13,32 @@ export const ChipDP3246CommonRGBVExtendPropertyBase: t.Type<
   [
     ChipBaseExtendPropey,
     t.partial({
-      RedProperty: ChipDP3246CommonExtendProperty, // #4311
-      GreenProperty: ChipDP3246CommonExtendProperty, // #4313
-      BlueProperty: ChipDP3246CommonExtendProperty, // #4315
-      VRedProperty: ChipDP3246CommonExtendProperty, // #4317
-      ClkDataTransMode: common.UInt8, // #4321
-      BlackScreenEnergySaving: common.Bool, // #4335
-      EnableToRemoveBadPoints: common.Bool, // #4349
-      IsAdvancedMode: common.Bool, // #4363
-      IsUseNewModule: common.Bool, // #4375
-      ChipLibVersion: common.UInt8, // #4377
-      FirstDataLen: common.Int32, // #4379
-      FirstStartIndex: common.Int32, // #4381
-      FirstRegisterAddr: common.Int32, // #4383
-      SecondDataLen: common.Int32, // #4385
-      SecondStartIndex: common.Int32, // #4387
-      SecondRegisterAddr: common.Int32, // #4389
-      ThirdDataLen: common.Int32, // #4391
-      ThirdDataStartIndex: common.Int32, // #4393
-      ThirdRegisterAddr: common.Int32, // #4395
-      FourthDataLen: common.Int32, // #4397
-      FourthStartIndex: common.Int32, // #4399
-      FourthRegisterAddr: common.Int32, // #4401
-      ErrRedGain: common.Int32, // #4474
-      ErrGreenGain: common.Int32, // #4486
-      ErrBlueGain: common.Int32, // #4498
-      ErrVRedGain: common.Int32, // #4510
+      RedProperty: ChipDP3246CommonExtendProperty, // #4344
+      GreenProperty: ChipDP3246CommonExtendProperty, // #4346
+      BlueProperty: ChipDP3246CommonExtendProperty, // #4348
+      VRedProperty: ChipDP3246CommonExtendProperty, // #4350
+      ClkDataTransMode: common.UInt8, // #4354
+      BlackScreenEnergySaving: common.Bool, // #4368
+      EnableToRemoveBadPoints: common.Bool, // #4382
+      IsAdvancedMode: common.Bool, // #4396
+      IsUseNewModule: common.Bool, // #4408
+      ChipLibVersion: common.UInt8, // #4410
+      FirstDataLen: common.Int32, // #4412
+      FirstStartIndex: common.Int32, // #4414
+      FirstRegisterAddr: common.Int32, // #4416
+      SecondDataLen: common.Int32, // #4418
+      SecondStartIndex: common.Int32, // #4420
+      SecondRegisterAddr: common.Int32, // #4422
+      ThirdDataLen: common.Int32, // #4424
+      ThirdDataStartIndex: common.Int32, // #4426
+      ThirdRegisterAddr: common.Int32, // #4428
+      FourthDataLen: common.Int32, // #4430
+      FourthStartIndex: common.Int32, // #4432
+      FourthRegisterAddr: common.Int32, // #4434
+      ErrRedGain: common.Int32, // #4507
+      ErrGreenGain: common.Int32, // #4519
+      ErrBlueGain: common.Int32, // #4531
+      ErrVRedGain: common.Int32, // #4543
     }),
   ],
   'ChipDP3246CommonRGBVExtendPropertyBase',
@@ -46,7 +46,7 @@ export const ChipDP3246CommonRGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipDP3246CommonRGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipDP3246Common.decompiled.cs:4308
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipDP3246Common.decompiled.cs:4341
  */
 export const ChipDP3246CommonRGBVExtendProperty: t.Type<
   ChipDP3246CommonRGBVExtendProperty,

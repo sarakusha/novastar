@@ -4,6 +4,7 @@ import {
   ChipTBS2218ExtendProperty,
   ChipTBS2218ExtendPropertyEncoded,
 } from './ChipTBS2218ExtendProperty'; // import
+import { PointDetectParameter } from './PointDetectParameter'; // import
 import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipTBS2218RGBVExtendPropertyBase: t.Type<
   ChipTBS2218RGBVExtendPropertyBase,
@@ -13,50 +14,52 @@ export const ChipTBS2218RGBVExtendPropertyBase: t.Type<
   [
     ChipBaseExtendPropey,
     t.type({
-      REGLENGTH: common.Int32_49, // #3662
-      REGREMOVEBADPOINTSLENGTH: common.Int32_6, // #3664
-      PWM_LUT_LENGTH: common.Int32_15, // #3901
+      REGLENGTH: common.Int32_49, // #3682
+      REGREMOVEBADPOINTSLENGTH: common.Int32_6, // #3684
+      PWM_LUT_LENGTH: common.Int32_15, // #3883
       BitBase: common.UInt8_4,
     }),
     t.partial({
-      RedProperty: ChipTBS2218ExtendProperty, // #3670
-      GreenProperty: ChipTBS2218ExtendProperty, // #3672
-      BlueProperty: ChipTBS2218ExtendProperty, // #3674
-      VRedProperty: ChipTBS2218ExtendProperty, // #3676
-      SpecialRegisterAddr: common.UInt32, // #3678
-      IsUseNewModule: common.Bool, // #3680
-      ChipLibVersion: common.UInt8, // #3682
-      GrayPlus: common.Int32, // #3684
-      ScanType: common.UInt8, // #3686
-      RefNumPerVs: common.UInt8, // #3700
-      Subfield: common.UInt8, // #3714
-      SepTime: common.UInt8, // #3728
-      ChnDegTime: common.UInt8, // #3742
-      ChnPreDrv: common.UInt8, // #3756
-      DisTime: common.UInt8, // #3770
-      GclkFreqN: common.UInt8, // #3784
-      GclkFreqM: common.UInt8, // #3798
-      GclkFreqP: common.UInt8, // #3812
-      GrayTime: common.UInt8, // #3826
-      GrayDepth: common.UInt8, // #3846
-      GrayDepthEx: common.UInt8, // #3861
-      DummyTime: common.UInt8, // #3875
-      PWMBitWidth: common.UInt8, // #3889
-      PAMBitWidth: common.UInt8, // #3913
-      MinPAM: common.UInt8, // #3915
-      MaxPAM: common.UInt8, // #3927
-      BitShift: common.UInt8, // #3939
-      ScreenEnergySaving: common.UInt8, // #3951
-      EnableOpenCircuitProtection: common.Bool, // #4009
-      IsAdvancedMode: common.Bool, // #4021
-      IsOpenHighLightEffectiveMode: common.Bool, // #4033
-      MGEnable: common.Bool, // #4045
-      MG: common.UInt8, // #4057
-      GradualTransitionOptimization1: common.UInt8, // #4069
-      CouplingOptimizationTwo: common.UInt16, // #4082
-      TestGrade: common.UInt16, // #4094
-      SpecialDataLen: common.Int32, // #4106
-      GclkExpect: common.UInt8,
+      RedProperty: ChipTBS2218ExtendProperty, // #3690
+      GreenProperty: ChipTBS2218ExtendProperty, // #3692
+      BlueProperty: ChipTBS2218ExtendProperty, // #3694
+      VRedProperty: ChipTBS2218ExtendProperty, // #3696
+      SpecialRegisterAddr: common.UInt32, // #3698
+      IsUseNewModule: common.Bool, // #3700
+      ChipLibVersion: common.UInt8, // #3702
+      GrayPlus: common.Int32, // #3704
+      ScanType: common.UInt8, // #3706
+      RefNumPerVs: common.UInt8, // #3720
+      Subfield: common.UInt8, // #3734
+      SepTime: common.UInt8, // #3748
+      ChnDegTime: common.UInt8, // #3762
+      ChnPreDrv: common.UInt8, // #3764
+      DisTime: common.UInt8, // #3766
+      GclkFreqN: common.UInt8, // #3780
+      GclkFreqM: common.UInt8, // #3794
+      GclkFreqP: common.UInt8, // #3808
+      GrayTime: common.UInt8, // #3822
+      GrayDepth: common.UInt8, // #3842
+      GrayDepthEx: common.UInt8, // #3857
+      PWMBitWidth: common.UInt8, // #3871
+      PAMBitWidth: common.UInt8, // #3895
+      MinPAM: common.UInt8, // #3897
+      MaxPAM: common.UInt8, // #3909
+      BitShift: common.UInt8, // #3921
+      ScreenEnergySaving: common.UInt8, // #3933
+      EnableOpenCircuitProtection: common.Bool, // #3991
+      IsAdvancedMode: common.Bool, // #4003
+      IsOpenHighLightEffectiveMode: common.Bool, // #4015
+      MGEnable: common.Bool, // #4027
+      MG: common.UInt8, // #4039
+      GradualTransitionOptimization1: common.UInt8, // #4051
+      CouplingOptimizationTwo: common.UInt16, // #4064
+      TestGrade: common.UInt16, // #4076
+      SpecialDataLen: common.Int32, // #4088
+      GclkExpect: common.UInt8, // #4170
+      PointDetectParameter, // #4182
+      IsNeedConfigureReg: common.Bool, // #4184
+      DummyTime: common.UInt8,
     }),
   ],
   'ChipTBS2218RGBVExtendPropertyBase',
@@ -64,7 +67,7 @@ export const ChipTBS2218RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipTBS2218RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipTBS2218.decompiled.cs:3657
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipTBS2218.decompiled.cs:3675
  */
 export const ChipTBS2218RGBVExtendProperty: t.Type<
   ChipTBS2218RGBVExtendProperty,
@@ -102,7 +105,6 @@ export interface ChipTBS2218RGBVExtendPropertyBase extends ChipBaseExtendPropey 
   GrayTime?: number;
   GrayDepth?: number;
   GrayDepthEx?: number;
-  DummyTime?: number;
   PWMBitWidth?: number;
   PAMBitWidth?: number;
   BitBase: number;
@@ -120,6 +122,9 @@ export interface ChipTBS2218RGBVExtendPropertyBase extends ChipBaseExtendPropey 
   TestGrade?: number;
   SpecialDataLen?: number;
   GclkExpect?: number;
+  PointDetectParameter?: PointDetectParameter;
+  IsNeedConfigureReg?: boolean;
+  DummyTime?: number;
 }
 export interface ChipTBS2218RGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
   REGLENGTH: number;
@@ -146,7 +151,6 @@ export interface ChipTBS2218RGBVExtendPropertyBaseEncoded extends ChipBaseExtend
   GrayTime?: number;
   GrayDepth?: number;
   GrayDepthEx?: number;
-  DummyTime?: number;
   PWMBitWidth?: number;
   PAMBitWidth?: number;
   BitBase: number;
@@ -164,6 +168,9 @@ export interface ChipTBS2218RGBVExtendPropertyBaseEncoded extends ChipBaseExtend
   TestGrade?: number;
   SpecialDataLen?: number;
   GclkExpect?: number;
+  PointDetectParameter?: t.OutputOf<typeof PointDetectParameter>;
+  IsNeedConfigureReg?: boolean;
+  DummyTime?: number;
 }
 export interface ChipTBS2218RGBVExtendProperty extends ChipTBS2218RGBVExtendPropertyBase {
   '@_xsi:type'?: 'ChipTBS2218RGBVExtendProperty';

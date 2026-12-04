@@ -10,84 +10,84 @@ export const ChipICND2055ExtendPropertyBase: t.Type<
   [
     ChipBaseExtendPropey,
     t.type({
-      ScanType: common.withDefault(ScanType, 'Scan_32'), // #48683
-      RefreshTheNumberOfClusters: common.UInt8_31, // #48701
-      SubFields: common.UInt8_4, // #48742
-      ShadowEliminationLevel: common.UInt8_29, // #48767
-      ShadowEliminationTime: common.UInt8_1, // #48789
-      LowAshUniformity: common.UInt8_2, // #48811
-      TheFirstSweepDarkCompensation: common.UInt8_8, // #48890
-      TheFirstLineSlantsDarkCompensationTime: common.UInt8_4, // #48934
-      CouplingToAdjust: common.UInt8_8, // #48996
-      CrossCouplingToAdjust: common.UInt8_1, // #49036
-      SlowlyOpening: common.UInt8_1, // #49070
-      DclkNumPerScanRegPart: common.Int32_77, // #49127
-      Gain: common.UInt16_185, // #49145
-      GclkFreqP: common.UInt8_12, // #49163
-      GclkFreqM: common.UInt8_3, // #49185
-      GclkFreqN: common.UInt8_2, // #49207
-      Group_Num: common.UInt8_32, // #49229
-      GclkNum: common.UInt16_128, // #49255
-      RegValue: common.XMLArray(common.UInt16, 'ushort'), // #49305
-      FirstRegValue: common.UInt16_85, // #49318
-      SecondRegValue: common.UInt16_341, // #49337
-      ThreeRegValue: common.UInt16_543, // #49356
-      FourRegValue: common.UInt16_799, // #49375
-      FiveRegValue: common.UInt16_1027, // #49395
-      SixRegValue: common.UInt16_1292, // #49415
-      SevenRegValue: common.UInt16_1538, // #49435
-      EightRegValue: common.UInt16_1824, // #49455
-      NineRegValue: common.UInt16_2080, // #49475
-      TenRegValue: common.UInt16_2312, // #49495
-      ElevenRegValue: common.UInt16_2568, // #49514
-      TwelveRegValue: common.UInt16_2944, // #49533
-      ThirteenRegValue: common.UInt16_3073, // #49552
-      ForteenRegValue: common.UInt16_3329, // #49572
-      FifteenRegValue: common.UInt16_3588, // #49592
-      SixteenRegValue: common.UInt16_3841, // #49612
-      SeveteenRegValue: common.UInt16_4226, // #49632
-      EighteenRegValue: common.UInt16_4385, // #49652
-      NineteenRegValue: common.UInt16_4609, // #49671
-      TwentyRegValue: common.withDefault(common.UInt16, 4872), // #49690
-      TwentyOneRegValue: common.UInt16_5120, // #49710
-      TwentyTwoRegValue: common.UInt16_5376, // #49729
-      TwentyThreeRegValue: common.UInt16_5632, // #49748
-      TwentyFourRegValue: common.UInt16_6128, // #49768
-      TwentyFiveRegValue: common.UInt16_6175, // #49787
-      TwentySixRegValue: common.UInt16_6400, // #49807
-      TwentySevenRegValue: common.UInt16_6687, // #49827
-      TwentyEightRegValue: common.UInt16_6928, // #49846
-      TwentyNineRegValue: common.UInt16_7376, // #49865
-      ThirtyRegValue: common.UInt16_7434, // #49885
-      ThirtyOneRegValue: common.UInt16_7746, // #49905
-      ThirtyTwoRegValue: common.UInt16_7940, // #49925
-      ThirtyThreeRegValue: common.UInt16_8200, // #49945
-      ThirtyFourRegValue: common.UInt16_8449, // #49966
-      ThirtyFiveRegValue: common.UInt16_8732, // #49985
-      ThirtySixRegValue: common.UInt16_28672, // #50004
-      ThirtySevenRegValue: common.UInt16_28928, // #50023
-      ThirtyEightRegValue: common.UInt16_29184, // #50042
-      ThirtyNineRegValue: common.UInt16_29440, // #50061
-      FortyRegValue: common.UInt16_29696, // #50080
-      FortyOneRegValue: common.UInt16_61440, // #50099
-      FortyTwoRegValue: common.UInt16_61696, // #50118
-      FortyThreeRegValue: common.UInt16_61952, // #50137
-      FortyFourRegValue: common.UInt16_62208, // #50156
-      FortyFiveRegValue: common.UInt16_62464, // #50175
-      FortySixRegValue: common.UInt16_62720, // #50194
+      ScanType: common.withDefault(ScanType, 'Scan_32'), // #51074
+      RefreshTheNumberOfClusters: common.UInt8_31, // #51092
+      SubFields: common.UInt8_4, // #51133
+      ShadowEliminationLevel: common.UInt8_29, // #51158
+      ShadowEliminationTime: common.UInt8_1, // #51180
+      LowAshUniformity: common.UInt8_2, // #51202
+      TheFirstSweepDarkCompensation: common.UInt8_8, // #51281
+      TheFirstLineSlantsDarkCompensationTime: common.UInt8_4, // #51325
+      CouplingToAdjust: common.UInt8_8, // #51387
+      CrossCouplingToAdjust: common.UInt8_1, // #51427
+      SlowlyOpening: common.UInt8_1, // #51461
+      DclkNumPerScanRegPart: common.Int32_77, // #51518
+      Gain: common.UInt16_185, // #51536
+      GclkFreqP: common.UInt8_12, // #51554
+      GclkFreqM: common.UInt8_3, // #51576
+      GclkFreqN: common.UInt8_2, // #51598
+      Group_Num: common.UInt8_32, // #51620
+      GclkNum: common.UInt16_128, // #51646
+      RegValue: common.XMLArray(common.UInt16, 'ushort'), // #51696
+      FirstRegValue: common.UInt16_85, // #51709
+      SecondRegValue: common.UInt16_341, // #51728
+      ThreeRegValue: common.UInt16_543, // #51747
+      FourRegValue: common.UInt16_799, // #51766
+      FiveRegValue: common.UInt16_1027, // #51786
+      SixRegValue: common.UInt16_1292, // #51806
+      SevenRegValue: common.UInt16_1538, // #51826
+      EightRegValue: common.UInt16_1824, // #51846
+      NineRegValue: common.UInt16_2080, // #51866
+      TenRegValue: common.UInt16_2312, // #51886
+      ElevenRegValue: common.UInt16_2568, // #51905
+      TwelveRegValue: common.UInt16_2944, // #51924
+      ThirteenRegValue: common.UInt16_3073, // #51943
+      ForteenRegValue: common.UInt16_3329, // #51963
+      FifteenRegValue: common.UInt16_3588, // #51983
+      SixteenRegValue: common.UInt16_3841, // #52003
+      SeveteenRegValue: common.UInt16_4226, // #52023
+      EighteenRegValue: common.UInt16_4385, // #52043
+      NineteenRegValue: common.UInt16_4609, // #52062
+      TwentyRegValue: common.withDefault(common.UInt16, 4872), // #52081
+      TwentyOneRegValue: common.UInt16_5120, // #52101
+      TwentyTwoRegValue: common.UInt16_5376, // #52120
+      TwentyThreeRegValue: common.UInt16_5632, // #52139
+      TwentyFourRegValue: common.UInt16_6128, // #52159
+      TwentyFiveRegValue: common.UInt16_6175, // #52178
+      TwentySixRegValue: common.UInt16_6400, // #52198
+      TwentySevenRegValue: common.UInt16_6687, // #52218
+      TwentyEightRegValue: common.UInt16_6928, // #52237
+      TwentyNineRegValue: common.UInt16_7376, // #52256
+      ThirtyRegValue: common.UInt16_7434, // #52276
+      ThirtyOneRegValue: common.UInt16_7746, // #52296
+      ThirtyTwoRegValue: common.UInt16_7940, // #52316
+      ThirtyThreeRegValue: common.UInt16_8200, // #52336
+      ThirtyFourRegValue: common.UInt16_8449, // #52357
+      ThirtyFiveRegValue: common.UInt16_8732, // #52376
+      ThirtySixRegValue: common.UInt16_28672, // #52395
+      ThirtySevenRegValue: common.UInt16_28928, // #52414
+      ThirtyEightRegValue: common.UInt16_29184, // #52433
+      ThirtyNineRegValue: common.UInt16_29440, // #52452
+      FortyRegValue: common.UInt16_29696, // #52471
+      FortyOneRegValue: common.UInt16_61440, // #52490
+      FortyTwoRegValue: common.UInt16_61696, // #52509
+      FortyThreeRegValue: common.UInt16_61952, // #52528
+      FortyFourRegValue: common.UInt16_62208, // #52547
+      FortyFiveRegValue: common.UInt16_62464, // #52566
+      FortySixRegValue: common.UInt16_62720, // #52585
       FortySevenRegValue: common.UInt16_8960,
     }),
     t.partial({
-      DisplayMode: common.UInt8, // #48833
-      FineTuningTheFirstSweepDarkCompensationEnable: common.Bool, // #48872
-      FineTuningTheFirstSweepDarkCompensation: common.UInt8, // #48912
-      LowAshColorCompensation: common.UInt8, // #48956
-      EnableCouplingToAdjust: common.Bool, // #48978
-      CouplingEnhancedMode: common.Bool, // #49014
-      CrossCouplingToAdjustN: common.UInt8, // #49052
-      KneeVoltage: common.UInt8, // #49088
-      EnergySavingMode: common.UInt8, // #49105
-      EnableToRemoveBadPoints: common.Bool, // #49279
+      DisplayMode: common.UInt8, // #51224
+      FineTuningTheFirstSweepDarkCompensationEnable: common.Bool, // #51263
+      FineTuningTheFirstSweepDarkCompensation: common.UInt8, // #51303
+      LowAshColorCompensation: common.UInt8, // #51347
+      EnableCouplingToAdjust: common.Bool, // #51369
+      CouplingEnhancedMode: common.Bool, // #51405
+      CrossCouplingToAdjustN: common.UInt8, // #51443
+      KneeVoltage: common.UInt8, // #51479
+      EnergySavingMode: common.UInt8, // #51496
+      EnableToRemoveBadPoints: common.Bool, // #51670
       IsAdvancedMode: common.Bool,
     }),
   ],
@@ -96,7 +96,7 @@ export const ChipICND2055ExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipICND2055ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:48520
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:50911
  */
 export const ChipICND2055ExtendProperty: t.Type<
   ChipICND2055ExtendProperty,

@@ -1,5 +1,5 @@
 /**
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:75003
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:77906
  */
 enum CommandTimeOut {
   SENDER_SIMPLYCOMMAND_TIMEOUT = 1000, // 0x3E8
@@ -8,6 +8,7 @@ enum CommandTimeOut {
   SENDER_SIMPLYFILE_TIMEOUT = 10000, // 0x2710
   SENDER_READSCANNERINFO_TIMEOUT = 1000, // 0x3E8
   SENDER_TBSSOLIDCOMMAND_TIMEOUT = 15000, // 0x3A98
-  SENDER_TBSCOMMAND_TIMEOUT = 5000,
+  SENDER_TBSCOMMAND_TIMEOUT = 5000, // 0x1388
+  SENDER_SINGLEPACKAGE_TIMEOUT = 500,
 }
 export default CommandTimeOut;

@@ -1,6 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipCFD135AExtendPropertyBase: t.Type<
   ChipCFD135AExtendPropertyBase,
   ChipCFD135AExtendPropertyBaseEncoded,
@@ -49,8 +49,20 @@ export interface ChipCFD135AExtendPropertyBase extends ChipBaseExtendPropey {
   BlankLineStrength?: number;
   DoutMode?: boolean;
 }
-export type ChipCFD135AExtendPropertyBaseEncoded = ChipCFD135AExtendPropertyBase;
+export interface ChipCFD135AExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  FirstRegValue?: number;
+  CurrentGain?: number;
+  ConstantCurrentPointSetting?: number;
+  ConstantCurrentLevelSetting?: number;
+  ResponseSetting?: boolean;
+  BlankLineStrength?: number;
+  DoutMode?: boolean;
+}
 export interface ChipCFD135AExtendProperty extends ChipCFD135AExtendPropertyBase {
   '@_xsi:type'?: 'ChipCFD135AExtendProperty';
 }
-export type ChipCFD135AExtendPropertyEncoded = ChipCFD135AExtendProperty;
+export interface ChipCFD135AExtendPropertyEncoded extends ChipCFD135AExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipCFD135AExtendProperty';
+}

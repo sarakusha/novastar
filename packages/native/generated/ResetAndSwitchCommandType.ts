@@ -9,7 +9,7 @@ export enum ResetAndSwitchCommandTypeEnum {
 /**
  * Codec for {@link ResetAndSwitchCommandTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2306
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2405
  */
 export const ResetAndSwitchCommandType = EnumFromString(
   ResetAndSwitchCommandTypeEnum,

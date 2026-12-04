@@ -16,14 +16,14 @@ export const ChipMBI5754BRGBVExtendPropertyBase: t.Type<
       REG_LENGTH: common.Int32_16,
     }),
     t.partial({
-      RedProperty: ChipMBI5754BExtendProperty, // #3968
-      GreenProperty: ChipMBI5754BExtendProperty, // #3970
-      BlueProperty: ChipMBI5754BExtendProperty, // #3972
-      VRedProperty: ChipMBI5754BExtendProperty, // #3974
-      IsUseNewModule: common.Bool, // #3980
-      ChipLibVersion: common.UInt8, // #3982
-      IsAdvancedMode: common.Bool, // #3984
-      SpecialDataLen: common.Int32, // #3996
+      RedProperty: ChipMBI5754BExtendProperty, // #3985
+      GreenProperty: ChipMBI5754BExtendProperty, // #3987
+      BlueProperty: ChipMBI5754BExtendProperty, // #3989
+      VRedProperty: ChipMBI5754BExtendProperty, // #3991
+      IsUseNewModule: common.Bool, // #3997
+      ChipLibVersion: common.UInt8, // #3999
+      IsAdvancedMode: common.Bool, // #4001
+      SpecialDataLen: common.Int32, // #4013
       SpecialRegisterAddr: common.UInt32,
     }),
   ],
@@ -32,7 +32,7 @@ export const ChipMBI5754BRGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipMBI5754BRGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMBI5754B.decompiled.cs:3965
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMBI5754B.decompiled.cs:3982
  */
 export const ChipMBI5754BRGBVExtendProperty: t.Type<
   ChipMBI5754BRGBVExtendProperty,

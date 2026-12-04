@@ -13,6 +13,6 @@ export enum CoefTypeEnum {
 /**
  * Codec for {@link CoefTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2361
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2472
  */
 export const CoefType = EnumFromString(CoefTypeEnum, 'CoefType');

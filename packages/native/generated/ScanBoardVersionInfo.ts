@@ -2,12 +2,12 @@ import * as t from 'io-ts';
 /**
  * Codec for interface {@link ScanBoardVersionInfo}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:38569
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:40803
  */
 export const ScanBoardVersionInfo = t.partial(
   {
-    ScanBoardName: t.string, // #38570
-    ProgramVersion: t.string, // #38572
+    ScanBoardName: t.string, // #40804
+    ProgramVersion: t.string, // #40806
   },
   'ScanBoardVersionInfo',
 );

@@ -1,6 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipUCS512_V2RGBVExtendPropertyBase: t.Type<
   ChipUCS512_V2RGBVExtendPropertyBase,
   ChipUCS512_V2RGBVExtendPropertyBaseEncoded,
@@ -89,8 +89,40 @@ export interface ChipUCS512_V2RGBVExtendPropertyBase extends ChipBaseExtendPrope
   VRedGian?: number;
   NewDclk?: number;
 }
-export type ChipUCS512_V2RGBVExtendPropertyBaseEncoded = ChipUCS512_V2RGBVExtendPropertyBase;
+export interface ChipUCS512_V2RGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RedFirstReg1?: number;
+  GreenFirstReg1?: number;
+  BlueFirstReg1?: number;
+  VRedFirstReg1?: number;
+  RedFirstReg2?: number;
+  GreenFirstReg2?: number;
+  BlueFirstReg2?: number;
+  VRedFirstReg2?: number;
+  RedFirstReg4?: number;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  FirstRegisterAddr?: number;
+  SecondDataLen?: number;
+  SecondStartIndex?: number;
+  SecondRegisterAddr?: number;
+  FourthDataLen?: number;
+  FourthStartIndex?: number;
+  FourthRegisterAddr?: number;
+  PowerOnLEDR?: number;
+  PowerOnLEDG?: number;
+  PowerOnLEDB?: number;
+  PowerOnLEDV?: number;
+  RedGian?: number;
+  GreenGian?: number;
+  BlueGian?: number;
+  VRedGian?: number;
+  NewDclk?: number;
+}
 export interface ChipUCS512_V2RGBVExtendProperty extends ChipUCS512_V2RGBVExtendPropertyBase {
   '@_xsi:type'?: 'ChipUCS512_V2RGBVExtendProperty';
 }
-export type ChipUCS512_V2RGBVExtendPropertyEncoded = ChipUCS512_V2RGBVExtendProperty;
+export interface ChipUCS512_V2RGBVExtendPropertyEncoded extends ChipUCS512_V2RGBVExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipUCS512_V2RGBVExtendProperty';
+}

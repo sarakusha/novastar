@@ -1,6 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipSM16136ExtendPropertyBase: t.Type<
   ChipSM16136ExtendPropertyBase,
   ChipSM16136ExtendPropertyBaseEncoded,
@@ -9,10 +9,10 @@ export const ChipSM16136ExtendPropertyBase: t.Type<
   [
     ChipBaseExtendPropey,
     t.partial({
-      BlankingEnable: common.Bool, // #60229
-      BlankingVoltage: common.UInt8, // #60242
-      LowImproveValue: common.UInt16, // #60255
-      LowImproveEnable: common.Bool, // #60268
+      BlankingEnable: common.Bool, // #62620
+      BlankingVoltage: common.UInt8, // #62633
+      LowImproveValue: common.UInt16, // #62646
+      LowImproveEnable: common.Bool, // #62659
     }),
   ],
   'ChipSM16136ExtendPropertyBase',
@@ -20,7 +20,7 @@ export const ChipSM16136ExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipSM16136ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:60220
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:62611
  */
 export const ChipSM16136ExtendProperty: t.Type<
   ChipSM16136ExtendProperty,
@@ -39,8 +39,15 @@ export interface ChipSM16136ExtendPropertyBase extends ChipBaseExtendPropey {
   LowImproveValue?: number;
   LowImproveEnable?: boolean;
 }
-export type ChipSM16136ExtendPropertyBaseEncoded = ChipSM16136ExtendPropertyBase;
+export interface ChipSM16136ExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  BlankingEnable?: boolean;
+  BlankingVoltage?: number;
+  LowImproveValue?: number;
+  LowImproveEnable?: boolean;
+}
 export interface ChipSM16136ExtendProperty extends ChipSM16136ExtendPropertyBase {
   '@_xsi:type'?: 'ChipSM16136ExtendProperty';
 }
-export type ChipSM16136ExtendPropertyEncoded = ChipSM16136ExtendProperty;
+export interface ChipSM16136ExtendPropertyEncoded extends ChipSM16136ExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipSM16136ExtendProperty';
+}

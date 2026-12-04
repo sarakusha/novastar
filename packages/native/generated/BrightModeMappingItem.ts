@@ -4,23 +4,23 @@ import { ChipType, ChipTypeEnum } from './ChipType'; // import
 /**
  * Codec for interface {@link BrightModeMappingItem}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:74441
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:77065
  */
 export const BrightModeMappingItem = t.partial(
   {
-    DriverChipType: ChipType, // #74442
-    FileName: t.string, // #74444
-    BrightPercent: common.Numeric, // #74446
-    BrightName: t.string, // #74448
-    RedGain: common.Int32, // #74450
-    GreenGain: common.Int32, // #74452
-    BlueGain: common.Int32, // #74454
-    VRedGain: common.Int32, // #74456
-    RedGainPercent: common.Numeric, // #74458
-    GreenGainPercent: common.Numeric, // #74460
-    BlueGainPercent: common.Numeric, // #74462
-    VRedGainPercent: common.Numeric, // #74464
-    GrayDepth: common.Int32, // #74466
+    DriverChipType: ChipType, // #77066
+    FileName: t.string, // #77068
+    BrightPercent: common.Numeric, // #77070
+    BrightName: t.string, // #77072
+    RedGain: common.Int32, // #77074
+    GreenGain: common.Int32, // #77076
+    BlueGain: common.Int32, // #77078
+    VRedGain: common.Int32, // #77080
+    RedGainPercent: common.Numeric, // #77082
+    GreenGainPercent: common.Numeric, // #77084
+    BlueGainPercent: common.Numeric, // #77086
+    VRedGainPercent: common.Numeric, // #77088
+    GrayDepth: common.Int32, // #77090
   },
   'BrightModeMappingItem',
 );

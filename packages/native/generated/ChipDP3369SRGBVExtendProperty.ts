@@ -13,40 +13,40 @@ export const ChipDP3369SRGBVExtendPropertyBase: t.Type<
   [
     ChipBaseExtendPropey,
     t.type({
-      AsynchronousRefresh: common.Int32_64, // #4717
-      AsynchronousMaxRefresh: common.Int32_128, // #4794
-      GammaStepSize: common.UInt8_1, // #4806
+      AsynchronousRefresh: common.Int32_64, // #4713
+      AsynchronousMaxRefresh: common.Int32_128, // #4790
+      GammaStepSize: common.UInt8_1, // #4802
       GammaMaxRatio: common.Numeric_1,
     }),
     t.partial({
-      RedProperty: ChipDP3369SExtendProperty, // #4666
-      GreenProperty: ChipDP3369SExtendProperty, // #4668
-      BlueProperty: ChipDP3369SExtendProperty, // #4670
-      VRedProperty: ChipDP3369SExtendProperty, // #4672
-      SpecialRegisterAddr: common.UInt32, // #4674
-      IsUseNewModule: common.Bool, // #4676
-      ChipLibVersion: common.UInt8, // #4678
-      ScanType: common.UInt8, // #4680
-      DisplayRefreshRate: common.UInt16, // #4692
-      RefunmperEn: common.UInt16, // #4719
-      LineGraydepth: common.UInt16, // #4721
-      GclkFrequencyCoefficient: common.UInt8, // #4733
-      HighGrayIndependentRefresh: common.UInt8, // #4746
-      BlackScreenDynamicConserveEnergy: common.UInt8, // #4758
-      IsExternalResistor: common.UInt8, // #4770
-      RemoveBadPoints: common.Bool, // #4782
-      IsGammaDllMode: common.Bool, // #4808
-      IsAdvancedMode: common.Bool, // #4810
-      IsOpenNoRes: common.Bool, // #4822
-      WithourResistantRedGainOne: common.UInt8, // #4834
-      WithourResistantGreenGainOne: common.UInt8, // #4846
-      WithourResistantBlueGainOne: common.UInt8, // #4858
-      FourthDataLen: common.Int32, // #4870
-      FourthStartIndex: common.Int32, // #4872
-      FourthRegisterAddr: common.Int32, // #4874
-      SpecialDataLen: common.Int32, // #4876
-      RomoveBadPointsRedGain: common.UInt8, // #4982
-      RomoveBadPointsGreenGain: common.UInt8, // #4994
+      RedProperty: ChipDP3369SExtendProperty, // #4662
+      GreenProperty: ChipDP3369SExtendProperty, // #4664
+      BlueProperty: ChipDP3369SExtendProperty, // #4666
+      VRedProperty: ChipDP3369SExtendProperty, // #4668
+      SpecialRegisterAddr: common.UInt32, // #4670
+      IsUseNewModule: common.Bool, // #4672
+      ChipLibVersion: common.UInt8, // #4674
+      ScanType: common.UInt8, // #4676
+      DisplayRefreshRate: common.UInt16, // #4688
+      RefunmperEn: common.UInt16, // #4715
+      LineGraydepth: common.UInt16, // #4717
+      GclkFrequencyCoefficient: common.UInt8, // #4729
+      HighGrayIndependentRefresh: common.UInt8, // #4742
+      BlackScreenDynamicConserveEnergy: common.UInt8, // #4754
+      IsExternalResistor: common.UInt8, // #4766
+      RemoveBadPoints: common.Bool, // #4778
+      IsGammaDllMode: common.Bool, // #4804
+      IsAdvancedMode: common.Bool, // #4806
+      IsOpenNoRes: common.Bool, // #4818
+      WithourResistantRedGainOne: common.UInt8, // #4830
+      WithourResistantGreenGainOne: common.UInt8, // #4842
+      WithourResistantBlueGainOne: common.UInt8, // #4854
+      FourthDataLen: common.Int32, // #4866
+      FourthStartIndex: common.Int32, // #4868
+      FourthRegisterAddr: common.Int32, // #4870
+      SpecialDataLen: common.Int32, // #4872
+      RomoveBadPointsRedGain: common.UInt8, // #4978
+      RomoveBadPointsGreenGain: common.UInt8, // #4990
       RomoveBadPointsBlueGain: common.UInt8,
     }),
   ],
@@ -55,7 +55,7 @@ export const ChipDP3369SRGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipDP3369SRGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipDP3369S.decompiled.cs:4663
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipDP3369S.decompiled.cs:4659
  */
 export const ChipDP3369SRGBVExtendProperty: t.Type<
   ChipDP3369SRGBVExtendProperty,

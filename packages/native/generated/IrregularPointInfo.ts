@@ -3,7 +3,7 @@ import * as common from '../lib/common';
 /**
  * Codec for interface {@link IrregularPointInfo}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:38026
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:40260
  */
 export const IrregularPointInfo = t.intersection(
   [
@@ -11,10 +11,10 @@ export const IrregularPointInfo = t.intersection(
       CopyDG: common.withDefault(common.Int32, -1),
     }),
     t.partial({
-      Scan: common.Int32, // #38027
-      Pos: common.Int32, // #38029
-      DG: common.Int32, // #38033
-      PointX: common.Int32, // #38035
+      Scan: common.Int32, // #40261
+      Pos: common.Int32, // #40263
+      DG: common.Int32, // #40267
+      PointX: common.Int32, // #40269
       PointY: common.Int32,
     }),
   ],

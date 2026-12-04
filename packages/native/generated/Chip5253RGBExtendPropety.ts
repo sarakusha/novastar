@@ -13,35 +13,35 @@ export const Chip5253RGBExtendPropetyBase: t.Type<
   [
     Chip5152ExtendPropertyBase,
     t.partial({
-      RedProperty: Chip5253ExtendProperty, // #46237
-      GreenProperty: Chip5253ExtendProperty, // #46239
-      BlueProperty: Chip5253ExtendProperty, // #46241
-      VRedProperty: Chip5253ExtendProperty, // #46243
-      EnableLowImprovement: common.Bool, // #46295
-      EnShadeTransitOptimize: common.Bool, // #46308
-      EnDoubleRefresh: common.Bool, // #46320
-      EnGCLKMutiRate: common.Bool, // #46333
-      FailureLEDElimination: common.Bool, // #46346
-      RedRegValueConfigThird: common.UInt16, // #46359
-      GreenRegValueConfigThird: common.UInt16, // #46372
-      BlueRegValueConfigThird: common.UInt16, // #46385
-      VRedRegValueConfigThird: common.UInt16, // #46398
-      RedRegValueConfigFour: common.UInt16, // #46411
-      GreenRegValueConfigFour: common.UInt16, // #46424
-      BlueRegValueConfigFour: common.UInt16, // #46437
-      VRedRegValueConfigFour: common.UInt16, // #46450
-      RedRegValueConfigFive: common.UInt16, // #46463
-      GreenRegValueConfigFive: common.UInt16, // #46476
-      BlueRegValueConfigFive: common.UInt16, // #46489
-      VRedRegValueConfigFive: common.UInt16, // #46502
-      RedRegValueConfigSix: common.UInt16, // #46515
-      GreenRegValueConfigSix: common.UInt16, // #46528
-      BlueRegValueConfigSix: common.UInt16, // #46541
-      VRedRegValueConfigSix: common.UInt16, // #46554
-      RedRegValueConfigSpecial: common.UInt16, // #46567
-      GreenRegValueConfigSpecial: common.UInt16, // #46580
-      BlueRegValueConfigSpecial: common.UInt16, // #46593
-      VRedRegValueConfigSpecial: common.UInt16, // #46606
+      RedProperty: Chip5253ExtendProperty, // #48628
+      GreenProperty: Chip5253ExtendProperty, // #48630
+      BlueProperty: Chip5253ExtendProperty, // #48632
+      VRedProperty: Chip5253ExtendProperty, // #48634
+      EnableLowImprovement: common.Bool, // #48686
+      EnShadeTransitOptimize: common.Bool, // #48699
+      EnDoubleRefresh: common.Bool, // #48711
+      EnGCLKMutiRate: common.Bool, // #48724
+      FailureLEDElimination: common.Bool, // #48737
+      RedRegValueConfigThird: common.UInt16, // #48750
+      GreenRegValueConfigThird: common.UInt16, // #48763
+      BlueRegValueConfigThird: common.UInt16, // #48776
+      VRedRegValueConfigThird: common.UInt16, // #48789
+      RedRegValueConfigFour: common.UInt16, // #48802
+      GreenRegValueConfigFour: common.UInt16, // #48815
+      BlueRegValueConfigFour: common.UInt16, // #48828
+      VRedRegValueConfigFour: common.UInt16, // #48841
+      RedRegValueConfigFive: common.UInt16, // #48854
+      GreenRegValueConfigFive: common.UInt16, // #48867
+      BlueRegValueConfigFive: common.UInt16, // #48880
+      VRedRegValueConfigFive: common.UInt16, // #48893
+      RedRegValueConfigSix: common.UInt16, // #48906
+      GreenRegValueConfigSix: common.UInt16, // #48919
+      BlueRegValueConfigSix: common.UInt16, // #48932
+      VRedRegValueConfigSix: common.UInt16, // #48945
+      RedRegValueConfigSpecial: common.UInt16, // #48958
+      GreenRegValueConfigSpecial: common.UInt16, // #48971
+      BlueRegValueConfigSpecial: common.UInt16, // #48984
+      VRedRegValueConfigSpecial: common.UInt16, // #48997
     }),
   ],
   'Chip5253RGBExtendPropetyBase',
@@ -49,7 +49,7 @@ export const Chip5253RGBExtendPropetyBase: t.Type<
 /**
  * Codec for {@link Chip5253RGBExtendPropety}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:46236
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:48627
  */
 export const Chip5253RGBExtendPropety: t.Type<
   Chip5253RGBExtendPropety,

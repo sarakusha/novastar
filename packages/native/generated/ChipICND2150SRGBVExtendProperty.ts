@@ -13,28 +13,28 @@ export const ChipICND2150SRGBVExtendPropertyBase: t.Type<
   [
     ChipBaseExtendPropey,
     t.partial({
-      RedProperty: ChipICND2150SExtendProperty, // #2568
-      GreenProperty: ChipICND2150SExtendProperty, // #2570
-      BlueProperty: ChipICND2150SExtendProperty, // #2572
-      VRedProperty: ChipICND2150SExtendProperty, // #2574
-      IsUseNewModule: common.Bool, // #2582
-      PartNumRef: common.UInt8, // #2601
-      IsAdvancedMode: common.Bool, // #2623
-      IsRemoveBad: common.Bool, // #2639
-      IsRemoveBadEnhancedMode: common.Bool, // #2657
-      EnhancedModeGrade: common.UInt8, // #2673
-      FirstDataLen: common.Int32, // #2685
-      FirstStartIndex: common.Int32, // #2687
-      FirstRegisterAddr: common.Int32, // #2689
-      SecondDataLen: common.Int32, // #2691
-      SecondStartIndex: common.Int32, // #2693
-      SecondRegisterAddr: common.Int32, // #2695
-      ThirdDataLen: common.Int32, // #2697
-      ThirdDataStartIndex: common.Int32, // #2699
-      ThirdRegisterAddr: common.Int32, // #2701
-      FourthDataLen: common.Int32, // #2703
-      FourthStartIndex: common.Int32, // #2705
-      FourthRegisterAddr: common.Int32, // #2707
+      RedProperty: ChipICND2150SExtendProperty, // #2550
+      GreenProperty: ChipICND2150SExtendProperty, // #2552
+      BlueProperty: ChipICND2150SExtendProperty, // #2554
+      VRedProperty: ChipICND2150SExtendProperty, // #2556
+      IsUseNewModule: common.Bool, // #2564
+      PartNumRef: common.UInt8, // #2583
+      IsAdvancedMode: common.Bool, // #2605
+      IsRemoveBad: common.Bool, // #2621
+      IsRemoveBadEnhancedMode: common.Bool, // #2639
+      EnhancedModeGrade: common.UInt8, // #2655
+      FirstDataLen: common.Int32, // #2667
+      FirstStartIndex: common.Int32, // #2669
+      FirstRegisterAddr: common.Int32, // #2671
+      SecondDataLen: common.Int32, // #2673
+      SecondStartIndex: common.Int32, // #2675
+      SecondRegisterAddr: common.Int32, // #2677
+      ThirdDataLen: common.Int32, // #2679
+      ThirdDataStartIndex: common.Int32, // #2681
+      ThirdRegisterAddr: common.Int32, // #2683
+      FourthDataLen: common.Int32, // #2685
+      FourthStartIndex: common.Int32, // #2687
+      FourthRegisterAddr: common.Int32, // #2689
     }),
   ],
   'ChipICND2150SRGBVExtendPropertyBase',
@@ -42,7 +42,7 @@ export const ChipICND2150SRGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipICND2150SRGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND2150S.decompiled.cs:2565
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND2150S.decompiled.cs:2547
  */
 export const ChipICND2150SRGBVExtendProperty: t.Type<
   ChipICND2150SRGBVExtendProperty,

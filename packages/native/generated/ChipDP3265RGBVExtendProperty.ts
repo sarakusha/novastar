@@ -13,35 +13,36 @@ export const ChipDP3265RGBVExtendPropertyBase: t.Type<
   [
     ChipBaseExtendPropey,
     t.type({
-      REG_LENGTH: common.Int32_14, // #4322
-      RefreshNum: common.Int32_32, // #4336
-      MaxRefreshNum: common.Int32_64, // #4439
-      GammaStepSize: common.UInt8_1, // #4441
+      REG_LENGTH: common.Int32_14, // #4391
+      RefreshNum: common.Int32_32, // #4405
+      MaxRefreshNum: common.Int32_64, // #4510
+      GammaStepSize: common.UInt8_1, // #4512
       GammaMaxRatio: common.Numeric_1,
     }),
     t.partial({
-      RedProperty: ChipDP3265ExtendProperty, // #4298
-      GreenProperty: ChipDP3265ExtendProperty, // #4300
-      BlueProperty: ChipDP3265ExtendProperty, // #4302
-      VRedProperty: ChipDP3265ExtendProperty, // #4304
-      RefreshNumPerVs: common.UInt8, // #4338
-      LineGclkNum: common.UInt8, // #4340
-      R: common.UInt8, // #4354
-      BlackScreenDynamicEnergySaving: common.UInt8, // #4368
-      HighGrayDataIndependentRefresh: common.UInt8, // #4382
-      EnableToRemoveBadPoints: common.Bool, // #4396
-      IsAdvancedMode: common.Bool, // #4410
-      IsGammaDllMode: common.Bool, // #4422
-      IsUseNewModule: common.Bool, // #4435
-      SpecialDataLen: common.Int32, // #4437
-      SpecialRegisterAddr: common.UInt32, // #4455
-      FourthDataLen: common.Int32, // #4469
-      FourthStartIndex: common.Int32, // #4471
-      FourthRegisterAddr: common.Int32, // #4473
-      ErrRedGain: common.Int32, // #4546
-      ErrGreenGain: common.Int32, // #4548
-      ErrBlueGain: common.Int32, // #4550
-      ErrVRedGain: common.Int32, // #4552
+      RedProperty: ChipDP3265ExtendProperty, // #4367
+      GreenProperty: ChipDP3265ExtendProperty, // #4369
+      BlueProperty: ChipDP3265ExtendProperty, // #4371
+      VRedProperty: ChipDP3265ExtendProperty, // #4373
+      RefreshNumPerVs: common.UInt8, // #4407
+      LineGclkNum: common.UInt8, // #4409
+      R: common.UInt8, // #4423
+      BlackScreenDynamicEnergySaving: common.UInt8, // #4437
+      HighGrayDataIndependentRefresh: common.UInt8, // #4451
+      EnableToRemoveBadPoints: common.Bool, // #4465
+      IsAdvancedMode: common.Bool, // #4479
+      IsGammaDllMode: common.Bool, // #4491
+      IsNewErrGain: common.Bool, // #4504
+      IsUseNewModule: common.Bool, // #4506
+      SpecialDataLen: common.Int32, // #4508
+      SpecialRegisterAddr: common.UInt32, // #4526
+      FourthDataLen: common.Int32, // #4540
+      FourthStartIndex: common.Int32, // #4542
+      FourthRegisterAddr: common.Int32, // #4544
+      ErrRedGain: common.Int32, // #4617
+      ErrGreenGain: common.Int32, // #4619
+      ErrBlueGain: common.Int32, // #4621
+      ErrVRedGain: common.Int32, // #4623
       ChipMemberIndex: common.Int32,
     }),
   ],
@@ -50,7 +51,7 @@ export const ChipDP3265RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipDP3265RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipDP3265.decompiled.cs:4293
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipDP3265.decompiled.cs:4362
  */
 export const ChipDP3265RGBVExtendProperty: t.Type<
   ChipDP3265RGBVExtendProperty,
@@ -79,6 +80,7 @@ export interface ChipDP3265RGBVExtendPropertyBase extends ChipBaseExtendPropey {
   EnableToRemoveBadPoints?: boolean;
   IsAdvancedMode?: boolean;
   IsGammaDllMode?: boolean;
+  IsNewErrGain?: boolean;
   IsUseNewModule?: boolean;
   SpecialDataLen?: number;
   SpecialRegisterAddr?: number;
@@ -109,6 +111,7 @@ export interface ChipDP3265RGBVExtendPropertyBaseEncoded extends ChipBaseExtendP
   EnableToRemoveBadPoints?: boolean;
   IsAdvancedMode?: boolean;
   IsGammaDllMode?: boolean;
+  IsNewErrGain?: boolean;
   IsUseNewModule?: boolean;
   SpecialDataLen?: number;
   SpecialRegisterAddr?: number;

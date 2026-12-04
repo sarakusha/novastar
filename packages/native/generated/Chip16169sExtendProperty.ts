@@ -13,16 +13,16 @@ export const Chip16169sExtendPropertyBase: t.Type<
       FailureLEDEliminationGainLevel: common.UInt8_32,
     }),
     t.partial({
-      GrayHorizontalStripesEliminateLow: common.Bool, // #66404
-      LowGayCompensation: common.UInt8, // #66406
-      FailureLEDElimination: common.Bool, // #66408
-      OpenTestGrade: common.UInt8, // #66410
-      ShadowVoltage: common.UInt8, // #66412
-      IsClearGhostEnable: common.Bool, // #66414
-      SubFields: common.UInt8, // #66416
-      ScanType, // #66418
-      GrayDepth: common.UInt8, // #66420
-      LowGayCompensationEnhance: common.Bool, // #66422
+      GrayHorizontalStripesEliminateLow: common.Bool, // #68795
+      LowGayCompensation: common.UInt8, // #68797
+      FailureLEDElimination: common.Bool, // #68799
+      OpenTestGrade: common.UInt8, // #68801
+      ShadowVoltage: common.UInt8, // #68803
+      IsClearGhostEnable: common.Bool, // #68805
+      SubFields: common.UInt8, // #68807
+      ScanType, // #68809
+      GrayDepth: common.UInt8, // #68811
+      LowGayCompensationEnhance: common.Bool, // #68813
       Gain: common.UInt8,
     }),
   ],
@@ -31,7 +31,7 @@ export const Chip16169sExtendPropertyBase: t.Type<
 /**
  * Codec for {@link Chip16169sExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:66403
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:68794
  */
 export const Chip16169sExtendProperty: t.Type<
   Chip16169sExtendProperty,

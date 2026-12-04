@@ -1,6 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipMBI5864ExtendPropertyBase: t.Type<
   ChipMBI5864ExtendPropertyBase,
   ChipMBI5864ExtendPropertyBaseEncoded,
@@ -59,8 +59,24 @@ export interface ChipMBI5864ExtendPropertyBase extends ChipBaseExtendPropey {
   DislodgeBadPointsGrade?: number;
   CurrentGain?: number;
 }
-export type ChipMBI5864ExtendPropertyBaseEncoded = ChipMBI5864ExtendPropertyBase;
+export interface ChipMBI5864ExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  REG_LENGTH: number;
+  RegisterArray: number[];
+  DarkBlockCompensationOne?: number;
+  DarkBlockCompensationTwo?: number;
+  DarkBlockCompensationThree?: number;
+  FirstSweepElimination?: number;
+  UnderEliminateGhost?: number;
+  GrayHorizontalStripesEliminateEn?: boolean;
+  LowAshColorCastCompensation?: number;
+  AdvancedRLowAshColorCastCompensation1?: number;
+  AdvancedRLowAshColorCastCompensation2?: number;
+  DislodgeBadPointsGrade?: number;
+  CurrentGain?: number;
+}
 export interface ChipMBI5864ExtendProperty extends ChipMBI5864ExtendPropertyBase {
   '@_xsi:type'?: 'ChipMBI5864ExtendProperty';
 }
-export type ChipMBI5864ExtendPropertyEncoded = ChipMBI5864ExtendProperty;
+export interface ChipMBI5864ExtendPropertyEncoded extends ChipMBI5864ExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipMBI5864ExtendProperty';
+}

@@ -1,6 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipSUM2117ExtendPropertyBase: t.Type<
   ChipSUM2117ExtendPropertyBase,
   ChipSUM2117ExtendPropertyBaseEncoded,
@@ -12,18 +12,18 @@ export const ChipSUM2117ExtendPropertyBase: t.Type<
       SetDataInput: common.Int32_1,
     }),
     t.partial({
-      IsAdvancedMode: common.Bool, // #64853
-      RSetVanishingCompensation: common.UInt8, // #64866
-      GSetVanishingCompensation: common.UInt8, // #64879
-      BSetVanishingCompensation: common.UInt8, // #64892
-      RSetVanishing: common.UInt8, // #64905
-      GSetVanishing: common.UInt8, // #64918
-      BSetVanishing: common.UInt8, // #64931
-      InflectionCurrent: common.Int32, // #64944
-      SetCurrentPosition: common.Int32, // #64970
-      RedRegValueConfigFirst: common.UInt16, // #64983
-      GreenRegValueConfigFirst: common.UInt16, // #64996
-      BlueRegValueConfigFirst: common.UInt16, // #65009
+      IsAdvancedMode: common.Bool, // #67244
+      RSetVanishingCompensation: common.UInt8, // #67257
+      GSetVanishingCompensation: common.UInt8, // #67270
+      BSetVanishingCompensation: common.UInt8, // #67283
+      RSetVanishing: common.UInt8, // #67296
+      GSetVanishing: common.UInt8, // #67309
+      BSetVanishing: common.UInt8, // #67322
+      InflectionCurrent: common.Int32, // #67335
+      SetCurrentPosition: common.Int32, // #67361
+      RedRegValueConfigFirst: common.UInt16, // #67374
+      GreenRegValueConfigFirst: common.UInt16, // #67387
+      BlueRegValueConfigFirst: common.UInt16, // #67400
       VRedRegValueConfigFirst: common.UInt16,
     }),
   ],
@@ -32,7 +32,7 @@ export const ChipSUM2117ExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipSUM2117ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:64824
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:67215
  */
 export const ChipSUM2117ExtendProperty: t.Type<
   ChipSUM2117ExtendProperty,
@@ -61,8 +61,25 @@ export interface ChipSUM2117ExtendPropertyBase extends ChipBaseExtendPropey {
   BlueRegValueConfigFirst?: number;
   VRedRegValueConfigFirst?: number;
 }
-export type ChipSUM2117ExtendPropertyBaseEncoded = ChipSUM2117ExtendPropertyBase;
+export interface ChipSUM2117ExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  IsAdvancedMode?: boolean;
+  RSetVanishingCompensation?: number;
+  GSetVanishingCompensation?: number;
+  BSetVanishingCompensation?: number;
+  RSetVanishing?: number;
+  GSetVanishing?: number;
+  BSetVanishing?: number;
+  InflectionCurrent?: number;
+  SetCurrentPosition?: number;
+  SetDataInput: number;
+  RedRegValueConfigFirst?: number;
+  GreenRegValueConfigFirst?: number;
+  BlueRegValueConfigFirst?: number;
+  VRedRegValueConfigFirst?: number;
+}
 export interface ChipSUM2117ExtendProperty extends ChipSUM2117ExtendPropertyBase {
   '@_xsi:type'?: 'ChipSUM2117ExtendProperty';
 }
-export type ChipSUM2117ExtendPropertyEncoded = ChipSUM2117ExtendProperty;
+export interface ChipSUM2117ExtendPropertyEncoded extends ChipSUM2117ExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipSUM2117ExtendProperty';
+}

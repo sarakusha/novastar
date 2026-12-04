@@ -12,21 +12,21 @@ export const ChipSM16017SExtendPropertyBase: t.Type<
   [
     Chip5152ExtendPropertyBase,
     t.type({
-      REliminateAfterLow: common.UInt8_5, // #57968
-      GEliminateAfterLow: common.UInt8_5, // #57981
-      BEliminateAfterLow: common.UInt8_5, // #58007
-      GDimCompensation: common.UInt8_3, // #58020
-      BDimCompensation: common.UInt8_3, // #58033
-      RLowAshImprovement: common.withDefault(common.UInt8, 6), // #58046
-      GLowAshImprovement: common.UInt8_7, // #58059
-      BLowAshImprovement: common.UInt8_7, // #58085
-      RedRegValueConfigFirst: common.UInt16_41728, // #58098
-      GreenRegValueConfigFirst: common.UInt16_44932, // #58111
-      BlueRegValueConfigFirst: common.UInt16_44932, // #58124
+      REliminateAfterLow: common.UInt8_5, // #60359
+      GEliminateAfterLow: common.UInt8_5, // #60372
+      BEliminateAfterLow: common.UInt8_5, // #60398
+      GDimCompensation: common.UInt8_3, // #60411
+      BDimCompensation: common.UInt8_3, // #60424
+      RLowAshImprovement: common.UInt8_6, // #60437
+      GLowAshImprovement: common.UInt8_7, // #60450
+      BLowAshImprovement: common.UInt8_7, // #60476
+      RedRegValueConfigFirst: common.UInt16_41728, // #60489
+      GreenRegValueConfigFirst: common.UInt16_44932, // #60502
+      BlueRegValueConfigFirst: common.UInt16_44932, // #60515
       VRedRegValueConfigFirst: common.UInt16_41728,
     }),
     t.partial({
-      RDimCompensation: common.UInt8, // #58072
+      RDimCompensation: common.UInt8, // #60463
       IsAdvancedMode: common.Bool,
     }),
   ],
@@ -35,7 +35,7 @@ export const ChipSM16017SExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipSM16017SExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:57939
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:60330
  */
 export const ChipSM16017SExtendProperty: t.Type<
   ChipSM16017SExtendProperty,

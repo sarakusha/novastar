@@ -8,6 +8,6 @@ export enum ScanBoardDataTypeEnum {
 /**
  * Codec for {@link ScanBoardDataTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:71404
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:73976
  */
 export const ScanBoardDataType = EnumFromString(ScanBoardDataTypeEnum, 'ScanBoardDataType');

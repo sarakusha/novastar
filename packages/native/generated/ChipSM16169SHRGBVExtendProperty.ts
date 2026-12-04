@@ -13,25 +13,25 @@ export const ChipSM16169SHRGBVExtendPropertyBase: t.Type<
   [
     ChipBaseExtendPropey,
     t.partial({
-      RProp: ChipSM16169SHExtendProperty, // #2752
-      GProp: ChipSM16169SHExtendProperty, // #2754
-      BProp: ChipSM16169SHExtendProperty, // #2756
-      VProp: ChipSM16169SHExtendProperty, // #2758
-      SpecialRegisterAddr: common.UInt32, // #2772
-      IsUseNewModule: common.Bool, // #2774
-      ChipLibVersion: common.UInt8, // #2776
-      ScanType: common.UInt8, // #2778
-      RefNumPerVs: common.UInt8, // #2790
-      FrequencyDivisionFactor: common.UInt8, // #2802
-      RowScanGrayScale: common.UInt16, // #2814
-      RowScanGrayScaleReg: common.UInt8, // #2826
-      DynamicEnergyConservation: common.Bool, // #2828
-      TakePhotosOptimization: common.Bool, // #2840
-      RemoveBadPoints: common.Bool, // #2852
-      StandbyMode: common.Bool, // #2864
-      CurrentCheckLevel: common.UInt8, // #2876
-      IsAdvancedMode: common.Bool, // #2888
-      SpecialDataLen: common.Int32, // #2900
+      RProp: ChipSM16169SHExtendProperty, // #2761
+      GProp: ChipSM16169SHExtendProperty, // #2763
+      BProp: ChipSM16169SHExtendProperty, // #2765
+      VProp: ChipSM16169SHExtendProperty, // #2767
+      SpecialRegisterAddr: common.UInt32, // #2779
+      IsUseNewModule: common.Bool, // #2781
+      ChipLibVersion: common.UInt8, // #2783
+      ScanType: common.UInt8, // #2785
+      RefNumPerVs: common.UInt8, // #2797
+      FrequencyDivisionFactor: common.UInt8, // #2809
+      RowScanGrayScale: common.UInt16, // #2821
+      RowScanGrayScaleReg: common.UInt8, // #2833
+      DynamicEnergyConservation: common.Bool, // #2835
+      TakePhotosOptimization: common.Bool, // #2847
+      RemoveBadPoints: common.Bool, // #2859
+      StandbyMode: common.Bool, // #2871
+      CurrentCheckLevel: common.UInt8, // #2883
+      IsAdvancedMode: common.Bool, // #2895
+      SpecialDataLen: common.Int32, // #2907
     }),
   ],
   'ChipSM16169SHRGBVExtendPropertyBase',
@@ -39,7 +39,7 @@ export const ChipSM16169SHRGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipSM16169SHRGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipSM16169SH.decompiled.cs:2751
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipSM16169SH.decompiled.cs:2760
  */
 export const ChipSM16169SHRGBVExtendProperty: t.Type<
   ChipSM16169SHRGBVExtendProperty,

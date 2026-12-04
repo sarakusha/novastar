@@ -14,23 +14,23 @@ export const ChipICND2126RGBVExtendPropertyBase: t.Type<
   [
     ChipBaseExtendPropey,
     t.partial({
-      RedProperty: ChipICND2126ExtendProperty, // #1353
-      GreenProperty: ChipICND2126ExtendProperty, // #1355
-      BlueProperty: ChipICND2126ExtendProperty, // #1357
-      VRedProperty: ChipICND2126ExtendProperty, // #1359
-      IsUseNewModule: common.Bool, // #1367
-      ChipLibVersion: common.UInt8, // #1369
-      IsAdvancedMode: common.Bool, // #1371
-      PointDetectType: common.UInt8, // #1383
-      SetSpecialBit9: common.UInt8, // #1395
-      SetSpecialBit7: common.UInt8, // #1409
-      FirstDataLen: common.Int32, // #1423
-      FirstStartIndex: common.Int32, // #1425
-      FirstRegisterAddr: common.Int32, // #1427
-      SecondDataLen: common.Int32, // #1429
-      SecondStartIndex: common.Int32, // #1431
-      SecondRegisterAddr: common.Int32, // #1433
-      PointDetectParameter, // #1518
+      RedProperty: ChipICND2126ExtendProperty, // #1367
+      GreenProperty: ChipICND2126ExtendProperty, // #1369
+      BlueProperty: ChipICND2126ExtendProperty, // #1371
+      VRedProperty: ChipICND2126ExtendProperty, // #1373
+      IsUseNewModule: common.Bool, // #1381
+      ChipLibVersion: common.UInt8, // #1383
+      IsAdvancedMode: common.Bool, // #1385
+      PointDetectType: common.UInt8, // #1397
+      SetSpecialBit9: common.UInt8, // #1409
+      SetSpecialBit7: common.UInt8, // #1423
+      FirstDataLen: common.Int32, // #1437
+      FirstStartIndex: common.Int32, // #1439
+      FirstRegisterAddr: common.Int32, // #1441
+      SecondDataLen: common.Int32, // #1443
+      SecondStartIndex: common.Int32, // #1445
+      SecondRegisterAddr: common.Int32, // #1447
+      PointDetectParameter, // #1532
     }),
   ],
   'ChipICND2126RGBVExtendPropertyBase',
@@ -38,7 +38,7 @@ export const ChipICND2126RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipICND2126RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICN2126.decompiled.cs:1350
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICN2126.decompiled.cs:1364
  */
 export const ChipICND2126RGBVExtendProperty: t.Type<
   ChipICND2126RGBVExtendProperty,

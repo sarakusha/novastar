@@ -11,44 +11,44 @@ export const ChipICND2165ExtendPropertyBase: t.Type<
   [
     ChipBaseExtendPropey,
     t.type({
-      RegLength: common.Int32_48, // #4685
+      RegLength: common.Int32_48, // #4574
       RegValue: common.XMLArray(common.UInt16, 'ushort'),
     }),
     t.partial({
-      TheFirstLineDarkCompensationStep: common.UInt8, // #4689
-      SlowSpeedOpen: common.UInt8, // #4701
-      LowGrayColorCompensation: common.UInt8, // #4713
-      ShadowEliminationLevel: common.UInt8, // #4725
-      ShadowEliminationTime: common.UInt8, // #4737
-      TheFirstSweepDarkCompensation: common.UInt8, // #4749
-      TheFirstLine: common.Bool, // #4762
-      TheFirstLineSlantsDarkCompensationTuning: common.UInt8, // #4778
-      TheFirstLineSlantsDarkCompensationTime: common.UInt8, // #4790
-      LowAshColorCompensation: common.UInt8, // #4802
-      LowAshColor: common.Bool, // #4814
-      CouplingToAdjust: common.UInt8, // #4830
-      EnableCouplingToAdjust: common.Bool, // #4842
-      EnableCoupling: common.Bool, // #4854
-      Gradientoptimization: common.Bool, // #4870
-      GradientoptimizationPro: common.Bool, // #4886
-      CouplingEnhancedMode: common.Bool, // #4902
-      SlowOpen: common.UInt8, // #4914
-      CrossCouplingToAdjust: common.UInt8, // #4965
-      KneeVoltage: common.UInt8, // #4977
-      Gain: common.UInt16, // #4989
-      ScanType, // #5001
-      LowAshUniformity: common.UInt8, // #5025
-      RefreshTheNumberOfClusters: common.UInt16, // #5049
-      SubFields: common.UInt8, // #5061
-      GclkNumber: common.Int32, // #5073
-      DisplayMode: common.UInt8, // #5085
-      EnergySavingMode: common.UInt8, // #5097
-      EnableToRemoveBadPoints: common.Bool, // #5123
-      GclkFreqP: common.UInt8, // #5139
-      GclkFreqM: common.UInt8, // #5151
-      GclkFreqN: common.UInt8, // #5164
-      TestGainEn: common.Bool, // #5176
-      ChipMemberIndex: common.Int32, // #5191
+      TheFirstLineDarkCompensationStep: common.UInt8, // #4578
+      SlowSpeedOpen: common.UInt8, // #4590
+      LowGrayColorCompensation: common.UInt8, // #4602
+      ShadowEliminationLevel: common.UInt8, // #4614
+      ShadowEliminationTime: common.UInt8, // #4626
+      TheFirstSweepDarkCompensation: common.UInt8, // #4638
+      TheFirstLine: common.Bool, // #4651
+      TheFirstLineSlantsDarkCompensationTuning: common.UInt8, // #4667
+      TheFirstLineSlantsDarkCompensationTime: common.UInt8, // #4679
+      LowAshColorCompensation: common.UInt8, // #4691
+      LowAshColor: common.Bool, // #4703
+      CouplingToAdjust: common.UInt8, // #4719
+      EnableCouplingToAdjust: common.Bool, // #4731
+      EnableCoupling: common.Bool, // #4743
+      Gradientoptimization: common.Bool, // #4759
+      GradientoptimizationPro: common.Bool, // #4775
+      CouplingEnhancedMode: common.Bool, // #4791
+      SlowOpen: common.UInt8, // #4803
+      CrossCouplingToAdjust: common.UInt8, // #4854
+      KneeVoltage: common.UInt8, // #4866
+      Gain: common.UInt16, // #4878
+      ScanType, // #4890
+      LowAshUniformity: common.UInt8, // #4914
+      RefreshTheNumberOfClusters: common.UInt16, // #4938
+      SubFields: common.UInt8, // #4950
+      GclkNumber: common.Int32, // #4962
+      DisplayMode: common.UInt8, // #4974
+      EnergySavingMode: common.UInt8, // #4986
+      EnableToRemoveBadPoints: common.Bool, // #5012
+      GclkFreqP: common.UInt8, // #5028
+      GclkFreqM: common.UInt8, // #5040
+      GclkFreqN: common.UInt8, // #5053
+      TestGainEn: common.Bool, // #5065
+      ChipMemberIndex: common.Int32, // #5080
       CurrentDecode: DecodeType,
     }),
   ],
@@ -57,7 +57,7 @@ export const ChipICND2165ExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipICND2165ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND2165.decompiled.cs:4682
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND2165.decompiled.cs:4571
  */
 export const ChipICND2165ExtendProperty: t.Type<
   ChipICND2165ExtendProperty,

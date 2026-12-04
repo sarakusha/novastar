@@ -14,32 +14,33 @@ export const ChipICND1065LRGBVExtendPropertyBase: t.Type<
   [
     ChipBaseExtendPropey,
     t.type({
-      REG_LENGTH: common.Int32_48,
+      REG_LENGTH: common.Int32_48, // #685
+      BADPOINT_REG_LENGTH: common.Int32_8,
     }),
     t.partial({
-      RedProperty: ChipICND1065LExtendProperty, // #678
-      GreenProperty: ChipICND1065LExtendProperty, // #680
-      BlueProperty: ChipICND1065LExtendProperty, // #682
-      VRedProperty: ChipICND1065LExtendProperty, // #684
-      RefNumPerVs: common.UInt16, // #686
-      SubField: common.UInt8, // #700
-      InsertFrameMode: common.Bool, // #714
-      ManualSettings: common.Bool, // #728
-      LowGrayHighRefMode: common.Bool, // #740
-      CustomSubField: common.UInt8, // #754
-      ScanType, // #766
-      GclkPLL: common.UInt8, // #790
-      GclkFreqP: common.UInt8, // #806
-      GclkFreqM: common.UInt8, // #822
-      IsAdvancedMode: common.Bool, // #838
-      SpecialDataLen: common.Int32, // #850
-      SpecialRegisterAddr: common.UInt32, // #852
-      BadPixivRedGain: common.Int32, // #854
-      BadPixivGreenGain: common.Int32, // #866
-      BadPointEn_1: common.Int32, // #878
-      BadPixivBlueGain: common.Int32, // #890
-      IsUseNewModule: common.Bool, // #973
-      ChipLibVersion: common.UInt8,
+      RedProperty: ChipICND1065LExtendProperty, // #691
+      GreenProperty: ChipICND1065LExtendProperty, // #693
+      BlueProperty: ChipICND1065LExtendProperty, // #695
+      VRedProperty: ChipICND1065LExtendProperty, // #697
+      RefNumPerVs: common.UInt16, // #699
+      SubField: common.UInt8, // #713
+      InsertFrameMode: common.Bool, // #727
+      ManualSettings: common.Bool, // #741
+      LowGrayHighRefMode: common.Bool, // #753
+      ScanType, // #767
+      GclkPLL: common.UInt8, // #791
+      GclkFreqP: common.UInt8, // #807
+      GclkFreqM: common.UInt8, // #823
+      IsAdvancedMode: common.Bool, // #839
+      SpecialDataLen: common.Int32, // #851
+      SpecialRegisterAddr: common.UInt32, // #853
+      BadPixivRedGain: common.Int32, // #855
+      BadPixivGreenGain: common.Int32, // #867
+      BadPointEn_1: common.Int32, // #879
+      BadPixivBlueGain: common.Int32, // #891
+      IsUseNewModule: common.Bool, // #974
+      ChipLibVersion: common.UInt8, // #976
+      CustomSubField: common.UInt8,
     }),
   ],
   'ChipICND1065LRGBVExtendPropertyBase',
@@ -47,7 +48,7 @@ export const ChipICND1065LRGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipICND1065LRGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND1065L.decompiled.cs:673
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND1065L.decompiled.cs:684
  */
 export const ChipICND1065LRGBVExtendProperty: t.Type<
   ChipICND1065LRGBVExtendProperty,
@@ -62,6 +63,7 @@ export const ChipICND1065LRGBVExtendProperty: t.Type<
 );
 export interface ChipICND1065LRGBVExtendPropertyBase extends ChipBaseExtendPropey {
   REG_LENGTH: number;
+  BADPOINT_REG_LENGTH: number;
   RedProperty?: ChipICND1065LExtendProperty;
   GreenProperty?: ChipICND1065LExtendProperty;
   BlueProperty?: ChipICND1065LExtendProperty;
@@ -71,7 +73,6 @@ export interface ChipICND1065LRGBVExtendPropertyBase extends ChipBaseExtendPrope
   InsertFrameMode?: boolean;
   ManualSettings?: boolean;
   LowGrayHighRefMode?: boolean;
-  CustomSubField?: number;
   ScanType?: ScanTypeEnum;
   GclkPLL?: number;
   GclkFreqP?: number;
@@ -85,9 +86,11 @@ export interface ChipICND1065LRGBVExtendPropertyBase extends ChipBaseExtendPrope
   BadPixivBlueGain?: number;
   IsUseNewModule?: boolean;
   ChipLibVersion?: number;
+  CustomSubField?: number;
 }
 export interface ChipICND1065LRGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
   REG_LENGTH: number;
+  BADPOINT_REG_LENGTH: number;
   RedProperty?: ChipICND1065LExtendPropertyEncoded;
   GreenProperty?: ChipICND1065LExtendPropertyEncoded;
   BlueProperty?: ChipICND1065LExtendPropertyEncoded;
@@ -97,7 +100,6 @@ export interface ChipICND1065LRGBVExtendPropertyBaseEncoded extends ChipBaseExte
   InsertFrameMode?: boolean;
   ManualSettings?: boolean;
   LowGrayHighRefMode?: boolean;
-  CustomSubField?: number;
   ScanType?: keyof typeof ScanTypeEnum;
   GclkPLL?: number;
   GclkFreqP?: number;
@@ -111,6 +113,7 @@ export interface ChipICND1065LRGBVExtendPropertyBaseEncoded extends ChipBaseExte
   BadPixivBlueGain?: number;
   IsUseNewModule?: boolean;
   ChipLibVersion?: number;
+  CustomSubField?: number;
 }
 export interface ChipICND1065LRGBVExtendProperty extends ChipICND1065LRGBVExtendPropertyBase {
   '@_xsi:type'?: 'ChipICND1065LRGBVExtendProperty';

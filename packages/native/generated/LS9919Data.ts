@@ -3,128 +3,128 @@ import * as common from '../lib/common';
 /**
  * Codec for interface {@link LS9919Data}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:20758
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:21081
  */
 export const LS9919Data = t.intersection(
   [
     t.type({
-      BitsNum: common.Int32_2, // #21067
-      SubFrameNum: common.Int32_3, // #21103
-      FriedFreuquance: common.Int32_60, // #21127
-      ShiftClockList: common.XMLArray(common.Numeric, 'double'), // #21163
-      StarRefreshRateList: common.XMLArray(common.Int32, 'int'), // #21187
-      MaxRefreshRateList: common.XMLArray(common.Int32, 'int'), // #21211
-      HighNumberList: common.XMLArray(common.Int32, 'int'), // #21679
-      ModeList: common.XMLArray(t.string, 'string'), // #22195
-      DutyRationList: common.XMLArray(common.Numeric, 'double'), // #22291
+      BitsNum: common.Int32_2, // #21390
+      SubFrameNum: common.Int32_3, // #21426
+      FriedFreuquance: common.Int32_60, // #21450
+      ShiftClockList: common.XMLArray(common.Numeric, 'double'), // #21486
+      StarRefreshRateList: common.XMLArray(common.Int32, 'int'), // #21510
+      MaxRefreshRateList: common.XMLArray(common.Int32, 'int'), // #21534
+      HighNumberList: common.XMLArray(common.Int32, 'int'), // #22002
+      ModeList: common.XMLArray(t.string, 'string'), // #22518
+      DutyRationList: common.XMLArray(common.Numeric, 'double'), // #22614
       LineDutyCycleList: common.XMLArray(common.Numeric, 'double'),
     }),
     t.partial({
-      RGBSQ: common.Int32, // #20995
-      PmData: common.Base64, // #21007
-      DmFirstData: common.Base64, // #21019
-      DmSecondData: common.Base64, // #21031
-      DmThridData: common.Base64, // #21043
-      LS9919OEData: common.Base64, // #21079
-      Factor: common.Int32, // #21091
-      FrequenceDivsion: common.Int32, // #21115
-      SystemClock: common.Int32, // #21139
-      ShiftClock: common.Numeric, // #21151
-      StarRefreshRate: common.Int32, // #21175
-      MaxRefreshRate: common.Int32, // #21199
-      HighNumber: common.Int32, // #21223
-      PositiveScan: common.Int32, // #21235
-      NegetiveScan: common.Int32, // #21247
-      BrightnessEfficiency: common.Int32, // #21259
-      ShiftLenth: common.Int32, // #21271
-      ScanType: common.Int32, // #21283
-      GammaStartValue: common.Int32, // #21295
-      GammaMaxValue: common.Int32, // #21307
-      GammaShift: common.Int32, // #21319
-      GameTable: common.Base64, // #21331
-      ContrastValue: common.Int32, // #21343
-      MaxBrightness: common.Int32, // #21355
-      RedJumpOne: common.Numeric, // #21367
-      RedJumpTwo: common.Numeric, // #21379
-      RedJumpThree: common.Numeric, // #21391
-      RedJumpFour: common.Numeric, // #21403
-      GreenJumpOne: common.Numeric, // #21415
-      GreenJumpTwo: common.Numeric, // #21427
-      GreenJumpThree: common.Numeric, // #21439
-      GreenJumpFour: common.Numeric, // #21451
-      BlueJumpOne: common.Numeric, // #21463
-      BlueJumpTwo: common.Numeric, // #21475
-      BlueJumpThree: common.Numeric, // #21487
-      BlueJumpFour: common.Numeric, // #21499
-      CompensateValue: common.Numeric, // #21511
-      MinWidth: common.Int32, // #21523
-      OEHiLevel: common.Int32, // #21535
-      OELoLevel: common.Int32, // #21547
-      ClockPhase: common.Int32, // #21559
-      ShadowZone: common.Int32, // #21571
-      ShadowZeroVal0: common.Int32, // #21583
-      ShadowZeroVal1: common.Int32, // #21595
-      ShadowZeroVal2: common.Int32, // #21607
-      RowShadow: common.Int32, // #21619
-      LineCharge: common.Int32, // #21631
-      ShadowThree: common.Int32, // #21643
-      ErrorBegin: common.Int32, // #21655
-      IsNewPcbVersion: common.Bool, // #21667
-      ModeValue: common.Int32, // #21691
-      IsLineShadowOK: common.Bool, // #21703
-      IsRowSwitch: common.Bool, // #21715
-      SelectRowSwitch: common.Int32, // #21727
-      Select32Port: common.Int32, // #21739
-      FirstLineRed: common.Int32, // #21751
-      FirstLineGreen: common.Int32, // #21763
-      FirstLineBlue: common.Int32, // #21775
-      CurrentRed: common.Int32, // #21787
-      CurrentGreen: common.Int32, // #21799
-      CurrentBlue: common.Int32, // #21811
-      RDataPhase: common.Int32, // #21823
-      GDataPhase: common.Int32, // #21835
-      BDataPhase: common.Int32, // #21847
-      HighFrequenceStatus: common.Int32, // #21859
-      Mode9739: common.Int32, // #21871
-      PassThroughMode: common.Int32, // #21883
-      FixValue: common.Int32, // #21895
-      ROScale: common.Numeric, // #21907
-      ColUpVoltageOne: common.Int32, // #21919
-      ColUpVoltageTwo: common.Int32, // #21931
-      ColUpVoltageThree: common.Int32, // #21943
-      CurrentThresholdVoltateOne: common.Int32, // #21955
-      CurrentThresholdVoltateTwo: common.Int32, // #21967
-      CurrentThresholdVoltateThree: common.Int32, // #21979
-      RowEliminateModeOne: common.Int32, // #21991
-      RowEliminateModeTwo: common.Int32, // #22003
-      RowEliminateModeThree: common.Int32, // #22015
-      RowDownVoltagePointOne: common.Int32, // #22027
-      RowDownVoltagePointTwo: common.Int32, // #22039
-      RowDownVoltagePointThree: common.Int32, // #22051
-      RowDownVoltageClampPointOne: common.Int32, // #22063
-      RowDownVoltageClampPointTwo: common.Int32, // #22075
-      RowDownVoltageClampPointThree: common.Int32, // #22087
-      StartColorOne: common.Int32, // #22099
-      StartColorTwo: common.Int32, // #22111
-      StartColorThree: common.Int32, // #22123
-      StartColorFour: common.Int32, // #22135
-      StartScanOne: common.Int32, // #22147
-      StartScanTwo: common.Int32, // #22159
-      StartScanThree: common.Int32, // #22171
-      StartScanFour: common.Int32, // #22183
-      DutyRation: common.Int32, // #22207
-      RowMergeMode: common.Int32, // #22219
-      RowBankVoltageRed: common.Int32, // #22231
-      RowBankVoltageGreen: common.Int32, // #22243
-      RowBankVoltageBlue: common.Int32, // #22255
-      BackMode: common.Int32, // #22267
-      LineClockPhase: common.Int32, // #22279
-      LineDutyCycle: common.Int32, // #22303
-      LineOutPutDalay: common.Int32, // #22315
-      TotalNumber: common.Int32, // #22327
-      RowJiangPing: common.Int32, // #22339
-      ROpenDetection: common.Int32, // #22351
-      GOpenDetection: common.Int32, // #22363
+      RGBSQ: common.Int32, // #21318
+      PmData: common.Base64, // #21330
+      DmFirstData: common.Base64, // #21342
+      DmSecondData: common.Base64, // #21354
+      DmThridData: common.Base64, // #21366
+      LS9919OEData: common.Base64, // #21402
+      Factor: common.Int32, // #21414
+      FrequenceDivsion: common.Int32, // #21438
+      SystemClock: common.Int32, // #21462
+      ShiftClock: common.Numeric, // #21474
+      StarRefreshRate: common.Int32, // #21498
+      MaxRefreshRate: common.Int32, // #21522
+      HighNumber: common.Int32, // #21546
+      PositiveScan: common.Int32, // #21558
+      NegetiveScan: common.Int32, // #21570
+      BrightnessEfficiency: common.Int32, // #21582
+      ShiftLenth: common.Int32, // #21594
+      ScanType: common.Int32, // #21606
+      GammaStartValue: common.Int32, // #21618
+      GammaMaxValue: common.Int32, // #21630
+      GammaShift: common.Int32, // #21642
+      GameTable: common.Base64, // #21654
+      ContrastValue: common.Int32, // #21666
+      MaxBrightness: common.Int32, // #21678
+      RedJumpOne: common.Numeric, // #21690
+      RedJumpTwo: common.Numeric, // #21702
+      RedJumpThree: common.Numeric, // #21714
+      RedJumpFour: common.Numeric, // #21726
+      GreenJumpOne: common.Numeric, // #21738
+      GreenJumpTwo: common.Numeric, // #21750
+      GreenJumpThree: common.Numeric, // #21762
+      GreenJumpFour: common.Numeric, // #21774
+      BlueJumpOne: common.Numeric, // #21786
+      BlueJumpTwo: common.Numeric, // #21798
+      BlueJumpThree: common.Numeric, // #21810
+      BlueJumpFour: common.Numeric, // #21822
+      CompensateValue: common.Numeric, // #21834
+      MinWidth: common.Int32, // #21846
+      OEHiLevel: common.Int32, // #21858
+      OELoLevel: common.Int32, // #21870
+      ClockPhase: common.Int32, // #21882
+      ShadowZone: common.Int32, // #21894
+      ShadowZeroVal0: common.Int32, // #21906
+      ShadowZeroVal1: common.Int32, // #21918
+      ShadowZeroVal2: common.Int32, // #21930
+      RowShadow: common.Int32, // #21942
+      LineCharge: common.Int32, // #21954
+      ShadowThree: common.Int32, // #21966
+      ErrorBegin: common.Int32, // #21978
+      IsNewPcbVersion: common.Bool, // #21990
+      ModeValue: common.Int32, // #22014
+      IsLineShadowOK: common.Bool, // #22026
+      IsRowSwitch: common.Bool, // #22038
+      SelectRowSwitch: common.Int32, // #22050
+      Select32Port: common.Int32, // #22062
+      FirstLineRed: common.Int32, // #22074
+      FirstLineGreen: common.Int32, // #22086
+      FirstLineBlue: common.Int32, // #22098
+      CurrentRed: common.Int32, // #22110
+      CurrentGreen: common.Int32, // #22122
+      CurrentBlue: common.Int32, // #22134
+      RDataPhase: common.Int32, // #22146
+      GDataPhase: common.Int32, // #22158
+      BDataPhase: common.Int32, // #22170
+      HighFrequenceStatus: common.Int32, // #22182
+      Mode9739: common.Int32, // #22194
+      PassThroughMode: common.Int32, // #22206
+      FixValue: common.Int32, // #22218
+      ROScale: common.Numeric, // #22230
+      ColUpVoltageOne: common.Int32, // #22242
+      ColUpVoltageTwo: common.Int32, // #22254
+      ColUpVoltageThree: common.Int32, // #22266
+      CurrentThresholdVoltateOne: common.Int32, // #22278
+      CurrentThresholdVoltateTwo: common.Int32, // #22290
+      CurrentThresholdVoltateThree: common.Int32, // #22302
+      RowEliminateModeOne: common.Int32, // #22314
+      RowEliminateModeTwo: common.Int32, // #22326
+      RowEliminateModeThree: common.Int32, // #22338
+      RowDownVoltagePointOne: common.Int32, // #22350
+      RowDownVoltagePointTwo: common.Int32, // #22362
+      RowDownVoltagePointThree: common.Int32, // #22374
+      RowDownVoltageClampPointOne: common.Int32, // #22386
+      RowDownVoltageClampPointTwo: common.Int32, // #22398
+      RowDownVoltageClampPointThree: common.Int32, // #22410
+      StartColorOne: common.Int32, // #22422
+      StartColorTwo: common.Int32, // #22434
+      StartColorThree: common.Int32, // #22446
+      StartColorFour: common.Int32, // #22458
+      StartScanOne: common.Int32, // #22470
+      StartScanTwo: common.Int32, // #22482
+      StartScanThree: common.Int32, // #22494
+      StartScanFour: common.Int32, // #22506
+      DutyRation: common.Int32, // #22530
+      RowMergeMode: common.Int32, // #22542
+      RowBankVoltageRed: common.Int32, // #22554
+      RowBankVoltageGreen: common.Int32, // #22566
+      RowBankVoltageBlue: common.Int32, // #22578
+      BackMode: common.Int32, // #22590
+      LineClockPhase: common.Int32, // #22602
+      LineDutyCycle: common.Int32, // #22626
+      LineOutPutDalay: common.Int32, // #22638
+      TotalNumber: common.Int32, // #22650
+      RowJiangPing: common.Int32, // #22662
+      ROpenDetection: common.Int32, // #22674
+      GOpenDetection: common.Int32, // #22686
       BOpenDetection: common.Int32,
     }),
   ],

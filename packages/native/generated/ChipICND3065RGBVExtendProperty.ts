@@ -4,6 +4,7 @@ import {
   ChipICND3065ExtendProperty,
   ChipICND3065ExtendPropertyEncoded,
 } from './ChipICND3065ExtendProperty'; // import
+import { PointDetectParameter } from './PointDetectParameter'; // import
 import { ScanType, ScanTypeEnum } from './ScanType'; // import
 import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipICND3065RGBVExtendPropertyBase: t.Type<
@@ -14,24 +15,25 @@ export const ChipICND3065RGBVExtendPropertyBase: t.Type<
   [
     ChipBaseExtendPropey,
     t.partial({
-      RedProperty: ChipICND3065ExtendProperty, // #4860
-      BlueProperty: ChipICND3065ExtendProperty, // #4862
-      GreenProperty: ChipICND3065ExtendProperty, // #4864
-      VRedProperty: ChipICND3065ExtendProperty, // #4866
-      IsUseNewModule: common.Bool, // #4870
-      ChipLibVersion: common.UInt8, // #4872
-      RefNumPerVs: common.UInt16, // #4874
-      ScanType, // #4889
-      GclkFreqP: common.UInt8, // #4908
-      GclkFreqM: common.UInt8, // #4923
-      GclkFreqN: common.UInt8, // #4938
-      IsAdvancedMode: common.Bool, // #4953
-      GclkNumberEn: common.Bool, // #4965
-      FractionalFrequencyProEn: common.Bool, // #4977
-      BadPointEnhanceModeEn: common.Bool, // #4989
-      BadPointEnhanceMode: common.UInt8, // #5001
-      SpecialDataLen: common.Int32, // #5013
-      SpecialRegisterAddr: common.UInt32, // #5015
+      RedProperty: ChipICND3065ExtendProperty, // #4859
+      BlueProperty: ChipICND3065ExtendProperty, // #4861
+      GreenProperty: ChipICND3065ExtendProperty, // #4863
+      VRedProperty: ChipICND3065ExtendProperty, // #4865
+      IsUseNewModule: common.Bool, // #4869
+      ChipLibVersion: common.UInt8, // #4871
+      RefNumPerVs: common.UInt16, // #4873
+      ScanType, // #4888
+      GclkFreqP: common.UInt8, // #4907
+      GclkFreqM: common.UInt8, // #4922
+      GclkFreqN: common.UInt8, // #4937
+      IsAdvancedMode: common.Bool, // #4952
+      GclkNumberEn: common.Bool, // #4964
+      FractionalFrequencyProEn: common.Bool, // #4976
+      BadPointEnhanceModeEn: common.Bool, // #4988
+      BadPointEnhanceMode: common.UInt8, // #5000
+      SpecialDataLen: common.Int32, // #5012
+      SpecialRegisterAddr: common.UInt32, // #5014
+      PointDetectParameter, // #5084
     }),
   ],
   'ChipICND3065RGBVExtendPropertyBase',
@@ -39,7 +41,7 @@ export const ChipICND3065RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipICND3065RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND3065.decompiled.cs:4859
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND3065.decompiled.cs:4858
  */
 export const ChipICND3065RGBVExtendProperty: t.Type<
   ChipICND3065RGBVExtendProperty,
@@ -71,6 +73,7 @@ export interface ChipICND3065RGBVExtendPropertyBase extends ChipBaseExtendPropey
   BadPointEnhanceMode?: number;
   SpecialDataLen?: number;
   SpecialRegisterAddr?: number;
+  PointDetectParameter?: PointDetectParameter;
 }
 export interface ChipICND3065RGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
   RedProperty?: ChipICND3065ExtendPropertyEncoded;
@@ -91,6 +94,7 @@ export interface ChipICND3065RGBVExtendPropertyBaseEncoded extends ChipBaseExten
   BadPointEnhanceMode?: number;
   SpecialDataLen?: number;
   SpecialRegisterAddr?: number;
+  PointDetectParameter?: t.OutputOf<typeof PointDetectParameter>;
 }
 export interface ChipICND3065RGBVExtendProperty extends ChipICND3065RGBVExtendPropertyBase {
   '@_xsi:type'?: 'ChipICND3065RGBVExtendProperty';

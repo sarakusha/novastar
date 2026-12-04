@@ -8,6 +8,6 @@ export enum DVIEncryptTypeEnum {
 /**
  * Codec for {@link DVIEncryptTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2158
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2229
  */
 export const DVIEncryptType = EnumFromString(DVIEncryptTypeEnum, 'DVIEncryptType');

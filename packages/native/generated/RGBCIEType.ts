@@ -8,6 +8,6 @@ export enum RGBCIETypeEnum {
 /**
  * Codec for {@link RGBCIETypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:72233
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:74854
  */
 export const RGBCIEType = EnumFromString(RGBCIETypeEnum, 'RGBCIEType');

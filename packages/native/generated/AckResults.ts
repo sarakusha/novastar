@@ -11,6 +11,6 @@ export enum AckResultsEnum {
 /**
  * Codec for {@link AckResultsEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2093
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2157
  */
 export const AckResults = EnumFromString(AckResultsEnum, 'AckResults');

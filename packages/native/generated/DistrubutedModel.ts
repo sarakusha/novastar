@@ -8,6 +8,6 @@ export enum DistrubutedModelEnum {
 /**
  * Codec for {@link DistrubutedModelEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:570
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:584
  */
 export const DistrubutedModel = EnumFromString(DistrubutedModelEnum, 'DistrubutedModel');

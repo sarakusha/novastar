@@ -20,14 +20,14 @@ export const ChipMBI5759BExtendPropertyBase: t.Type<
       IsAdvancedMode: common.Bool_true,
     }),
     t.partial({
-      GRGBExtendProperty: ChipMBI5759BGRGBExtendProperty, // #657
-      CustomExtendProperty: ChipMBI5759BCustomExtendProperty, // #659
-      IsUseNewModule: common.Bool, // #667
-      ChipLibVersion: common.UInt8, // #671
-      GrayDepth: common.UInt8, // #683
-      ScanType: common.Int32, // #695
-      subField: common.UInt8, // #707
-      SpecialDataLen: common.Int32, // #719
+      GRGBExtendProperty: ChipMBI5759BGRGBExtendProperty, // #658
+      CustomExtendProperty: ChipMBI5759BCustomExtendProperty, // #660
+      IsUseNewModule: common.Bool, // #668
+      ChipLibVersion: common.UInt8, // #672
+      GrayDepth: common.UInt8, // #684
+      ScanType: common.Int32, // #696
+      subField: common.UInt8, // #708
+      SpecialDataLen: common.Int32, // #720
       SpecialRegisterAddr: common.UInt32,
     }),
   ],
@@ -36,7 +36,7 @@ export const ChipMBI5759BExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipMBI5759BExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMBI5759B.decompiled.cs:656
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMBI5759B.decompiled.cs:657
  */
 export const ChipMBI5759BExtendProperty: t.Type<
   ChipMBI5759BExtendProperty,

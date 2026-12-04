@@ -16,21 +16,21 @@ export const ChipHX8932RgbvExtendPropertyBase: t.Type<
       REG_LENGTH: common.Int32_2,
     }),
     t.partial({
-      FirstRegData: common.buffer_8, // #2919
-      SecondRegData: common.buffer_8, // #2921
-      FirstRegisterAddr: common.Int32, // #2925
-      SecondRegisterAddr: common.Int32, // #2927
-      FirstDataLen: common.Int32, // #2929
-      FirstStartIndex: common.Int32, // #2931
-      SecondDataLen: common.Int32, // #2933
-      SecondStartIndex: common.Int32, // #2935
-      RedProperty: ChipHX8932ExtendProperty, // #2937
-      GreenProperty: ChipHX8932ExtendProperty, // #2939
-      BlueProperty: ChipHX8932ExtendProperty, // #2941
-      VRedProperty: ChipHX8932ExtendProperty, // #2943
-      IsAdvancedMode: common.Bool, // #2948
-      IsUseNewModule: common.Bool, // #2960
-      SpecialDataLen: common.Int32, // #2962
+      FirstRegData: common.buffer_8, // #2976
+      SecondRegData: common.buffer_8, // #2978
+      FirstRegisterAddr: common.Int32, // #2982
+      SecondRegisterAddr: common.Int32, // #2984
+      FirstDataLen: common.Int32, // #2986
+      FirstStartIndex: common.Int32, // #2988
+      SecondDataLen: common.Int32, // #2990
+      SecondStartIndex: common.Int32, // #2992
+      RedProperty: ChipHX8932ExtendProperty, // #2994
+      GreenProperty: ChipHX8932ExtendProperty, // #2996
+      BlueProperty: ChipHX8932ExtendProperty, // #2998
+      VRedProperty: ChipHX8932ExtendProperty, // #3000
+      IsAdvancedMode: common.Bool, // #3005
+      IsUseNewModule: common.Bool, // #3017
+      SpecialDataLen: common.Int32, // #3019
       SpecialRegisterAddr: common.UInt32,
     }),
   ],
@@ -39,7 +39,7 @@ export const ChipHX8932RgbvExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipHX8932RgbvExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipHX8932.decompiled.cs:2912
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipHX8932.decompiled.cs:2969
  */
 export const ChipHX8932RgbvExtendProperty: t.Type<
   ChipHX8932RgbvExtendProperty,

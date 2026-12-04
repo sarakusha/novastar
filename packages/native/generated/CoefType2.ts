@@ -8,10 +8,13 @@ export enum CoefType2Enum {
   BrightDarkLineFix,
   MultiLayerBrightCorrection,
   BrightDarkLineDoc,
+  AdjustCommonCorrection,
+  MultiLayerBrightCorrectionAdjust,
+  DynamicCorrection,
 }
 /**
  * Codec for {@link CoefType2Enum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.CorrectionProtocol.decompiled.cs:1970
+ * @see Automatically generated from ../decompiled/Nova.LCT.CorrectionProtocol.decompiled.cs:2012
  */
 export const CoefType2 = EnumFromString(CoefType2Enum, 'CoefType2');

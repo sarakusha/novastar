@@ -1,6 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipQS2633RGBVExtendPropertyBase: t.Type<
   ChipQS2633RGBVExtendPropertyBase,
   ChipQS2633RGBVExtendPropertyBaseEncoded,
@@ -85,8 +85,37 @@ export interface ChipQS2633RGBVExtendPropertyBase extends ChipBaseExtendPropey {
   ThirdRegisterAddr?: number;
   BaudRate: number;
 }
-export type ChipQS2633RGBVExtendPropertyBaseEncoded = ChipQS2633RGBVExtendPropertyBase;
+export interface ChipQS2633RGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RegAA: number;
+  T1: number;
+  T0: number;
+  LampNumPerData?: number;
+  DataGroupNumber: number;
+  Duration: number;
+  IsUseNewModule?: boolean;
+  En_Reg_Dis?: boolean;
+  Reg_Delay_Pipes?: number;
+  Alarm_HTemp?: number;
+  TimeOut_Dis?: boolean;
+  Soft_RST?: boolean;
+  RSV?: number;
+  WorkMode?: number;
+  CurrentGrade?: number;
+  OpenDetectOff?: boolean;
+  Shunt_Det_Off?: boolean;
+  RSV1?: number;
+  SerieConnICNumPerGroupPowerSupply: number;
+  SecondDataLen?: number;
+  SecondStartIndex?: number;
+  SecondRegisterAddr?: number;
+  ThirdDataLen?: number;
+  ThirdDataStartIndex?: number;
+  ThirdRegisterAddr?: number;
+  BaudRate: number;
+}
 export interface ChipQS2633RGBVExtendProperty extends ChipQS2633RGBVExtendPropertyBase {
   '@_xsi:type'?: 'ChipQS2633RGBVExtendProperty';
 }
-export type ChipQS2633RGBVExtendPropertyEncoded = ChipQS2633RGBVExtendProperty;
+export interface ChipQS2633RGBVExtendPropertyEncoded extends ChipQS2633RGBVExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipQS2633RGBVExtendProperty';
+}

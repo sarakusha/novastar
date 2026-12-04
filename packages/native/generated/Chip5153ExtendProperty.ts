@@ -12,22 +12,22 @@ export const Chip5153ExtendPropertyBase: t.Type<
   [
     Chip5152ExtendPropertyBase,
     t.partial({
-      EliminateAfterLow: common.UInt8, // #45987
-      FirstSweepEliminationMaster: common.UInt8, // #46000
-      FirstSweepEliminationMedium: common.Bool, // #46013
-      FirstSweepEliminationSecond: common.UInt8, // #46026
-      LowAshColorCompensationOne: common.UInt8, // #46039
-      LowAshColorCompensationTwo: common.UInt8, // #46052
-      LowAshEnhanceUniformity: common.Bool, // #46065
-      GrayHorizontalStripesEliminate: common.Bool, // #46078
-      EnhancedModeOne: common.Bool, // #46091
-      SlowOpen: common.Bool, // #46104
-      SwapErrorPoint: common.UInt8, // #46117
-      EnhancedModeTwo: common.Bool, // #46130
-      RedRegValueConfigThird: common.UInt16, // #46143
-      GreenRegValueConfigThird: common.UInt16, // #46156
-      BlueRegValueConfigThird: common.UInt16, // #46169
-      VRedRegValueConfigThird: common.UInt16, // #46182
+      EliminateAfterLow: common.UInt8, // #48378
+      FirstSweepEliminationMaster: common.UInt8, // #48391
+      FirstSweepEliminationMedium: common.Bool, // #48404
+      FirstSweepEliminationSecond: common.UInt8, // #48417
+      LowAshColorCompensationOne: common.UInt8, // #48430
+      LowAshColorCompensationTwo: common.UInt8, // #48443
+      LowAshEnhanceUniformity: common.Bool, // #48456
+      GrayHorizontalStripesEliminate: common.Bool, // #48469
+      EnhancedModeOne: common.Bool, // #48482
+      SlowOpen: common.Bool, // #48495
+      SwapErrorPoint: common.UInt8, // #48508
+      EnhancedModeTwo: common.Bool, // #48521
+      RedRegValueConfigThird: common.UInt16, // #48534
+      GreenRegValueConfigThird: common.UInt16, // #48547
+      BlueRegValueConfigThird: common.UInt16, // #48560
+      VRedRegValueConfigThird: common.UInt16, // #48573
     }),
   ],
   'Chip5153ExtendPropertyBase',
@@ -35,7 +35,7 @@ export const Chip5153ExtendPropertyBase: t.Type<
 /**
  * Codec for {@link Chip5153ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:45954
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:48345
  */
 export const Chip5153ExtendProperty: t.Type<
   Chip5153ExtendProperty,

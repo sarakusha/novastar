@@ -7,6 +7,6 @@ export enum AudioFrequencyModeEnum {
 /**
  * Codec for {@link AudioFrequencyModeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2226
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2316
  */
 export const AudioFrequencyMode = EnumFromString(AudioFrequencyModeEnum, 'AudioFrequencyMode');

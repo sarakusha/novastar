@@ -1,6 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipRT5938SS_ComExtendPropertyBase: t.Type<
   ChipRT5938SS_ComExtendPropertyBase,
   ChipRT5938SS_ComExtendPropertyBaseEncoded,
@@ -53,8 +53,21 @@ export interface ChipRT5938SS_ComExtendPropertyBase extends ChipBaseExtendPropey
   SlowOpen?: boolean;
   CurrentGain?: number;
 }
-export type ChipRT5938SS_ComExtendPropertyBaseEncoded = ChipRT5938SS_ComExtendPropertyBase;
+export interface ChipRT5938SS_ComExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RegisterArray: number[];
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  EliminationLevel?: number;
+  EliminateEnable?: boolean;
+  OpenCircuitLevel?: number;
+  ShortCircuitLevel?: number;
+  PowerSavingModeEn?: boolean;
+  SlowOpen?: boolean;
+  CurrentGain?: number;
+}
 export interface ChipRT5938SS_ComExtendProperty extends ChipRT5938SS_ComExtendPropertyBase {
   '@_xsi:type'?: 'ChipRT5938SS_ComExtendProperty';
 }
-export type ChipRT5938SS_ComExtendPropertyEncoded = ChipRT5938SS_ComExtendProperty;
+export interface ChipRT5938SS_ComExtendPropertyEncoded extends ChipRT5938SS_ComExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipRT5938SS_ComExtendProperty';
+}

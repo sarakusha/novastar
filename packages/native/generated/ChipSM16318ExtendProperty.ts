@@ -1,6 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipSM16318ExtendPropertyBase: t.Type<
   ChipSM16318ExtendPropertyBase,
   ChipSM16318ExtendPropertyBaseEncoded,
@@ -9,7 +9,7 @@ export const ChipSM16318ExtendPropertyBase: t.Type<
   [
     ChipBaseExtendPropey,
     t.type({
-      REG_LENGTH: common.Int32_7, // #1927
+      REG_LENGTH: common.Int32_7, // #1912
       RegisterArray: common.XMLArray(common.UInt16, 'ushort'),
     }),
     t.partial({
@@ -21,7 +21,7 @@ export const ChipSM16318ExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipSM16318ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipSM16318.decompiled.cs:1926
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipSM16318.decompiled.cs:1911
  */
 export const ChipSM16318ExtendProperty: t.Type<
   ChipSM16318ExtendProperty,
@@ -39,8 +39,14 @@ export interface ChipSM16318ExtendPropertyBase extends ChipBaseExtendPropey {
   RegisterArray: number[];
   FirstRegValue?: number;
 }
-export type ChipSM16318ExtendPropertyBaseEncoded = ChipSM16318ExtendPropertyBase;
+export interface ChipSM16318ExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  REG_LENGTH: number;
+  RegisterArray: number[];
+  FirstRegValue?: number;
+}
 export interface ChipSM16318ExtendProperty extends ChipSM16318ExtendPropertyBase {
   '@_xsi:type'?: 'ChipSM16318ExtendProperty';
 }
-export type ChipSM16318ExtendPropertyEncoded = ChipSM16318ExtendProperty;
+export interface ChipSM16318ExtendPropertyEncoded extends ChipSM16318ExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipSM16318ExtendProperty';
+}

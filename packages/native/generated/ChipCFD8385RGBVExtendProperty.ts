@@ -13,43 +13,44 @@ export const ChipCFD8385RGBVExtendPropertyBase: t.Type<
   [
     ChipBaseExtendPropey,
     t.partial({
-      RedProperty: ChipCFD8385ExtendProperty, // #3584
-      GreenProperty: ChipCFD8385ExtendProperty, // #3586
-      BlueProperty: ChipCFD8385ExtendProperty, // #3588
-      VRedProperty: ChipCFD8385ExtendProperty, // #3590
-      GclkToDclkNum: common.UInt8, // #3602
-      IsOverflowValue: common.Bool, // #3614
-      SubField: common.UInt8, // #3646
-      GrayDepth: common.UInt8, // #3667
-      IsAdvancedMode: common.Bool, // #3681
-      DataBit: common.UInt8, // #3693
-      TrueGrayDepth: common.UInt8, // #3705
-      CFDSpecialShift: common.UInt8, // #3717
-      IsUseNewModule: common.Bool, // #3729
-      PLLFreqDivision: common.UInt8, // #3731
-      PLLFreqDoubling: common.UInt8, // #3745
-      GrayClkSelect: common.UInt8, // #3759
-      DataByteSys: common.UInt8, // #3773
-      FirstDataLen: common.Int32, // #3858
-      FirstStartIndex: common.Int32, // #3860
-      FirstRegisterAddr: common.Int32, // #3862
-      SecondDataLen: common.Int32, // #3864
-      SecondStartIndex: common.Int32, // #3866
-      SecondRegisterAddr: common.Int32, // #3868
-      ThirdDataLen: common.Int32, // #3870
-      ThirdDataStartIndex: common.Int32, // #3872
-      ThirdRegisterAddr: common.Int32, // #3874
-      FourthDataLen: common.Int32, // #3876
-      FourthStartIndex: common.Int32, // #3878
-      FourthRegisterAddr: common.Int32, // #3880
-      FifthDataLen: common.Int32, // #3882
-      FifthStartIndex: common.Int32, // #3884
-      FifthRegisterAddr: common.Int32, // #3886
-      SixthDataLen: common.Int32, // #3888
-      SixthStartIndex: common.Int32, // #3890
-      SixthRegisterAddr: common.Int32, // #3892
-      SpecialDataLen: common.Int32, // #3894
-      SpecialRegisterAddr: common.UInt32, // #3896
+      RedProperty: ChipCFD8385ExtendProperty, // #3623
+      GreenProperty: ChipCFD8385ExtendProperty, // #3625
+      BlueProperty: ChipCFD8385ExtendProperty, // #3627
+      VRedProperty: ChipCFD8385ExtendProperty, // #3629
+      IsOpenLowGrayOptimize: common.Bool, // #3643
+      GclkToDclkNum: common.UInt8, // #3655
+      IsOverflowValue: common.Bool, // #3667
+      SubField: common.UInt8, // #3699
+      GrayDepth: common.UInt8, // #3720
+      IsAdvancedMode: common.Bool, // #3734
+      DataBit: common.UInt8, // #3746
+      TrueGrayDepth: common.UInt8, // #3758
+      CFDSpecialShift: common.UInt16, // #3770
+      IsUseNewModule: common.Bool, // #3782
+      PLLFreqDivision: common.UInt8, // #3784
+      PLLFreqDoubling: common.UInt8, // #3798
+      GrayClkSelect: common.UInt8, // #3812
+      DataByteSys: common.UInt8, // #3826
+      FirstDataLen: common.Int32, // #3911
+      FirstStartIndex: common.Int32, // #3913
+      FirstRegisterAddr: common.Int32, // #3915
+      SecondDataLen: common.Int32, // #3917
+      SecondStartIndex: common.Int32, // #3919
+      SecondRegisterAddr: common.Int32, // #3921
+      ThirdDataLen: common.Int32, // #3923
+      ThirdDataStartIndex: common.Int32, // #3925
+      ThirdRegisterAddr: common.Int32, // #3927
+      FourthDataLen: common.Int32, // #3929
+      FourthStartIndex: common.Int32, // #3931
+      FourthRegisterAddr: common.Int32, // #3933
+      FifthDataLen: common.Int32, // #3935
+      FifthStartIndex: common.Int32, // #3937
+      FifthRegisterAddr: common.Int32, // #3939
+      SixthDataLen: common.Int32, // #3941
+      SixthStartIndex: common.Int32, // #3943
+      SixthRegisterAddr: common.Int32, // #3945
+      SpecialDataLen: common.Int32, // #3947
+      SpecialRegisterAddr: common.UInt32, // #3949
     }),
   ],
   'ChipCFD8385RGBVExtendPropertyBase',
@@ -57,7 +58,7 @@ export const ChipCFD8385RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipCFD8385RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCFD8385.decompiled.cs:3581
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCFD8385.decompiled.cs:3620
  */
 export const ChipCFD8385RGBVExtendProperty: t.Type<
   ChipCFD8385RGBVExtendProperty,
@@ -75,6 +76,7 @@ export interface ChipCFD8385RGBVExtendPropertyBase extends ChipBaseExtendPropey 
   GreenProperty?: ChipCFD8385ExtendProperty;
   BlueProperty?: ChipCFD8385ExtendProperty;
   VRedProperty?: ChipCFD8385ExtendProperty;
+  IsOpenLowGrayOptimize?: boolean;
   GclkToDclkNum?: number;
   IsOverflowValue?: boolean;
   SubField?: number;
@@ -114,6 +116,7 @@ export interface ChipCFD8385RGBVExtendPropertyBaseEncoded extends ChipBaseExtend
   GreenProperty?: ChipCFD8385ExtendPropertyEncoded;
   BlueProperty?: ChipCFD8385ExtendPropertyEncoded;
   VRedProperty?: ChipCFD8385ExtendPropertyEncoded;
+  IsOpenLowGrayOptimize?: boolean;
   GclkToDclkNum?: number;
   IsOverflowValue?: boolean;
   SubField?: number;

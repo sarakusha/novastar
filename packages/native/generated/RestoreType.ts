@@ -9,6 +9,6 @@ export enum RestoreTypeEnum {
 /**
  * Codec for {@link RestoreTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:74548
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:77172
  */
 export const RestoreType = EnumFromString(RestoreTypeEnum, 'RestoreType');

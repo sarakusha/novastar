@@ -14,17 +14,18 @@ export const ChipCFD855ARGBVExtendPropertyBase: t.Type<
   [
     ChipBaseExtendPropey,
     t.partial({
-      RedProperty: ChipCFD855AExtendProperty, // #3590
-      GreenProperty: ChipCFD855AExtendProperty, // #3592
-      BlueProperty: ChipCFD855AExtendProperty, // #3594
-      VRedProperty: ChipCFD855AExtendProperty, // #3596
-      SubField: common.UInt8, // #3617
-      GrayDepth: common.UInt8, // #3629
-      IsAdvancedMode: common.Bool, // #3670
-      IsUseNewModule: common.Bool, // #3682
-      SpecialDataLen: common.Int32, // #3745
-      SpecialRegisterAddr: common.UInt32, // #3747
-      PointDetectParameter, // #3749
+      RedProperty: ChipCFD855AExtendProperty, // #3694
+      GreenProperty: ChipCFD855AExtendProperty, // #3696
+      BlueProperty: ChipCFD855AExtendProperty, // #3698
+      VRedProperty: ChipCFD855AExtendProperty, // #3700
+      IsOpenLowGrayOptimize: common.Bool, // #3721
+      SubField: common.UInt8, // #3733
+      GrayDepth: common.UInt8, // #3745
+      IsAdvancedMode: common.Bool, // #3759
+      IsUseNewModule: common.Bool, // #3771
+      SpecialDataLen: common.Int32, // #3834
+      SpecialRegisterAddr: common.UInt32, // #3836
+      PointDetectParameter, // #3838
     }),
   ],
   'ChipCFD855ARGBVExtendPropertyBase',
@@ -32,7 +33,7 @@ export const ChipCFD855ARGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipCFD855ARGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCFD855A.decompiled.cs:3587
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCFD855A.decompiled.cs:3691
  */
 export const ChipCFD855ARGBVExtendProperty: t.Type<
   ChipCFD855ARGBVExtendProperty,
@@ -50,6 +51,7 @@ export interface ChipCFD855ARGBVExtendPropertyBase extends ChipBaseExtendPropey 
   GreenProperty?: ChipCFD855AExtendProperty;
   BlueProperty?: ChipCFD855AExtendProperty;
   VRedProperty?: ChipCFD855AExtendProperty;
+  IsOpenLowGrayOptimize?: boolean;
   SubField?: number;
   GrayDepth?: number;
   IsAdvancedMode?: boolean;
@@ -63,6 +65,7 @@ export interface ChipCFD855ARGBVExtendPropertyBaseEncoded extends ChipBaseExtend
   GreenProperty?: ChipCFD855AExtendPropertyEncoded;
   BlueProperty?: ChipCFD855AExtendPropertyEncoded;
   VRedProperty?: ChipCFD855AExtendPropertyEncoded;
+  IsOpenLowGrayOptimize?: boolean;
   SubField?: number;
   GrayDepth?: number;
   IsAdvancedMode?: boolean;

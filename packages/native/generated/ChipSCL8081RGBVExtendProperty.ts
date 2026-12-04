@@ -13,29 +13,29 @@ export const ChipSCL8081RGBVExtendPropertyBase: t.Type<
   [
     ChipBaseExtendPropey,
     t.type({
-      ModelsType: common.UInt8_0, // #909
-      ChaPin: common.Int32_60, // #911
-      Refershs: common.UInt8_32, // #913
+      ModelsType: common.UInt8_0, // #910
+      ChaPin: common.Int32_60, // #912
+      Refershs: common.UInt8_32, // #914
       REG_LENGTH: common.Int32_12,
     }),
     t.partial({
-      RedProperty: ChipSCL8081ExtendProperty, // #917
-      GreenProperty: ChipSCL8081ExtendProperty, // #919
-      BlueProperty: ChipSCL8081ExtendProperty, // #921
-      VRedProperty: ChipSCL8081ExtendProperty, // #923
-      IsUseNewModule: common.Bool, // #925
-      ChipLibVersion: common.UInt8, // #927
-      ScanCount: common.UInt8, // #929
-      SpecialDataLen: common.Int32, // #941
-      SpecialRegisterAddr: common.UInt32, // #943
-      RedGain: common.Int32, // #945
-      GreenGain: common.Int32, // #958
-      BlueGain: common.Int32, // #971
-      RedGainT: common.Int32, // #984
-      GreenGainT: common.Int32, // #996
-      BlueGainT: common.Int32, // #1008
-      RedGainB: common.Int32, // #1020
-      GreenGainB: common.Int32, // #1032
+      RedProperty: ChipSCL8081ExtendProperty, // #918
+      GreenProperty: ChipSCL8081ExtendProperty, // #920
+      BlueProperty: ChipSCL8081ExtendProperty, // #922
+      VRedProperty: ChipSCL8081ExtendProperty, // #924
+      IsUseNewModule: common.Bool, // #926
+      ChipLibVersion: common.UInt8, // #928
+      ScanCount: common.UInt8, // #930
+      SpecialDataLen: common.Int32, // #942
+      SpecialRegisterAddr: common.UInt32, // #944
+      RedGain: common.Int32, // #946
+      GreenGain: common.Int32, // #959
+      BlueGain: common.Int32, // #972
+      RedGainT: common.Int32, // #985
+      GreenGainT: common.Int32, // #997
+      BlueGainT: common.Int32, // #1009
+      RedGainB: common.Int32, // #1021
+      GreenGainB: common.Int32, // #1033
       BlueGainB: common.Int32,
     }),
   ],
@@ -44,7 +44,7 @@ export const ChipSCL8081RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipSCL8081RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipSCL8081.decompiled.cs:908
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipSCL8081.decompiled.cs:909
  */
 export const ChipSCL8081RGBVExtendProperty: t.Type<
   ChipSCL8081RGBVExtendProperty,

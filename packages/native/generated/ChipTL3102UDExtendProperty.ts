@@ -1,6 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipTL3102UDExtendPropertyBase: t.Type<
   ChipTL3102UDExtendPropertyBase,
   ChipTL3102UDExtendPropertyBaseEncoded,
@@ -36,8 +36,13 @@ export interface ChipTL3102UDExtendPropertyBase extends ChipBaseExtendPropey {
   REG_LENGTH: number;
   RegisterArray: number[];
 }
-export type ChipTL3102UDExtendPropertyBaseEncoded = ChipTL3102UDExtendPropertyBase;
+export interface ChipTL3102UDExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  REG_LENGTH: number;
+  RegisterArray: number[];
+}
 export interface ChipTL3102UDExtendProperty extends ChipTL3102UDExtendPropertyBase {
   '@_xsi:type'?: 'ChipTL3102UDExtendProperty';
 }
-export type ChipTL3102UDExtendPropertyEncoded = ChipTL3102UDExtendProperty;
+export interface ChipTL3102UDExtendPropertyEncoded extends ChipTL3102UDExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipTL3102UDExtendProperty';
+}

@@ -7,7 +7,7 @@ export enum ErrPointSendMailTypeEnum {
 /**
  * Codec for {@link ErrPointSendMailTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:73825
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:76448
  */
 export const ErrPointSendMailType = EnumFromString(
   ErrPointSendMailTypeEnum,

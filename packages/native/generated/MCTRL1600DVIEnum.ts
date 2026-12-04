@@ -9,6 +9,6 @@ export enum MCTRL1600DVIEnumEnum {
 /**
  * Codec for {@link MCTRL1600DVIEnumEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2327
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2426
  */
 export const MCTRL1600DVIEnum = EnumFromString(MCTRL1600DVIEnumEnum, 'MCTRL1600DVIEnum');

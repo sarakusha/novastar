@@ -1,6 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipICN3100RGBVExtendPropertyBase: t.Type<
   ChipICN3100RGBVExtendPropertyBase,
   ChipICN3100RGBVExtendPropertyBaseEncoded,
@@ -81,8 +81,35 @@ export interface ChipICN3100RGBVExtendPropertyBase extends ChipBaseExtendPropey 
   DormancyMode: boolean;
   ReturnEn: boolean;
 }
-export type ChipICN3100RGBVExtendPropertyBaseEncoded = ChipICN3100RGBVExtendPropertyBase;
+export interface ChipICN3100RGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RedFirstReg2?: number;
+  GreenFirstReg2?: number;
+  BlueFirstReg2?: number;
+  VRedFirstReg2?: number;
+  RedFirstReg3?: number;
+  GreenFirstReg3?: number;
+  BlueFirstReg3?: number;
+  VRedFirstReg3?: number;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  SecondDataLen?: number;
+  SecondStartIndex?: number;
+  SecondRegisterAddr?: number;
+  ThirdDataLen?: number;
+  ThirdDataStartIndex?: number;
+  ThirdRegisterAddr?: number;
+  IsAdvancedMode?: boolean;
+  BlackoutMode?: number;
+  DormancyEn?: boolean;
+  ICN3100_T1L?: number;
+  ICN3100_T0L?: number;
+  ICN3100_T?: number;
+  DormancyMode: boolean;
+  ReturnEn: boolean;
+}
 export interface ChipICN3100RGBVExtendProperty extends ChipICN3100RGBVExtendPropertyBase {
   '@_xsi:type'?: 'ChipICN3100RGBVExtendProperty';
 }
-export type ChipICN3100RGBVExtendPropertyEncoded = ChipICN3100RGBVExtendProperty;
+export interface ChipICN3100RGBVExtendPropertyEncoded extends ChipICN3100RGBVExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipICN3100RGBVExtendProperty';
+}

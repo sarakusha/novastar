@@ -14,11 +14,11 @@ export const ChipSCL8080AutoRefreshRataParamBase: t.Type<
   [
     ChipAutoAdjustRefreshRateParamBase,
     t.partial({
-      ChipType, // #51
-      ChipLibVersion: common.UInt8, // #53
-      ConfigMode: AutoAdjustFreqConfigMode, // #55
-      AutoAdjustParamAddress: common.UInt32, // #65
-      AutoAdjustParamDataLen: common.Int32, // #67
+      ChipType, // #44
+      ChipLibVersion: common.UInt8, // #46
+      ConfigMode: AutoAdjustFreqConfigMode, // #48
+      AutoAdjustParamAddress: common.UInt32, // #58
+      AutoAdjustParamDataLen: common.Int32, // #60
     }),
   ],
   'ChipSCL8080AutoRefreshRataParamBase',
@@ -26,7 +26,7 @@ export const ChipSCL8080AutoRefreshRataParamBase: t.Type<
 /**
  * Codec for {@link ChipSCL8080AutoRefreshRataParam}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipSCL8080.decompiled.cs:50
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipSCL8080.decompiled.cs:43
  */
 export const ChipSCL8080AutoRefreshRataParam: t.Type<
   ChipSCL8080AutoRefreshRataParam,

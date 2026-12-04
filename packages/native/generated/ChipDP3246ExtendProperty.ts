@@ -1,6 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipDP3246ExtendPropertyBase: t.Type<
   ChipDP3246ExtendPropertyBase,
   ChipDP3246ExtendPropertyBaseEncoded,
@@ -55,8 +55,23 @@ export interface ChipDP3246ExtendPropertyBase extends ChipBaseExtendPropey {
   ShadowEliminationLevel?: number;
   ErrorCurrentGain?: number;
 }
-export type ChipDP3246ExtendPropertyBaseEncoded = ChipDP3246ExtendPropertyBase;
+export interface ChipDP3246ExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  FirstRegValue?: number;
+  SecondRegValue?: number;
+  ThirdRegValue?: number;
+  FourthRegValue?: number;
+  GammaSmoothingLevel?: number;
+  CurrentGain?: number;
+  ConstantCurrentOutputInflectionPointGrade?: number;
+  ShadowEliminationLevelEnable?: boolean;
+  ShadowEliminationLevel?: number;
+  ErrorCurrentGain?: number;
+}
 export interface ChipDP3246ExtendProperty extends ChipDP3246ExtendPropertyBase {
   '@_xsi:type'?: 'ChipDP3246ExtendProperty';
 }
-export type ChipDP3246ExtendPropertyEncoded = ChipDP3246ExtendProperty;
+export interface ChipDP3246ExtendPropertyEncoded extends ChipDP3246ExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipDP3246ExtendProperty';
+}

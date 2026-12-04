@@ -6,6 +6,6 @@ export enum WaitTimeTypeEnum {
 /**
  * Codec for {@link WaitTimeTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.CorrectionProtocol.decompiled.cs:1849
+ * @see Automatically generated from ../decompiled/Nova.LCT.CorrectionProtocol.decompiled.cs:1891
  */
 export const WaitTimeType = EnumFromString(WaitTimeTypeEnum, 'WaitTimeType');

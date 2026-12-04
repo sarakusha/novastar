@@ -94,7 +94,7 @@ namespace gen
                 "uint" => Common("UInt32"),
                 "byte" => Common("UInt8"),
                 "sbyte" => Common("Int8"),
-                "ushort" => Common("UInt16"),
+                "ushort" or "char" => Common("UInt16"),
                 "short" => Common("Int16"),
                 "float" => Common("Numeric"),
                 "double" => Common("Numeric"),
@@ -160,14 +160,18 @@ namespace gen
         }
 
         private static Dictionary<string, int> GenConstEnum(string outDir, TypeDeclarationSyntax node,
-            Boolean removeConstMod = false)
+            Boolean removeConstMod = false, TypeDeclarationSyntax fallback = null)
         {
-            var members = node.Members.Where(member => IsPublic(member.Modifiers) &&
-                    (IsStatic(member.Modifiers) || IsConst(member.Modifiers)) &&
-                    (member is FieldDeclarationSyntax || member is PropertyDeclarationSyntax
-                        { ExpressionBody.Expression: LiteralExpressionSyntax }) &&
-                    GetType(member).ToString() is "uint" or "int" or "byte" or "ushort" or "short" or "sbyte")
-                .ToArray();
+            static bool IsConstant(MemberDeclarationSyntax member) => IsPublic(member.Modifiers) &&
+                (IsStatic(member.Modifiers) || IsConst(member.Modifiers)) &&
+                (member is FieldDeclarationSyntax || member is PropertyDeclarationSyntax
+                    { ExpressionBody.Expression: LiteralExpressionSyntax }) &&
+                GetType(member).ToString() is "uint" or "int" or "byte" or "ushort" or "short" or "sbyte";
+
+            var current = node.Members.Where(IsConstant);
+            var members = (fallback == null
+                ? current
+                : current.Concat(fallback.Members.Where(IsConstant)).DistinctBy(GetName)).ToArray();
             if (members.Length == 0) return null;
 
             var dict = new Dictionary<string, int>();
@@ -203,7 +207,7 @@ namespace gen
             return dict;
         }
 
-        private static void GenEnum(string outDir, EnumDeclarationSyntax node)
+        private static void GenEnum(string outDir, EnumDeclarationSyntax node, EnumDeclarationSyntax fallback)
         {
             if (!node.Members.Any()) return;
 
@@ -218,11 +222,12 @@ namespace gen
                 ("/** @category Enums */", null),
                 ($"export enum {name}Enum {{", null)
             };
-            foreach (var member in node.Members)
+            var members = node.Members.Concat(fallback?.Members ?? default).DistinctBy(m => m.Identifier.ValueText);
+            foreach (var member in members)
             {
                 var memberName = member.Identifier.ValueText;
                 var eqValue = member.EqualsValue?.Value;
-                var comment = string.Empty;
+                    var comment = member.SyntaxTree == node.SyntaxTree ? string.Empty : "Used in earlier NovaLCT XML";
                 if (eqValue != null)
                 {
                     if (eqValue.Kind() == SyntaxKind.NumericLiteralExpression)
@@ -353,7 +358,7 @@ namespace gen
 
             return name switch
             {
-                "byte" or "sbyte" or "short" or "ushort" or "int" or "uint" or "float" or "double" => "number",
+                "byte" or "sbyte" or "short" or "ushort" or "char" or "int" or "uint" or "float" or "double" => "number",
                 "ulong" => "bigint",
                 "bool" => "boolean",
                 "string" or "decimal" or "Color" or "DayOfWeek" => "string",
@@ -402,7 +407,7 @@ namespace gen
 
         private static ICollection<string> GenType(string outDir, TypeDeclarationSyntax node,
             IReadOnlyDictionary<string, string> parents, ISet<string> familyRoots, ISet<string> modelNames,
-            ISet<string> identicalModels, ICollection<string> enums)
+            ISet<string> identicalModels, ICollection<string> enums, IEnumerable<MemberDeclarationSyntax> legacyFields)
         {
             var privateInits = GetPrivateInitializers(node);
             var fieldsCollector = new FieldsCollector(node);
@@ -456,7 +461,9 @@ namespace gen
             bool importMaxValue = false;
             var interfaceProps = new List<string>();
             var encodedProps = new List<string>();
-            foreach (var member in fieldsCollector.Fields)
+            var fields = fieldsCollector.Fields.Concat(legacyFields.Where(legacyField =>
+                fieldsCollector.Fields.All(field => GetName(field) != GetName(legacyField))));
+            foreach (var member in fields)
             {
                 var name = GetName(member);
                 if (name.StartsWith('_')) continue;
@@ -637,8 +644,10 @@ namespace gen
                         $"{name}{(isRequired ? "" : "?")}: {(enums.Contains(typeName) ? $"{typeName}Enum" : typeName)}");
                 }
 
-                lines.Add((sb.ToString(),
-                    $"#{member.GetLocation().GetLineSpan().StartLinePosition.Line}"));
+                var location = member.SyntaxTree == node.SyntaxTree
+                    ? $"#{member.GetLocation().GetLineSpan().StartLinePosition.Line}"
+                    : "Field from earlier NovaLCT XML";
+                lines.Add((sb.ToString(), location));
             }
 
             if (parent != null)
@@ -915,7 +924,7 @@ namespace gen
                     {
                         "byte.MaxValue" => "255",
                         "ushort.MaxValue" => "65535",
-                        _ => memberExp is "AddressMapping" or "MaxValueInfo"
+                        _ => IsAddressMapping(memberExp) || memberExp == "MaxValueInfo"
                             ? value
                             : $"{memberExp}Enum.{memberAccess.Name}"
                     };
@@ -1110,10 +1119,11 @@ namespace gen
             var inputs = new List<ParameterSyntax>();
 
             var arguments = argList.Arguments.ToArray();
-            var destination = ParseExpressionStatement(arguments[2].Expression, parameters, inputs);
-            var deviceType = ParseExpressionStatement(arguments[3].Expression, parameters, inputs);
-            var port = ParseExpressionStatement(arguments[4].Expression, parameters, inputs);
-            var rcvIndex = ParseExpressionStatement(arguments[5].Expression, parameters, inputs);
+            var routing = new SetterBody(method);
+            var destination = routing.RoutingArgument(arguments[2], inputs);
+            var deviceType = routing.RoutingArgument(arguments[3], inputs);
+            var port = routing.RoutingArgument(arguments[4], inputs);
+            var rcvIndex = routing.RoutingArgument(arguments[5], inputs);
             var size = ParseExpressionStatement(arguments[11].Expression, parameters, inputs);
             var setup = new List<string>();
             var optionalSelectors = new HashSet<string>();
@@ -1127,7 +1137,7 @@ namespace gen
             lines.Add($"\n  // #{method.GetLocation().GetLineSpan().StartLinePosition.Line}");
             lines.Add($"  async {name}(");
             lines.AddRange(inputs.Select(param =>
-                $"    {param.Identifier.ValueText}{(optionalSelectors.Contains(param.Identifier.ValueText) ? "?" : "")}: {GetInputType(param.Type)},"));
+                $"    {param.Identifier.ValueText}{(optionalSelectors.Contains(param.Identifier.ValueText) ? "?" : "")}: {routing.RoutingInputType(param)},"));
 
             lines.Add($"  ): Promise<{(isNumber ? "number" : "Buffer")}> {{");
             // lines.Add("    this.checkConnection();");
@@ -1221,10 +1231,11 @@ namespace gen
             var parameters = method.ParameterList.Parameters;
             var inputs = new List<ParameterSyntax>();
             var arguments = argList.Arguments.ToArray();
-            var destination = ParseExpressionStatement(arguments[2].Expression, parameters, inputs);
-            var deviceType = ParseExpressionStatement(arguments[3].Expression, parameters, inputs);
-            var port = ParseExpressionStatement(arguments[4].Expression, parameters, inputs);
-            var rcvIndex = ParseExpressionStatement(arguments[5].Expression, parameters, inputs);
+            var routing = new SetterBody(method);
+            var destination = routing.RoutingArgument(arguments[2], inputs);
+            var deviceType = routing.RoutingArgument(arguments[3], inputs);
+            var port = routing.RoutingArgument(arguments[4], inputs);
+            var rcvIndex = routing.RoutingArgument(arguments[5], inputs);
             var broadcast = ParseExpressionStatement(arguments[11].Expression, parameters, inputs);
             var data = FindPatchDataWithoutUnLockCodes(method.Body, parameters, inputs)
                        ?? FindMakeOutDeviceBytes(method.Body, parameters, inputs);
@@ -1232,7 +1243,8 @@ namespace gen
                 ? FindPatchBytesWithoutUnlockCodes(method.Body, parameters, inputs) ??
                   ParseExpressionStatement(arguments[12].Expression, parameters, inputs)
                 : "$data";
-            var size = ParseExpressionStatement(arguments[13].Expression, parameters, inputs);
+            var size = UsesAssignedPayloadLength(method, arguments[12].Expression, arguments[13].Expression)
+                ? $"{value}.length" : ParseExpressionStatement(arguments[13].Expression, parameters, inputs);
             var setup = new List<string>();
             var address = GetRequestAddress(method, arguments[6], arguments[7], inputs, setup, null, ref size);
 
@@ -1248,14 +1260,14 @@ namespace gen
             lines.Add($"\n  // #{method.GetLocation().GetLineSpan().StartLinePosition.Line}");
             lines.Add($"  async {name}(");
             lines.AddRange(inputs.Select(param =>
-                $"    {param.Identifier.ValueText}: {GetInputType(param.Type)},"));
+                $"    {param.Identifier.ValueText}: {routing.RoutingInputType(param)},"));
 
             lines.Add("  ): Promise<void> {");
             // lines.Add("    this.checkConnection();");
             if (value == "null") throw new Exception("Unknown array");
             if (!string.IsNullOrEmpty(data)) lines.Add($"    const $data = {data};");
             if ((data == null || parameters.Any(p => p.Identifier.Text == size)) &&
-                     !size.EndsWith(".Length") && !value.Contains("Buffer.alloc") &&
+                     size != $"{value}.length" && !size.EndsWith(".Length") && !value.Contains("Buffer.alloc") &&
                      !value.StartsWith("[") &&
                      !value.StartsWith("(") && !value.Contains('?'))
                 lines.Add(
@@ -1275,7 +1287,7 @@ namespace gen
         }
 
         private static void GenApi(string outDir, ClassDeclarationSyntax node,
-            IReadOnlyDictionary<string, int> dict)
+            IReadOnlyDictionary<string, int> dict, ClassDeclarationSyntax fallback)
         {
             var localImports = new List<string>
             {
@@ -1338,16 +1350,18 @@ namespace gen
             };
 
             var overloads = new Dictionary<string, int>();
-            var methods = from member in node.Members
-                where member.Kind() == SyntaxKind.MethodDeclaration
-                let method = (MethodDeclarationSyntax)member
+            static IEnumerable<(MethodDeclarationSyntax method, bool isSetter)> RequestMethods(ClassDeclarationSyntax source) =>
+                from method in source.Members.OfType<MethodDeclarationSyntax>()
                 where IsPublic(method.Modifiers) && IsStatic(method.Modifiers) && method.Body != null &&
-                      method.ReturnType != null && method.ReturnType.Kind() == SyntaxKind.IdentifierName
+                      method.ReturnType is IdentifierNameSyntax
                 let retTypeName = ((IdentifierNameSyntax)method.ReturnType).Identifier.ValueText
                 where retTypeName is "PackageRequestReadData" or "PackageRequestWriteData"
-                let isSetter = retTypeName == "PackageRequestWriteData"
-                select (method, isSetter);
+                select (method, retTypeName == "PackageRequestWriteData");
 
+            var current = RequestMethods(node).ToArray();
+            var currentNames = current.Select(item => item.method.Identifier.ValueText).ToHashSet();
+            var methods = current.Concat(RequestMethods(fallback).Where(item =>
+                !currentNames.Contains(item.method.Identifier.ValueText)));
             var unrecognized = 0;
             var errs = new List<string>();
             foreach (var (method, isSetter) in methods)
@@ -1356,16 +1370,24 @@ namespace gen
                 var overload = overloads.GetValueOrDefault(original);
                 overloads[original] = overload + 1;
                 var name = overload == 0 ? original : $"{original}_{overload}";
+
+                void AddMethod(IEnumerable<string> code)
+                {
+                    if (method.SyntaxTree == fallback.SyntaxTree)
+                        lines.Add("\n  /** @deprecated Removed from NovaLCT 5.9.4. Retained for compatibility with older devices. */");
+                    lines.AddRange(code);
+                }
+
                 try
                 {
-                    lines.AddRange(isSetter ? GenSetter(method, name) : GenGetter(method, dict, name));
+                    AddMethod(isSetter ? GenSetter(method, name) : GenGetter(method, dict, name));
                 }
                 catch (Exception err)
                 {
                     string reason = err.Message;
                     if (isSetter && TryGenSetterBody(method, name, out var converted, out reason))
                     {
-                        lines.AddRange(converted);
+                        AddMethod(converted);
                         continue;
                     }
                     WriteLine($"***** {name} => {reason}");
@@ -1392,6 +1414,8 @@ namespace gen
             lines.Add("}");
 
             var index = lines.FindLastIndex(line => line.StartsWith("import ")) + 1;
+            if (lines.Any(line => line.Contains("AddressMappingScanner.")))
+                localImports.Add("import AddressMappingScanner from './AddressMappingScanner';");
             if (lines.Any(line => line.Contains("setterPayload.")))
                 localImports.Add("import * as setterPayload from '../lib/common/setterPayload';");
             var regex = new Regex(@"\b(\w+)Enum\b");
@@ -1409,6 +1433,12 @@ namespace gen
             {
                 file.WriteLine(line);
             }
+        }
+
+        private static CompilationUnitSyntax ReadLegacySource(string rootDir, string filename)
+        {
+            var path = Path.Combine(rootDir, "src", "legacy", filename);
+            return CSharpSyntaxTree.ParseText(File.ReadAllText(path), path: path).GetCompilationUnitRoot();
         }
 
         public static int Main(string[] args)
@@ -1459,13 +1489,19 @@ namespace gen
                 .SingleOrDefault(c => c.Identifier.ValueText == "TGProtocolParser");
             if (addressMapping != null && parser != null)
             {
-                var addresses = GenConstEnum(outDir, addressMapping, true);
-                SetterBody.RegisterTypes(enumsCollector.Enums, addressMapping, classesCollector.Classes);
-                GenApi(outDir, parser, addresses);
+                var legacy = ReadLegacySource(rootDir, "TGProtocol.cs.txt").Members.OfType<ClassDeclarationSyntax>().ToArray();
+                var legacyAddresses = legacy.Single(c => c.Identifier.ValueText == "AddressMapping");
+                var legacyParser = legacy.Single(c => c.Identifier.ValueText == "TGProtocolParser");
+                var addresses = GenConstEnum(outDir, addressMapping, true, legacyAddresses);
+                SetterBody.RegisterTypes(enumsCollector.Enums, classesCollector.Classes);
+                GenApi(outDir, parser, addresses, legacyParser);
             }
 
             var index = new SortedSet<string> { "Session" };
-            var enums = enumsCollector.Enums.Select(item => item.Identifier.ValueText != "OldChipType" ? item.Identifier.ValueText : "ChipType").ToArray();
+            var legacyModels = ReadLegacySource(rootDir, "Models.cs.txt");
+            var legacyEnums = legacyModels.Members.OfType<EnumDeclarationSyntax>().ToDictionary(node => node.Identifier.ValueText);
+            var enumNodes = enumsCollector.Enums.Concat(legacyEnums.Values).DistinctBy(node => node.Identifier.ValueText).ToArray();
+            var enums = enumNodes.Select(item => item.Identifier.ValueText != "OldChipType" ? item.Identifier.ValueText : "ChipType").ToArray();
             var emittedTypes = new HashSet<string>(enums) { "AddressMapping" };
 
             // The Chip plug-ins also define some XML models from the DataClass assembly.
@@ -1507,12 +1543,15 @@ namespace gen
             var identicalModels = new HashSet<string>();
             var knownClasses = serializable.Concat(derived).ToArray();
             var knownNames = knownClasses.Select(node => node.Identifier.ValueText).ToHashSet();
+            var legacyClasses = legacyModels.Members.OfType<ClassDeclarationSyntax>()
+                .ToDictionary(node => node.Identifier.ValueText);
             void GenDeepType(TypeDeclarationSyntax node)
             {
                 var typeName = node.Identifier.ValueText;
                 if (!emittedTypes.Add(typeName)) return;
                 if (!modelNames.Contains(typeName)) index.Add(typeName);
-                var imports = GenType(outDir, node, parents, familyRoots, modelNames, identicalModels, enums);
+                var legacyFields = legacyClasses.GetValueOrDefault(typeName)?.Members ?? default;
+                var imports = GenType(outDir, node, parents, familyRoots, modelNames, identicalModels, enums, legacyFields);
                 foreach (var extra in imports)
                 {
                     if (knownNames.Contains(extra) || emittedTypes.Contains(extra)) continue;
@@ -1522,9 +1561,9 @@ namespace gen
                 }
             }
 
-            foreach (var node in enumsCollector.Enums)
+            foreach (var node in enumNodes)
             {
-                GenEnum(outDir, node);
+                GenEnum(outDir, node, legacyEnums.GetValueOrDefault(node.Identifier.ValueText));
                 index.Add(node.Identifier.ValueText);
             }
 
@@ -1559,6 +1598,7 @@ namespace gen
 
             foreach (var node in classesCollector.StaticClasses)
             {
+                if (node == addressMapping && parser != null) continue;
                 GenConstEnum(outDir, node, true);
             }
 

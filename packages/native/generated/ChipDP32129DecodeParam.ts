@@ -10,15 +10,15 @@ export const ChipDP32129DecodeParamBase: t.Type<
   [
     DecodeChipParamBase,
     t.partial({
-      RegByteOne: common.UInt8, // #38
-      RegByteTwo: common.UInt8, // #40
-      DecodeChipType: DecodeType, // #42
-      IsNewDecodeType: common.Bool, // #44
-      OpenDetectionEnhancedMode: common.UInt8, // #46
-      CouplingEnhanceMode: common.UInt8, // #58
-      ShadowEliminationConfig: common.UInt8, // #70
-      RowScanMode: common.UInt8, // #82
-      ArbitrarilyScanNum: common.UInt8, // #94
+      RegByteOne: common.UInt8, // #36
+      RegByteTwo: common.UInt8, // #38
+      DecodeChipType: DecodeType, // #40
+      IsNewDecodeType: common.Bool, // #42
+      OpenDetectionEnhancedMode: common.UInt8, // #44
+      CouplingEnhanceMode: common.UInt8, // #56
+      ShadowEliminationConfig: common.UInt8, // #68
+      RowScanMode: common.UInt8, // #80
+      ArbitrarilyScanNum: common.UInt8, // #92
     }),
   ],
   'ChipDP32129DecodeParamBase',
@@ -26,7 +26,7 @@ export const ChipDP32129DecodeParamBase: t.Type<
 /**
  * Codec for {@link ChipDP32129DecodeParam}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DecodeChip_DP32129.decompiled.cs:37
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DecodeChip_DP32129.decompiled.cs:35
  */
 export const ChipDP32129DecodeParam: t.Type<
   ChipDP32129DecodeParam,

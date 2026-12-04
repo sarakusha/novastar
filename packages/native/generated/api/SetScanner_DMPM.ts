@@ -24,7 +24,6 @@ export default function createSetScanner_DMPM<Broadcast extends boolean>(
   bBroadcast: Broadcast,
   DMPM: number[] | Buffer,
 ): Request<Broadcast> {
-  if (DMPM.length !== 0) throw new TypeError(`Invalid buffer size: ${DMPM.length}`);
   const req = new Request(DMPM, bBroadcast, 'SetScanner_DMPM');
   req.destination = addr;
   req.deviceType = 1;

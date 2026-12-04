@@ -1,6 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipCFD455AExtendPropertyBase: t.Type<
   ChipCFD455AExtendPropertyBase,
   ChipCFD455AExtendPropertyBaseEncoded,
@@ -9,35 +9,35 @@ export const ChipCFD455AExtendPropertyBase: t.Type<
   [
     ChipBaseExtendPropey,
     t.partial({
-      IsUseNewModule: common.Bool, // #3170
-      ChipLibVersion: common.UInt8, // #3172
-      FirstRegValue: common.UInt16, // #3174
-      SecondRegValue: common.UInt16, // #3176
-      ThirdRegValue: common.UInt16, // #3178
-      FourthRegValue: common.UInt16, // #3180
-      LowAshEnhanceUniformity: common.UInt8, // #3182
-      LineBlankStrength: common.UInt8, // #3194
-      LineBlankEnhanceModeEn: common.Bool, // #3207
-      CouplingStrengthAdjust: common.UInt8, // #3219
-      OpenTestPointAdjust: common.UInt8, // #3231
-      CouplingOptimizationEn: common.Bool, // #3243
-      LowGrayCompsentionTimeSettingMode: common.UInt8, // #3255
-      CouplingRangeAdjust: common.UInt8, // #3267
-      PerDriverEnable: common.Bool, // #3279
-      OpenProtectEnable: common.Bool, // #3291
-      ScanMode: common.UInt8, // #3303
-      CurrentGear: common.UInt8, // #3315
-      LowGrayCompsentionStrength: common.UInt8, // #3327
-      OpenDynamicTestEnable: common.Bool, // #3339
-      CurrentCompsentionEnable: common.Bool, // #3351
-      ConstantCurrentInflectionPoint: common.UInt8, // #3363
-      DynamicEnergySavingEn: common.Bool, // #3391
-      LineEliminationLength: common.UInt8, // #3403
-      PerDriverMode: common.UInt8, // #3415
-      PerDriverTimeSetting: common.UInt8, // #3427
-      OpentestThresholdValue: common.UInt8, // #3439
-      LowGrayGoodLevel: common.UInt8, // #3451
-      SetWeakup: common.UInt8, // #3463
+      IsUseNewModule: common.Bool, // #3190
+      ChipLibVersion: common.UInt8, // #3192
+      FirstRegValue: common.UInt16, // #3194
+      SecondRegValue: common.UInt16, // #3196
+      ThirdRegValue: common.UInt16, // #3198
+      FourthRegValue: common.UInt16, // #3200
+      LowAshEnhanceUniformity: common.UInt8, // #3202
+      LineBlankStrength: common.UInt8, // #3214
+      LineBlankEnhanceModeEn: common.Bool, // #3227
+      CouplingStrengthAdjust: common.UInt8, // #3239
+      OpenTestPointAdjust: common.UInt8, // #3251
+      CouplingOptimizationEn: common.Bool, // #3263
+      LowGrayCompsentionTimeSettingMode: common.UInt8, // #3275
+      CouplingRangeAdjust: common.UInt8, // #3287
+      PerDriverEnable: common.Bool, // #3299
+      OpenProtectEnable: common.Bool, // #3311
+      ScanMode: common.UInt8, // #3323
+      CurrentGear: common.UInt8, // #3335
+      LowGrayCompsentionStrength: common.UInt8, // #3347
+      OpenDynamicTestEnable: common.Bool, // #3359
+      CurrentCompsentionEnable: common.Bool, // #3371
+      ConstantCurrentInflectionPoint: common.UInt8, // #3383
+      DynamicEnergySavingEn: common.Bool, // #3411
+      LineEliminationLength: common.UInt8, // #3423
+      PerDriverMode: common.UInt8, // #3435
+      PerDriverTimeSetting: common.UInt8, // #3447
+      OpentestThresholdValue: common.UInt8, // #3459
+      LowGrayGoodLevel: common.UInt8, // #3471
+      SetWeakup: common.UInt8, // #3483
     }),
   ],
   'ChipCFD455AExtendPropertyBase',
@@ -45,7 +45,7 @@ export const ChipCFD455AExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipCFD455AExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCFD455A.decompiled.cs:3169
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCFD455A.decompiled.cs:3189
  */
 export const ChipCFD455AExtendProperty: t.Type<
   ChipCFD455AExtendProperty,
@@ -89,8 +89,40 @@ export interface ChipCFD455AExtendPropertyBase extends ChipBaseExtendPropey {
   LowGrayGoodLevel?: number;
   SetWeakup?: number;
 }
-export type ChipCFD455AExtendPropertyBaseEncoded = ChipCFD455AExtendPropertyBase;
+export interface ChipCFD455AExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  FirstRegValue?: number;
+  SecondRegValue?: number;
+  ThirdRegValue?: number;
+  FourthRegValue?: number;
+  LowAshEnhanceUniformity?: number;
+  LineBlankStrength?: number;
+  LineBlankEnhanceModeEn?: boolean;
+  CouplingStrengthAdjust?: number;
+  OpenTestPointAdjust?: number;
+  CouplingOptimizationEn?: boolean;
+  LowGrayCompsentionTimeSettingMode?: number;
+  CouplingRangeAdjust?: number;
+  PerDriverEnable?: boolean;
+  OpenProtectEnable?: boolean;
+  ScanMode?: number;
+  CurrentGear?: number;
+  LowGrayCompsentionStrength?: number;
+  OpenDynamicTestEnable?: boolean;
+  CurrentCompsentionEnable?: boolean;
+  ConstantCurrentInflectionPoint?: number;
+  DynamicEnergySavingEn?: boolean;
+  LineEliminationLength?: number;
+  PerDriverMode?: number;
+  PerDriverTimeSetting?: number;
+  OpentestThresholdValue?: number;
+  LowGrayGoodLevel?: number;
+  SetWeakup?: number;
+}
 export interface ChipCFD455AExtendProperty extends ChipCFD455AExtendPropertyBase {
   '@_xsi:type'?: 'ChipCFD455AExtendProperty';
 }
-export type ChipCFD455AExtendPropertyEncoded = ChipCFD455AExtendProperty;
+export interface ChipCFD455AExtendPropertyEncoded extends ChipCFD455AExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipCFD455AExtendProperty';
+}

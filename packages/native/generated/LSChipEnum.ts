@@ -24,11 +24,18 @@ export enum LSChipEnumEnum {
   LS9937 = 24, // 0x18
   LS9956 = 25, // 0x19
   LS9005 = 26, // 0x1A
-  LS9932 = 30,
+  LS9937D = 29, // 0x1D
+  LS9932 = 30, // 0x1E
+  LS9952 = 31, // 0x1F
+  LS9001H = 32, // 0x20
+  LS9025 = 34, // 0x22
+  LS9001B = 35, // 0x23
+  LS6853 = 36, // 0x24
+  LS6850 = 37,
 }
 /**
  * Codec for {@link LSChipEnumEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipLSBase.decompiled.cs:1406
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipLSBase.decompiled.cs:1496
  */
 export const LSChipEnum = EnumFromString(LSChipEnumEnum, 'LSChipEnum');

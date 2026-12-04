@@ -11,6 +11,6 @@ export enum VirtualModeTypeEnum {
 /**
  * Codec for {@link VirtualModeTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:1719
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:1751
  */
 export const VirtualModeType = EnumFromString(VirtualModeTypeEnum, 'VirtualModeType');

@@ -13,23 +13,23 @@ export const Chip9748RGBVExtendPropeyBase: t.Type<
   [
     Chip5152ExtendPropertyBase,
     t.partial({
-      RedProperty: Chip9748ExtendProperty, // #55210
-      GreenProperty: Chip9748ExtendProperty, // #55212
-      BlueProperty: Chip9748ExtendProperty, // #55214
-      VRedProperty: Chip9748ExtendProperty, // #55216
-      GrayscaleSelect: common.UInt8, // #55238
-      DummyGclkEn: common.Bool, // #55251
-      RedGain: common.Int32, // #55264
-      BlueGain: common.Int32, // #55276
-      GreenGain: common.Int32, // #55288
-      RedRegValueConfigThird: common.UInt16, // #55300
-      GreenRegValueConfigThird: common.UInt16, // #55313
-      BlueRegValueConfigThird: common.UInt16, // #55326
-      VRedRegValueConfigThird: common.UInt16, // #55339
-      RedRegValueConfigSpecial: common.UInt16, // #55352
-      GreenRegValueConfigSpecial: common.UInt16, // #55365
-      BlueRegValueConfigSpecial: common.UInt16, // #55378
-      VRedRegValueConfigSpecial: common.UInt16, // #55391
+      RedProperty: Chip9748ExtendProperty, // #57601
+      GreenProperty: Chip9748ExtendProperty, // #57603
+      BlueProperty: Chip9748ExtendProperty, // #57605
+      VRedProperty: Chip9748ExtendProperty, // #57607
+      GrayscaleSelect: common.UInt8, // #57629
+      DummyGclkEn: common.Bool, // #57642
+      RedGain: common.Int32, // #57655
+      BlueGain: common.Int32, // #57667
+      GreenGain: common.Int32, // #57679
+      RedRegValueConfigThird: common.UInt16, // #57691
+      GreenRegValueConfigThird: common.UInt16, // #57704
+      BlueRegValueConfigThird: common.UInt16, // #57717
+      VRedRegValueConfigThird: common.UInt16, // #57730
+      RedRegValueConfigSpecial: common.UInt16, // #57743
+      GreenRegValueConfigSpecial: common.UInt16, // #57756
+      BlueRegValueConfigSpecial: common.UInt16, // #57769
+      VRedRegValueConfigSpecial: common.UInt16, // #57782
     }),
   ],
   'Chip9748RGBVExtendPropeyBase',
@@ -37,7 +37,7 @@ export const Chip9748RGBVExtendPropeyBase: t.Type<
 /**
  * Codec for {@link Chip9748RGBVExtendPropey}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:55209
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:57600
  */
 export const Chip9748RGBVExtendPropey: t.Type<
   Chip9748RGBVExtendPropey,

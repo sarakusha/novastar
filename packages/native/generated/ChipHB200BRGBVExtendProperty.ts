@@ -1,6 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipHB200BRGBVExtendPropertyBase: t.Type<
   ChipHB200BRGBVExtendPropertyBase,
   ChipHB200BRGBVExtendPropertyBaseEncoded,
@@ -111,8 +111,51 @@ export interface ChipHB200BRGBVExtendPropertyBase extends ChipBaseExtendPropey {
   WorkingMode?: number;
   AntiInterferenceEn?: boolean;
 }
-export type ChipHB200BRGBVExtendPropertyBaseEncoded = ChipHB200BRGBVExtendPropertyBase;
+export interface ChipHB200BRGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RedFirstReg1?: number;
+  GreenFirstReg1?: number;
+  BlueFirstReg1?: number;
+  VRedFirstReg1?: number;
+  RedFirstReg2?: number;
+  GreenFirstReg2?: number;
+  BlueFirstReg2?: number;
+  VRedFirstReg2?: number;
+  RedFirstReg3?: number;
+  GreenFirstReg3?: number;
+  BlueFirstReg3?: number;
+  VRedFirstReg3?: number;
+  RedFirstReg4?: number;
+  GreenFirstReg4?: number;
+  BlueFirstReg4?: number;
+  VRedFirstReg4?: number;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  FirstRegisterAddr?: number;
+  SecondDataLen?: number;
+  SecondStartIndex?: number;
+  SecondRegisterAddr?: number;
+  ThirdDataLen?: number;
+  ThirdDataStartIndex?: number;
+  ThirdRegisterAddr?: number;
+  FourthDataLen?: number;
+  FourthStartIndex?: number;
+  FourthRegisterAddr?: number;
+  RedGian?: number;
+  GreenGian?: number;
+  BlueGian?: number;
+  HB200B_T1H?: number;
+  HB200B_T0H?: number;
+  HB200B_T?: number;
+  ChannelOpenDetectionEn?: boolean;
+  ChannelOpenDetection?: number;
+  WorkingMode?: number;
+  AntiInterferenceEn?: boolean;
+}
 export interface ChipHB200BRGBVExtendProperty extends ChipHB200BRGBVExtendPropertyBase {
   '@_xsi:type'?: 'ChipHB200BRGBVExtendProperty';
 }
-export type ChipHB200BRGBVExtendPropertyEncoded = ChipHB200BRGBVExtendProperty;
+export interface ChipHB200BRGBVExtendPropertyEncoded extends ChipHB200BRGBVExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipHB200BRGBVExtendProperty';
+}

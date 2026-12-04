@@ -7,6 +7,6 @@ export enum ScreenDriveTypeEnum {
 /**
  * Codec for {@link ScreenDriveTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2139
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2210
  */
 export const ScreenDriveType = EnumFromString(ScreenDriveTypeEnum, 'ScreenDriveType');

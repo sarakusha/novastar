@@ -1,6 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipAXP020RGBVExtendPropertyBase: t.Type<
   ChipAXP020RGBVExtendPropertyBase,
   ChipAXP020RGBVExtendPropertyBaseEncoded,
@@ -69,8 +69,29 @@ export interface ChipAXP020RGBVExtendPropertyBase extends ChipBaseExtendPropey {
   InterSpeed?: number;
   ColorOfBit?: number;
 }
-export type ChipAXP020RGBVExtendPropertyBaseEncoded = ChipAXP020RGBVExtendPropertyBase;
+export interface ChipAXP020RGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RegValue: number[];
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  FirstRegisterAddr?: number;
+  ThirdDataLen?: number;
+  ThirdDataStartIndex?: number;
+  ThirdRegisterAddr?: number;
+  IsAdvancedMode?: boolean;
+  IsOpenChannelCheck?: boolean;
+  T1H?: number;
+  T0H?: number;
+  OneCodeCycle?: number;
+  BrightnessControl?: number;
+  InterType?: number;
+  InterSpeed?: number;
+  ColorOfBit?: number;
+}
 export interface ChipAXP020RGBVExtendProperty extends ChipAXP020RGBVExtendPropertyBase {
   '@_xsi:type'?: 'ChipAXP020RGBVExtendProperty';
 }
-export type ChipAXP020RGBVExtendPropertyEncoded = ChipAXP020RGBVExtendProperty;
+export interface ChipAXP020RGBVExtendPropertyEncoded extends ChipAXP020RGBVExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipAXP020RGBVExtendProperty';
+}

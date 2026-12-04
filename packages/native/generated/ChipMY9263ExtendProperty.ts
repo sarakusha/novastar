@@ -1,6 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipMY9263ExtendPropertyBase: t.Type<
   ChipMY9263ExtendPropertyBase,
   ChipMY9263ExtendPropertyBaseEncoded,
@@ -9,15 +9,15 @@ export const ChipMY9263ExtendPropertyBase: t.Type<
   [
     ChipBaseExtendPropey,
     t.type({
-      EnResetAPDMOrPWM: common.Bool_true, // #56922
+      EnResetAPDMOrPWM: common.Bool_true, // #59313
       EnManualSyc: common.Bool_true,
     }),
     t.partial({
-      ModeSelecte: common.Bool, // #56883
-      PowerSavingMode: common.Bool, // #56896
-      GclkMonitor: common.Bool, // #56935
-      GclkPrivider: common.Bool, // #56948
-      EnAutoCloseChannel: common.Bool, // #56961
+      ModeSelecte: common.Bool, // #59274
+      PowerSavingMode: common.Bool, // #59287
+      GclkMonitor: common.Bool, // #59326
+      GclkPrivider: common.Bool, // #59339
+      EnAutoCloseChannel: common.Bool, // #59352
       LedThreadType: common.UInt8,
     }),
   ],
@@ -26,7 +26,7 @@ export const ChipMY9263ExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipMY9263ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:56866
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:59257
  */
 export const ChipMY9263ExtendProperty: t.Type<
   ChipMY9263ExtendProperty,
@@ -49,8 +49,19 @@ export interface ChipMY9263ExtendPropertyBase extends ChipBaseExtendPropey {
   EnAutoCloseChannel?: boolean;
   LedThreadType?: number;
 }
-export type ChipMY9263ExtendPropertyBaseEncoded = ChipMY9263ExtendPropertyBase;
+export interface ChipMY9263ExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  ModeSelecte?: boolean;
+  PowerSavingMode?: boolean;
+  GclkMonitor?: boolean;
+  EnResetAPDMOrPWM: boolean;
+  EnManualSyc: boolean;
+  GclkPrivider?: boolean;
+  EnAutoCloseChannel?: boolean;
+  LedThreadType?: number;
+}
 export interface ChipMY9263ExtendProperty extends ChipMY9263ExtendPropertyBase {
   '@_xsi:type'?: 'ChipMY9263ExtendProperty';
 }
-export type ChipMY9263ExtendPropertyEncoded = ChipMY9263ExtendProperty;
+export interface ChipMY9263ExtendPropertyEncoded extends ChipMY9263ExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipMY9263ExtendProperty';
+}

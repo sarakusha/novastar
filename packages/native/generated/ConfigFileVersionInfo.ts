@@ -4,7 +4,7 @@ import { ScanBoardVersionInfo } from './ScanBoardVersionInfo'; // import
 /**
  * Codec for interface {@link ConfigFileVersionInfo}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:38599
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:40833
  */
 export const ConfigFileVersionInfo = t.intersection(
   [
@@ -12,7 +12,7 @@ export const ConfigFileVersionInfo = t.intersection(
       HWProgramVersionList: common.XMLArray(ScanBoardVersionInfo, 'ScanBoardVersionInfo'),
     }),
     t.partial({
-      ChipLibVersion: common.UInt8, // #38602
+      ChipLibVersion: common.UInt8, // #40836
       ChipRamTableVersion: common.UInt8,
     }),
   ],

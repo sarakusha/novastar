@@ -7,6 +7,6 @@ export enum UCS512DisplayModeEnum {
 /**
  * Codec for {@link UCS512DisplayModeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2392
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2503
  */
 export const UCS512DisplayMode = EnumFromString(UCS512DisplayModeEnum, 'UCS512DisplayMode');

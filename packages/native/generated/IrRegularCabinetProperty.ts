@@ -5,28 +5,28 @@ import { ModuleInIrRegularCabinet } from './ModuleInIrRegularCabinet'; // import
 /**
  * Codec for interface {@link IrRegularCabinetProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:27549
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:28986
  */
 export const IrRegularCabinetProperty = t.intersection(
   [
     t.type({
-      Name: common.string_empty, // #27671
-      CabinetVersion: common.string_20, // #27711
+      Name: common.string_empty, // #29112
+      CabinetVersion: common.string_20, // #29152
       ModuleListInCabinet: common.XMLArray(ModuleInIrRegularCabinet, 'ModuleInIrRegularCabinet'),
     }),
     t.partial({
-      PhysicalDataGroupNum: common.Int32, // #27683
-      CabinetType, // #27695
-      Width: common.Int32, // #27697
-      Height: common.Int32, // #27699
-      MaxSumOfScanPointInGroup: common.Int32, // #27701
-      PointTableData: common.Base64, // #27713
-      PumpModel: common.Int32, // #27715
-      pumpGroupsLines: common.Base64, // #27727
-      PumpWidthReduction: common.Int32, // #27739
-      PumpHeightReduction: common.Int32, // #27751
-      RelativeXPoint: common.Int32, // #27763
-      RelativeYPoint: common.Int32, // #27765
+      PhysicalDataGroupNum: common.Int32, // #29124
+      CabinetType, // #29136
+      Width: common.Int32, // #29138
+      Height: common.Int32, // #29140
+      MaxSumOfScanPointInGroup: common.Int32, // #29142
+      PointTableData: common.Base64, // #29154
+      PumpModel: common.Int32, // #29156
+      pumpGroupsLines: common.Base64, // #29168
+      PumpWidthReduction: common.Int32, // #29180
+      PumpHeightReduction: common.Int32, // #29192
+      RelativeXPoint: common.Int32, // #29204
+      RelativeYPoint: common.Int32, // #29206
       CoordinateOfGroupsJsonStr: t.string,
     }),
   ],

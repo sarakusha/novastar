@@ -1,6 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipDP3246CommonExtendPropertyBase: t.Type<
   ChipDP3246CommonExtendPropertyBase,
   ChipDP3246CommonExtendPropertyBaseEncoded,
@@ -9,18 +9,18 @@ export const ChipDP3246CommonExtendPropertyBase: t.Type<
   [
     ChipBaseExtendPropey,
     t.partial({
-      IsUseNewModule: common.Bool, // #4187
-      ChipLibVersion: common.UInt8, // #4189
-      FirstRegValue: common.UInt16, // #4191
-      SecondRegValue: common.UInt16, // #4193
-      ThirdRegValue: common.UInt16, // #4195
-      FourthRegValue: common.UInt16, // #4197
-      GammaSmoothingLevel: common.UInt8, // #4199
-      CurrentGain: common.UInt16, // #4211
-      ConstantCurrentOutputInflectionPointGrade: common.UInt8, // #4223
-      ShadowEliminationLevelEnable: common.Bool, // #4235
-      ShadowEliminationLevel: common.UInt8, // #4247
-      ErrorCurrentGain: common.UInt16, // #4259
+      IsUseNewModule: common.Bool, // #4220
+      ChipLibVersion: common.UInt8, // #4222
+      FirstRegValue: common.UInt16, // #4224
+      SecondRegValue: common.UInt16, // #4226
+      ThirdRegValue: common.UInt16, // #4228
+      FourthRegValue: common.UInt16, // #4230
+      GammaSmoothingLevel: common.UInt8, // #4232
+      CurrentGain: common.UInt16, // #4244
+      ConstantCurrentOutputInflectionPointGrade: common.UInt8, // #4256
+      ShadowEliminationLevelEnable: common.Bool, // #4268
+      ShadowEliminationLevel: common.UInt8, // #4280
+      ErrorCurrentGain: common.UInt16, // #4292
     }),
   ],
   'ChipDP3246CommonExtendPropertyBase',
@@ -28,7 +28,7 @@ export const ChipDP3246CommonExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipDP3246CommonExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipDP3246Common.decompiled.cs:4186
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipDP3246Common.decompiled.cs:4219
  */
 export const ChipDP3246CommonExtendProperty: t.Type<
   ChipDP3246CommonExtendProperty,
@@ -55,8 +55,23 @@ export interface ChipDP3246CommonExtendPropertyBase extends ChipBaseExtendPropey
   ShadowEliminationLevel?: number;
   ErrorCurrentGain?: number;
 }
-export type ChipDP3246CommonExtendPropertyBaseEncoded = ChipDP3246CommonExtendPropertyBase;
+export interface ChipDP3246CommonExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  FirstRegValue?: number;
+  SecondRegValue?: number;
+  ThirdRegValue?: number;
+  FourthRegValue?: number;
+  GammaSmoothingLevel?: number;
+  CurrentGain?: number;
+  ConstantCurrentOutputInflectionPointGrade?: number;
+  ShadowEliminationLevelEnable?: boolean;
+  ShadowEliminationLevel?: number;
+  ErrorCurrentGain?: number;
+}
 export interface ChipDP3246CommonExtendProperty extends ChipDP3246CommonExtendPropertyBase {
   '@_xsi:type'?: 'ChipDP3246CommonExtendProperty';
 }
-export type ChipDP3246CommonExtendPropertyEncoded = ChipDP3246CommonExtendProperty;
+export interface ChipDP3246CommonExtendPropertyEncoded extends ChipDP3246CommonExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipDP3246CommonExtendProperty';
+}

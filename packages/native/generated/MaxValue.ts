@@ -1,5 +1,5 @@
 /**
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:75053
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:77958
  */
 enum MaxValue {
   MAX_MODULEDATAGROUP = 8,
@@ -14,7 +14,7 @@ enum MaxValue {
   MAXCOUNT_OF_SCANBOARDPOINTTABLE = 32768, // 0x8000
   Max_SCANNER_WIDTH = 512, // 0x200
   Max_SCANNER_HEIGHT = 512, // 0x200
-  MAX_SCANNER_AREA = 524288, // 0x8_0000
+  MAX_SCANNER_AREA = 1048576, // 0x10_0000
   MAX_SUBFIELDPART_COUNT = 8,
   MAX_OETABLE_LENGHT = 512, // 0x200
   MAX_GROUP_CONNECT_COUNT = 255, // 0xFF
@@ -28,6 +28,8 @@ enum MaxValue {
   MAX_OTHER_REFRESH_NUM_PARAMS_COUNT = 28, // 0x1C
   MAX_PORT_LOADED_COUNT = 1024, // 0x400
   Max_DCLK_NUM = 4,
-  MAX_PMDATA_LENGTH = 4096,
+  MAX_PMDATA_LENGTH = 4096, // 0x1000
+  MAX_Frequency21Param_LEN = 8192, // 0x2000
+  MAX_AutobyteFrequency21_LEN = 1024,
 }
 export default MaxValue;

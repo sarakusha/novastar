@@ -34,10 +34,11 @@ export const ChipICND2153SExtendPropertyBase: t.Type<
       ScanType, // #694
       RefreshTheNumberOfClusters: common.UInt16, // #718
       InsertFrameMode: common.Bool, // #730
-      GclkNum: common.UInt16, // #742
-      EnergySavingMode: common.UInt8, // #754
-      GclkFreqP: common.UInt8, // #780
-      GclkFreqM: common.UInt8, // #797
+      InsertFrameModeNew: common.UInt8, // #732
+      GclkNum: common.UInt16, // #744
+      EnergySavingMode: common.UInt8, // #756
+      GclkFreqP: common.UInt8, // #782
+      GclkFreqM: common.UInt8, // #799
       GclkFreqN: common.UInt8,
     }),
   ],
@@ -82,6 +83,7 @@ export interface ChipICND2153SExtendPropertyBase extends ChipBaseExtendPropey {
   ScanType?: ScanTypeEnum;
   RefreshTheNumberOfClusters?: number;
   InsertFrameMode?: boolean;
+  InsertFrameModeNew?: number;
   GclkNum?: number;
   EnergySavingMode?: number;
   GclkFreqP?: number;
@@ -111,6 +113,7 @@ export interface ChipICND2153SExtendPropertyBaseEncoded extends ChipBaseExtendPr
   ScanType?: keyof typeof ScanTypeEnum;
   RefreshTheNumberOfClusters?: number;
   InsertFrameMode?: boolean;
+  InsertFrameModeNew?: number;
   GclkNum?: number;
   EnergySavingMode?: number;
   GclkFreqP?: number;

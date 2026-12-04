@@ -29,7 +29,7 @@ export default function createSetLowGrayPull<Broadcast extends boolean>(
   req.deviceType = 1;
   req.port = portAddr;
   req.rcvIndex = scanBoardAddr;
-  req.address = AddressMapping.ScannerLowGrayAddr;
+  req.address = AddressMapping.ScannerLowGrayXbitCloseAddr;
   return req;
 }
 Session.prototype.SetLowGrayPull = async function SetLowGrayPull(

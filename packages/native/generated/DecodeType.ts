@@ -58,11 +58,43 @@ export enum DecodeTypeEnum {
   LS9708_Common = 55, // 0x37
   HX6016 = 57, // 0x39
   HX6258 = 58, // 0x3A
+  ICND7201 = 59, // 0x3B
+  TBS2008 = 60, // 0x3C
+  TBS2009 = 61, // 0x3D
+  TBS3008 = 62, // 0x3E
+  TBS3009 = 63, // 0x3F
+  HX6158HSP = 64, // 0x40
+  ICND2018ND = 65, // 0x41
+  Decode138ND = 66, // 0x42
+  RT5958ND = 67, // 0x43
+  DP32020ND = 68, // 0x44
+  DP32019ND = 69, // 0x45
+  DP32129ND = 70, // 0x46
+  ICND2013ND = 71, // 0x47
+  MBI5981ND = 72, // 0x48
+  MBI5986ND = 73, // 0x49
+  MBI5988ND = 74, // 0x4A
+  SM5368ND = 75, // 0x4B
+  MW5568ND = 76, // 0x4C
+  HX6158HND = 77, // 0x4D
+  HX6016ND = 78, // 0x4E
+  HX6258HND = 79, // 0x4F
+  HX6158HNEWND = 80, // 0x50
+  CFD2138SPC = 81, // 0x51
+  FM7519ND = 82, // 0x52
+  RT59X2ND = 83, // 0x53
+  D7266ND = 84, // 0x54
+  Decode595ND = 85, // 0x55
+  DicrectCodeND = 86, // 0x56
+  LS9716ND = 87, // 0x57
+  LS9708ND = 88, // 0x58
+  MBS7986 = 89, // 0x59
+  DP32020x2 = 90, // 0x5A
   Unknown = 255,
 }
 /**
  * Codec for {@link DecodeTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:1729
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:1761
  */
 export const DecodeType = EnumFromString(DecodeTypeEnum, 'DecodeType');

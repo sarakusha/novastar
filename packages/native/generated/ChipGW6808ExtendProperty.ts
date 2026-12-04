@@ -9,44 +9,44 @@ export const ChipGW6808ExtendPropertyBase: t.Type<
   [
     ChipBaseExtendPropey,
     t.type({
-      ConfigValue7: common.withDefault(common.Int32, 67), // #61853
-      ConfigValue8: common.Int32_3, // #61866
-      ConfigValue9: common.Int32_1, // #61970
-      ConfigValue17: common.Int32_10, // #61983
-      ConfigValue18: common.Int32_13, // #61996
-      ConfigValue19: common.withDefault(common.Int32, 18), // #62009
-      ConfigValue20: common.Int32_25, // #62022
-      ConfigValue21: common.Int32_32, // #62035
-      ConfigValue22: common.withDefault(common.Int32, 72), // #62048
-      ConfigValue23: common.Int32_137, // #62061
-      ConfigValue24: common.Int32_137, // #62074
-      ConfigValue25: common.Int32_137, // #62087
-      ConfigValue26: common.Int32_137, // #62100
-      ConfigValue27: common.Int32_137, // #62113
-      ConfigValue28: common.Int32_137, // #62126
-      ConfigValue29: common.Int32_140, // #62139
-      ConfigValue30: common.Int32_140, // #62152
-      ConfigValue31: common.Int32_140, // #62165
-      ConfigValue32: common.withDefault(common.Int32, 156), // #62178
-      RedResistanceValue: common.withDefault(common.Int32, 2200), // #62191
-      GreenResistanceValue: common.Int32_3300, // #62204
+      ConfigValue7: common.withDefault(common.Int32, 67), // #64244
+      ConfigValue8: common.Int32_3, // #64257
+      ConfigValue9: common.Int32_1, // #64361
+      ConfigValue17: common.Int32_10, // #64374
+      ConfigValue18: common.Int32_13, // #64387
+      ConfigValue19: common.Int32_18, // #64400
+      ConfigValue20: common.Int32_25, // #64413
+      ConfigValue21: common.Int32_32, // #64426
+      ConfigValue22: common.withDefault(common.Int32, 72), // #64439
+      ConfigValue23: common.Int32_137, // #64452
+      ConfigValue24: common.Int32_137, // #64465
+      ConfigValue25: common.Int32_137, // #64478
+      ConfigValue26: common.Int32_137, // #64491
+      ConfigValue27: common.Int32_137, // #64504
+      ConfigValue28: common.Int32_137, // #64517
+      ConfigValue29: common.Int32_140, // #64530
+      ConfigValue30: common.Int32_140, // #64543
+      ConfigValue31: common.Int32_140, // #64556
+      ConfigValue32: common.withDefault(common.Int32, 156), // #64569
+      RedResistanceValue: common.withDefault(common.Int32, 2200), // #64582
+      GreenResistanceValue: common.Int32_3300, // #64595
       BlueResistanceValue: common.Int32_3300,
     }),
     t.partial({
-      IsAdvancedMode: common.Bool, // #61751
-      ConfigArray: common.Base64, // #61763
-      ConfigValue1: common.Int32, // #61775
-      ConfigValue2: common.Int32, // #61788
-      ConfigValue3: common.Int32, // #61801
-      ConfigValue4: common.Int32, // #61814
-      ConfigValue5: common.Int32, // #61827
-      ConfigValue6: common.Int32, // #61879
-      ConfigValue10: common.Int32, // #61892
-      ConfigValue11: common.Int32, // #61905
-      ConfigValue12: common.Int32, // #61918
-      ConfigValue13: common.Int32, // #61931
-      ConfigValue14: common.Int32, // #61944
-      ConfigValue15: common.Int32, // #61957
+      IsAdvancedMode: common.Bool, // #64142
+      ConfigArray: common.Base64, // #64154
+      ConfigValue1: common.Int32, // #64166
+      ConfigValue2: common.Int32, // #64179
+      ConfigValue3: common.Int32, // #64192
+      ConfigValue4: common.Int32, // #64205
+      ConfigValue5: common.Int32, // #64218
+      ConfigValue6: common.Int32, // #64270
+      ConfigValue10: common.Int32, // #64283
+      ConfigValue11: common.Int32, // #64296
+      ConfigValue12: common.Int32, // #64309
+      ConfigValue13: common.Int32, // #64322
+      ConfigValue14: common.Int32, // #64335
+      ConfigValue15: common.Int32, // #64348
       ConfigValue16: common.Int32,
     }),
   ],
@@ -55,7 +55,7 @@ export const ChipGW6808ExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipGW6808ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:61676
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:64067
  */
 export const ChipGW6808ExtendProperty: t.Type<
   ChipGW6808ExtendProperty,

@@ -8,7 +8,7 @@ export enum EnumReflectChipControlTypesEnum {
 /**
  * Codec for {@link EnumReflectChipControlTypesEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.ChipGroupManager.decompiled.cs:533
+ * @see Automatically generated from ../decompiled/Nova.LCT.ChipGroupManager.decompiled.cs:534
  */
 export const EnumReflectChipControlTypes = EnumFromString(
   EnumReflectChipControlTypesEnum,

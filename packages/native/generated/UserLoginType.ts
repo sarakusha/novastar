@@ -6,10 +6,11 @@ export enum UserLoginTypeEnum {
   Debuger,
   Windicator,
   AsyncLogin,
+  PingDrLogin,
 }
 /**
  * Codec for {@link UserLoginTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:71835
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:74455
  */
 export const UserLoginType = EnumFromString(UserLoginTypeEnum, 'UserLoginType');

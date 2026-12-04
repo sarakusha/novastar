@@ -1,6 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipICND2150SExtendPropertyBase: t.Type<
   ChipICND2150SExtendPropertyBase,
   ChipICND2150SExtendPropertyBaseEncoded,
@@ -9,21 +9,21 @@ export const ChipICND2150SExtendPropertyBase: t.Type<
   [
     ChipBaseExtendPropey,
     t.partial({
-      IsUseNewModule: common.Bool, // #2363
-      ChipLibVersion: common.UInt8, // #2365
-      FirstRegValue: common.UInt16, // #2367
-      SecondRegValue: common.UInt16, // #2369
-      ThirdRegValue: common.UInt16, // #2371
-      FourthRegValue: common.UInt16, // #2373
-      LowAshPitsImprove: common.UInt8, // #2375
-      IsAberrationOptimize: common.Bool, // #2387
-      IsElimateShadow: common.Bool, // #2403
-      LowGrayAdjustGrade: common.UInt8, // #2419
-      IsLowGrayAdjust: common.Bool, // #2431
-      LowGrayCompensateGrade: common.UInt8, // #2447
-      IsLowGrayCompensate: common.Bool, // #2459
-      FirstLineSlantsDarkOpt: common.UInt8, // #2475
-      CurrentGain: common.UInt16, // #2487
+      IsUseNewModule: common.Bool, // #2345
+      ChipLibVersion: common.UInt8, // #2347
+      FirstRegValue: common.UInt16, // #2349
+      SecondRegValue: common.UInt16, // #2351
+      ThirdRegValue: common.UInt16, // #2353
+      FourthRegValue: common.UInt16, // #2355
+      LowAshPitsImprove: common.UInt8, // #2357
+      IsAberrationOptimize: common.Bool, // #2369
+      IsElimateShadow: common.Bool, // #2385
+      LowGrayAdjustGrade: common.UInt8, // #2401
+      IsLowGrayAdjust: common.Bool, // #2413
+      LowGrayCompensateGrade: common.UInt8, // #2429
+      IsLowGrayCompensate: common.Bool, // #2441
+      FirstLineSlantsDarkOpt: common.UInt8, // #2457
+      CurrentGain: common.UInt16, // #2469
     }),
   ],
   'ChipICND2150SExtendPropertyBase',
@@ -31,7 +31,7 @@ export const ChipICND2150SExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipICND2150SExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND2150S.decompiled.cs:2362
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND2150S.decompiled.cs:2344
  */
 export const ChipICND2150SExtendProperty: t.Type<
   ChipICND2150SExtendProperty,
@@ -61,8 +61,26 @@ export interface ChipICND2150SExtendPropertyBase extends ChipBaseExtendPropey {
   FirstLineSlantsDarkOpt?: number;
   CurrentGain?: number;
 }
-export type ChipICND2150SExtendPropertyBaseEncoded = ChipICND2150SExtendPropertyBase;
+export interface ChipICND2150SExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  FirstRegValue?: number;
+  SecondRegValue?: number;
+  ThirdRegValue?: number;
+  FourthRegValue?: number;
+  LowAshPitsImprove?: number;
+  IsAberrationOptimize?: boolean;
+  IsElimateShadow?: boolean;
+  LowGrayAdjustGrade?: number;
+  IsLowGrayAdjust?: boolean;
+  LowGrayCompensateGrade?: number;
+  IsLowGrayCompensate?: boolean;
+  FirstLineSlantsDarkOpt?: number;
+  CurrentGain?: number;
+}
 export interface ChipICND2150SExtendProperty extends ChipICND2150SExtendPropertyBase {
   '@_xsi:type'?: 'ChipICND2150SExtendProperty';
 }
-export type ChipICND2150SExtendPropertyEncoded = ChipICND2150SExtendProperty;
+export interface ChipICND2150SExtendPropertyEncoded extends ChipICND2150SExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipICND2150SExtendProperty';
+}

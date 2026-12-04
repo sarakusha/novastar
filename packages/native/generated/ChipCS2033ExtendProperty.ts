@@ -1,6 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipCS2033ExtendPropertyBase: t.Type<
   ChipCS2033ExtendPropertyBase,
   ChipCS2033ExtendPropertyBaseEncoded,
@@ -9,36 +9,37 @@ export const ChipCS2033ExtendPropertyBase: t.Type<
   [
     ChipBaseExtendPropey,
     t.type({
-      FirstRegValue: common.withDefault(common.UInt16, 20480), // #2982
-      SecondRegValue: common.withDefault(common.UInt16, 62093), // #2984
-      ThirdRegValue: common.withDefault(common.UInt16, 7265), // #2986
+      FirstRegValue: common.withDefault(common.UInt16, 20480), // #2997
+      SecondRegValue: common.withDefault(common.UInt16, 62093), // #2999
+      ThirdRegValue: common.withDefault(common.UInt16, 7265), // #3001
       FourthRegValue: common.UInt16_0,
     }),
     t.partial({
-      IsUseNewModule: common.Bool, // #2978
-      ChipLibVersion: common.UInt8, // #2988
-      LowAshEnhanceUniformity: common.UInt8, // #2990
-      LineBlankStrength: common.UInt8, // #3002
-      LineBlankEnhanceModeEn: common.Bool, // #3015
-      CouplingStrengthAdjust: common.UInt8, // #3027
-      OpenTestPointAdjust: common.UInt8, // #3039
-      CouplingOptimizationEn: common.Bool, // #3051
-      LowGrayCompsentionTimeSettingMode: common.UInt8, // #3063
-      CouplingRangeAdjust: common.UInt8, // #3075
-      PerDriverEnable: common.Bool, // #3087
-      OpenProtectEnable: common.Bool, // #3099
-      ScanMode: common.UInt8, // #3111
-      CurrentGear: common.UInt8, // #3123
-      LowGrayCompsentionStrength: common.UInt8, // #3135
-      OpenDynamicTestEnable: common.Bool, // #3147
-      CurrentCompsentionEnable: common.Bool, // #3159
-      ConstantCurrentInflectionPoint: common.UInt8, // #3171
-      DynamicEnergySavingEn: common.Bool, // #3199
-      LineEliminationLength: common.UInt8, // #3211
-      OutputResponse: common.UInt8, // #3223
-      PerDriverMode: common.UInt8, // #3235
-      PerDriverTimeSetting: common.UInt8, // #3247
-      OpentestThresholdValue: common.UInt8, // #3259
+      IsUseNewModule: common.Bool, // #2993
+      ChipLibVersion: common.UInt8, // #3003
+      LowAshEnhanceUniformity: common.UInt8, // #3005
+      LineBlankStrength: common.UInt8, // #3017
+      LineBlankEnhanceModeEn: common.Bool, // #3030
+      CouplingStrengthAdjust: common.UInt8, // #3042
+      OpenTestPointAdjust: common.UInt8, // #3054
+      CouplingOptimizationEn: common.Bool, // #3066
+      LowGrayCompsentionTimeSettingMode: common.UInt8, // #3078
+      CouplingRangeAdjust: common.UInt8, // #3090
+      PerDriverEnable: common.Bool, // #3102
+      OpenProtectEnable: common.Bool, // #3114
+      ScanMode: common.UInt8, // #3126
+      OpenLowGrayOptimize: common.Bool, // #3138
+      CurrentGear: common.UInt8, // #3150
+      LowGrayCompsentionStrength: common.UInt8, // #3162
+      OpenDynamicTestEnable: common.Bool, // #3174
+      CurrentCompsentionEnable: common.Bool, // #3186
+      ConstantCurrentInflectionPoint: common.UInt8, // #3198
+      DynamicEnergySavingEn: common.Bool, // #3226
+      LineEliminationLength: common.UInt8, // #3238
+      OutputResponse: common.UInt8, // #3250
+      PerDriverMode: common.UInt8, // #3262
+      PerDriverTimeSetting: common.UInt8, // #3274
+      OpentestThresholdValue: common.UInt8, // #3286
       CurrentCompsentionGear: common.UInt8,
     }),
   ],
@@ -47,7 +48,7 @@ export const ChipCS2033ExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipCS2033ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCS2033.decompiled.cs:2977
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCS2033.decompiled.cs:2992
  */
 export const ChipCS2033ExtendProperty: t.Type<
   ChipCS2033ExtendProperty,
@@ -78,6 +79,7 @@ export interface ChipCS2033ExtendPropertyBase extends ChipBaseExtendPropey {
   PerDriverEnable?: boolean;
   OpenProtectEnable?: boolean;
   ScanMode?: number;
+  OpenLowGrayOptimize?: boolean;
   CurrentGear?: number;
   LowGrayCompsentionStrength?: number;
   OpenDynamicTestEnable?: boolean;
@@ -91,8 +93,41 @@ export interface ChipCS2033ExtendPropertyBase extends ChipBaseExtendPropey {
   OpentestThresholdValue?: number;
   CurrentCompsentionGear?: number;
 }
-export type ChipCS2033ExtendPropertyBaseEncoded = ChipCS2033ExtendPropertyBase;
+export interface ChipCS2033ExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  FirstRegValue: number;
+  SecondRegValue: number;
+  ThirdRegValue: number;
+  FourthRegValue: number;
+  LowAshEnhanceUniformity?: number;
+  LineBlankStrength?: number;
+  LineBlankEnhanceModeEn?: boolean;
+  CouplingStrengthAdjust?: number;
+  OpenTestPointAdjust?: number;
+  CouplingOptimizationEn?: boolean;
+  LowGrayCompsentionTimeSettingMode?: number;
+  CouplingRangeAdjust?: number;
+  PerDriverEnable?: boolean;
+  OpenProtectEnable?: boolean;
+  ScanMode?: number;
+  OpenLowGrayOptimize?: boolean;
+  CurrentGear?: number;
+  LowGrayCompsentionStrength?: number;
+  OpenDynamicTestEnable?: boolean;
+  CurrentCompsentionEnable?: boolean;
+  ConstantCurrentInflectionPoint?: number;
+  DynamicEnergySavingEn?: boolean;
+  LineEliminationLength?: number;
+  OutputResponse?: number;
+  PerDriverMode?: number;
+  PerDriverTimeSetting?: number;
+  OpentestThresholdValue?: number;
+  CurrentCompsentionGear?: number;
+}
 export interface ChipCS2033ExtendProperty extends ChipCS2033ExtendPropertyBase {
   '@_xsi:type'?: 'ChipCS2033ExtendProperty';
 }
-export type ChipCS2033ExtendPropertyEncoded = ChipCS2033ExtendProperty;
+export interface ChipCS2033ExtendPropertyEncoded extends ChipCS2033ExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipCS2033ExtendProperty';
+}

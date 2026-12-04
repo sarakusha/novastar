@@ -261,6 +261,6 @@ export enum ChipTypeEnum {
 /**
  * Codec for {@link ChipTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:1316
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:1333
  */
 export const ChipType = EnumFromString(ChipTypeEnum, 'ChipType');

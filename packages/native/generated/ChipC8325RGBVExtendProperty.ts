@@ -10,28 +10,29 @@ export const ChipC8325RGBVExtendPropertyBase: t.Type<
   [
     ChipBaseExtendPropey,
     t.partial({
-      RedProperty: ChipC8325ExtendProperty, // #2666
-      GreenProperty: ChipC8325ExtendProperty, // #2668
-      BlueProperty: ChipC8325ExtendProperty, // #2670
-      VRedProperty: ChipC8325ExtendProperty, // #2672
-      SubField: common.UInt8, // #2695
-      GrayDepth: common.UInt8, // #2713
-      GclkSelection: common.UInt8, // #2735
-      IsAdvancedMode: common.Bool, // #2747
-      IsUseNewModule: common.Bool, // #2759
-      SpecialDataLen: common.Int32, // #2832
-      FirstDataLen: common.Int32, // #2834
-      FirstStartIndex: common.Int32, // #2836
-      FirstRegisterAddr: common.Int32, // #2838
-      SecondDataLen: common.Int32, // #2840
-      SecondStartIndex: common.Int32, // #2842
-      SecondRegisterAddr: common.Int32, // #2844
-      ThirdDataLen: common.Int32, // #2846
-      ThirdDataStartIndex: common.Int32, // #2848
-      ThirdRegisterAddr: common.Int32, // #2850
-      FourthDataLen: common.Int32, // #2852
-      FourthStartIndex: common.Int32, // #2854
-      FourthRegisterAddr: common.Int32, // #2856
+      RedProperty: ChipC8325ExtendProperty, // #2744
+      GreenProperty: ChipC8325ExtendProperty, // #2746
+      BlueProperty: ChipC8325ExtendProperty, // #2748
+      VRedProperty: ChipC8325ExtendProperty, // #2750
+      IsOpenLowGrayOptimize: common.Bool, // #2773
+      SubField: common.UInt8, // #2785
+      GrayDepth: common.UInt8, // #2803
+      GclkSelection: common.UInt8, // #2825
+      IsAdvancedMode: common.Bool, // #2837
+      IsUseNewModule: common.Bool, // #2849
+      SpecialDataLen: common.Int32, // #2922
+      FirstDataLen: common.Int32, // #2924
+      FirstStartIndex: common.Int32, // #2926
+      FirstRegisterAddr: common.Int32, // #2928
+      SecondDataLen: common.Int32, // #2930
+      SecondStartIndex: common.Int32, // #2932
+      SecondRegisterAddr: common.Int32, // #2934
+      ThirdDataLen: common.Int32, // #2936
+      ThirdDataStartIndex: common.Int32, // #2938
+      ThirdRegisterAddr: common.Int32, // #2940
+      FourthDataLen: common.Int32, // #2942
+      FourthStartIndex: common.Int32, // #2944
+      FourthRegisterAddr: common.Int32, // #2946
     }),
   ],
   'ChipC8325RGBVExtendPropertyBase',
@@ -39,7 +40,7 @@ export const ChipC8325RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipC8325RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipC8325.decompiled.cs:2661
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipC8325.decompiled.cs:2739
  */
 export const ChipC8325RGBVExtendProperty: t.Type<
   ChipC8325RGBVExtendProperty,
@@ -57,6 +58,7 @@ export interface ChipC8325RGBVExtendPropertyBase extends ChipBaseExtendPropey {
   GreenProperty?: ChipC8325ExtendProperty;
   BlueProperty?: ChipC8325ExtendProperty;
   VRedProperty?: ChipC8325ExtendProperty;
+  IsOpenLowGrayOptimize?: boolean;
   SubField?: number;
   GrayDepth?: number;
   GclkSelection?: number;
@@ -81,6 +83,7 @@ export interface ChipC8325RGBVExtendPropertyBaseEncoded extends ChipBaseExtendPr
   GreenProperty?: ChipC8325ExtendPropertyEncoded;
   BlueProperty?: ChipC8325ExtendPropertyEncoded;
   VRedProperty?: ChipC8325ExtendPropertyEncoded;
+  IsOpenLowGrayOptimize?: boolean;
   SubField?: number;
   GrayDepth?: number;
   GclkSelection?: number;

@@ -17,28 +17,28 @@ export const ChipHX8863RGBVExtendPropertyBase: t.Type<
       REG_LENGTH: common.Int32_11,
     }),
     t.partial({
-      RedProperty: ChipHX8863ExtendProperty, // #3498
-      GreenProperty: ChipHX8863ExtendProperty, // #3500
-      BlueProperty: ChipHX8863ExtendProperty, // #3502
-      VRedProperty: ChipHX8863ExtendProperty, // #3504
-      IsAdvancedMode: common.Bool, // #3529
-      IsAdvancedsMode: common.Bool, // #3541
-      SubField: common.UInt8, // #3553
-      GrayDepth: common.UInt8, // #3574
-      IsUseNewModule: common.Bool, // #3598
-      SpecialDataLen: common.Int32, // #3600
-      SpecialRegisterAddr: common.UInt32, // #3602
-      OpenDetection: common.Bool, // #3604
-      M: common.UInt8, // #3619
-      N: common.UInt8, // #3640
-      P: common.UInt8, // #3661
-      IsNeedConfigureReg: common.Bool, // #3675
-      FirstDataLen: common.Int32, // #3758
-      FirstStartIndex: common.Int32, // #3760
-      FirstRegisterAddr: common.Int32, // #3762
-      ErrRedGain: common.Int32, // #3764
-      ErrGreenGain: common.Int32, // #3776
-      ErrBlueGain: common.Int32, // #3788
+      RedProperty: ChipHX8863ExtendProperty, // #3509
+      GreenProperty: ChipHX8863ExtendProperty, // #3511
+      BlueProperty: ChipHX8863ExtendProperty, // #3513
+      VRedProperty: ChipHX8863ExtendProperty, // #3515
+      IsAdvancedMode: common.Bool, // #3540
+      IsAdvancedsMode: common.Bool, // #3552
+      SubField: common.UInt8, // #3564
+      GrayDepth: common.UInt8, // #3585
+      IsUseNewModule: common.Bool, // #3609
+      SpecialDataLen: common.Int32, // #3611
+      SpecialRegisterAddr: common.UInt32, // #3613
+      OpenDetection: common.Bool, // #3615
+      M: common.UInt8, // #3630
+      N: common.UInt8, // #3651
+      P: common.UInt8, // #3672
+      IsNeedConfigureReg: common.Bool, // #3686
+      FirstDataLen: common.Int32, // #3769
+      FirstStartIndex: common.Int32, // #3771
+      FirstRegisterAddr: common.Int32, // #3773
+      ErrRedGain: common.Int32, // #3775
+      ErrGreenGain: common.Int32, // #3787
+      ErrBlueGain: common.Int32, // #3799
       PointDetectParameter,
     }),
   ],
@@ -47,7 +47,7 @@ export const ChipHX8863RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipHX8863RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipHX8863.decompiled.cs:3493
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipHX8863.decompiled.cs:3504
  */
 export const ChipHX8863RGBVExtendProperty: t.Type<
   ChipHX8863RGBVExtendProperty,

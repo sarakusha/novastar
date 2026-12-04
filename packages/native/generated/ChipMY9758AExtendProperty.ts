@@ -1,6 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipMY9758AExtendPropertyBase: t.Type<
   ChipMY9758AExtendPropertyBase,
   ChipMY9758AExtendPropertyBaseEncoded,
@@ -12,39 +12,39 @@ export const ChipMY9758AExtendPropertyBase: t.Type<
       RegisterArray: common.XMLArray(common.UInt16, 'ushort'),
     }),
     t.partial({
-      DCLKMode: common.UInt8, // #4393
-      ScanNumber: common.UInt8, // #4406
-      RefreshRate: common.UInt8, // #4419
-      LowAshUniformity: common.UInt8, // #4432
-      NonIntegerGrayScale: common.UInt8, // #4445
-      GrayScaleUpgrade: common.UInt8, // #4458
-      UplinkMode: common.UInt8, // #4471
-      GCKDoubFrequency: common.UInt8, // #4484
-      UpVanishingShadow: common.UInt8, // #4497
-      VanishingShadowTime: common.UInt8, // #4509
-      CompensateTime: common.UInt8, // #4521
-      CrossEliminate: common.UInt8, // #4537
-      DetectionPosition: common.UInt8, // #4553
-      BlackEnergySaving: common.UInt8, // #4565
-      DynamicEnergySaving: common.UInt8, // #4577
-      CurrentSetting_1: common.UInt8, // #4589
-      CurrentSetting_2: common.UInt8, // #4601
-      FineTuning_3: common.UInt8, // #4613
-      CurrentGain: common.UInt8, // #4625
-      CurrentSetting_3: common.UInt8, // #4637
-      ConductionMode: common.UInt8, // #4649
-      Compensation_crude: common.UInt8, // #4661
-      TimeSharing: common.UInt8, // #4673
-      FirstCompensate: common.UInt8, // #4685
-      CouplingOptimization: common.UInt8, // #4697
-      SquareGhost: common.UInt8, // #4709
-      DownVanishingShadow: common.UInt8, // #4721
-      CompensationMode: common.UInt8, // #4733
-      CouplingStrengthen: common.UInt8, // #4745
-      FineTuning_2: common.UInt8, // #4757
-      CompensationCapacity: common.UInt8, // #4769
-      FineTuning_1: common.UInt8, // #4781
-      Compensation_fine: common.UInt8, // #4793
+      DCLKMode: common.UInt8, // #4403
+      ScanNumber: common.UInt8, // #4416
+      RefreshRate: common.UInt8, // #4429
+      LowAshUniformity: common.UInt8, // #4442
+      NonIntegerGrayScale: common.UInt8, // #4455
+      GrayScaleUpgrade: common.UInt8, // #4468
+      UplinkMode: common.UInt8, // #4481
+      GCKDoubFrequency: common.UInt8, // #4494
+      UpVanishingShadow: common.UInt8, // #4507
+      VanishingShadowTime: common.UInt8, // #4519
+      CompensateTime: common.UInt8, // #4531
+      CrossEliminate: common.UInt8, // #4547
+      DetectionPosition: common.UInt8, // #4563
+      BlackEnergySaving: common.UInt8, // #4575
+      DynamicEnergySaving: common.UInt8, // #4587
+      CurrentSetting_1: common.UInt8, // #4599
+      CurrentSetting_2: common.UInt8, // #4611
+      FineTuning_3: common.UInt8, // #4623
+      CurrentGain: common.UInt8, // #4635
+      CurrentSetting_3: common.UInt8, // #4647
+      ConductionMode: common.UInt8, // #4659
+      Compensation_crude: common.UInt8, // #4671
+      TimeSharing: common.UInt8, // #4683
+      FirstCompensate: common.UInt8, // #4695
+      CouplingOptimization: common.UInt8, // #4707
+      SquareGhost: common.UInt8, // #4719
+      DownVanishingShadow: common.UInt8, // #4731
+      CompensationMode: common.UInt8, // #4743
+      CouplingStrengthen: common.UInt8, // #4755
+      FineTuning_2: common.UInt8, // #4767
+      CompensationCapacity: common.UInt8, // #4779
+      FineTuning_1: common.UInt8, // #4791
+      Compensation_fine: common.UInt8, // #4803
       CrossEliminateBool: common.Bool,
     }),
   ],
@@ -53,7 +53,7 @@ export const ChipMY9758AExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipMY9758AExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMY9758A.decompiled.cs:4388
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMY9758A.decompiled.cs:4398
  */
 export const ChipMY9758AExtendProperty: t.Type<
   ChipMY9758AExtendProperty,
@@ -103,8 +103,46 @@ export interface ChipMY9758AExtendPropertyBase extends ChipBaseExtendPropey {
   Compensation_fine?: number;
   CrossEliminateBool?: boolean;
 }
-export type ChipMY9758AExtendPropertyBaseEncoded = ChipMY9758AExtendPropertyBase;
+export interface ChipMY9758AExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RegisterArray: number[];
+  DCLKMode?: number;
+  ScanNumber?: number;
+  RefreshRate?: number;
+  LowAshUniformity?: number;
+  NonIntegerGrayScale?: number;
+  GrayScaleUpgrade?: number;
+  UplinkMode?: number;
+  GCKDoubFrequency?: number;
+  UpVanishingShadow?: number;
+  VanishingShadowTime?: number;
+  CompensateTime?: number;
+  CrossEliminate?: number;
+  DetectionPosition?: number;
+  BlackEnergySaving?: number;
+  DynamicEnergySaving?: number;
+  CurrentSetting_1?: number;
+  CurrentSetting_2?: number;
+  FineTuning_3?: number;
+  CurrentGain?: number;
+  CurrentSetting_3?: number;
+  ConductionMode?: number;
+  Compensation_crude?: number;
+  TimeSharing?: number;
+  FirstCompensate?: number;
+  CouplingOptimization?: number;
+  SquareGhost?: number;
+  DownVanishingShadow?: number;
+  CompensationMode?: number;
+  CouplingStrengthen?: number;
+  FineTuning_2?: number;
+  CompensationCapacity?: number;
+  FineTuning_1?: number;
+  Compensation_fine?: number;
+  CrossEliminateBool?: boolean;
+}
 export interface ChipMY9758AExtendProperty extends ChipMY9758AExtendPropertyBase {
   '@_xsi:type'?: 'ChipMY9758AExtendProperty';
 }
-export type ChipMY9758AExtendPropertyEncoded = ChipMY9758AExtendProperty;
+export interface ChipMY9758AExtendPropertyEncoded extends ChipMY9758AExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipMY9758AExtendProperty';
+}

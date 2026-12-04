@@ -8,17 +8,17 @@ import { SetBrightData } from './SetBrightData'; // import
 /**
  * Codec for interface {@link AutoBrightExtendData}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:73422
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:76045
  */
 export const AutoBrightExtendData = t.intersection(
   [
     t.type({
-      AutoBrightMappingList: common.XMLArray(DisplayAutoBrightMapping, 'DisplayAutoBrightMapping'), // #73425
+      AutoBrightMappingList: common.XMLArray(DisplayAutoBrightMapping, 'DisplayAutoBrightMapping'), // #76048
       UseLightSensorList: common.XMLArray(PeripheralsLocation, 'PeripheralsLocation'),
     }),
     t.partial({
-      CalcType: AutoBrightCalcType, // #73427
-      OpticalFailureInfo: OpticalProbeFailureInfo, // #73429
+      CalcType: AutoBrightCalcType, // #76050
+      OpticalFailureInfo: OpticalProbeFailureInfo, // #76052
       SetBrightData,
     }),
   ],

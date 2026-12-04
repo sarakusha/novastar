@@ -1,6 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipDP5125HExtendPropertyBase: t.Type<
   ChipDP5125HExtendPropertyBase,
   ChipDP5125HExtendPropertyBaseEncoded,
@@ -35,8 +35,13 @@ export interface ChipDP5125HExtendPropertyBase extends ChipBaseExtendPropey {
   FirstRegValue?: number;
   CurrentGain?: number;
 }
-export type ChipDP5125HExtendPropertyBaseEncoded = ChipDP5125HExtendPropertyBase;
+export interface ChipDP5125HExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  FirstRegValue?: number;
+  CurrentGain?: number;
+}
 export interface ChipDP5125HExtendProperty extends ChipDP5125HExtendPropertyBase {
   '@_xsi:type'?: 'ChipDP5125HExtendProperty';
 }
-export type ChipDP5125HExtendPropertyEncoded = ChipDP5125HExtendProperty;
+export interface ChipDP5125HExtendPropertyEncoded extends ChipDP5125HExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipDP5125HExtendProperty';
+}

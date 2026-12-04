@@ -8,6 +8,6 @@ export enum RedundantStateTypeEnum {
 /**
  * Codec for {@link RedundantStateTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2032
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2096
  */
 export const RedundantStateType = EnumFromString(RedundantStateTypeEnum, 'RedundantStateType');

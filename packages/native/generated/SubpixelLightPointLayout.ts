@@ -16,7 +16,7 @@ export enum SubpixelLightPointLayoutEnum {
 /**
  * Codec for {@link SubpixelLightPointLayoutEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.CorrectionProtocol.decompiled.cs:1304
+ * @see Automatically generated from ../decompiled/Nova.LCT.CorrectionProtocol.decompiled.cs:1345
  */
 export const SubpixelLightPointLayout = EnumFromString(
   SubpixelLightPointLayoutEnum,

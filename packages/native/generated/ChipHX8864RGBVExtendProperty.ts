@@ -17,41 +17,41 @@ export const ChipHX8864RGBVExtendPropertyBase: t.Type<
       REG_LENGTH: common.Int32_15,
     }),
     t.partial({
-      RedProperty: ChipHX8864ExtendProperty, // #4183
-      GreenProperty: ChipHX8864ExtendProperty, // #4185
-      BlueProperty: ChipHX8864ExtendProperty, // #4187
-      VRedProperty: ChipHX8864ExtendProperty, // #4189
-      SubField: common.UInt8, // #4214
-      GrayDepth: common.UInt8, // #4236
-      IsAdvancedMode: common.Bool, // #4260
-      GammaTable: common.Bool, // #4272
-      IsUseNewModule: common.Bool, // #4284
-      SpecialDataLen: common.Int32, // #4286
-      SpecialRegisterAddr: common.UInt32, // #4288
-      GclkFreqP: common.UInt8, // #4290
-      GclkFreqN: common.UInt8, // #4304
-      GclkFreqM: common.UInt8, // #4318
-      OpenCircuitDetctEnable: common.Bool, // #4341
-      IsNeedConfigureReg: common.Bool, // #4355
-      PointDetectParameter, // #4357
-      FirstDataLen: common.Int32, // #4359
-      FirstStartIndex: common.Int32, // #4361
-      FirstRegisterAddr: common.Int32, // #4363
-      SecondDataLen: common.Int32, // #4365
-      SecondStartIndex: common.Int32, // #4367
-      SecondRegisterAddr: common.Int32, // #4369
-      ThirdDataLen: common.Int32, // #4371
-      ThirdDataStartIndex: common.Int32, // #4373
-      ThirdRegisterAddr: common.Int32, // #4375
-      FourthDataLen: common.Int32, // #4377
-      FourthStartIndex: common.Int32, // #4379
-      FourthRegisterAddr: common.Int32, // #4381
-      FifthDataLen: common.Int32, // #4383
-      FifthStartIndex: common.Int32, // #4385
-      FifthRegisterAddr: common.Int32, // #4387
-      SixthDataLen: common.Int32, // #4389
-      SixthStartIndex: common.Int32, // #4391
-      SixthRegisterAddr: common.Int32, // #4393
+      RedProperty: ChipHX8864ExtendProperty, // #4192
+      GreenProperty: ChipHX8864ExtendProperty, // #4194
+      BlueProperty: ChipHX8864ExtendProperty, // #4196
+      VRedProperty: ChipHX8864ExtendProperty, // #4198
+      SubField: common.UInt8, // #4223
+      GrayDepth: common.UInt8, // #4245
+      IsAdvancedMode: common.Bool, // #4269
+      GammaTable: common.Bool, // #4281
+      IsUseNewModule: common.Bool, // #4293
+      SpecialDataLen: common.Int32, // #4295
+      SpecialRegisterAddr: common.UInt32, // #4297
+      GclkFreqP: common.UInt8, // #4299
+      GclkFreqN: common.UInt8, // #4313
+      GclkFreqM: common.UInt8, // #4327
+      OpenCircuitDetctEnable: common.Bool, // #4350
+      IsNeedConfigureReg: common.Bool, // #4364
+      PointDetectParameter, // #4366
+      FirstDataLen: common.Int32, // #4368
+      FirstStartIndex: common.Int32, // #4370
+      FirstRegisterAddr: common.Int32, // #4372
+      SecondDataLen: common.Int32, // #4374
+      SecondStartIndex: common.Int32, // #4376
+      SecondRegisterAddr: common.Int32, // #4378
+      ThirdDataLen: common.Int32, // #4380
+      ThirdDataStartIndex: common.Int32, // #4382
+      ThirdRegisterAddr: common.Int32, // #4384
+      FourthDataLen: common.Int32, // #4386
+      FourthStartIndex: common.Int32, // #4388
+      FourthRegisterAddr: common.Int32, // #4390
+      FifthDataLen: common.Int32, // #4392
+      FifthStartIndex: common.Int32, // #4394
+      FifthRegisterAddr: common.Int32, // #4396
+      SixthDataLen: common.Int32, // #4398
+      SixthStartIndex: common.Int32, // #4400
+      SixthRegisterAddr: common.Int32, // #4402
       ErrRedGain: common.Int32,
     }),
   ],
@@ -60,7 +60,7 @@ export const ChipHX8864RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipHX8864RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipHX8864.decompiled.cs:4178
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipHX8864.decompiled.cs:4187
  */
 export const ChipHX8864RGBVExtendProperty: t.Type<
   ChipHX8864RGBVExtendProperty,

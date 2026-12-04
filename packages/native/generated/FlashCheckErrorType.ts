@@ -9,6 +9,6 @@ export enum FlashCheckErrorTypeEnum {
 /**
  * Codec for {@link FlashCheckErrorTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:72909
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:75532
  */
 export const FlashCheckErrorType = EnumFromString(FlashCheckErrorTypeEnum, 'FlashCheckErrorType');

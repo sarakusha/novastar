@@ -1,6 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipMBI525ExtendPropertyBase: t.Type<
   ChipMBI525ExtendPropertyBase,
   ChipMBI525ExtendPropertyBaseEncoded,
@@ -9,10 +9,10 @@ export const ChipMBI525ExtendPropertyBase: t.Type<
   [
     ChipBaseExtendPropey,
     t.type({
-      RegValueConfigFirst: common.withDefault(common.UInt16, 60735), // #57349
-      LowCompsention: common.Bool_true, // #57362
-      RefreshUp: common.Bool_true, // #57375
-      GhostStall: common.Int32_11, // #57388
+      RegValueConfigFirst: common.withDefault(common.UInt16, 60735), // #59740
+      LowCompsention: common.Bool_true, // #59753
+      RefreshUp: common.Bool_true, // #59766
+      GhostStall: common.Int32_11, // #59779
       GhostModle: common.Int32_1,
     }),
     t.partial({
@@ -24,7 +24,7 @@ export const ChipMBI525ExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipMBI525ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:57336
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:59727
  */
 export const ChipMBI525ExtendProperty: t.Type<
   ChipMBI525ExtendProperty,
@@ -45,8 +45,17 @@ export interface ChipMBI525ExtendPropertyBase extends ChipBaseExtendPropey {
   GhostModle: number;
   SettingNoise?: number;
 }
-export type ChipMBI525ExtendPropertyBaseEncoded = ChipMBI525ExtendPropertyBase;
+export interface ChipMBI525ExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RegValueConfigFirst: number;
+  LowCompsention: boolean;
+  RefreshUp: boolean;
+  GhostStall: number;
+  GhostModle: number;
+  SettingNoise?: number;
+}
 export interface ChipMBI525ExtendProperty extends ChipMBI525ExtendPropertyBase {
   '@_xsi:type'?: 'ChipMBI525ExtendProperty';
 }
-export type ChipMBI525ExtendPropertyEncoded = ChipMBI525ExtendProperty;
+export interface ChipMBI525ExtendPropertyEncoded extends ChipMBI525ExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipMBI525ExtendProperty';
+}

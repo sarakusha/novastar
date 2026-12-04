@@ -24,8 +24,6 @@ export default function createSetConfigRegisterWrite4<Broadcast extends boolean>
   bBroadcast: Broadcast,
   data: number[] | Buffer,
 ): Request<Broadcast> {
-  if (data.length !== AddressMapping.Config3RegisterOccupancy)
-    throw new TypeError(`Invalid buffer size: ${data.length}`);
   const req = new Request(data, bBroadcast, 'SetConfigRegisterWrite4');
   req.destination = addr;
   req.deviceType = 1;

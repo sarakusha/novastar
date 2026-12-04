@@ -3,7 +3,7 @@ import * as common from '../lib/common';
 /**
  * Codec for interface {@link ChipBaseExtendPropey}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:30462
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:32017
  */
 export const ChipBaseExtendPropey: t.Type<
   ChipBaseExtendPropey,
@@ -11,11 +11,16 @@ export const ChipBaseExtendPropey: t.Type<
   unknown
 > = t.partial(
   {
-    IsSetLowEffectGamma: common.Bool, // #30472
+    RegGoups: common.Base64, // #32021
+    IsSetLowEffectGamma: common.Bool, // #32029
   },
   'ChipBaseExtendPropey',
 );
 export interface ChipBaseExtendPropey {
+  RegGoups?: Uint8Array;
   IsSetLowEffectGamma?: boolean;
 }
-export type ChipBaseExtendPropeyEncoded = ChipBaseExtendPropey;
+export interface ChipBaseExtendPropeyEncoded {
+  RegGoups?: string;
+  IsSetLowEffectGamma?: boolean;
+}

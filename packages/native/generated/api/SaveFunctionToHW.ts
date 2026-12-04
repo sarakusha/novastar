@@ -1,6 +1,7 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 declare module '@novastar/codec' {
   interface API {
+    /** @deprecated Removed from NovaLCT 5.9.4. Retained for compatibility with older devices. */
     SaveFunctionToHW(
       addr: number,
       portAddr: number,
@@ -8,6 +9,7 @@ declare module '@novastar/codec' {
       bBroadcast: boolean,
       saveToHW: number[] | Buffer,
     ): Promise<void>;
+    /** @deprecated Removed from NovaLCT 5.9.4. Retained for compatibility with older devices. */
     trySaveFunctionToHW(
       addr: number,
       portAddr: number,
@@ -16,6 +18,7 @@ declare module '@novastar/codec' {
     ): Promise<ErrorType | null>;
   }
 }
+/** @deprecated Removed from NovaLCT 5.9.4. Retained for compatibility with older devices. */
 export default function createSaveFunctionToHW<Broadcast extends boolean>(
   addr: number,
   portAddr: number,

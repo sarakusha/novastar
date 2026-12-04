@@ -198,7 +198,7 @@ const extendPrototype = (
 };
 
 const sessionPath = path.join(generated, 'Session.ts');
-const source = ts.createSourceFile(sessionPath, fs.readFileSync(sessionPath, 'utf8'), ts.ScriptTarget.Latest);
+const source = ts.createSourceFile(sessionPath, fs.readFileSync(sessionPath, 'utf8'), ts.ScriptTarget.Latest, true);
 
 const isUpperCase = (ch: string) => ch[0].toUpperCase() === ch[0];
 
@@ -216,6 +216,16 @@ const extendSession = (node: ts.MethodDeclaration): void => {
   if (!ts.isIdentifier(node.name) || !body || !type || !ts.isTypeReferenceNode(type))
     throw new TypeError('Invalid method');
   const name = node.name.text;
+  const deprecation = ts.getJSDocDeprecatedTag(node);
+  const markDeprecated = <T extends ts.Node>(declaration: T): T =>
+    deprecation
+      ? ts.addSyntheticLeadingComment(
+        declaration,
+        ts.SyntaxKind.MultiLineCommentTrivia,
+        `* ${deprecation.getText(source).trim()} `,
+        true,
+      )
+      : declaration;
   const methods: ts.MethodSignature[] = [];
   const isReading = type.typeArguments?.[0].kind !== ts.SyntaxKind.VoidKeyword;
   // type && type.typeArguments?.[0].kind !== ts.SyntaxKind.VoidKeyword ? `try${name}` : false;
@@ -250,8 +260,7 @@ const extendSession = (node: ts.MethodDeclaration): void => {
   const packetImport = isReading ? ['Packet'] : ['ErrorType'];
   const srcName = path.join(root, `${name}.ts`);
   exportsList.push(`export { default as create${name} } from './${name}';`);
-  const methodSignature = makeMethodSignature(name, parameters, type);
-  methods.push(methodSignature);
+  methods.push(markDeprecated(makeMethodSignature(name, parameters, type)));
   const tryParams =
     isReading || !broadcast
       ? parameters
@@ -262,7 +271,9 @@ const extendSession = (node: ts.MethodDeclaration): void => {
       );
   const tryName = broadcast !== true && `try${name}`;
   if (tryName)
-    methods.push(makeMethodSignature(tryName, tryParams, isReading ? tryReadType : tryWriteType));
+    methods.push(markDeprecated(
+      makeMethodSignature(tryName, tryParams, isReading ? tryReadType : tryWriteType),
+    ));
   const enumImports = new Set<string>();
   const collectEnumImports = (child: ts.Node): void => {
     const ref = ts.isTypeReferenceNode(child) ? child.typeName
@@ -286,7 +297,7 @@ const extendSession = (node: ts.MethodDeclaration): void => {
       factory.createStringLiteral('../../lib/common/setterPayload', true),
     ));
   }
-  const constants = bodyText.match(/(AddressMapping)|(MaxValueInfo)/g);
+  const constants = bodyText.match(/\b(?:AddressMapping|AddressMappingScanner|MaxValueInfo)\b/g);
   const constantImports = constants
     ? constants.filter(unique).map(typeName => makeImport(`../${typeName}`, typeName))
     : [];
@@ -349,7 +360,7 @@ const extendSession = (node: ts.MethodDeclaration): void => {
       '@novastar/codec',
       ts.factory.createModuleBlock([makeInterface('API', methods)]),
     ),
-    createRequest,
+    markDeprecated(createRequest),
     ...methodPrototypeExtends,
   ];
   // The packing stage formats the complete generated tree once.

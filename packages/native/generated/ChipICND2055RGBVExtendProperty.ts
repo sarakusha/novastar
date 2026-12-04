@@ -12,10 +12,10 @@ export const ChipICND2055RGBVExtendPropertyBase: t.Type<
   [
     ChipBaseExtendPropey,
     t.partial({
-      RedProperty: ChipICND2055ExtendProperty, // #48326
-      GreenProperty: ChipICND2055ExtendProperty, // #48376
-      BlueProperty: ChipICND2055ExtendProperty, // #48426
-      VRedProperty: ChipICND2055ExtendProperty, // #48476
+      RedProperty: ChipICND2055ExtendProperty, // #50717
+      GreenProperty: ChipICND2055ExtendProperty, // #50767
+      BlueProperty: ChipICND2055ExtendProperty, // #50817
+      VRedProperty: ChipICND2055ExtendProperty, // #50867
     }),
   ],
   'ChipICND2055RGBVExtendPropertyBase',
@@ -23,7 +23,7 @@ export const ChipICND2055RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipICND2055RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:48325
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:50716
  */
 export const ChipICND2055RGBVExtendProperty: t.Type<
   ChipICND2055RGBVExtendProperty,

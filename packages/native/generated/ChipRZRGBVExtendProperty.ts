@@ -1,6 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipRZRGBVExtendPropertyBase: t.Type<
   ChipRZRGBVExtendPropertyBase,
   ChipRZRGBVExtendPropertyBaseEncoded,
@@ -97,8 +97,43 @@ export interface ChipRZRGBVExtendPropertyBase extends ChipBaseExtendPropey {
   RZ_T0L?: number;
   RZ_T?: number;
 }
-export type ChipRZRGBVExtendPropertyBaseEncoded = ChipRZRGBVExtendPropertyBase;
+export interface ChipRZRGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RedFirstReg1?: number;
+  GreenFirstReg1?: number;
+  BlueFirstReg1?: number;
+  VRedFirstReg1?: number;
+  RedFirstReg2?: number;
+  GreenFirstReg2?: number;
+  BlueFirstReg2?: number;
+  VRedFirstReg2?: number;
+  RedFirstReg3?: number;
+  GreenFirstReg3?: number;
+  BlueFirstReg3?: number;
+  VRedFirstReg3?: number;
+  IsOpenChannelCheck: boolean;
+  IsUseNewModule?: boolean;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  FirstRegisterAddr?: number;
+  SecondDataLen?: number;
+  SecondStartIndex?: number;
+  SecondRegisterAddr?: number;
+  ThirdDataLen?: number;
+  ThirdDataStartIndex?: number;
+  ThirdRegisterAddr?: number;
+  IsAdvancedMode?: boolean;
+  RedGian?: number;
+  GreenGian?: number;
+  BlueGian?: number;
+  BitLevel?: number;
+  OpenGain?: boolean;
+  RZ_T1L?: number;
+  RZ_T0L?: number;
+  RZ_T?: number;
+}
 export interface ChipRZRGBVExtendProperty extends ChipRZRGBVExtendPropertyBase {
   '@_xsi:type'?: 'ChipRZRGBVExtendProperty';
 }
-export type ChipRZRGBVExtendPropertyEncoded = ChipRZRGBVExtendProperty;
+export interface ChipRZRGBVExtendPropertyEncoded extends ChipRZRGBVExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipRZRGBVExtendProperty';
+}

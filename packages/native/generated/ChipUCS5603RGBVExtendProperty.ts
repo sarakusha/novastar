@@ -1,6 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipUCS5603RGBVExtendPropertyBase: t.Type<
   ChipUCS5603RGBVExtendPropertyBase,
   ChipUCS5603RGBVExtendPropertyBaseEncoded,
@@ -53,8 +53,21 @@ export interface ChipUCS5603RGBVExtendPropertyBase extends ChipBaseExtendPropey 
   FirstRegisterAddr?: number;
   SecondDataLen?: number;
 }
-export type ChipUCS5603RGBVExtendPropertyBaseEncoded = ChipUCS5603RGBVExtendPropertyBase;
+export interface ChipUCS5603RGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RedFirstReg?: number;
+  GreenFirstReg?: number;
+  BlueFirstReg?: number;
+  VRedFirstReg?: number;
+  IsOpenChannelCheck: boolean;
+  IsUseNewModule?: boolean;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  FirstRegisterAddr?: number;
+  SecondDataLen?: number;
+}
 export interface ChipUCS5603RGBVExtendProperty extends ChipUCS5603RGBVExtendPropertyBase {
   '@_xsi:type'?: 'ChipUCS5603RGBVExtendProperty';
 }
-export type ChipUCS5603RGBVExtendPropertyEncoded = ChipUCS5603RGBVExtendProperty;
+export interface ChipUCS5603RGBVExtendPropertyEncoded extends ChipUCS5603RGBVExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipUCS5603RGBVExtendProperty';
+}

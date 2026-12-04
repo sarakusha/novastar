@@ -7,41 +7,43 @@ import { FlashTopology } from './FlashTopology'; // import
 import { IrRegularCabinetProperty } from './IrRegularCabinetProperty'; // import
 import { LEDModuleProperty } from './LEDModuleProperty'; // import
 import { ModuleCascadeDiretion, ModuleCascadeDiretionEnum } from './ModuleCascadeDiretion'; // import
+import { RotateAngle, RotateAngleEnum } from './RotateAngle'; // import
 /**
  * Codec for interface {@link ScanBoardPropertyForMonitor}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:26649
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:27952
  */
 export const ScanBoardPropertyForMonitor = t.intersection(
   [
     t.type({
-      Width: common.Int32_32, // #26658
-      Height: common.Int32_16, // #26660
-      ModuleCols: common.Int32_1, // #26662
-      ModuleRows: common.Int32_1, // #26664
-      PhysicalDataGroupNum: common.Int32_2, // #26666
-      LogicalDataGroupNum: common.Int32_8, // #26668
-      IsConnectSmartModule: common.Bool_true, // #26676
-      DclkHighRatio: common.UInt8_50,
+      Width: common.Int32_32, // #27961
+      Height: common.Int32_16, // #27963
+      ModuleCols: common.Int32_1, // #27965
+      ModuleRows: common.Int32_1, // #27967
+      PhysicalDataGroupNum: common.Int32_2, // #27969
+      LogicalDataGroupNum: common.Int32_8, // #27971
+      IsConnectSmartModule: common.Bool_true, // #27979
+      DclkHighRatio: common.UInt8_50, // #28003
+      CabinetRotateAngle: common.withDefault(RotateAngle, 'R_360'),
     }),
     t.partial({
-      Exceed256DataIsValid: common.Bool, // #26650
-      IsKillMode: common.Bool, // #26652
-      IsIrRegular: common.Bool, // #26654
-      StandardLedModuleProp: LEDModuleProperty, // #26670
-      IsConnectHubMonitor: common.Bool, // #26672
-      IsSymmetricalOutputMode: common.Bool, // #26674
-      CorrectionMode: CorrectType, // #26678
-      TinyAfterglowMoment: common.Int32, // #26680
-      CommonIrCabinetMode: CommonIrCabinetType, // #26682
-      DataGroupOutPutType: DataGroupOutPutMode, // #26684
-      ModCascadeType: ModuleCascadeDiretion, // #26686
-      IrCabinetProp: IrRegularCabinetProperty, // #26688
-      TwentyDataGroupEnable: common.Bool, // #26690
-      GroupSwapEnable: common.Bool, // #26692
-      GroupSwapInfo: common.buffer_MAX_SCANNER_DATAGROUP, // #26694
-      IsEnableMonitorRGB: common.Bool, // #26696
-      MonitorRGBCode: common.buffer_COLOR_COUNT, // #26698
+      Exceed256DataIsValid: common.Bool, // #27953
+      IsKillMode: common.Bool, // #27955
+      IsIrRegular: common.Bool, // #27957
+      StandardLedModuleProp: LEDModuleProperty, // #27973
+      IsConnectHubMonitor: common.Bool, // #27975
+      IsSymmetricalOutputMode: common.Bool, // #27977
+      CorrectionMode: CorrectType, // #27981
+      TinyAfterglowMoment: common.Int32, // #27983
+      CommonIrCabinetMode: CommonIrCabinetType, // #27985
+      DataGroupOutPutType: DataGroupOutPutMode, // #27987
+      ModCascadeType: ModuleCascadeDiretion, // #27989
+      IrCabinetProp: IrRegularCabinetProperty, // #27991
+      TwentyDataGroupEnable: common.Bool, // #27993
+      GroupSwapEnable: common.Bool, // #27995
+      GroupSwapInfo: common.buffer_MAX_SCANNER_DATAGROUP, // #27997
+      IsEnableMonitorRGB: common.Bool, // #27999
+      MonitorRGBCode: common.buffer_COLOR_COUNT, // #28001
       FlashPTopology: FlashTopology,
     }),
   ],
@@ -55,4 +57,5 @@ export interface ScanBoardPropertyForMonitor extends t.TypeOf<typeof ScanBoardPr
   ModCascadeType?: ModuleCascadeDiretionEnum;
   IrCabinetProp?: IrRegularCabinetProperty;
   FlashPTopology?: FlashTopology;
+  CabinetRotateAngle: RotateAngleEnum;
 }

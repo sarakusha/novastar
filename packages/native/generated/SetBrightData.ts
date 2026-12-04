@@ -5,22 +5,22 @@ import { LightSensorData } from './LightSensorData'; // import
 /**
  * Codec for interface {@link SetBrightData}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:127
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:141
  */
 export const SetBrightData = t.intersection(
   [
     t.type({
-      PosNumber: common.UInt8_255, // #174
-      SectionNumber: common.UInt8_255, // #186
-      MaxLuxData: common.UInt16_65535, // #198
-      MinLuxData: common.UInt16_65535, // #210
-      MaxAdjustBright: common.UInt8_255, // #222
-      MinAdjustBright: common.UInt8_255, // #234
+      PosNumber: common.UInt8_255, // #188
+      SectionNumber: common.UInt8_255, // #200
+      MaxLuxData: common.UInt16_65535, // #212
+      MinLuxData: common.UInt16_65535, // #224
+      MaxAdjustBright: common.UInt8_255, // #236
+      MinAdjustBright: common.UInt8_255, // #248
       LightSensorDataList: common.XMLArray(LightSensorData, 'LightSensorData'),
     }),
     t.partial({
-      IsHWAutoBright: common.Bool, // #150
-      IsConfigurationSetted: common.Bool, // #246
+      IsHWAutoBright: common.Bool, // #164
+      IsConfigurationSetted: common.Bool, // #260
       SelectAdjustMode: AdjustMode,
     }),
   ],

@@ -18,27 +18,27 @@ export const ChipICND2165RGBVExtendPropertyBase: t.Type<
       REG_LENGTH: common.Int32_48,
     }),
     t.partial({
-      RedProperty: ChipICND2165ExtendProperty, // #5415
-      BlueProperty: ChipICND2165ExtendProperty, // #5417
-      GreenProperty: ChipICND2165ExtendProperty, // #5419
-      VRedProperty: ChipICND2165ExtendProperty, // #5425
-      IsUseNewModule: common.Bool, // #5429
-      ChipLibVersion: common.UInt8, // #5431
-      LowGrayColorCompensationMaxValue: common.UInt8, // #5433
-      CouplingOptimizationEnhance: common.Bool, // #5445
-      GradientOptimization: common.Bool, // #5459
-      GclkNum: common.UInt16, // #5473
-      RefNumPerVs: common.UInt16, // #5488
-      ScanType, // #5503
-      GclkFreqP: common.UInt8, // #5522
-      GclkFreqM: common.UInt8, // #5537
-      GclkFreqN: common.UInt8, // #5552
-      IsAdvancedMode: common.Bool, // #5567
-      GclkNumberEn: common.Bool, // #5583
-      FractionalFrequencyProEn: common.Bool, // #5599
-      SpecialDataLen: common.Int32, // #5615
-      SpecialRegisterAddr: common.UInt32, // #5617
-      PointDetectParameter, // #5687
+      RedProperty: ChipICND2165ExtendProperty, // #5287
+      BlueProperty: ChipICND2165ExtendProperty, // #5289
+      GreenProperty: ChipICND2165ExtendProperty, // #5291
+      VRedProperty: ChipICND2165ExtendProperty, // #5297
+      IsUseNewModule: common.Bool, // #5301
+      ChipLibVersion: common.UInt8, // #5303
+      LowGrayColorCompensationMaxValue: common.UInt8, // #5305
+      CouplingOptimizationEnhance: common.Bool, // #5317
+      GradientOptimization: common.Bool, // #5331
+      GclkNum: common.UInt16, // #5345
+      RefNumPerVs: common.UInt16, // #5360
+      ScanType, // #5375
+      GclkFreqP: common.UInt8, // #5394
+      GclkFreqM: common.UInt8, // #5409
+      GclkFreqN: common.UInt8, // #5424
+      IsAdvancedMode: common.Bool, // #5439
+      GclkNumberEn: common.Bool, // #5455
+      FractionalFrequencyProEn: common.Bool, // #5471
+      SpecialDataLen: common.Int32, // #5487
+      SpecialRegisterAddr: common.UInt32, // #5489
+      PointDetectParameter, // #5559
       ChipMemberIndex: common.Int32,
     }),
   ],
@@ -47,7 +47,7 @@ export const ChipICND2165RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipICND2165RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND2165.decompiled.cs:5414
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND2165.decompiled.cs:5286
  */
 export const ChipICND2165RGBVExtendProperty: t.Type<
   ChipICND2165RGBVExtendProperty,

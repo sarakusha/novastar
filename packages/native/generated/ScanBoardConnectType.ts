@@ -13,7 +13,7 @@ export enum ScanBoardConnectTypeEnum {
 /**
  * Codec for {@link ScanBoardConnectTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:71393
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:73965
  */
 export const ScanBoardConnectType = EnumFromString(
   ScanBoardConnectTypeEnum,

@@ -8,6 +8,6 @@ export enum CabinetTypeEnum {
 /**
  * Codec for {@link CabinetTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:71386
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:73958
  */
 export const CabinetType = EnumFromString(CabinetTypeEnum, 'CabinetType');

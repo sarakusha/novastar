@@ -13,20 +13,21 @@ export const ChipCFD955BRGBVExtendPropertyBase: t.Type<
   [
     ChipBaseExtendPropey,
     t.partial({
-      RedProperty: ChipCFD955BExtendProperty, // #3628
-      GreenProperty: ChipCFD955BExtendProperty, // #3630
-      BlueProperty: ChipCFD955BExtendProperty, // #3632
-      VRedProperty: ChipCFD955BExtendProperty, // #3634
-      GclkToDclkNum: common.UInt8, // #3642
-      SubField: common.UInt8, // #3671
-      GrayDepth: common.UInt8, // #3692
-      IsAdvancedMode: common.Bool, // #3706
-      IsUseNewModule: common.Bool, // #3718
-      PLLFreqDivision: common.UInt8, // #3720
-      PLLFreqDoubling: common.UInt8, // #3734
-      GrayClkSelect: common.UInt8, // #3748
-      SpecialDataLen: common.Int32, // #3833
-      SpecialRegisterAddr: common.UInt32, // #3835
+      RedProperty: ChipCFD955BExtendProperty, // #3671
+      GreenProperty: ChipCFD955BExtendProperty, // #3673
+      BlueProperty: ChipCFD955BExtendProperty, // #3675
+      VRedProperty: ChipCFD955BExtendProperty, // #3677
+      IsOpenLowGrayOptimize: common.Bool, // #3685
+      GclkToDclkNum: common.UInt8, // #3697
+      SubField: common.UInt8, // #3726
+      GrayDepth: common.UInt8, // #3747
+      IsAdvancedMode: common.Bool, // #3761
+      IsUseNewModule: common.Bool, // #3773
+      PLLFreqDivision: common.UInt8, // #3775
+      PLLFreqDoubling: common.UInt8, // #3789
+      GrayClkSelect: common.UInt8, // #3803
+      SpecialDataLen: common.Int32, // #3888
+      SpecialRegisterAddr: common.UInt32, // #3890
     }),
   ],
   'ChipCFD955BRGBVExtendPropertyBase',
@@ -34,7 +35,7 @@ export const ChipCFD955BRGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipCFD955BRGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCFD955B.decompiled.cs:3625
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCFD955B.decompiled.cs:3668
  */
 export const ChipCFD955BRGBVExtendProperty: t.Type<
   ChipCFD955BRGBVExtendProperty,
@@ -52,6 +53,7 @@ export interface ChipCFD955BRGBVExtendPropertyBase extends ChipBaseExtendPropey 
   GreenProperty?: ChipCFD955BExtendProperty;
   BlueProperty?: ChipCFD955BExtendProperty;
   VRedProperty?: ChipCFD955BExtendProperty;
+  IsOpenLowGrayOptimize?: boolean;
   GclkToDclkNum?: number;
   SubField?: number;
   GrayDepth?: number;
@@ -68,6 +70,7 @@ export interface ChipCFD955BRGBVExtendPropertyBaseEncoded extends ChipBaseExtend
   GreenProperty?: ChipCFD955BExtendPropertyEncoded;
   BlueProperty?: ChipCFD955BExtendPropertyEncoded;
   VRedProperty?: ChipCFD955BExtendPropertyEncoded;
+  IsOpenLowGrayOptimize?: boolean;
   GclkToDclkNum?: number;
   SubField?: number;
   GrayDepth?: number;

@@ -17,26 +17,26 @@ export const ChipMBI5253NewBRGBVExtendPropertyBase: t.Type<
       REG_LENGTH: common.Int32_14,
     }),
     t.partial({
-      RedProperty: ChipMBI5253NewBExtendProperty, // #1345
-      GreenProperty: ChipMBI5253NewBExtendProperty, // #1347
-      BlueProperty: ChipMBI5253NewBExtendProperty, // #1349
-      VRedProperty: ChipMBI5253NewBExtendProperty, // #1351
-      IsUseNewModule: common.Bool, // #1353
-      ChipLibVersion: common.UInt8, // #1355
-      FailureLEDElimination: common.Bool, // #1357
-      GclkAddedNumer: common.UInt8, // #1371
-      EnGCLKMutiRate: common.Bool, // #1385
-      SubField: common.UInt8, // #1399
-      GrayDepth: common.UInt8, // #1413
-      ScanCount: common.UInt8, // #1437
-      IsAdvancedMode: common.Bool, // #1454
-      IsGammaDllMode: common.Bool, // #1466
-      SpecialDataLen: common.Int32, // #1479
-      SpecialRegisterAddr: common.UInt32, // #1481
-      FirstDataLen: common.Int32, // #1483
-      FirstStartIndex: common.Int32, // #1485
-      FirstRegisterAddr: common.Int32, // #1487
-      ThirdDataLen: common.Int32, // #1489
+      RedProperty: ChipMBI5253NewBExtendProperty, // #1340
+      GreenProperty: ChipMBI5253NewBExtendProperty, // #1342
+      BlueProperty: ChipMBI5253NewBExtendProperty, // #1344
+      VRedProperty: ChipMBI5253NewBExtendProperty, // #1346
+      IsUseNewModule: common.Bool, // #1348
+      ChipLibVersion: common.UInt8, // #1350
+      FailureLEDElimination: common.Bool, // #1352
+      GclkAddedNumer: common.UInt8, // #1366
+      EnGCLKMutiRate: common.Bool, // #1380
+      SubField: common.UInt8, // #1394
+      GrayDepth: common.UInt8, // #1408
+      ScanCount: common.UInt8, // #1432
+      IsAdvancedMode: common.Bool, // #1449
+      IsGammaDllMode: common.Bool, // #1461
+      SpecialDataLen: common.Int32, // #1474
+      SpecialRegisterAddr: common.UInt32, // #1476
+      FirstDataLen: common.Int32, // #1478
+      FirstStartIndex: common.Int32, // #1480
+      FirstRegisterAddr: common.Int32, // #1482
+      ThirdDataLen: common.Int32, // #1484
       PointDetectParameter,
     }),
   ],
@@ -45,7 +45,7 @@ export const ChipMBI5253NewBRGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipMBI5253NewBRGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMBI5253NewB.decompiled.cs:1338
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMBI5253NewB.decompiled.cs:1333
  */
 export const ChipMBI5253NewBRGBVExtendProperty: t.Type<
   ChipMBI5253NewBRGBVExtendProperty,

@@ -8,7 +8,7 @@ import { VirtualModeType, VirtualModeTypeEnum } from './VirtualModeType'; // imp
 /**
  * Codec for interface {@link ComplexLEDDisplayInfo}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:70102
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:72605
  */
 export const ComplexLEDDisplayInfo = t.intersection(
   [
@@ -16,13 +16,15 @@ export const ComplexLEDDisplayInfo = t.intersection(
       ScanBoardRegionInfoList: common.XMLArray(ScanBoardRegionInfo, 'ScanBoardRegionInfo'),
     }),
     t.partial({
-      IsOpen18Bit: common.Bool, // #70115
-      IsOpenClearview: common.Bool, // #70127
-      VirtualModeParams, // #70139
-      Type: LEDDisplyType, // #70151
-      VirtualMode: VirtualModeType, // #70165
-      ScannerCount: common.Int32, // #70177
-      ScrAdjustParams: ScreenAdjustParams,
+      IsOpen18Bit: common.Bool, // #72618
+      IsOpenClearview: common.Bool, // #72630
+      UUID: t.string, // #72642
+      VirtualModeParams, // #72644
+      Type: LEDDisplyType, // #72656
+      VirtualMode: VirtualModeType, // #72670
+      ScannerCount: common.Int32, // #72682
+      ScrAdjustParams: ScreenAdjustParams, // #72694
+      DVIOffest: t.record(common.Int32, common.PointFromString),
     }),
   ],
   'ComplexLEDDisplayInfo',

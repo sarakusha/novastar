@@ -13,18 +13,18 @@ export const ChipCFD955ARGBVExtendPropertyBase: t.Type<
   [
     ChipBaseExtendPropey,
     t.partial({
-      RedProperty: ChipCFD955AExtendProperty, // #4150
-      GreenProperty: ChipCFD955AExtendProperty, // #4152
-      BlueProperty: ChipCFD955AExtendProperty, // #4154
-      VRedProperty: ChipCFD955AExtendProperty, // #4156
-      SubField: common.UInt8, // #4181
-      GrayDepth: common.UInt8, // #4202
-      IsAdvancedMode: common.Bool, // #4226
-      IsUseNewModule: common.Bool, // #4238
-      PLLFreqDivision: common.UInt8, // #4240
-      PLLFreqDoubling: common.UInt8, // #4254
-      SpecialDataLen: common.Int32, // #4339
-      SpecialRegisterAddr: common.UInt32, // #4341
+      RedProperty: ChipCFD955AExtendProperty, // #4188
+      GreenProperty: ChipCFD955AExtendProperty, // #4190
+      BlueProperty: ChipCFD955AExtendProperty, // #4192
+      VRedProperty: ChipCFD955AExtendProperty, // #4194
+      SubField: common.UInt8, // #4219
+      GrayDepth: common.UInt8, // #4240
+      IsAdvancedMode: common.Bool, // #4264
+      IsUseNewModule: common.Bool, // #4276
+      PLLFreqDivision: common.UInt8, // #4278
+      PLLFreqDoubling: common.UInt8, // #4292
+      SpecialDataLen: common.Int32, // #4377
+      SpecialRegisterAddr: common.UInt32, // #4379
     }),
   ],
   'ChipCFD955ARGBVExtendPropertyBase',
@@ -32,7 +32,7 @@ export const ChipCFD955ARGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipCFD955ARGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCFD955A.decompiled.cs:4145
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCFD955A.decompiled.cs:4183
  */
 export const ChipCFD955ARGBVExtendProperty: t.Type<
   ChipCFD955ARGBVExtendProperty,

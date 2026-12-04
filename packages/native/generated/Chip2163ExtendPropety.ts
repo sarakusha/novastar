@@ -12,48 +12,48 @@ export const Chip2163ExtendPropetyBase: t.Type<
   [
     Chip5152ExtendPropertyBase,
     t.type({
-      EnhancedModeSwitch: common.Bool_true, // #65547
-      RLowAshPitsImprove: common.UInt8_1, // #65560
-      GLowAshPitsImprove: common.UInt8_1, // #65573
-      BLowAshPitsImprove: common.UInt8_1, // #65638
-      RVanishingStrength: common.UInt8_31, // #65651
-      GVanishingStrength: common.UInt8_28, // #65664
-      BVanishingStrength: common.UInt8_23, // #65677
-      RedDN: common.Bool_true, // #65690
-      GreenDN: common.Bool_true, // #65703
-      BlueDN: common.Bool_true, // #65716
-      RdeGhost: common.Bool_true, // #65729
-      GdeGhost: common.Bool_true, // #65742
-      BdeGhost: common.Bool_true, // #65831
-      RHeadDarkLineOpt: common.UInt8_1, // #65843
-      GHeadDarkLineOpt: common.UInt8_1, // #65855
-      BHeadDarkLineOpt: common.UInt8_1, // #65867
-      RFirstLineSlantsDarkOptimization: common.UInt8_1, // #65879
-      GFirstLineSlantsDarkOptimization: common.UInt8_1, // #65892
+      EnhancedModeSwitch: common.Bool_true, // #67938
+      RLowAshPitsImprove: common.UInt8_1, // #67951
+      GLowAshPitsImprove: common.UInt8_1, // #67964
+      BLowAshPitsImprove: common.UInt8_1, // #68029
+      RVanishingStrength: common.UInt8_31, // #68042
+      GVanishingStrength: common.UInt8_28, // #68055
+      BVanishingStrength: common.UInt8_23, // #68068
+      RedDN: common.Bool_true, // #68081
+      GreenDN: common.Bool_true, // #68094
+      BlueDN: common.Bool_true, // #68107
+      RdeGhost: common.Bool_true, // #68120
+      GdeGhost: common.Bool_true, // #68133
+      BdeGhost: common.Bool_true, // #68222
+      RHeadDarkLineOpt: common.UInt8_1, // #68234
+      GHeadDarkLineOpt: common.UInt8_1, // #68246
+      BHeadDarkLineOpt: common.UInt8_1, // #68258
+      RFirstLineSlantsDarkOptimization: common.UInt8_1, // #68270
+      GFirstLineSlantsDarkOptimization: common.UInt8_1, // #68283
       BFirstLineSlantsDarkOptimization: common.UInt8_1,
     }),
     t.partial({
-      EnhancedMode: common.UInt8, // #65509
-      RAberrationOptimize: common.Bool, // #65521
-      GAberrationOptimize: common.Bool, // #65534
-      BAberrationOptimize: common.Bool, // #65586
-      FailureLEDElimination: common.Bool, // #65599
-      RColorAdjust: common.UInt8, // #65612
-      GColorAdjust: common.UInt8, // #65625
-      BColorAdjust: common.UInt8, // #65755
-      RColorAdjustEn: common.Bool, // #65768
-      GColorAdjustEn: common.Bool, // #65781
-      BColorAdjustEn: common.Bool, // #65794
-      RBlackingEnhance: common.Bool, // #65807
-      GBlackingEnhance: common.Bool, // #65819
-      BBlackingEnhance: common.Bool, // #65905
-      RedRegValueConfigThird: common.UInt16, // #65918
-      GreenRegValueConfigThird: common.UInt16, // #65931
-      BlueRegValueConfigThird: common.UInt16, // #65944
-      VRedRegValueConfigThird: common.UInt16, // #65957
-      RedRegValueConfigSpecial: common.UInt16, // #65970
-      GreenRegValueConfigSpecial: common.UInt16, // #65983
-      BlueRegValueConfigSpecial: common.UInt16, // #65996
+      EnhancedMode: common.UInt8, // #67900
+      RAberrationOptimize: common.Bool, // #67912
+      GAberrationOptimize: common.Bool, // #67925
+      BAberrationOptimize: common.Bool, // #67977
+      FailureLEDElimination: common.Bool, // #67990
+      RColorAdjust: common.UInt8, // #68003
+      GColorAdjust: common.UInt8, // #68016
+      BColorAdjust: common.UInt8, // #68146
+      RColorAdjustEn: common.Bool, // #68159
+      GColorAdjustEn: common.Bool, // #68172
+      BColorAdjustEn: common.Bool, // #68185
+      RBlackingEnhance: common.Bool, // #68198
+      GBlackingEnhance: common.Bool, // #68210
+      BBlackingEnhance: common.Bool, // #68296
+      RedRegValueConfigThird: common.UInt16, // #68309
+      GreenRegValueConfigThird: common.UInt16, // #68322
+      BlueRegValueConfigThird: common.UInt16, // #68335
+      VRedRegValueConfigThird: common.UInt16, // #68348
+      RedRegValueConfigSpecial: common.UInt16, // #68361
+      GreenRegValueConfigSpecial: common.UInt16, // #68374
+      BlueRegValueConfigSpecial: common.UInt16, // #68387
       VRedRegValueConfigSpecial: common.UInt16,
     }),
   ],
@@ -62,7 +62,7 @@ export const Chip2163ExtendPropetyBase: t.Type<
 /**
  * Codec for {@link Chip2163ExtendPropety}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:65414
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:67805
  */
 export const Chip2163ExtendPropety: t.Type<
   Chip2163ExtendPropety,

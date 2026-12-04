@@ -16,22 +16,22 @@ export const ChipSM16380RGBVExtendPropertyBase: t.Type<
       IsAdvancedMode: common.Bool_true,
     }),
     t.partial({
-      RedExtendProperty: ChipSM16380ExtendProperty, // #1180
-      GreenExtendProperty: ChipSM16380ExtendProperty, // #1182
-      BlueExtendProperty: ChipSM16380ExtendProperty, // #1184
-      VRedExtendProperty: ChipSM16380ExtendProperty, // #1186
-      IsUseNewModule: common.Bool, // #1196
-      ScanCount: common.UInt8, // #1208
-      MutiRate: common.UInt8, // #1222
-      FailureEliminationEn: common.Bool, // #1236
-      CurrentGainGrade: common.UInt8, // #1250
-      FirstDataLen: common.Int32, // #1281
-      FirstStartIndex: common.Int32, // #1283
-      FirstRegisterAddr: common.Int32, // #1285
-      SecondDataLen: common.Int32, // #1287
-      SecondStartIndex: common.Int32, // #1289
-      SecondRegisterAddr: common.Int32, // #1291
-      SpecialDataLen: common.Int32, // #1293
+      RedExtendProperty: ChipSM16380ExtendProperty, // #1181
+      GreenExtendProperty: ChipSM16380ExtendProperty, // #1183
+      BlueExtendProperty: ChipSM16380ExtendProperty, // #1185
+      VRedExtendProperty: ChipSM16380ExtendProperty, // #1187
+      IsUseNewModule: common.Bool, // #1197
+      ScanCount: common.UInt8, // #1209
+      MutiRate: common.UInt8, // #1223
+      FailureEliminationEn: common.Bool, // #1237
+      CurrentGainGrade: common.UInt8, // #1251
+      FirstDataLen: common.Int32, // #1282
+      FirstStartIndex: common.Int32, // #1284
+      FirstRegisterAddr: common.Int32, // #1286
+      SecondDataLen: common.Int32, // #1288
+      SecondStartIndex: common.Int32, // #1290
+      SecondRegisterAddr: common.Int32, // #1292
+      SpecialDataLen: common.Int32, // #1294
       SpecialRegisterAddr: common.UInt32,
     }),
   ],
@@ -40,7 +40,7 @@ export const ChipSM16380RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipSM16380RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipSM16380.decompiled.cs:1175
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipSM16380.decompiled.cs:1176
  */
 export const ChipSM16380RGBVExtendProperty: t.Type<
   ChipSM16380RGBVExtendProperty,

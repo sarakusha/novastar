@@ -3,12 +3,12 @@ import * as common from '../lib/common';
 /**
  * Codec for interface {@link ValueInfo}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2112
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2176
  */
 export const ValueInfo = t.partial(
   {
-    IsValid: common.Bool, // #2113
-    Value: common.Numeric, // #2115
+    IsValid: common.Bool, // #2177
+    Value: common.Numeric, // #2179
   },
   'ValueInfo',
 );

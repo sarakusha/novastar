@@ -12,6 +12,7 @@ export enum EnumBehaviourTypeEnum {
   Calculate,
   ScanType,
   RemoveBadPoint,
+  RAMTable,
 }
 /**
  * Codec for {@link EnumBehaviourTypeEnum}

@@ -1,6 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipRT5967ExtendPropertyBase: t.Type<
   ChipRT5967ExtendPropertyBase,
   ChipRT5967ExtendPropertyBaseEncoded,
@@ -81,8 +81,35 @@ export interface ChipRT5967ExtendPropertyBase extends ChipBaseExtendPropey {
   BadPointMode?: number;
   CurrentGain?: number;
 }
-export type ChipRT5967ExtendPropertyBaseEncoded = ChipRT5967ExtendPropertyBase;
+export interface ChipRT5967ExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  REG_LENGTH: number;
+  RegisterArray: number[];
+  BlankingGrade?: number;
+  BlankEnhance?: boolean;
+  DarkBlockEn?: boolean;
+  DarkBlockGrade?: number;
+  PreliminarySolutionGrade?: number;
+  LightBlockEn?: boolean;
+  LightBlockGrade?: number;
+  DecouplingIntensity?: number;
+  CompensationMode?: number;
+  CompensationGrade?: number;
+  OptimizationGradient?: boolean;
+  GrayCut?: number;
+  LowGrayHighRef?: number;
+  AutoEnergySave?: boolean;
+  EnergySaveGrade?: number;
+  ScreenDarkEnergySave?: boolean;
+  BestEnergySave?: boolean;
+  OpenTestGrade?: number;
+  MoveingGrade?: number;
+  ShortTestGrade?: number;
+  BadPointMode?: number;
+  CurrentGain?: number;
+}
 export interface ChipRT5967ExtendProperty extends ChipRT5967ExtendPropertyBase {
   '@_xsi:type'?: 'ChipRT5967ExtendProperty';
 }
-export type ChipRT5967ExtendPropertyEncoded = ChipRT5967ExtendProperty;
+export interface ChipRT5967ExtendPropertyEncoded extends ChipRT5967ExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipRT5967ExtendProperty';
+}

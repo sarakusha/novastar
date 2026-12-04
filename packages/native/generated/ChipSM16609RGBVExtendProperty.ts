@@ -13,30 +13,30 @@ export const ChipSM16609RGBVExtendPropertyBase: t.Type<
   [
     ChipBaseExtendPropey,
     t.type({
-      REGLENGTH: common.Int32_42, // #3329
+      REGLENGTH: common.Int32_42, // #3340
       REGREMOVEBADPOINTSLENGTH: common.Int32_6,
     }),
     t.partial({
-      RedProperty: ChipSM16609ExtendProperty, // #3321
-      GreenProperty: ChipSM16609ExtendProperty, // #3323
-      BlueProperty: ChipSM16609ExtendProperty, // #3325
-      VRedProperty: ChipSM16609ExtendProperty, // #3331
-      SpecialRegisterAddr: common.UInt32, // #3337
-      IsUseNewModule: common.Bool, // #3339
-      ChipLibVersion: common.UInt8, // #3341
-      ScanType: common.UInt8, // #3343
-      RefNumPerVs: common.UInt8, // #3355
-      GrayUniformity: common.UInt8, // #3367
-      LineScanGamma: common.UInt8, // #3379
-      StandbyEnergyConservation: common.Bool, // #3391
-      WisdomEnergyConservation: common.Bool, // #3403
-      TakePhotosOptimization: common.Bool, // #3415
-      OpenCircuitCheckEnable: common.Bool, // #3427
-      GclkFreqP1: common.UInt8, // #3439
-      GclkFreqP2: common.UInt8, // #3451
-      GclkFreqP3: common.UInt8, // #3463
-      CurrentCheckLevel: common.UInt8, // #3475
-      IsAdvancedMode: common.Bool, // #3487
+      RedProperty: ChipSM16609ExtendProperty, // #3332
+      GreenProperty: ChipSM16609ExtendProperty, // #3334
+      BlueProperty: ChipSM16609ExtendProperty, // #3336
+      VRedProperty: ChipSM16609ExtendProperty, // #3342
+      SpecialRegisterAddr: common.UInt32, // #3348
+      IsUseNewModule: common.Bool, // #3350
+      ChipLibVersion: common.UInt8, // #3352
+      ScanType: common.UInt8, // #3354
+      RefNumPerVs: common.UInt8, // #3366
+      GrayUniformity: common.UInt8, // #3378
+      LineScanGamma: common.UInt8, // #3390
+      StandbyEnergyConservation: common.Bool, // #3402
+      WisdomEnergyConservation: common.Bool, // #3414
+      TakePhotosOptimization: common.Bool, // #3426
+      OpenCircuitCheckEnable: common.Bool, // #3438
+      GclkFreqP1: common.UInt8, // #3450
+      GclkFreqP2: common.UInt8, // #3462
+      GclkFreqP3: common.UInt8, // #3474
+      CurrentCheckLevel: common.UInt8, // #3486
+      IsAdvancedMode: common.Bool, // #3498
       SpecialDataLen: common.Int32,
     }),
   ],
@@ -45,7 +45,7 @@ export const ChipSM16609RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipSM16609RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipSM16609.decompiled.cs:3320
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipSM16609.decompiled.cs:3331
  */
 export const ChipSM16609RGBVExtendProperty: t.Type<
   ChipSM16609RGBVExtendProperty,

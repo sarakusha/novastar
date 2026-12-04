@@ -14,11 +14,11 @@ export const ChipMBI5850AutoRefreshRataParamBase: t.Type<
   [
     ChipAutoAdjustRefreshRateParamBase,
     t.partial({
-      ChipType, // #52
-      ChipLibVersion: common.UInt8, // #54
-      ConfigMode: AutoAdjustFreqConfigMode, // #56
-      AutoAdjustParamAddress: common.UInt32, // #66
-      AutoAdjustParamDataLen: common.Int32, // #68
+      ChipType, // #45
+      ChipLibVersion: common.UInt8, // #47
+      ConfigMode: AutoAdjustFreqConfigMode, // #49
+      AutoAdjustParamAddress: common.UInt32, // #59
+      AutoAdjustParamDataLen: common.Int32, // #61
     }),
   ],
   'ChipMBI5850AutoRefreshRataParamBase',
@@ -26,7 +26,7 @@ export const ChipMBI5850AutoRefreshRataParamBase: t.Type<
 /**
  * Codec for {@link ChipMBI5850AutoRefreshRataParam}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMBI5850.decompiled.cs:51
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMBI5850.decompiled.cs:44
  */
 export const ChipMBI5850AutoRefreshRataParam: t.Type<
   ChipMBI5850AutoRefreshRataParam,

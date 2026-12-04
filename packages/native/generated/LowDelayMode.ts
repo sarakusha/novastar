@@ -7,6 +7,6 @@ export enum LowDelayModeEnum {
 /**
  * Codec for {@link LowDelayModeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2258
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2356
  */
 export const LowDelayMode = EnumFromString(LowDelayModeEnum, 'LowDelayMode');

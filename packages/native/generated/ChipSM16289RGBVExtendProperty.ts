@@ -14,38 +14,38 @@ export const ChipSM16289RGBVExtendPropertyBase: t.Type<
   [
     ChipBaseExtendPropey,
     t.type({
-      REGLENGTH: common.Int32_35, // #4045
+      REGLENGTH: common.Int32_35, // #4101
       REGREMOVEBADPOINTSLENGTH: common.Int32_6,
     }),
     t.partial({
-      RedProperty: ChipSM16289ExtendProperty, // #4037
-      GreenProperty: ChipSM16289ExtendProperty, // #4039
-      BlueProperty: ChipSM16289ExtendProperty, // #4041
-      VRedProperty: ChipSM16289ExtendProperty, // #4047
-      SpecialRegisterAddr: common.UInt32, // #4053
-      IsUseNewModule: common.Bool, // #4055
-      ChipLibVersion: common.UInt8, // #4057
-      ScanType: common.UInt8, // #4059
-      RefNumPerVs: common.UInt8, // #4071
-      Subfield: common.Int32, // #4083
-      SubfieldEn: common.Bool, // #4095
-      LowGrayHigh: common.UInt8, // #4107
-      LowGrayHighEn: common.Bool, // #4119
-      SmartValue: common.UInt8, // #4131
-      BlackScreenMode: common.Bool, // #4143
-      WisdomEnergyConservation: common.Bool, // #4155
-      StandbyMode: common.Bool, // #4167
-      TakePhotosOptimization: common.Bool, // #4179
-      OpenCircuitCheckEnable: common.Bool, // #4191
-      GammaMinValue: common.UInt8, // #4203
-      GammaMinen: common.Bool, // #4215
-      GclkFreqP1: common.UInt8, // #4227
-      GclkFreqP2: common.UInt8, // #4239
-      GclkFreqP3: common.UInt8, // #4251
-      CurrentCheckLevel: common.UInt8, // #4263
-      CustomCoefficient: common.Bool, // #4275
-      IsAdvancedMode: common.Bool, // #4287
-      SpecialDataLen: common.Int32, // #4299
+      RedProperty: ChipSM16289ExtendProperty, // #4093
+      GreenProperty: ChipSM16289ExtendProperty, // #4095
+      BlueProperty: ChipSM16289ExtendProperty, // #4097
+      VRedProperty: ChipSM16289ExtendProperty, // #4103
+      SpecialRegisterAddr: common.UInt32, // #4109
+      IsUseNewModule: common.Bool, // #4111
+      ChipLibVersion: common.UInt8, // #4113
+      ScanType: common.UInt8, // #4115
+      RefNumPerVs: common.UInt8, // #4127
+      Subfield: common.Int32, // #4139
+      SubfieldEn: common.Bool, // #4151
+      LowGrayHigh: common.UInt8, // #4163
+      LowGrayHighEn: common.Bool, // #4175
+      SmartValue: common.UInt8, // #4187
+      BlackScreenMode: common.Bool, // #4199
+      WisdomEnergyConservation: common.Bool, // #4211
+      StandbyMode: common.Bool, // #4223
+      TakePhotosOptimization: common.Bool, // #4235
+      OpenCircuitCheckEnable: common.Bool, // #4247
+      GammaMinValue: common.UInt8, // #4259
+      GammaMinen: common.Bool, // #4271
+      GclkFreqP1: common.UInt8, // #4283
+      GclkFreqP2: common.UInt8, // #4295
+      GclkFreqP3: common.UInt8, // #4307
+      CurrentCheckLevel: common.UInt8, // #4319
+      CustomCoefficient: common.Bool, // #4331
+      IsAdvancedMode: common.Bool, // #4343
+      SpecialDataLen: common.Int32, // #4355
       PointDetectParameter,
     }),
   ],
@@ -54,7 +54,7 @@ export const ChipSM16289RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipSM16289RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipSM16289.decompiled.cs:4036
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipSM16289.decompiled.cs:4092
  */
 export const ChipSM16289RGBVExtendProperty: t.Type<
   ChipSM16289RGBVExtendProperty,

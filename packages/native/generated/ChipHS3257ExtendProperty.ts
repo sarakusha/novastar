@@ -1,6 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipHS3257ExtendPropertyBase: t.Type<
   ChipHS3257ExtendPropertyBase,
   ChipHS3257ExtendPropertyBaseEncoded,
@@ -43,8 +43,17 @@ export interface ChipHS3257ExtendPropertyBase extends ChipBaseExtendPropey {
   IsUseNewModule?: boolean;
   ChipLibVersion?: number;
 }
-export type ChipHS3257ExtendPropertyBaseEncoded = ChipHS3257ExtendPropertyBase;
+export interface ChipHS3257ExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RegFirst?: number;
+  RegSecond?: number;
+  RegThird?: number;
+  RegFourth?: number;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+}
 export interface ChipHS3257ExtendProperty extends ChipHS3257ExtendPropertyBase {
   '@_xsi:type'?: 'ChipHS3257ExtendProperty';
 }
-export type ChipHS3257ExtendPropertyEncoded = ChipHS3257ExtendProperty;
+export interface ChipHS3257ExtendPropertyEncoded extends ChipHS3257ExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipHS3257ExtendProperty';
+}

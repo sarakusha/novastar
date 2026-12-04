@@ -7,6 +7,6 @@ export enum DVIMode_4KEnum {
 /**
  * Codec for {@link DVIMode_4KEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2348
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2447
  */
 export const DVIMode_4K = EnumFromString(DVIMode_4KEnum, 'DVIMode_4K');

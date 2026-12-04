@@ -1,6 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipFM6555ExtendPropertyBase: t.Type<
   ChipFM6555ExtendPropertyBase,
   ChipFM6555ExtendPropertyBaseEncoded,
@@ -65,8 +65,27 @@ export interface ChipFM6555ExtendPropertyBase extends ChipBaseExtendPropey {
   IsUseNewModule?: boolean;
   ChipLibVersion?: number;
 }
-export type ChipFM6555ExtendPropertyBaseEncoded = ChipFM6555ExtendPropertyBase;
+export interface ChipFM6555ExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  REG_LEN: number;
+  RegisterArray: number[];
+  ShadowEliminationLevel?: number;
+  ShadowEliminationTime?: number;
+  LowAshColorCompensation?: number;
+  LowAshFirstLineDarkCompensationTimeFineTuningEn?: boolean;
+  LowAshFirstLineDarkCompensation?: number;
+  LowAshFirstLineDarkCompensationTime?: number;
+  CouplingOptimization1?: number;
+  CouplingOptimization2?: number;
+  CouplingOptimization2_Enable?: boolean;
+  SlowlyOpen?: number;
+  InflectionPointVoltage?: number;
+  CurrentGain?: number;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+}
 export interface ChipFM6555ExtendProperty extends ChipFM6555ExtendPropertyBase {
   '@_xsi:type'?: 'ChipFM6555ExtendProperty';
 }
-export type ChipFM6555ExtendPropertyEncoded = ChipFM6555ExtendProperty;
+export interface ChipFM6555ExtendPropertyEncoded extends ChipFM6555ExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipFM6555ExtendProperty';
+}

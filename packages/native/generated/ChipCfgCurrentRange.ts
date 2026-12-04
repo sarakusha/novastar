@@ -7,6 +7,6 @@ export enum ChipCfgCurrentRangeEnum {
 /**
  * Codec for {@link ChipCfgCurrentRangeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2152
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2223
  */
 export const ChipCfgCurrentRange = EnumFromString(ChipCfgCurrentRangeEnum, 'ChipCfgCurrentRange');

@@ -4,6 +4,7 @@ import {
   ChipICND2153SExtendProperty,
   ChipICND2153SExtendPropertyEncoded,
 } from './ChipICND2153SExtendProperty'; // import
+import { PointDetectParameter } from './PointDetectParameter'; // import
 import { ScanType, ScanTypeEnum } from './ScanType'; // import
 import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipICND2153SRGBVExtendPropertyBase: t.Type<
@@ -17,24 +18,26 @@ export const ChipICND2153SRGBVExtendPropertyBase: t.Type<
       REG_LENGTH: common.Int32_48,
     }),
     t.partial({
-      RedProperty: ChipICND2153SExtendProperty, // #941
-      GreenProperty: ChipICND2153SExtendProperty, // #943
-      BlueProperty: ChipICND2153SExtendProperty, // #945
-      VRedProperty: ChipICND2153SExtendProperty, // #947
-      RefNumPerVs: common.UInt16, // #953
-      SubField: common.UInt8, // #967
-      InsertFrameMode: common.Bool, // #981
-      ManualSettings: common.Bool, // #995
-      FrequencyEnhancement: common.Bool, // #1007
-      CustomSubField: common.UInt8, // #1019
-      ScanType, // #1031
-      GclkFreqP: common.UInt8, // #1055
-      GclkFreqM: common.UInt8, // #1071
-      GclkFreqN: common.UInt8, // #1087
-      IsAdvancedMode: common.Bool, // #1101
-      SpecialDataLen: common.Int32, // #1113
-      SpecialRegisterAddr: common.UInt32, // #1115
-      IsUseNewModule: common.Bool, // #1198
+      RedProperty: ChipICND2153SExtendProperty, // #943
+      GreenProperty: ChipICND2153SExtendProperty, // #945
+      BlueProperty: ChipICND2153SExtendProperty, // #947
+      VRedProperty: ChipICND2153SExtendProperty, // #949
+      RefNumPerVs: common.UInt16, // #955
+      SubField: common.UInt8, // #969
+      InsertFrameMode: common.Bool, // #983
+      InsertFrameModeNew: common.UInt8, // #997
+      ManualSettings: common.Bool, // #1011
+      FrequencyEnhancement: common.Bool, // #1023
+      CustomSubField: common.UInt8, // #1035
+      ScanType, // #1047
+      GclkFreqP: common.UInt8, // #1071
+      GclkFreqM: common.UInt8, // #1087
+      GclkFreqN: common.UInt8, // #1103
+      IsAdvancedMode: common.Bool, // #1117
+      SpecialDataLen: common.Int32, // #1129
+      SpecialRegisterAddr: common.UInt32, // #1131
+      PointDetectParameter, // #1214
+      IsUseNewModule: common.Bool, // #1216
       ChipLibVersion: common.UInt8,
     }),
   ],
@@ -43,7 +46,7 @@ export const ChipICND2153SRGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipICND2153SRGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND2153S.decompiled.cs:938
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND2153S.decompiled.cs:940
  */
 export const ChipICND2153SRGBVExtendProperty: t.Type<
   ChipICND2153SRGBVExtendProperty,
@@ -65,6 +68,7 @@ export interface ChipICND2153SRGBVExtendPropertyBase extends ChipBaseExtendPrope
   RefNumPerVs?: number;
   SubField?: number;
   InsertFrameMode?: boolean;
+  InsertFrameModeNew?: number;
   ManualSettings?: boolean;
   FrequencyEnhancement?: boolean;
   CustomSubField?: number;
@@ -75,6 +79,7 @@ export interface ChipICND2153SRGBVExtendPropertyBase extends ChipBaseExtendPrope
   IsAdvancedMode?: boolean;
   SpecialDataLen?: number;
   SpecialRegisterAddr?: number;
+  PointDetectParameter?: PointDetectParameter;
   IsUseNewModule?: boolean;
   ChipLibVersion?: number;
 }
@@ -87,6 +92,7 @@ export interface ChipICND2153SRGBVExtendPropertyBaseEncoded extends ChipBaseExte
   RefNumPerVs?: number;
   SubField?: number;
   InsertFrameMode?: boolean;
+  InsertFrameModeNew?: number;
   ManualSettings?: boolean;
   FrequencyEnhancement?: boolean;
   CustomSubField?: number;
@@ -97,6 +103,7 @@ export interface ChipICND2153SRGBVExtendPropertyBaseEncoded extends ChipBaseExte
   IsAdvancedMode?: boolean;
   SpecialDataLen?: number;
   SpecialRegisterAddr?: number;
+  PointDetectParameter?: t.OutputOf<typeof PointDetectParameter>;
   IsUseNewModule?: boolean;
   ChipLibVersion?: number;
 }

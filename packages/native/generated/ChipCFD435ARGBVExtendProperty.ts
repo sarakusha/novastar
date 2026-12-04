@@ -14,28 +14,29 @@ export const ChipCFD435ARGBVExtendPropertyBase: t.Type<
   [
     ChipBaseExtendPropey,
     t.partial({
-      RedProperty: ChipCFD435AExtendProperty, // #4171
-      GreenProperty: ChipCFD435AExtendProperty, // #4173
-      BlueProperty: ChipCFD435AExtendProperty, // #4175
-      VRedProperty: ChipCFD435AExtendProperty, // #4177
-      EnGCLKMutiRate: common.Bool, // #4202
-      SubField: common.UInt8, // #4216
-      GrayDepth: common.UInt8, // #4237
-      IsAdvancedMode: common.Bool, // #4261
-      IsUseNewModule: common.Bool, // #4273
-      FirstDataLen: common.Int32, // #4275
-      FirstStartIndex: common.Int32, // #4277
-      FirstRegisterAddr: common.Int32, // #4279
-      SecondDataLen: common.Int32, // #4281
-      SecondStartIndex: common.Int32, // #4283
-      SecondRegisterAddr: common.Int32, // #4285
-      ThirdDataLen: common.Int32, // #4287
-      ThirdDataStartIndex: common.Int32, // #4289
-      ThirdRegisterAddr: common.Int32, // #4291
-      FourthDataLen: common.Int32, // #4293
-      FourthStartIndex: common.Int32, // #4295
-      FourthRegisterAddr: common.Int32, // #4297
-      PointDetectParameter, // #4370
+      RedProperty: ChipCFD435AExtendProperty, // #4184
+      GreenProperty: ChipCFD435AExtendProperty, // #4186
+      BlueProperty: ChipCFD435AExtendProperty, // #4188
+      VRedProperty: ChipCFD435AExtendProperty, // #4190
+      EnGCLKMutiRate: common.Bool, // #4215
+      SubField: common.UInt8, // #4229
+      GrayDepth: common.UInt8, // #4250
+      IsAdvancedMode: common.Bool, // #4274
+      IsUseNewModule: common.Bool, // #4286
+      OpenTestToZero: common.Bool, // #4288
+      FirstDataLen: common.Int32, // #4290
+      FirstStartIndex: common.Int32, // #4292
+      FirstRegisterAddr: common.Int32, // #4294
+      SecondDataLen: common.Int32, // #4296
+      SecondStartIndex: common.Int32, // #4298
+      SecondRegisterAddr: common.Int32, // #4300
+      ThirdDataLen: common.Int32, // #4302
+      ThirdDataStartIndex: common.Int32, // #4304
+      ThirdRegisterAddr: common.Int32, // #4306
+      FourthDataLen: common.Int32, // #4308
+      FourthStartIndex: common.Int32, // #4310
+      FourthRegisterAddr: common.Int32, // #4312
+      PointDetectParameter, // #4385
     }),
   ],
   'ChipCFD435ARGBVExtendPropertyBase',
@@ -43,7 +44,7 @@ export const ChipCFD435ARGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipCFD435ARGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCFD435A.decompiled.cs:4166
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCFD435A.decompiled.cs:4179
  */
 export const ChipCFD435ARGBVExtendProperty: t.Type<
   ChipCFD435ARGBVExtendProperty,
@@ -66,6 +67,7 @@ export interface ChipCFD435ARGBVExtendPropertyBase extends ChipBaseExtendPropey 
   GrayDepth?: number;
   IsAdvancedMode?: boolean;
   IsUseNewModule?: boolean;
+  OpenTestToZero?: boolean;
   FirstDataLen?: number;
   FirstStartIndex?: number;
   FirstRegisterAddr?: number;
@@ -90,6 +92,7 @@ export interface ChipCFD435ARGBVExtendPropertyBaseEncoded extends ChipBaseExtend
   GrayDepth?: number;
   IsAdvancedMode?: boolean;
   IsUseNewModule?: boolean;
+  OpenTestToZero?: boolean;
   FirstDataLen?: number;
   FirstStartIndex?: number;
   FirstRegisterAddr?: number;

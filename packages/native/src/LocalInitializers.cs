@@ -39,8 +39,7 @@ namespace gen
                 BinaryExpressionSyntax binary when binary.Kind() is SyntaxKind.RightShiftExpression or
                     SyntaxKind.AddExpression or SyntaxKind.SubtractExpression =>
                     IsAddressConstant(binary.Left) && IsAddressConstant(binary.Right),
-                MemberAccessExpressionSyntax member when member.Expression.ToString() == "AddressMapping" =>
-                    addressFieldTypes.ContainsKey(member.Name.ToString()),
+                MemberAccessExpressionSyntax member => addressFieldTypes.ContainsKey(member.ToString()),
                 _ => false
             };
 

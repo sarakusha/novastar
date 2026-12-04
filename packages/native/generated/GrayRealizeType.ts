@@ -11,6 +11,6 @@ export enum GrayRealizeTypeEnum {
 /**
  * Codec for {@link GrayRealizeTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:1979
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2043
  */
 export const GrayRealizeType = EnumFromString(GrayRealizeTypeEnum, 'GrayRealizeType');

@@ -1,6 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipFM6518ExtendPropertyBase: t.Type<
   ChipFM6518ExtendPropertyBase,
   ChipFM6518ExtendPropertyBaseEncoded,
@@ -79,8 +79,35 @@ export interface ChipFM6518ExtendPropertyBase extends ChipBaseExtendPropey {
   ChannelClosingSpeed?: number;
   Gain?: number;
 }
-export type ChipFM6518ExtendPropertyBaseEncoded = ChipFM6518ExtendPropertyBase;
+export interface ChipFM6518ExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RegFirst?: number;
+  RegSecond?: number;
+  RegThird?: number;
+  RegFourth?: number;
+  RegFifth?: number;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  LowGrayAdjustGrade?: number;
+  IsLowGrayAdjust?: boolean;
+  IsElimateShadow?: boolean;
+  IsLowGrayCompensate?: boolean;
+  LowGrayCompensateGrade?: number;
+  LowAshEnhanceUniformity?: number;
+  IsFirstLineSlantsDark?: boolean;
+  FirstLineSlantsDarkOptimization?: number;
+  IsAberrationOptimize?: boolean;
+  ChannelStaggering?: number;
+  IsCouplingOptimize?: boolean;
+  CouplingOptimize?: number;
+  IsClampEnhancement?: boolean;
+  IsShadowingEnhancement?: boolean;
+  ChannelOpeningSpeed?: number;
+  ChannelClosingSpeed?: number;
+  Gain?: number;
+}
 export interface ChipFM6518ExtendProperty extends ChipFM6518ExtendPropertyBase {
   '@_xsi:type'?: 'ChipFM6518ExtendProperty';
 }
-export type ChipFM6518ExtendPropertyEncoded = ChipFM6518ExtendProperty;
+export interface ChipFM6518ExtendPropertyEncoded extends ChipFM6518ExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipFM6518ExtendProperty';
+}

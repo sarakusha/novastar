@@ -13,6 +13,7 @@ export enum AutoSetStepTypeEnum {
   FirstScanLine,
   PointDistribute,
   New_OE,
+  New_ChannelChoice,
   New_RGBMapping,
   New_DataGroup,
   New_IrregularDataGroup,
@@ -24,6 +25,6 @@ export enum AutoSetStepTypeEnum {
 /**
  * Codec for {@link AutoSetStepTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:74303
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:76926
  */
 export const AutoSetStepType = EnumFromString(AutoSetStepTypeEnum, 'AutoSetStepType');

@@ -1,5 +1,5 @@
 /**
- * @see Automatically generated from ../decompiled/Nova.Equipment.Protocol.TGProtocol.decompiled.cs:32
+ * @see Automatically generated from ../decompiled/Nova.Equipment.Protocol.TGProtocol.decompiled.cs:33
  */
 
 enum AddressMapping {
@@ -25,6 +25,8 @@ enum AddressMapping {
   Sender_VideoEquipmentIPBase = 318767104,                           // 0x1300_0000
   Sender_VideoSourceStateBase = 318832640,                           // 0x1301_0000
   Sender_PictureQulityBase = 319094784,                              // 0x1305_0000
+  Sender_HWScreenDisplayYXPBase = 44040192,                          // 0x2A0_0000
+  Sender_HWScreenDisplayYXPDataBase = 44105728,                      // 0x2A1_0000
   Sender_programBase = 67108864,                                     // 0x400_0000
   Sender_softwareBase = 83886080,                                    // 0x500_0000
   Sender_ImageAndWebBase = 100663296,                                // 0x600_0000
@@ -45,6 +47,12 @@ enum AddressMapping {
   Scanner_moduleAlignmentTableBase = 50331648,                       // 0x300_0000
   Scanner_scannerAlignmentTableBase = 67108864,                      // 0x400_0000
   Scanner_GammaTableBase = 83886080,                                 // 0x500_0000
+  Scanner_Red10BitXBitCloseGammaTableBase = 856686592,               // 0x3310_0000
+  Scanner_Green10BitXBitCloseGammaTableBase = 856690688,             // 0x3310_1000
+  Scanner_Blue10BitXBitCloseGammaTableBase = 856694784,              // 0x3310_2000
+  Scanner_Red10BitXBitOpenGammaTableBase = 856686592,                // 0x3310_0000
+  Scanner_Green10BitXBitOpenGammaTableBase = 856690688,              // 0x3310_1000
+  Scanner_Blue10BitXBitOpenGammaTableBase = 856694784,               // 0x3310_2000
   Scanner_OeTableBase = 100663296,                                   // 0x600_0000
   Scanner_CorrectionDataBase = 117440512,                            // 0x700_0000
   Scanner_FPGAProgramBase = 134217728,                               // 0x800_0000
@@ -57,6 +65,8 @@ enum AddressMapping {
   Scanner_MutiChipRamDBase = 436207616,                              // 0x1A00_0000
   Scanner_MutiChipICRamA = 234881792,                                // 0xE00_0300
   Scanner_MutiChipICRamD = 436208128,                                // 0x1A00_0200
+  Scanner_MutiChipRamA_100 = 234881280,                              // 0xE00_0100
+  Scanner_MutiChipRamD_100 = 436207872,                              // 0x1A00_0100
   Scanner_8BitSource16bitGamma = 83886080,                           // 0x500_0000
   Scanner_8BitSource18bitGamma = 704643072,                          // 0x2A00_0000
   Scanner_8BitSource24bitGamma = 855638016,                          // 0x3300_0000
@@ -218,6 +228,7 @@ enum AddressMapping {
   VirtualLightModeAddrNew_FOUR = 42074689,                           // 0x282_0241
   VirtualLightModeAddrNew_THREE = 42074690,                          // 0x282_0242
   VirtualLightModeAddrNew_SIX = 42074691,                            // 0x282_0243
+  VirtualLightModeAddrNew_EIGHT = 42074692,                          // 0x282_0244
   VirtualIsSupportAddr = 33554988,                                   // 0x200_022C
   VirtualLenNewOccupancy = 1,
   VirtualModelSelect = 33554796,                                     // 0x200_016C
@@ -318,6 +329,8 @@ enum AddressMapping {
   SenderCorrectionModeOccupancy = 1,
   SenderVideoEnclosingAddr = 33554924,                               // 0x200_01EC
   SenderVideoEnclosingAddrOccupancy = 4,
+  Sender_CustomZoomValueAddr = 35651899,                             // 0x220_013B
+  Sender_Sender_CustomZoomValueOccupancy = 4,
   SetBackUpOrRestoreAddr = 436207616,                                // 0x1A00_0000
   SetBackUpOrRestoreOccupancy = 1,
   BackUpFinishFlagAddr = 436207617,                                  // 0x1A00_0001
@@ -351,6 +364,8 @@ enum AddressMapping {
   Sender_EnableSyncAndTotalDataOccupancy = 5,
   Sender_VideoRealDviAddr = 33554470,                                // 0x200_0026
   Sender_VideoRealDviAddrOccupancy = 8,
+  Sender_TopoEndCmdAddraAddr = 33554606,                             // 0x200_00AE
+  Sender_TopoEndCmdAddrOccupancy = 1,
   Sender_HardWareBackupInfoAddr = 36700160,                          // 0x230_0000
   Sender_HardWareBackupInfoOccupancy = 4096,                         // 0x1000
   Sender_ScreenAdjustBrightAddr = 37748736,                          // 0x240_0000
@@ -436,7 +451,7 @@ enum AddressMapping {
   Sender_NewFrameAddr = 35586048,                                    // 0x21F_0000
   Sender_NewFrameOccupancy = 2,
   Sender_ResolutionExtendAddr = 35651872,                            // 0x220_0120
-  Sender_ResolutionExtendOccupancy = 8,
+  Sender_ResolutionExtendOccupancy = 2,
   Sender_GrayDepthAndBitAddr = 35651882,                             // 0x220_012A
   Sender_GrayDepthAndBitOccupancy = 2,
   Sender_SetFlagForRemove3SecondAddr = 33554921,                     // 0x200_01E9
@@ -585,6 +600,10 @@ enum AddressMapping {
   ShowNormalOccupancy = 1,
   Sender_HWScreenDisplayBaseAddr = 302055424,                        // 0x1201_0000
   Sender_HWScreenDisplayFlagOccupancy = 1,
+  Sender_HWScreenDisplayParamEnableAddr = 44040219,                  // 0x2A0_001B
+  Sender_HWScreenDisplayDataParamAddr = 44040220,                    // 0x2A0_001C
+  Sender_HWScreenDisplayYXPParamAddr = 44040192,                     // 0x2A0_0000
+  Sender_HWScreenDisplayYXPDataAddr = 44105728,                      // 0x2A1_0000
   Sender_HWScreenDisplayDataAddr = 302055481,                        // 0x1201_0039
   SenderToneResultddr = 319094789,                                   // 0x1305_0005
   SenderToneResultOccupancy = 2,
@@ -635,6 +654,12 @@ enum AddressMapping {
   Scanner_GrayScale22RedAddr = 83888128,                             // 0x500_0800
   Scanner_GrayScale22GreenAddr = 83888640,                           // 0x500_0A00
   Scanner_GrayScale22BlueAddr = 83889152,                            // 0x500_0C00
+  Red10BitXBitCloseGammaTableAddr = 856686592,                       // 0x3310_0000
+  Green10BitXBitCloseGammaTableAddr = 856690688,                     // 0x3310_1000
+  Blue10BitXBitCloseGammaTableAddr = 856694784,                      // 0x3310_2000
+  Red10BitXBitOpenGammaTableAddr = 856686592,                        // 0x3310_0000
+  Green10BitXBitOpenGammaTableAddr = 856690688,                      // 0x3310_1000
+  Blue10BitXBitOpenGammaTableAddr = 856694784,                       // 0x3310_2000
   Scanner_GrayScaleRedCoefAddr = 553648128,                          // 0x2100_0000
   Scanner_GrayScaleGreenCoefAddr = 570425344,                        // 0x2200_0000
   Scanner_GrayScaleBlueCoefAddr = 587202560,                         // 0x2300_0000
@@ -731,6 +756,7 @@ enum AddressMapping {
   ErrorPoint16259Addr = 16777374,                                    // 0x100_009E
   ErrorPoint16259Occupancy = 1,
   ColorAdjustMatrixTypeAddr = 16777382,                              // 0x100_00A6
+  RecaculateFreParameterAddr = 16777409,                             // 0x100_00C1
   StandbyModeAddr = 33554536,                                        // 0x200_0068
   StandbyModeOccupancy = 1,
   XbitGammaModeAddr = 33554834,                                      // 0x200_0192
@@ -779,10 +805,16 @@ enum AddressMapping {
   GlobalBrightnessOf2053Occupancy = 1,
   RedBrightnessAddr = 33554434,                                      // 0x200_0002
   RedBrightnessOccupancy = 1,
+  RedBrightnessExAddr = 33554915,                                    // 0x200_01E3
+  RedBrightnessExOccupancy = 1,
   GreenBrightnessAddr = 33554435,                                    // 0x200_0003
   GreenBrightnessOccupancy = 1,
+  GreenBrightnessExAddr = 33554916,                                  // 0x200_01E4
+  GreenBrightnessExOccupancy = 1,
   BlueBrightnessAddr = 33554436,                                     // 0x200_0004
   BlueBrightnessOccupancy = 1,
+  BlueBrightnessExAddr = 33554917,                                   // 0x200_01E5
+  BlueBrightnessExOccupancy = 1,
   VRedBrightnessAddr = 33554437,                                     // 0x200_0005
   VRedBrightnessOccupancy = 1,
   AllBrightnessInfoAddr = 33554433,                                  // 0x200_0001
@@ -932,6 +964,7 @@ enum AddressMapping {
   ABCDCodeAddr = 33554516,                                           // 0x200_0054
   ABCDCodeOccupancy = 8,
   RgbCodeAddr = 33554524,                                            // 0x200_005C
+  Scanner_Frequency21parameter = 33556606,                           // 0x200_087E
   RgbCodeOccupancy = 1,
   RgainAddr = 33554525,                                              // 0x200_005D
   RgainOccupancy = 1,
@@ -1027,6 +1060,9 @@ enum AddressMapping {
   LogicShiftUnitNumPerSubFieldOccupancy = 2,
   KillModeAddr = 33554688,                                           // 0x200_0100
   KillModeOccupancy = 1,
+  RcfgxKillModeAddr = 16777466,                                      // 0x100_00FA
+  RcfgxKillModeOccupancy = 1,
+  RcfgxKillModeValue = 90,                                           // 0x5A
   SelfTestModeAddr = 33554689,                                       // 0x200_0101
   SelfTestModeOccupancy = 1,
   LockModeAddr = 33554690,                                           // 0x200_0102
@@ -1069,8 +1105,17 @@ enum AddressMapping {
   ScannerGrayScaleSeries22bitClose = 33554469,                       // 0x200_0025
   ScannerGrayScaleSeries22bitOpen = 33554905,                        // 0x200_01D9
   ScannerGammaMaxAddr = 33554525,                                    // 0x200_005D
-  ScannerLowGrayAddr = 100664266,                                    // 0x600_03CA
-  ScannerLowGreyOccupancy = 1,
+  ScannerLowGrayXbitCloseAddr = 100664266,                           // 0x600_03CA
+  ScannerLowGreyXbitCloseOccupancy = 1,
+  ScannerSoftSpace = 100663808,                                      // 0x600_0200
+  ScannerSoftSpaceOccupancy = 512,                                   // 0x200
+  ScannerWhiteBrightAdd = 33555708,                                  // 0x200_04FC
+  ScannerWhiteBrightAddOccupancy = 2,
+  Scanner_LowPayValueAddr = 100664272,                               // 0x600_03D0
+  Scanner_LowPayValueAddr_length = 3,
+  ScannerLowGrayXbitOpenAddr = 100664273,                            // 0x600_03D1
+  Scanner_LSGammatParameterAddr = 100664286,                         // 0x600_03DE
+  Scanner_LSGammatParameter_length = 3,
   ScannerVideoSourceFormatAddr = 33554695,                           // 0x200_0107
   Scanner8BitVideoSource16BitGammaAddr = 83886080,                   // 0x500_0000
   Scanner8BitVideoSource18BitGammaAddr = 704643072,                  // 0x2A00_0000
@@ -1098,6 +1143,8 @@ enum AddressMapping {
   CheckModuleFlashResultOccupancy = 15,                              // 0xF
   LightPlankFlashTopologyAddr = 50339840,                            // 0x300_2000
   LightPlankFlashTopologyOccupancy = 4096,                           // 0x1000
+  LightPlankFlashCoefValidityAddr = 50344960,                        // 0x300_3400
+  LightPlankFlashCoefCorrectnessAddr = 50356224,                     // 0x300_6000
   LightPlankFlashTopologyAddr1 = 50352128,                           // 0x300_5000
   LightPlankFlashTopologyOccupancy1 = 4096,                          // 0x1000
   ScanBoardRunLineTableAddr = 67108864,                              // 0x400_0000
@@ -1109,6 +1156,10 @@ enum AddressMapping {
   RealPhysicalGroupNumAddr = 33554902,                               // 0x200_01D6
   RealPhysicalGroupNumOccupancy = 1,
   IrRegular_DataGroupOutputInfoAddr = 671088640,                     // 0x2800_0000
+  IrRegular_DataGroupOutputInfoAddrNew = 1342177280,                 // 0x5000_0000
+  Scanner_CloseThermalCompensationSwitchAddr = 1157628496,           // 0x4500_0250
+  Scanner_CloseThermalCompensationSwitchOccupancy = 1,
+  Scanner_CloseThermalCompensationSwitchValue = 80,                  // 0x50
   Data64GroupOutputInfoAddr = 671088768,                             // 0x2800_0080
   Data64GroupOutputInfoAddr_length = 32,                             // 0x20
   Module_RemoveChipChannelAddr = 637534208,                          // 0x2600_0000
@@ -1243,6 +1294,7 @@ enum AddressMapping {
   Scanner_AllMonitorDataAddr = 167772160,                            // 0xA00_0000
   Scanner_AllMonitorDataOccupancy = 82,                              // 0x52
   Scanner_AllMonitorModuelDataAddr = 167772170,                      // 0xA00_000A
+  Scanner_AllMonitorModuelTBS614DataAddr = 169869312,                // 0xA20_0000
   Scanner_HubMonitorAllDataAddr = 168820736,                         // 0xA10_0000
   Scanner_HubMonitorDataOccupancy = 64,                              // 0x40
   Scanner_HubMCIsConnectDataAddr = 168820736,                        // 0xA10_0000
@@ -1276,6 +1328,10 @@ enum AddressMapping {
   Scanner_MutiChipICRamAOccupancy = 1024,                            // 0x400
   Scanner_MutiChipICRamDAddr = 436208128,                            // 0x1A00_0200
   Scanner_MutiChipICRamDOccupancy = 1024,                            // 0x400
+  Scanner_MutiChipRamA_100Addr = 234881280,                          // 0xE00_0100
+  Scanner_MutiChipRamA_100Occupancy = 1024,                          // 0x400
+  Scanner_MutiChipRamD_100Addr = 436207872,                          // 0x1A00_0100
+  Scanner_MutiChipRamD_100Occupancy = 1024,                          // 0x400
   Scanner_2038SBlankOptimizationLevelAddr1 = 234881052,              // 0xE00_001C
   Scanner_2038SBlankOptimizationLevelAddr2 = 251658284,              // 0xF00_002C
   Scanner_9868ABlankOptimizationLevelAddr1 = 234881044,              // 0xE00_0014
@@ -1420,6 +1476,7 @@ enum AddressMapping {
   FlashResultOccupancy = 32,                                         // 0x20
   FlashVersionAddr = 755040272,                                      // 0x2D01_0010
   FlashVersionOccupancy = 16,                                        // 0x10
+  ScanHardWareIDAddr = 33555721,                                     // 0x200_0509
   FuncCard_CompanyIDAddr = 0,
   FuncCard_CompanyIDOccupancy = 2,
   FuncCard_ModleAddr = 2,
@@ -1580,8 +1637,20 @@ enum AddressMapping {
   DistributeNumberOfCardOrBoardInPortOccupancy = 2,
   DistributeNumOfCardAndBoardInPortOccupancy = 32,                   // 0x20
   DistributePortAddr = 4096,                                         // 0x1000
+  OutputScreenPixelAddr = 35651899,                                  // 0x220_013B
+  OutputScreenPixelOccupancy = 4,
+  OutputResolutionOccupancy = 256,                                   // 0x100
+  SenderZoomAddr = 35651584,                                         // 0x220_0000
+  SenderZoomAddrOccupancy = 1,
+  LocateDeviceAddr = 35651789,                                       // 0x220_00CD
+  LocateDeviceOccupancy = 1,
+  SenderIPAddr = 35651777,                                           // 0x220_00C1
+  SenderIPAddrOccupancy = 12,                                        // 0xC
+  SenderDhcpAddr = 318767130,                                        // 0x1300_001A
+  SenderDhcpOccupancy = 1,
   LowCorrectionModeAddr = 452984837,                                 // 0x1B00_0005
   LowCorrectionModeLength = 1,
+  ModuleRunLineTableExtAddr = 1224744960,                            // 0x4900_2000
   NcpIsolateAddr = 33554990,                                         // 0x200_022E
   NcpIsolateOccupancy = 1,
   NcpCabinetInfoAddr = 100663808,                                    // 0x600_0200
@@ -1590,6 +1659,49 @@ enum AddressMapping {
   NcpCabinetIDOccupancy = 256,                                       // 0x100
   ScanModuleIdAddr = 0,
   ScanModuleIdOccupancy = 2,
+  Frequency21RAM10Addr = 268437504,                                  // 0x1000_0800
+  Frequency21RAMHeaderAddr = 924844032,                              // 0x3720_0000
+  Frequency21RAMHeaderLenght = 32,                                   // 0x20
+  NormalLatRamAddr = 924844544,                                      // 0x3720_0200
+  NormalLatRamAddrBase = 268435456,                                  // 0x1000_0000
+  NormalDecodeRAMAddr = 924844672,                                   // 0x3720_0280
+  NormalRAMAAddr = 924845696,                                        // 0x3720_0680
+  NormalRAMBAddr = 924846720,                                        // 0x3720_0A80
+  NormalRAMAAddrBase = 234881024,                                    // 0xE00_0000
+  NormalRAMBAddrBase = 251658240,                                    // 0xF00_0000
+  NormalICRegAddr = 924847744,                                       // 0x3720_0E80
+  NormalParamRegAddr = 924848768,                                    // 0x3720_1280
+  LatRamLenght = 128,                                                // 0x80
+  DecodeRAMLenght = 256,                                             // 0x100
+  RAMALenght = 1024,                                                 // 0x400
+  RAMBLenght = 1024,                                                 // 0x400
+  ICRegLenght = 1024,                                                // 0x400
+  ParamRegLenght = 1024,                                             // 0x400
+  PowerOnLatRamAddr = 924849792,                                     // 0x3720_1680
+  PowerOnDecodeRAMAddr = 924849920,                                  // 0x3720_1700
+  PowerOnRAMAAddr = 924850944,                                       // 0x3720_1B00
+  PowerOnRAMBAddr = 924851968,                                       // 0x3720_1F00
+  PowerOnICRegAddr = 924852992,                                      // 0x3720_2300
+  PowerOnParamRegAddr = 924854016,                                   // 0x3720_2700
+  SpotCheckLatRamAddr = 924855040,                                   // 0x3720_2B00
+  SpotCheckDecodeRAMAddr = 924855168,                                // 0x3720_2B80
+  SpotCheckRAMAAddr = 924856192,                                     // 0x3720_2F80
+  SpotCheckRAMBAddr = 924857216,                                     // 0x3720_3380
+  SpotCheckICRegAddr = 924858240,                                    // 0x3720_3780
+  SpotCheckParamRegAddr = 924859264,                                 // 0x3720_3B80
+  RBPointLatRamAddr = 924860288,                                     // 0x3720_3F80
+  RBPointDecodeRAMAddr = 924860416,                                  // 0x3720_4000
+  RBPointRAMAAddr = 924861440,                                       // 0x3720_4400
+  RBPointRAMBAddr = 924862464,                                       // 0x3720_4800
+  RBPointICRegAddr = 924863488,                                      // 0x3720_4C00
+  RBPointParamRegAddr = 924864512,                                   // 0x3720_5000
+  Frequency21ParamAddr = 922746880,                                  // 0x3700_0000
+  Frequency21ParamICRegAddr = 922747904,                             // 0x3700_0400
+  AutobyteFrequency21Addr = 33556480,                                // 0x200_0800
+  Frequency21ParamLenght = 8192,                                     // 0x2000
+  AutobyteFrequency21Length = 1016,                                  // 0x3F8
+  ScannerLowGrayAddr = 100664266,                                    // 0x600_03CA
+  ScannerLowGreyOccupancy = 1,
 }
 
 export default AddressMapping;

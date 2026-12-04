@@ -1,6 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const CustomRegExtendPropertyBaseBase: t.Type<
   CustomRegExtendPropertyBaseBase,
   CustomRegExtendPropertyBaseBaseEncoded,
@@ -12,8 +12,8 @@ export const CustomRegExtendPropertyBaseBase: t.Type<
       RegValueConfigThird: common.UInt16_30976,
     }),
     t.partial({
-      IsAdvancedMode: common.Bool, // #64016
-      RegValueConfigFirst: common.UInt16, // #64029
+      IsAdvancedMode: common.Bool, // #66407
+      RegValueConfigFirst: common.UInt16, // #66420
       RegValueConfigSecond: common.UInt16,
     }),
   ],
@@ -22,7 +22,7 @@ export const CustomRegExtendPropertyBaseBase: t.Type<
 /**
  * Codec for {@link CustomRegExtendPropertyBase}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:64007
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:66398
  */
 export const CustomRegExtendPropertyBase: t.Type<
   CustomRegExtendPropertyBase,
@@ -41,8 +41,15 @@ export interface CustomRegExtendPropertyBaseBase extends ChipBaseExtendPropey {
   RegValueConfigSecond?: number;
   RegValueConfigThird: number;
 }
-export type CustomRegExtendPropertyBaseBaseEncoded = CustomRegExtendPropertyBaseBase;
+export interface CustomRegExtendPropertyBaseBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  IsAdvancedMode?: boolean;
+  RegValueConfigFirst?: number;
+  RegValueConfigSecond?: number;
+  RegValueConfigThird: number;
+}
 export interface CustomRegExtendPropertyBase extends CustomRegExtendPropertyBaseBase {
   '@_xsi:type'?: 'CustomRegExtendPropertyBase';
 }
-export type CustomRegExtendPropertyBaseEncoded = CustomRegExtendPropertyBase;
+export interface CustomRegExtendPropertyBaseEncoded extends CustomRegExtendPropertyBaseBaseEncoded {
+  '@_xsi:type'?: 'CustomRegExtendPropertyBase';
+}

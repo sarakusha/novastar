@@ -13,24 +13,24 @@ export const ChipDP3263RGBVExtendPropertyBase: t.Type<
   [
     ChipBaseExtendPropey,
     t.type({
-      REG_LENGTH: common.Int32_7, // #3366
+      REG_LENGTH: common.Int32_7, // #3367
       IsAdvancedMode: common.Bool_true,
     }),
     t.partial({
-      RedProperty: ChipDP3263ExtendProperty, // #3314
-      GreenProperty: ChipDP3263ExtendProperty, // #3316
-      BlueProperty: ChipDP3263ExtendProperty, // #3318
-      VRedProperty: ChipDP3263ExtendProperty, // #3320
-      IsUseNewModule: common.Bool, // #3330
-      ChipLibVersion: common.UInt8, // #3332
-      BlackScreenEnergySaving: common.UInt8, // #3334
-      GCLKMutiRateEn: common.Bool, // #3348
-      DoubleAlongCoefficient: common.Bool, // #3378
-      SpecialDataLen: common.Int32, // #3390
-      SpecialRegisterAddr: common.UInt32, // #3392
-      ErrRedGain: common.Int32, // #3475
-      ErrGreenGain: common.Int32, // #3487
-      ErrBlueGain: common.Int32, // #3499
+      RedProperty: ChipDP3263ExtendProperty, // #3315
+      GreenProperty: ChipDP3263ExtendProperty, // #3317
+      BlueProperty: ChipDP3263ExtendProperty, // #3319
+      VRedProperty: ChipDP3263ExtendProperty, // #3321
+      IsUseNewModule: common.Bool, // #3331
+      ChipLibVersion: common.UInt8, // #3333
+      BlackScreenEnergySaving: common.UInt8, // #3335
+      GCLKMutiRateEn: common.Bool, // #3349
+      DoubleAlongCoefficient: common.Bool, // #3379
+      SpecialDataLen: common.Int32, // #3391
+      SpecialRegisterAddr: common.UInt32, // #3393
+      ErrRedGain: common.Int32, // #3476
+      ErrGreenGain: common.Int32, // #3488
+      ErrBlueGain: common.Int32, // #3500
       ErrVRedGain: common.Int32,
     }),
   ],
@@ -39,7 +39,7 @@ export const ChipDP3263RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipDP3263RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipDP3263.decompiled.cs:3311
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipDP3263.decompiled.cs:3312
  */
 export const ChipDP3263RGBVExtendProperty: t.Type<
   ChipDP3263RGBVExtendProperty,

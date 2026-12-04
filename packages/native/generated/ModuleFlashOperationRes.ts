@@ -12,7 +12,7 @@ export enum ModuleFlashOperationResEnum {
 /**
  * Codec for {@link ModuleFlashOperationResEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.CorrectionProtocol.decompiled.cs:1623
+ * @see Automatically generated from ../decompiled/Nova.LCT.CorrectionProtocol.decompiled.cs:1664
  */
 export const ModuleFlashOperationRes = EnumFromString(
   ModuleFlashOperationResEnum,

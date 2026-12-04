@@ -12,10 +12,10 @@ export const Chip5166RGBVExtendPropeyBase: t.Type<
   [
     ChipBaseExtendPropey,
     t.partial({
-      RedProperty: ChipMBI5166ExtendProperty, // #62703
-      GreenProperty: ChipMBI5166ExtendProperty, // #62705
-      BlueProperty: ChipMBI5166ExtendProperty, // #62707
-      VRedProperty: ChipMBI5166ExtendProperty, // #62709
+      RedProperty: ChipMBI5166ExtendProperty, // #65094
+      GreenProperty: ChipMBI5166ExtendProperty, // #65096
+      BlueProperty: ChipMBI5166ExtendProperty, // #65098
+      VRedProperty: ChipMBI5166ExtendProperty, // #65100
     }),
   ],
   'Chip5166RGBVExtendPropeyBase',
@@ -23,7 +23,7 @@ export const Chip5166RGBVExtendPropeyBase: t.Type<
 /**
  * Codec for {@link Chip5166RGBVExtendPropey}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:62702
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:65093
  */
 export const Chip5166RGBVExtendPropey: t.Type<
   Chip5166RGBVExtendPropey,

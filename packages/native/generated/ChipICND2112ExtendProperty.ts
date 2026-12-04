@@ -1,6 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipICND2112ExtendPropertyBase: t.Type<
   ChipICND2112ExtendPropertyBase,
   ChipICND2112ExtendPropertyBaseEncoded,
@@ -38,8 +38,14 @@ export interface ChipICND2112ExtendPropertyBase extends ChipBaseExtendPropey {
   RegSecond: number;
   RegThird: number;
 }
-export type ChipICND2112ExtendPropertyBaseEncoded = ChipICND2112ExtendPropertyBase;
+export interface ChipICND2112ExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RegFirst: number;
+  RegSecond: number;
+  RegThird: number;
+}
 export interface ChipICND2112ExtendProperty extends ChipICND2112ExtendPropertyBase {
   '@_xsi:type'?: 'ChipICND2112ExtendProperty';
 }
-export type ChipICND2112ExtendPropertyEncoded = ChipICND2112ExtendProperty;
+export interface ChipICND2112ExtendPropertyEncoded extends ChipICND2112ExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipICND2112ExtendProperty';
+}

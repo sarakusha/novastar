@@ -6,6 +6,6 @@ export enum PowerTypeEnum {
 /**
  * Codec for {@link PowerTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2045
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2109
  */
 export const PowerType = EnumFromString(PowerTypeEnum, 'PowerType');

@@ -8,29 +8,30 @@ import { VirtualModeType, VirtualModeTypeEnum } from './VirtualModeType'; // imp
 /**
  * Codec for interface {@link SimpleLEDDisplayInfo}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:68671
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:71115
  */
 export const SimpleLEDDisplayInfo = t.intersection(
   [
     t.type({
-      PixelColsInScanBd: common.UInt16_32, // #68725
-      PixelRowsInScanBd: common.UInt16_32, // #68819
+      PixelColsInScanBd: common.UInt16_32, // #71169
+      PixelRowsInScanBd: common.UInt16_32, // #71265
       PortScanBdInfoList: common.XMLArray(PortScanBoardInfo, 'PortScanBoardInfo'),
     }),
     t.partial({
-      X: common.UInt16, // #68717
-      Y: common.UInt16, // #68719
-      ScanBdCols: common.UInt16, // #68721
-      ScanBdRows: common.UInt16, // #68727
-      SenderIndex: common.UInt8, // #68729
-      VirtualModeParams, // #68743
-      IsOpen18Bit: common.Bool, // #68755
-      IsOpenClearview: common.Bool, // #68767
-      Type: LEDDisplyType, // #68779
-      VirtualMode: VirtualModeType, // #68781
-      PortCols: common.UInt8, // #68793
-      PortRows: common.UInt8, // #68805
-      ScannerCount: common.Int32, // #68817
+      X: common.UInt16, // #71161
+      Y: common.UInt16, // #71163
+      ScanBdCols: common.UInt16, // #71165
+      ScanBdRows: common.UInt16, // #71171
+      SenderIndex: common.UInt8, // #71173
+      VirtualModeParams, // #71187
+      UUID: t.string, // #71199
+      IsOpen18Bit: common.Bool, // #71201
+      IsOpenClearview: common.Bool, // #71213
+      Type: LEDDisplyType, // #71225
+      VirtualMode: VirtualModeType, // #71227
+      PortCols: common.UInt8, // #71239
+      PortRows: common.UInt8, // #71251
+      ScannerCount: common.Int32, // #71263
       ScrAdjustParams: ScreenAdjustParams,
     }),
   ],

@@ -13,18 +13,20 @@ export const ChipCFD555BRGBVExtendPropertyBase: t.Type<
   [
     ChipBaseExtendPropey,
     t.partial({
-      RedProperty: ChipCFD555BExtendProperty, // #3907
-      GreenProperty: ChipCFD555BExtendProperty, // #3909
-      BlueProperty: ChipCFD555BExtendProperty, // #3911
-      VRedProperty: ChipCFD555BExtendProperty, // #3913
-      SubField: common.UInt8, // #3950
-      GrayDepth: common.UInt8, // #3968
-      IsAdvancedMode: common.Bool, // #3990
-      IsUseNewModule: common.Bool, // #4002
-      PLLFreqDivision: common.UInt8, // #4004
-      PLLFreqDoubling: common.UInt8, // #4016
-      SpecialDataLen: common.Int32, // #4099
-      SpecialRegisterAddr: common.UInt32, // #4101
+      RedProperty: ChipCFD555BExtendProperty, // #3973
+      GreenProperty: ChipCFD555BExtendProperty, // #3975
+      BlueProperty: ChipCFD555BExtendProperty, // #3977
+      VRedProperty: ChipCFD555BExtendProperty, // #3979
+      IsOpenLowGrayOptimize: common.Bool, // #4018
+      SubField: common.UInt8, // #4030
+      GrayDepth: common.UInt8, // #4048
+      IsAdvancedMode: common.Bool, // #4070
+      IsUseNewModule: common.Bool, // #4082
+      PLLFreqDivision: common.UInt8, // #4084
+      PLLFreqDoubling: common.UInt8, // #4096
+      OpenTestToZero: common.Bool, // #4108
+      SpecialDataLen: common.Int32, // #4181
+      SpecialRegisterAddr: common.UInt32, // #4183
     }),
   ],
   'ChipCFD555BRGBVExtendPropertyBase',
@@ -32,7 +34,7 @@ export const ChipCFD555BRGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipCFD555BRGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCFD555B.decompiled.cs:3904
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCFD555B.decompiled.cs:3970
  */
 export const ChipCFD555BRGBVExtendProperty: t.Type<
   ChipCFD555BRGBVExtendProperty,
@@ -50,12 +52,14 @@ export interface ChipCFD555BRGBVExtendPropertyBase extends ChipBaseExtendPropey 
   GreenProperty?: ChipCFD555BExtendProperty;
   BlueProperty?: ChipCFD555BExtendProperty;
   VRedProperty?: ChipCFD555BExtendProperty;
+  IsOpenLowGrayOptimize?: boolean;
   SubField?: number;
   GrayDepth?: number;
   IsAdvancedMode?: boolean;
   IsUseNewModule?: boolean;
   PLLFreqDivision?: number;
   PLLFreqDoubling?: number;
+  OpenTestToZero?: boolean;
   SpecialDataLen?: number;
   SpecialRegisterAddr?: number;
 }
@@ -64,12 +68,14 @@ export interface ChipCFD555BRGBVExtendPropertyBaseEncoded extends ChipBaseExtend
   GreenProperty?: ChipCFD555BExtendPropertyEncoded;
   BlueProperty?: ChipCFD555BExtendPropertyEncoded;
   VRedProperty?: ChipCFD555BExtendPropertyEncoded;
+  IsOpenLowGrayOptimize?: boolean;
   SubField?: number;
   GrayDepth?: number;
   IsAdvancedMode?: boolean;
   IsUseNewModule?: boolean;
   PLLFreqDivision?: number;
   PLLFreqDoubling?: number;
+  OpenTestToZero?: boolean;
   SpecialDataLen?: number;
   SpecialRegisterAddr?: number;
 }

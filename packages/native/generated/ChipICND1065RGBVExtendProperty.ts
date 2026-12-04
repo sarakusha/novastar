@@ -4,6 +4,7 @@ import {
   ChipICND1065ExtendProperty,
   ChipICND1065ExtendPropertyEncoded,
 } from './ChipICND1065ExtendProperty'; // import
+import { PointDetectParameter } from './PointDetectParameter'; // import
 import { ScanType, ScanTypeEnum } from './ScanType'; // import
 import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipICND1065RGBVExtendPropertyBase: t.Type<
@@ -17,23 +18,24 @@ export const ChipICND1065RGBVExtendPropertyBase: t.Type<
       REG_LENGTH: common.Int32_16,
     }),
     t.partial({
-      RedProperty: ChipICND1065ExtendProperty, // #517
-      GreenProperty: ChipICND1065ExtendProperty, // #519
-      BlueProperty: ChipICND1065ExtendProperty, // #521
-      VRedProperty: ChipICND1065ExtendProperty, // #523
-      RefNumPerVs: common.UInt16, // #529
-      BeginTime: common.UInt8, // #543
-      NumToSubFiled: common.UInt16, // #557
-      SubField: common.UInt8, // #572
-      ScanType, // #586
-      GclkFreqP: common.UInt8, // #604
-      GclkFreqM: common.UInt8, // #618
-      GclkFreqN: common.UInt8, // #632
-      IsAdvancedMode: common.Bool, // #646
-      SpecialDataLen: common.Int32, // #662
-      SpecialRegisterAddr: common.UInt32, // #664
-      IsUseNewModule: common.Bool, // #747
-      ChipLibVersion: common.UInt8,
+      RedProperty: ChipICND1065ExtendProperty, // #519
+      GreenProperty: ChipICND1065ExtendProperty, // #521
+      BlueProperty: ChipICND1065ExtendProperty, // #523
+      VRedProperty: ChipICND1065ExtendProperty, // #525
+      RefNumPerVs: common.UInt16, // #531
+      BeginTime: common.UInt8, // #545
+      NumToSubFiled: common.UInt16, // #559
+      SubField: common.UInt8, // #574
+      ScanType, // #588
+      GclkFreqP: common.UInt8, // #606
+      GclkFreqM: common.UInt8, // #620
+      GclkFreqN: common.UInt8, // #634
+      IsAdvancedMode: common.Bool, // #648
+      SpecialDataLen: common.Int32, // #664
+      SpecialRegisterAddr: common.UInt32, // #666
+      IsUseNewModule: common.Bool, // #749
+      ChipLibVersion: common.UInt8, // #751
+      PointDetectParameter,
     }),
   ],
   'ChipICND1065RGBVExtendPropertyBase',
@@ -73,6 +75,7 @@ export interface ChipICND1065RGBVExtendPropertyBase extends ChipBaseExtendPropey
   SpecialRegisterAddr?: number;
   IsUseNewModule?: boolean;
   ChipLibVersion?: number;
+  PointDetectParameter?: PointDetectParameter;
 }
 export interface ChipICND1065RGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
   REG_LENGTH: number;
@@ -93,6 +96,7 @@ export interface ChipICND1065RGBVExtendPropertyBaseEncoded extends ChipBaseExten
   SpecialRegisterAddr?: number;
   IsUseNewModule?: boolean;
   ChipLibVersion?: number;
+  PointDetectParameter?: t.OutputOf<typeof PointDetectParameter>;
 }
 export interface ChipICND1065RGBVExtendProperty extends ChipICND1065RGBVExtendPropertyBase {
   '@_xsi:type'?: 'ChipICND1065RGBVExtendProperty';

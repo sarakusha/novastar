@@ -5,7 +5,7 @@ import { ScanBoardProperty } from './ScanBoardProperty'; // import
 /**
  * Codec for interface {@link BrightAndSBProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:74416
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:77040
  */
 export const BrightAndSBProperty = t.intersection(
   [
@@ -13,9 +13,9 @@ export const BrightAndSBProperty = t.intersection(
       SelectChipType: common.withDefault(ChipType, 'Unknown'),
     }),
     t.partial({
-      ScanBoardProp: ScanBoardProperty, // #74417
-      FirstRegData: common.Base64, // #74419
-      SecondRegData: common.Base64, // #74421
+      ScanBoardProp: ScanBoardProperty, // #77041
+      FirstRegData: common.Base64, // #77043
+      SecondRegData: common.Base64, // #77045
       ThirdRegData: common.Base64,
     }),
   ],

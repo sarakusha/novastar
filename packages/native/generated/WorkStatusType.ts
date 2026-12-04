@@ -9,6 +9,6 @@ export enum WorkStatusTypeEnum {
 /**
  * Codec for {@link WorkStatusTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2024
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2088
  */
 export const WorkStatusType = EnumFromString(WorkStatusTypeEnum, 'WorkStatusType');

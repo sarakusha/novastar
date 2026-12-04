@@ -7,6 +7,6 @@ export enum AudioControlModeEnum {
 /**
  * Codec for {@link AudioControlModeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2172
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2243
  */
 export const AudioControlMode = EnumFromString(AudioControlModeEnum, 'AudioControlMode');

@@ -8,7 +8,7 @@ export enum TimePointDetectModelEnum {
 /**
  * Codec for {@link TimePointDetectModelEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:73819
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:76442
  */
 export const TimePointDetectModel = EnumFromString(
   TimePointDetectModelEnum,

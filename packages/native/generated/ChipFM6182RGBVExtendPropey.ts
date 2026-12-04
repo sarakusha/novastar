@@ -13,11 +13,11 @@ export const ChipFM6182RGBVExtendPropeyBase: t.Type<
   [
     ChipBaseExtendPropey,
     t.partial({
-      RedProperty: ChipFM6182ExtendProperty, // #57693
-      GreenProperty: ChipFM6182ExtendProperty, // #57695
-      BlueProperty: ChipFM6182ExtendProperty, // #57697
-      VRedProperty: ChipFM6182ExtendProperty, // #57699
-      IsAdvancedMode: common.Bool, // #57703
+      RedProperty: ChipFM6182ExtendProperty, // #60084
+      GreenProperty: ChipFM6182ExtendProperty, // #60086
+      BlueProperty: ChipFM6182ExtendProperty, // #60088
+      VRedProperty: ChipFM6182ExtendProperty, // #60090
+      IsAdvancedMode: common.Bool, // #60094
     }),
   ],
   'ChipFM6182RGBVExtendPropeyBase',
@@ -25,7 +25,7 @@ export const ChipFM6182RGBVExtendPropeyBase: t.Type<
 /**
  * Codec for {@link ChipFM6182RGBVExtendPropey}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:57692
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:60083
  */
 export const ChipFM6182RGBVExtendPropey: t.Type<
   ChipFM6182RGBVExtendPropey,

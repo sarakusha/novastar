@@ -9,6 +9,6 @@ export enum EMCFunctionEnum {
 /**
  * Codec for {@link EMCFunctionEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:1697
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:1721
  */
 export const EMCFunction = EnumFromString(EMCFunctionEnum, 'EMCFunction');

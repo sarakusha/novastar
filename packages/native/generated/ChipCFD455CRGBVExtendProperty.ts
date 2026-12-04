@@ -14,35 +14,36 @@ export const ChipCFD455CRGBVExtendPropertyBase: t.Type<
   [
     ChipBaseExtendPropey,
     t.partial({
-      RedProperty: ChipCFD455CExtendProperty, // #4157
-      GreenProperty: ChipCFD455CExtendProperty, // #4159
-      BlueProperty: ChipCFD455CExtendProperty, // #4161
-      VRedProperty: ChipCFD455CExtendProperty, // #4163
-      ChipMemberIndex: common.Int32, // #4173
-      CurrentDecode: DecodeType, // #4175
-      SoftReset: common.Bool, // #4177
-      LineBlankingBeginTime: common.UInt8, // #4189
-      IsUseNewModule: common.Bool, // #4218
-      DoubleFreq: common.Bool, // #4220
-      MixFreq: common.Bool, // #4234
-      SubField: common.UInt8, // #4248
-      GrayDepth: common.UInt8, // #4278
-      IsAdvancedMode: common.Bool, // #4292
-      FirstDataLen: common.Int32, // #4304
-      FirstStartIndex: common.Int32, // #4306
-      FirstRegisterAddr: common.Int32, // #4308
-      SecondDataLen: common.Int32, // #4310
-      SecondStartIndex: common.Int32, // #4312
-      SecondRegisterAddr: common.Int32, // #4314
-      ThirdDataLen: common.Int32, // #4316
-      ThirdDataStartIndex: common.Int32, // #4318
-      ThirdRegisterAddr: common.Int32, // #4320
-      FourthDataLen: common.Int32, // #4322
-      FourthStartIndex: common.Int32, // #4324
-      FourthRegisterAddr: common.Int32, // #4326
-      FifthDataLen: common.Int32, // #4328
-      FifthStartIndex: common.Int32, // #4330
-      FifthRegisterAddr: common.Int32, // #4332
+      RedProperty: ChipCFD455CExtendProperty, // #4213
+      GreenProperty: ChipCFD455CExtendProperty, // #4215
+      BlueProperty: ChipCFD455CExtendProperty, // #4217
+      VRedProperty: ChipCFD455CExtendProperty, // #4219
+      ChipMemberIndex: common.Int32, // #4229
+      CurrentDecode: DecodeType, // #4231
+      SoftReset: common.Bool, // #4233
+      LineBlankingBeginTime: common.UInt8, // #4245
+      IsOpenLowGrayOptimize: common.Bool, // #4257
+      IsUseNewModule: common.Bool, // #4286
+      DoubleFreq: common.Bool, // #4288
+      MixFreq: common.Bool, // #4302
+      SubField: common.UInt8, // #4316
+      GrayDepth: common.UInt8, // #4346
+      IsAdvancedMode: common.Bool, // #4360
+      FirstDataLen: common.Int32, // #4372
+      FirstStartIndex: common.Int32, // #4374
+      FirstRegisterAddr: common.Int32, // #4376
+      SecondDataLen: common.Int32, // #4378
+      SecondStartIndex: common.Int32, // #4380
+      SecondRegisterAddr: common.Int32, // #4382
+      ThirdDataLen: common.Int32, // #4384
+      ThirdDataStartIndex: common.Int32, // #4386
+      ThirdRegisterAddr: common.Int32, // #4388
+      FourthDataLen: common.Int32, // #4390
+      FourthStartIndex: common.Int32, // #4392
+      FourthRegisterAddr: common.Int32, // #4394
+      FifthDataLen: common.Int32, // #4396
+      FifthStartIndex: common.Int32, // #4398
+      FifthRegisterAddr: common.Int32, // #4400
     }),
   ],
   'ChipCFD455CRGBVExtendPropertyBase',
@@ -50,7 +51,7 @@ export const ChipCFD455CRGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipCFD455CRGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCFD455C.decompiled.cs:4152
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCFD455C.decompiled.cs:4208
  */
 export const ChipCFD455CRGBVExtendProperty: t.Type<
   ChipCFD455CRGBVExtendProperty,
@@ -72,6 +73,7 @@ export interface ChipCFD455CRGBVExtendPropertyBase extends ChipBaseExtendPropey 
   CurrentDecode?: DecodeTypeEnum;
   SoftReset?: boolean;
   LineBlankingBeginTime?: number;
+  IsOpenLowGrayOptimize?: boolean;
   IsUseNewModule?: boolean;
   DoubleFreq?: boolean;
   MixFreq?: boolean;
@@ -103,6 +105,7 @@ export interface ChipCFD455CRGBVExtendPropertyBaseEncoded extends ChipBaseExtend
   CurrentDecode?: keyof typeof DecodeTypeEnum;
   SoftReset?: boolean;
   LineBlankingBeginTime?: number;
+  IsOpenLowGrayOptimize?: boolean;
   IsUseNewModule?: boolean;
   DoubleFreq?: boolean;
   MixFreq?: boolean;

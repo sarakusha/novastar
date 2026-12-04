@@ -52,12 +52,22 @@ export enum ScannerFunctionListEnumEnum {
   LowLatencyPointTable = 48, // 0x30
   TBS614En = 49, // 0x31
   IsSupportSubpxielCorrection = 50, // 0x32
+  IsSupport18BitGammaV2 = 51, // 0x33
+  IsSupportDataMapping = 52, // 0x34
+  AdaptiveCorrection = 53, // 0x35
+  CorrectionThreshold = 54, // 0x36
+  ScanBoradRotate = 55, // 0x37
+  SupportHDR10ScanGamma = 56, // 0x38
+  ScanSolidCmdRepair = 57, // 0x39
+  IsSupportScanCBB = 58, // 0x3A
+  IsTBS6330 = 59, // 0x3B
+  SupportSoftwareTable = 60, // 0x3C
   UnKnow = 65535,
 }
 /**
  * Codec for {@link ScannerFunctionListEnumEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2398
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2509
  */
 export const ScannerFunctionListEnum = EnumFromString(
   ScannerFunctionListEnumEnum,

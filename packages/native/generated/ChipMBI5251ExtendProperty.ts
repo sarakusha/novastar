@@ -1,6 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipMBI5251ExtendPropertyBase: t.Type<
   ChipMBI5251ExtendPropertyBase,
   ChipMBI5251ExtendPropertyBaseEncoded,
@@ -44,8 +44,17 @@ export interface ChipMBI5251ExtendPropertyBase extends ChipBaseExtendPropey {
   Reg_Fifth: number;
   Reg_Sixth: number;
 }
-export type ChipMBI5251ExtendPropertyBaseEncoded = ChipMBI5251ExtendPropertyBase;
+export interface ChipMBI5251ExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  Reg_First: number;
+  Reg_Second: number;
+  Reg_Third: number;
+  Reg_Fourth: number;
+  Reg_Fifth: number;
+  Reg_Sixth: number;
+}
 export interface ChipMBI5251ExtendProperty extends ChipMBI5251ExtendPropertyBase {
   '@_xsi:type'?: 'ChipMBI5251ExtendProperty';
 }
-export type ChipMBI5251ExtendPropertyEncoded = ChipMBI5251ExtendProperty;
+export interface ChipMBI5251ExtendPropertyEncoded extends ChipMBI5251ExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipMBI5251ExtendProperty';
+}

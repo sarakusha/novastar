@@ -5,7 +5,7 @@ import { SingleRefreshRateParam } from './SingleRefreshRateParam'; // import
 /**
  * Codec for interface {@link ChipAutoAdjustRefreshRateParamBase}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:30305
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:31860
  */
 export const ChipAutoAdjustRefreshRateParamBase: t.Type<
   ChipAutoAdjustRefreshRateParamBase,
@@ -20,7 +20,7 @@ export const ChipAutoAdjustRefreshRateParamBase: t.Type<
       ),
     }),
     t.partial({
-      ScanCount: common.UInt8, // #30309
+      ScanCount: common.UInt8, // #31864
       ConfigMode: AutoAdjustFreqConfigMode,
     }),
   ],

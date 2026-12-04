@@ -10,7 +10,7 @@ export const ChipSM5368DecodeParamBase: t.Type<
   [
     DecodeChipParamBase,
     t.type({
-      Registor: common.withDefault(common.UInt8, 40),
+      Registor: common.UInt8_40,
     }),
     t.partial({
       DecodeChipType: DecodeType, // #40

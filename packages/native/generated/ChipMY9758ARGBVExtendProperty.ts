@@ -14,49 +14,49 @@ export const ChipMY9758ARGBVExtendPropertyBase: t.Type<
   [
     ChipBaseExtendPropey,
     t.type({
-      totalGclkUnitNumPerScanTemp: common.Int32_0, // #4882
+      totalGclkUnitNumPerScanTemp: common.Int32_0, // #4892
       IsAdvancedMode: common.Bool_false,
     }),
     t.partial({
-      RedExtendProperty: ChipMY9758AExtendProperty, // #4858
-      GreenExtendProperty: ChipMY9758AExtendProperty, // #4860
-      BlueExtendProperty: ChipMY9758AExtendProperty, // #4862
-      VRedExtendProperty: ChipMY9758AExtendProperty, // #4866
-      IsUseNewModule: common.Bool, // #4884
-      SpecialDataLen: common.Int32, // #4896
-      SpecialRegisterAddr: common.UInt32, // #4898
-      BadPointMode: common.UInt8, // #4900
-      SingleAndDoubleSelect: common.UInt8, // #4919
-      EditScanningSequence: common.Bool, // #4941
-      Hibernate: common.Bool, // #4953
-      RCompensationCoarseNum: common.UInt8, // #5046
-      GCompensationCoarseNum: common.UInt8, // #5058
-      BCompensationCoarseNum: common.UInt8, // #5070
-      RCompensationSmallNum: common.UInt8, // #5082
-      GCompensationSmallNum: common.UInt8, // #5094
-      BCompensationSmallNum: common.UInt8, // #5106
-      WatchDog: common.UInt8, // #5118
-      ScanningSequence: common.UInt8, // #5130
-      ScanningMode: common.UInt8, // #5142
-      DCLKMode: common.UInt8, // #5154
-      TB: common.UInt16, // #5170
-      TC: common.UInt16, // #5182
-      ScanCount: common.UInt8, // #5194
-      MutiRate: common.UInt8, // #5208
-      GrayScaleElevate: common.UInt8, // #5220
-      CompensationTime: common.UInt8, // #5232
-      VanishingShadowTime: common.UInt8, // #5244
-      FirstDataLen: common.Int32, // #5256
-      FirstStartIndex: common.Int32, // #5258
-      FirstRegisterAddr: common.Int32, // #5260
-      SeventhRegisterAddr: common.Int32, // #5262
-      EigthRegisterAddr: common.Int32, // #5264
-      SecondDataLen: common.Int32, // #5266
-      SecondStartIndex: common.Int32, // #5268
-      SecondRegisterAddr: common.Int32, // #5270
-      ThirdDataLen: common.Int32, // #5272
-      ThirdDataStartIndex: common.Int32, // #5274
-      ThirdRegisterAddr: common.Int32, // #5276
+      RedExtendProperty: ChipMY9758AExtendProperty, // #4868
+      GreenExtendProperty: ChipMY9758AExtendProperty, // #4870
+      BlueExtendProperty: ChipMY9758AExtendProperty, // #4872
+      VRedExtendProperty: ChipMY9758AExtendProperty, // #4876
+      IsUseNewModule: common.Bool, // #4894
+      SpecialDataLen: common.Int32, // #4906
+      SpecialRegisterAddr: common.UInt32, // #4908
+      BadPointMode: common.UInt8, // #4910
+      SingleAndDoubleSelect: common.UInt8, // #4929
+      EditScanningSequence: common.Bool, // #4951
+      Hibernate: common.Bool, // #4964
+      RCompensationCoarseNum: common.UInt8, // #5057
+      GCompensationCoarseNum: common.UInt8, // #5069
+      BCompensationCoarseNum: common.UInt8, // #5081
+      RCompensationSmallNum: common.UInt8, // #5093
+      GCompensationSmallNum: common.UInt8, // #5105
+      BCompensationSmallNum: common.UInt8, // #5117
+      WatchDog: common.UInt8, // #5129
+      ScanningSequence: common.UInt8, // #5141
+      ScanningMode: common.UInt8, // #5153
+      DCLKMode: common.UInt8, // #5165
+      TB: common.UInt16, // #5181
+      TC: common.UInt16, // #5193
+      ScanCount: common.UInt8, // #5205
+      MutiRate: common.UInt8, // #5219
+      GrayScaleElevate: common.UInt8, // #5231
+      CompensationTime: common.UInt8, // #5243
+      VanishingShadowTime: common.UInt8, // #5255
+      FirstDataLen: common.Int32, // #5267
+      FirstStartIndex: common.Int32, // #5269
+      FirstRegisterAddr: common.Int32, // #5271
+      SeventhRegisterAddr: common.Int32, // #5273
+      EigthRegisterAddr: common.Int32, // #5275
+      SecondDataLen: common.Int32, // #5277
+      SecondStartIndex: common.Int32, // #5279
+      SecondRegisterAddr: common.Int32, // #5281
+      ThirdDataLen: common.Int32, // #5283
+      ThirdDataStartIndex: common.Int32, // #5285
+      ThirdRegisterAddr: common.Int32, // #5287
       PointDetectParameter,
     }),
   ],
@@ -65,7 +65,7 @@ export const ChipMY9758ARGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipMY9758ARGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMY9758A.decompiled.cs:4853
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMY9758A.decompiled.cs:4863
  */
 export const ChipMY9758ARGBVExtendProperty: t.Type<
   ChipMY9758ARGBVExtendProperty,

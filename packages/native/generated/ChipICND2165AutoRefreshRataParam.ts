@@ -14,11 +14,11 @@ export const ChipICND2165AutoRefreshRataParamBase: t.Type<
   [
     ChipAutoAdjustRefreshRateParamBase,
     t.partial({
-      ChipType, // #3796
-      ChipLibVersion: common.UInt8, // #3806
-      ConfigMode: AutoAdjustFreqConfigMode, // #3808
-      AutoAdjustParamAddress: common.UInt32, // #3810
-      AutoAdjustParamDataLen: common.Int32, // #3818
+      ChipType, // #3739
+      ChipLibVersion: common.UInt8, // #3749
+      ConfigMode: AutoAdjustFreqConfigMode, // #3751
+      AutoAdjustParamAddress: common.UInt32, // #3753
+      AutoAdjustParamDataLen: common.Int32, // #3761
     }),
   ],
   'ChipICND2165AutoRefreshRataParamBase',
@@ -26,7 +26,7 @@ export const ChipICND2165AutoRefreshRataParamBase: t.Type<
 /**
  * Codec for {@link ChipICND2165AutoRefreshRataParam}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND2165.decompiled.cs:3795
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND2165.decompiled.cs:3738
  */
 export const ChipICND2165AutoRefreshRataParam: t.Type<
   ChipICND2165AutoRefreshRataParam,

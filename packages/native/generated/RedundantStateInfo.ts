@@ -4,7 +4,7 @@ import { RedundantStateType } from './RedundantStateType'; // import
 /**
  * Codec for interface {@link RedundantStateInfo}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:76350
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:79305
  */
 export const RedundantStateInfo = t.intersection(
   [
@@ -12,8 +12,8 @@ export const RedundantStateInfo = t.intersection(
       CommPort: common.string_empty,
     }),
     t.partial({
-      SenderIndex: common.UInt8, // #76353
-      PortCount: common.Int32, // #76355
+      SenderIndex: common.UInt8, // #79308
+      PortCount: common.Int32, // #79310
       RedundantStateTypeList: t.record(common.Int32, RedundantStateType),
     }),
   ],

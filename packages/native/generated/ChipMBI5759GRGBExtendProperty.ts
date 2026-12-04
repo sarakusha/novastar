@@ -1,6 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipMBI5759GRGBExtendPropertyBase: t.Type<
   ChipMBI5759GRGBExtendPropertyBase,
   ChipMBI5759GRGBExtendPropertyBaseEncoded,
@@ -111,8 +111,50 @@ export interface ChipMBI5759GRGBExtendPropertyBase extends ChipBaseExtendPropey 
   GreenGain?: number;
   BlueGain?: number;
 }
-export type ChipMBI5759GRGBExtendPropertyBaseEncoded = ChipMBI5759GRGBExtendPropertyBase;
+export interface ChipMBI5759GRGBExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  Global1_Register1: number;
+  Global1_Register2: number;
+  Global1_Register3: number;
+  Global2_Register1: number;
+  Global2_Register2: number;
+  Global2_Register3: number;
+  Global3_Register1: number;
+  Global3_Register2: number;
+  Global3_Register3: number;
+  R1_Register1: number;
+  R1_Register2: number;
+  R1_Register3: number;
+  R2_Register1: number;
+  R2_Register2: number;
+  R2_Register3: number;
+  G1_Register1: number;
+  G1_Register2: number;
+  G1_Register3: number;
+  G2_Register1: number;
+  G2_Register2: number;
+  G2_Register3: number;
+  B1_Register1: number;
+  B1_Register2: number;
+  B1_Register3: number;
+  B2_Register1: number;
+  B2_Register2: number;
+  B2_Register3: number;
+  RLowGrayCompsentionOne?: number;
+  GLowGrayCompsentionOne?: number;
+  BLowGrayCompsentionOne?: number;
+  RLowGrayCompsentionTwo?: number;
+  GLowGrayCompsentionTwo?: number;
+  BLowGrayCompsentionTwo?: number;
+  RAdvancedLowGrayCompsention?: number;
+  GAdvancedLowGrayCompsention?: number;
+  BAdvancedLowGrayCompsention?: number;
+  RedGain?: number;
+  GreenGain?: number;
+  BlueGain?: number;
+}
 export interface ChipMBI5759GRGBExtendProperty extends ChipMBI5759GRGBExtendPropertyBase {
   '@_xsi:type'?: 'ChipMBI5759GRGBExtendProperty';
 }
-export type ChipMBI5759GRGBExtendPropertyEncoded = ChipMBI5759GRGBExtendProperty;
+export interface ChipMBI5759GRGBExtendPropertyEncoded extends ChipMBI5759GRGBExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipMBI5759GRGBExtendProperty';
+}

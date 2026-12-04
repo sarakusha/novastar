@@ -24,7 +24,6 @@ export default function createSetScanner_MutiChipRamB<Broadcast extends boolean>
   bBroadcast: Broadcast,
   mutiChipRamB: number[] | Buffer,
 ): Request<Broadcast> {
-  if (mutiChipRamB.length !== 0) throw new TypeError(`Invalid buffer size: ${mutiChipRamB.length}`);
   const req = new Request(mutiChipRamB, bBroadcast, 'SetScanner_MutiChipRamB');
   req.destination = addr;
   req.deviceType = 1;

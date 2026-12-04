@@ -12,8 +12,8 @@ export const Chip5155ExtendPropertyBase: t.Type<
   [
     Chip5153ExtendPropertyBase,
     t.partial({
-      OptimizationEnable: common.Bool, // #56618
-      GammaPresetType: common.UInt8, // #56631
+      OptimizationEnable: common.Bool, // #59009
+      GammaPresetType: common.UInt8, // #59022
     }),
   ],
   'Chip5155ExtendPropertyBase',
@@ -21,7 +21,7 @@ export const Chip5155ExtendPropertyBase: t.Type<
 /**
  * Codec for {@link Chip5155ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:56613
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:59004
  */
 export const Chip5155ExtendProperty: t.Type<
   Chip5155ExtendProperty,

@@ -12,10 +12,10 @@ export const Chip2028RGBVExtendPropeyBase: t.Type<
   [
     ChipBaseExtendPropey,
     t.partial({
-      RedProperty: ChipSUM2028ExtendProperty, // #62757
-      GreenProperty: ChipSUM2028ExtendProperty, // #62759
-      BlueProperty: ChipSUM2028ExtendProperty, // #62761
-      VRedProperty: ChipSUM2028ExtendProperty, // #62763
+      RedProperty: ChipSUM2028ExtendProperty, // #65148
+      GreenProperty: ChipSUM2028ExtendProperty, // #65150
+      BlueProperty: ChipSUM2028ExtendProperty, // #65152
+      VRedProperty: ChipSUM2028ExtendProperty, // #65154
     }),
   ],
   'Chip2028RGBVExtendPropeyBase',
@@ -23,7 +23,7 @@ export const Chip2028RGBVExtendPropeyBase: t.Type<
 /**
  * Codec for {@link Chip2028RGBVExtendPropey}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:62756
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:65147
  */
 export const Chip2028RGBVExtendPropey: t.Type<
   Chip2028RGBVExtendPropey,

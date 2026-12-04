@@ -11,6 +11,6 @@ export enum RegisterGroupTypeEnum {
 /**
  * Codec for {@link RegisterGroupTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:1609
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:1854
  */
 export const RegisterGroupType = EnumFromString(RegisterGroupTypeEnum, 'RegisterGroupType');

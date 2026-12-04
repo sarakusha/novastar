@@ -1,13 +1,14 @@
 // noinspection JSUnusedGlobalSymbols
 /* eslint-disable camelcase,no-bitwise,class-methods-use-this,no-nested-ternary */
 /**
- * @see Automatically generated from ../decompiled/Nova.Equipment.Protocol.TGProtocol.decompiled.cs:3438
+ * @see Automatically generated from ../decompiled/Nova.Equipment.Protocol.TGProtocol.decompiled.cs:3673
  */
 import { Buffer } from 'buffer';
 import { Duplex } from 'stream';
 import { Connection, decodeUIntLE, encodeUIntLE, Request, Session } from '@novastar/codec';
 import * as setterPayload from '../lib/common/setterPayload';
 import AddressMapping from './AddressMapping';
+import AddressMappingScanner from './AddressMappingScanner';
 import { AudioControlModeEnum } from './AudioControlMode';
 import { AudioFrequencyModeEnum } from './AudioFrequencyMode';
 import { BaudRateTypeEnum } from './BaudRateType';
@@ -93,28 +94,28 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     return timeout ?? this.connection.timeout;
   }
   #timeouts: number[] = [];
-  // #3459
+  // #3694
   async ReadDeviceType(addr: number): Promise<number> {
     const req = new Request(AddressMapping.CompanyIdOccupancy, 'ReadDeviceType');
     req.destination = addr;
     req.address = AddressMapping.DeviceTypeAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #3490
+  // #3725
   async ReadCompanyID(addr: number): Promise<number> {
     const req = new Request(AddressMapping.CompanyIdOccupancy, 'ReadCompanyID');
     req.destination = addr;
     req.address = AddressMapping.CompanyIdAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #3510
+  // #3745
   async ReadControllerModelId(addr: number): Promise<number> {
     const req = new Request(AddressMapping.ControllerModelIdOccupancy, 'ReadControllerModelId');
     req.destination = addr;
     req.address = AddressMapping.ControllerModelIdAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #3530
+  // #3765
   async ReadCommunicationProtocol(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.CommunicationProtocolOccupancy,
@@ -124,21 +125,21 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.CommunicationProtocolAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #3550
+  // #3785
   async ReadLanguageLibraryFlag(addr: number): Promise<number> {
     const req = new Request(AddressMapping.LanguageLibraryFlagOccupancy, 'ReadLanguageLibraryFlag');
     req.destination = addr;
     req.address = AddressMapping.LanguageLibraryFlagAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #3575
+  // #3810
   async ReadControllerSnHigh(addr: number): Promise<Buffer> {
     const req = new Request(AddressMapping.ControllerSnHighOccupancy, 'ReadControllerSnHigh');
     req.destination = addr;
     req.address = AddressMapping.ControllerSnHighAddr;
     return (await this.connection.send(req)).data;
   }
-  // #3597
+  // #3832
   async SetControllerSnHigh(addr: number, controllerSnHigh: number[] | Buffer): Promise<void> {
     if (controllerSnHigh.length !== AddressMapping.ControllerSnHighOccupancy)
       throw new TypeError(`Invalid buffer size: ${controllerSnHigh.length}`);
@@ -147,21 +148,21 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ControllerSnHighAddr;
     await this.connection.send(req);
   }
-  // #3606
+  // #3841
   async ReadLicenseInfo(addr: number): Promise<Buffer> {
     const req = new Request(AddressMapping.LicenseInfoOccupancy, 'ReadLicenseInfo');
     req.destination = addr;
     req.address = AddressMapping.LicenseInfoAddr;
     return (await this.connection.send(req)).data;
   }
-  // #3628
+  // #3863
   async ReadSortOrder(addr: number): Promise<number> {
     const req = new Request(AddressMapping.SortOrderOccupancy, 'ReadSortOrder');
     req.destination = addr;
     req.address = AddressMapping.SortOrderAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #3648
+  // #3883
   async SetSortOrder(addr: number, bBroadcast: boolean, sortOrder: number): Promise<void> {
     const $data = encodeUIntLE(sortOrder, AddressMapping.SortOrderOccupancy);
     const req = new Request($data, bBroadcast, 'SetSortOrder');
@@ -169,7 +170,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.SortOrderAddr;
     await this.connection.send(req);
   }
-  // #3659
+  // #3894
   async ReadSaveSendCardsParameters(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.SaveSendCardsParametersOccupancy,
@@ -179,7 +180,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.SaveSendCardsParametersAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #3679
+  // #3914
   async SetSaveSendCardsParameters(
     addr: number,
     bBroadcast: boolean,
@@ -194,14 +195,14 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.SaveSendCardsParametersAddr;
     await this.connection.send(req);
   }
-  // #3690
+  // #3925
   async ReadReturnFactoryValues(addr: number): Promise<number> {
     const req = new Request(AddressMapping.ReturnFactoryValuesOccupancy, 'ReadReturnFactoryValues');
     req.destination = addr;
     req.address = AddressMapping.ReturnFactoryValuesAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #3710
+  // #3945
   async SetReturnFactoryValues(
     addr: number,
     bBroadcast: boolean,
@@ -213,14 +214,14 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ReturnFactoryValuesAddr;
     await this.connection.send(req);
   }
-  // #3721
+  // #3956
   async ReadTestPoint(addr: number): Promise<number> {
     const req = new Request(AddressMapping.TestPointOccupancy, 'ReadTestPoint');
     req.destination = addr;
     req.address = AddressMapping.TestPointAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #3741
+  // #3976
   async SetTestPoint(addr: number, bBroadcast: boolean, testPoint: number): Promise<void> {
     const $data = encodeUIntLE(testPoint, AddressMapping.SortOrderOccupancy);
     const req = new Request($data, bBroadcast, 'SetTestPoint');
@@ -228,21 +229,21 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.SortOrderAddr;
     await this.connection.send(req);
   }
-  // #3752
+  // #3987
   async ReadSenderFunctionInfo(addr: number): Promise<Buffer> {
     const req = new Request(AddressMapping.SenderFunctionOccupancy, 'ReadSenderFunctionInfo');
     req.destination = addr;
     req.address = AddressMapping.SenderFunctionAddr;
     return (await this.connection.send(req)).data;
   }
-  // #3761
+  // #3996
   async ReadSenderABLInfo(addr: number): Promise<Buffer> {
     const req = new Request(AddressMapping.SenderABLOccupancy, 'ReadSenderABLInfo');
     req.destination = addr;
     req.address = AddressMapping.SenderABLtionAddr;
     return (await this.connection.send(req)).data;
   }
-  // #3770
+  // #4005
   async SetSenderABLParmsState(
     addr: number,
     bBroadcast: boolean,
@@ -253,7 +254,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.SenderABLtionAddr;
     await this.connection.send(req);
   }
-  // #3779
+  // #4014
   async SetSenderScrenPeakLum(
     addr: number,
     bBroadcast: boolean,
@@ -264,49 +265,49 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScrenPeakLumAddr;
     await this.connection.send(req);
   }
-  // #3788
+  // #4023
   async SetSender_ImageEnState(addr: number, bBroadcast: boolean, info: number): Promise<void> {
     const req = new Request([info], bBroadcast, 'SetSender_ImageEnState');
     req.destination = addr;
     req.address = AddressMapping.SenderABLOpreationAddr;
     await this.connection.send(req);
   }
-  // #3799
+  // #4034
   async SetSender_EDEState(addr: number, bBroadcast: boolean, info: number): Promise<void> {
     const req = new Request([info], bBroadcast, 'SetSender_EDEState');
     req.destination = addr;
     req.address = AddressMapping.SenderEDEOpreationAddr;
     await this.connection.send(req);
   }
-  // #3810
+  // #4045
   async ReadControllerPhysical(addr: number): Promise<number> {
     const req = new Request(AddressMapping.ControllerPhysicalOccupancy, 'ReadControllerPhysical');
     req.destination = addr;
     req.address = AddressMapping.ControllerPhysicalAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #3830
+  // #4065
   async ReadTemperature(addr: number): Promise<number> {
     const req = new Request(AddressMapping.TemperatureOccupancy, 'ReadTemperature');
     req.destination = addr;
     req.address = AddressMapping.TemperatureAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #3850
+  // #4085
   async ReadHumidity(addr: number): Promise<number> {
     const req = new Request(AddressMapping.HumidityOccupancy, 'ReadHumidity');
     req.destination = addr;
     req.address = AddressMapping.HumidityAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #3870
+  // #4105
   async ReadFan(addr: number): Promise<number> {
     const req = new Request(AddressMapping.FanOccupancy, 'ReadFan');
     req.destination = addr;
     req.address = AddressMapping.FanAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #3890
+  // #4125
   async SetFieldRateMode(addr: number, bBroadcast: boolean, fieldRateMode: number): Promise<void> {
     const $data = encodeUIntLE(fieldRateMode, AddressMapping.FieldRateModeOccupancy);
     const req = new Request($data, bBroadcast, 'SetFieldRateMode');
@@ -314,21 +315,21 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FieldRateModeAddr;
     await this.connection.send(req);
   }
-  // #3900
+  // #4135
   async ReadFieldRateMode(addr: number): Promise<number> {
     const req = new Request(AddressMapping.FieldRateModeOccupancy, 'ReadFieldRateMode');
     req.destination = addr;
     req.address = AddressMapping.FieldRateModeAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #3920
+  // #4155
   async ReadFieldRate(addr: number): Promise<number> {
     const req = new Request(AddressMapping.SetFieldRateOccupancy, 'ReadFieldRate');
     req.destination = addr;
     req.address = AddressMapping.SetFieldRateAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #3940
+  // #4175
   async SetFieldRate(addr: number, bBroadcast: boolean, setFieldRate: number): Promise<void> {
     const $data = encodeUIntLE(setFieldRate, AddressMapping.SetFieldRateOccupancy);
     const req = new Request($data, bBroadcast, 'SetFieldRate');
@@ -336,14 +337,14 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.SetFieldRateAddr;
     await this.connection.send(req);
   }
-  // #3950
+  // #4185
   async ReadAudioControl(addr: number): Promise<number> {
     const req = new Request(AddressMapping.AudioControlOccupancy, 'ReadAudioControl');
     req.destination = addr;
     req.address = AddressMapping.AudioControlAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #3970
+  // #4205
   async SetAudioControl(addr: number, bBroadcast: boolean, audioControl: number): Promise<void> {
     const $data = encodeUIntLE(audioControl, AddressMapping.AudioControlOccupancy);
     const req = new Request($data, bBroadcast, 'SetAudioControl');
@@ -351,7 +352,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.AudioControlAddr;
     await this.connection.send(req);
   }
-  // #3998
+  // #4233
   async SetAudioControl_1(
     addr: number,
     bBroadcast: boolean,
@@ -363,7 +364,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.AudioControlAddr;
     await this.connection.send(req);
   }
-  // #4009
+  // #4244
   async Sender_ReadActiveSourceType(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.ActiveSourceTypeOccupancy,
@@ -373,7 +374,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ActiveSourceTypeAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #4036
+  // #4271
   async Sender_SetSourceType(
     addr: number,
     bBroadcast: boolean,
@@ -385,7 +386,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.SetSourceTypeAddr;
     await this.connection.send(req);
   }
-  // #4047
+  // #4282
   async Sender_ReadDVIModeSettingType(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.DVIModeSettingAddrOccupancy,
@@ -395,14 +396,14 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.DVIModeSettingAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #4072
+  // #4307
   async ReadIoControl(addr: number): Promise<number> {
     const req = new Request(AddressMapping.IoControlOccupancy, 'ReadIoControl');
     req.destination = addr;
     req.address = AddressMapping.IoControlAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #4092
+  // #4327
   async SetIoControl(addr: number, bBroadcast: boolean, ioControl: number): Promise<void> {
     const $data = encodeUIntLE(ioControl, AddressMapping.IoControlOccupancy);
     const req = new Request($data, bBroadcast, 'SetIoControl');
@@ -410,21 +411,21 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.IoControlAddr;
     await this.connection.send(req);
   }
-  // #4102
+  // #4337
   async ReadSenderBrightnessLux(addr: number): Promise<number> {
     const req = new Request(AddressMapping.BrightnessOccupancy, 'ReadSenderBrightnessLux');
     req.destination = addr;
     req.address = AddressMapping.BrightnessAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #4131
+  // #4369
   async ReadRtco(addr: number): Promise<Buffer> {
     const req = new Request(AddressMapping.RtcoOccupancy, 'ReadRtco');
     req.destination = addr;
     req.address = AddressMapping.RtcoAddr;
     return (await this.connection.send(req)).data;
   }
-  // #4153
+  // #4391
   async SetRtco(addr: number, bBroadcast: boolean, rtco: number[] | Buffer): Promise<void> {
     if (rtco.length !== AddressMapping.RtcoOccupancy)
       throw new TypeError(`Invalid buffer size: ${rtco.length}`);
@@ -433,35 +434,35 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.RtcoAddr;
     await this.connection.send(req);
   }
-  // #4167
+  // #4405
   async ReadIsSerdes(addr: number): Promise<number> {
     const req = new Request(AddressMapping.SerdesEnableOccupancy, 'ReadIsSerdes');
     req.destination = addr;
     req.address = AddressMapping.SerdesEnableAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #4194
+  // #4432
   async SetIsSerdes(addr: number, bBroadcast: boolean, IsSerdes: boolean): Promise<void> {
     const req = new Request(IsSerdes ? [1] : [0], bBroadcast, 'SetIsSerdes');
     req.destination = addr;
     req.address = AddressMapping.SerdesEnableAddr;
     await this.connection.send(req);
   }
-  // #4212
+  // #4450
   async ReadIsHasDVI(addr: number): Promise<number> {
     const req = new Request(AddressMapping.IsHasDVISignalOccupancy, 'ReadIsHasDVI');
     req.destination = addr;
     req.address = AddressMapping.IsHasDVISignalAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #4239
+  // #4477
   async ReadMasterOrSlave(addr: number): Promise<number> {
     const req = new Request(AddressMapping.MasterOrSlaveOccupancy, 'ReadMasterOrSlave');
     req.destination = addr;
     req.address = AddressMapping.MasterOrSlaveAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #4259
+  // #4497
   async SetMasterOrSlave(
     addr: number,
     bBroadcast: boolean,
@@ -474,14 +475,14 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.MasterOrSlaveAddr;
     await this.connection.send(req);
   }
-  // #4268
+  // #4506
   async ReadMasterOrSlaveNext(addr: number): Promise<number> {
     const req = new Request(AddressMapping.MasterOrSlaveOccupancy, 'ReadMasterOrSlaveNext');
     req.destination = addr;
     req.address = AddressMapping.MasterOrSlaveNewAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #4288
+  // #4526
   async SetMasterOrSlaveNext(
     addr: number,
     bBroadcast: boolean,
@@ -494,7 +495,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.MasterOrSlaveNewAddr;
     await this.connection.send(req);
   }
-  // #4297
+  // #4535
   async ReadMasterOrSlaveAllData(addr: number): Promise<Buffer> {
     const req = new Request(
       AddressMapping.Sender_AllDataSpaceOccupancy,
@@ -507,7 +508,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
   SetMasterOrSlave_1 = (): void => {
     throw new TypeError('Not implemented');
   };
-  // #4400
+  // #4638
   async SetMasterOrSlaveNew16Addr(
     addr: number,
     bBroadcast: boolean,
@@ -518,7 +519,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.MasterOrSlaveNew16Addr;
     await this.connection.send(req);
   }
-  // #4410
+  // #4648
   async SetMasterOrSlaveNew32Addr(
     addr: number,
     bBroadcast: boolean,
@@ -529,28 +530,28 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.MasterOrSlaveNew32Addr;
     await this.connection.send(req);
   }
-  // #4420
+  // #4658
   async ReadDVI0FieldRate(addr: number): Promise<number> {
     const req = new Request(AddressMapping.DVI0FieldRateOccupancy, 'ReadDVI0FieldRate');
     req.destination = addr;
     req.address = AddressMapping.DVI0FieldRateAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #4440
+  // #4678
   async ReadDVI1FieldRate(addr: number): Promise<number> {
     const req = new Request(AddressMapping.DVI1FieldRateOccupancy, 'ReadDVI1FieldRate');
     req.destination = addr;
     req.address = AddressMapping.DVI1FieldRateAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #4460
+  // #4698
   async ReadHoldTime(addr: number): Promise<number> {
     const req = new Request(AddressMapping.HoldTimeOccupancy, 'ReadHoldTime');
     req.destination = addr;
     req.address = AddressMapping.HoldTimeAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #4480
+  // #4718
   async SetHoldTime(addr: number, bBroadcast: boolean, holdTimeSec: number): Promise<void> {
     const $data = encodeUIntLE(holdTimeSec, AddressMapping.HoldTimeOccupancy);
     const req = new Request($data, bBroadcast, 'SetHoldTime');
@@ -558,21 +559,21 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.HoldTimeAddr;
     await this.connection.send(req);
   }
-  // #4490
+  // #4728
   async ReadIsHasGenLock(addr: number): Promise<number> {
     const req = new Request(AddressMapping.IsHasGenLockOccupancy, 'ReadIsHasGenLock');
     req.destination = addr;
     req.address = AddressMapping.IsHasGenLockAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #4517
+  // #4755
   async ReadDviMode(addr: number): Promise<number> {
     const req = new Request(AddressMapping.DviModeOccupancy, 'ReadDviMode');
     req.destination = addr;
     req.address = AddressMapping.DviModeAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #4537
+  // #4775
   async SetDviMode(addr: number, bBroadcast: boolean, dviMode: number): Promise<void> {
     const $data = encodeUIntLE(dviMode, AddressMapping.DviModeOccupancy);
     const req = new Request($data, bBroadcast, 'SetDviMode');
@@ -580,7 +581,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.DviModeAddr;
     await this.connection.send(req);
   }
-  // #4563
+  // #4801
   async SetDviMode_1(
     addr: number,
     bBroadcast: boolean,
@@ -595,14 +596,14 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.DviModeAddr;
     await this.connection.send(req);
   }
-  // #4575
+  // #4813
   async ReadDviSelect(addr: number): Promise<number> {
     const req = new Request(AddressMapping.DviSelectOccupancy, 'ReadDviSelect');
     req.destination = addr;
     req.address = AddressMapping.DviSelectAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #4595
+  // #4833
   async SetDviSelect(addr: number, bBroadcast: boolean, dviSelect: number): Promise<void> {
     const $data = encodeUIntLE(dviSelect, AddressMapping.DviSelectOccupancy);
     const req = new Request($data, bBroadcast, 'SetDviSelect');
@@ -610,7 +611,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.DviSelectAddr;
     await this.connection.send(req);
   }
-  // #4628
+  // #4866
   async SetDviSelect_1(
     addr: number,
     bBroadcast: boolean,
@@ -622,28 +623,28 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.DviSelectAddr;
     await this.connection.send(req);
   }
-  // #4639
+  // #4877
   async ReadSourceSingalState(addr: number): Promise<number> {
     const req = new Request(AddressMapping.SourceSingalStateOccupancy, 'ReadSourceSingalState');
     req.destination = addr;
     req.address = AddressMapping.SourceSingalStateAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #4659
+  // #4897
   async ReadSelectSingalType(addr: number): Promise<number> {
     const req = new Request(AddressMapping.SelectSingalTypeOccupancy, 'ReadSelectSingalType');
     req.destination = addr;
     req.address = AddressMapping.SourceSelectSingalBitAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #4679
+  // #4917
   async ReadDviWidth(addr: number, index: number): Promise<number> {
     const req = new Request(AddressMapping.DviWidthOccupancy, 'ReadDviWidth');
     req.destination = addr;
     req.address = AddressMapping.DviWidthAddr + AddressMapping.DviOccupancy * index;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #4701
+  // #4939
   async SetDviWidth(
     addr: number,
     bBroadcast: boolean,
@@ -656,7 +657,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.DviWidthAddr + AddressMapping.DviOccupancy * index;
     await this.connection.send(req);
   }
-  // #4711
+  // #4949
   async SetRealDviWidth(addr: number, bBroadcast: boolean, dviWidth: number): Promise<void> {
     const $data = encodeUIntLE(dviWidth, AddressMapping.RealDviWidthOccupancy);
     const req = new Request($data, bBroadcast, 'SetRealDviWidth');
@@ -664,14 +665,14 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.RealDviWidthAddr;
     await this.connection.send(req);
   }
-  // #4721
+  // #4959
   async ReadDviHeight(addr: number, index: number): Promise<number> {
     const req = new Request(AddressMapping.DviHeightOccupancy, 'ReadDviHeight');
     req.destination = addr;
     req.address = AddressMapping.DviHeightAddr + AddressMapping.DviOccupancy * index;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #4743
+  // #4981
   async SetDviHeight(
     addr: number,
     bBroadcast: boolean,
@@ -684,14 +685,14 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.DviHeightAddr + AddressMapping.DviOccupancy * index;
     await this.connection.send(req);
   }
-  // #4753
+  // #4991
   async ReadDviOffsetX(addr: number, index: number): Promise<number> {
     const req = new Request(AddressMapping.DviOffsetXOccupancy, 'ReadDviOffsetX');
     req.destination = addr;
     req.address = AddressMapping.DviOffsetXAddr + AddressMapping.DviOccupancy * index;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #4775
+  // #5013
   async SetDviOffsetX(
     addr: number,
     bBroadcast: boolean,
@@ -704,14 +705,14 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.DviOffsetXAddr + AddressMapping.DviOccupancy * index;
     await this.connection.send(req);
   }
-  // #4785
+  // #5023
   async ReadDviOffsetY(addr: number, index: number): Promise<number> {
     const req = new Request(AddressMapping.DviOffsetYOccupancy, 'ReadDviOffsetY');
     req.destination = addr;
     req.address = AddressMapping.DviOffsetYAddr + AddressMapping.DviOccupancy * index;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #4807
+  // #5045
   async SetDviOffsetY(
     addr: number,
     bBroadcast: boolean,
@@ -724,14 +725,14 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.DviOffsetYAddr + AddressMapping.DviOccupancy * index;
     await this.connection.send(req);
   }
-  // #4817
+  // #5055
   async ReadDvi1Dvi0OffsetX(addr: number): Promise<number> {
     const req = new Request(AddressMapping.Dvi1Dvi0OffsetXOccupancy, 'ReadDvi1Dvi0OffsetX');
     req.destination = addr;
     req.address = AddressMapping.Dvi1Dvi0OffsetXAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #4837
+  // #5075
   async SetDvi1Dvi0OffsetX(
     addr: number,
     bBroadcast: boolean,
@@ -743,14 +744,14 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Dvi1Dvi0OffsetXAddr;
     await this.connection.send(req);
   }
-  // #4847
+  // #5085
   async ReadDvi1Dvi0OffsetY(addr: number): Promise<number> {
     const req = new Request(AddressMapping.Dvi1Dvi0OffsetYOccupancy, 'ReadDvi1Dvi0OffsetY');
     req.destination = addr;
     req.address = AddressMapping.Dvi1Dvi0OffsetYAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #4867
+  // #5105
   async SetDvi1Dvi0OffsetY(
     addr: number,
     bBroadcast: boolean,
@@ -762,7 +763,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Dvi1Dvi0OffsetYAddr;
     await this.connection.send(req);
   }
-  // #4877
+  // #5115
   async SetSenderCardSmartSetMode(
     addr: number,
     bBroadcast: boolean,
@@ -773,7 +774,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.SenderCardSmartSetModeAddr;
     await this.connection.send(req);
   }
-  // #4886
+  // #5124
   async ReadPortEnable(addr: number, index: number): Promise<number> {
     let num: number;
     let num2: number;
@@ -850,7 +851,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #4936
+  // #5174
   async SetPortEnable(
     addr: number,
     bBroadcast: boolean,
@@ -933,7 +934,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
-  // #4966
+  // #5204
   async ReadNewPortEnable(addr: number, index: number): Promise<number> {
     const req = new Request(AddressMapping.PortEnableOccupancy, 'ReadNewPortEnable');
     req.destination = addr;
@@ -942,7 +943,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
       AddressMapping.PortOccupancy * (index - AddressMapping.NewPortOccupancy);
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #4988
+  // #5226
   async SetNewPortEnable(
     addr: number,
     bBroadcast: boolean,
@@ -957,14 +958,14 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
       AddressMapping.PortOccupancy * (index - AddressMapping.NewPortOccupancy);
     await this.connection.send(req);
   }
-  // #4998
+  // #5236
   async ReadAllPortEnable(addr: number): Promise<Buffer> {
     const req = new Request(AddressMapping.Sender_AllDataSpaceOccupancy, 'ReadAllPortEnable');
     req.destination = addr;
     req.address = AddressMapping.Sender_AllDataAddr;
     return (await this.connection.send(req)).data;
   }
-  // #5034
+  // #5272
   async SetPortEnable_1(
     addr: number,
     bBroadcast: boolean,
@@ -1047,7 +1048,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num2 * 65536 + num3;
     await this.connection.send(req);
   }
-  // #5096
+  // #5334
   async ReadPortWidth(addr: number, index: number): Promise<number> {
     let num: number;
     let num2: number;
@@ -1124,7 +1125,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #5146
+  // #5384
   async SetPortWidth(
     addr: number,
     bBroadcast: boolean,
@@ -1207,14 +1208,14 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
-  // #5208
+  // #5446
   async ReadAllPortWidth(addr: number): Promise<Buffer> {
     const req = new Request(AddressMapping.Sender_AllDataSpaceOccupancy, 'ReadAllPortWidth');
     req.destination = addr;
     req.address = AddressMapping.Sender_AllDataAddr;
     return (await this.connection.send(req)).data;
   }
-  // #5244
+  // #5482
   async ReadPortHeight(addr: number, index: number): Promise<number> {
     let num: number;
     let num2: number;
@@ -1291,7 +1292,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #5294
+  // #5532
   async SetPortHeight(
     addr: number,
     bBroadcast: boolean,
@@ -1374,14 +1375,14 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
-  // #5356
+  // #5594
   async ReadAllPortHeight(addr: number): Promise<Buffer> {
     const req = new Request(AddressMapping.Sender_AllDataSpaceOccupancy, 'ReadAllPortHeight');
     req.destination = addr;
     req.address = AddressMapping.Sender_AllDataAddr;
     return (await this.connection.send(req)).data;
   }
-  // #5392
+  // #5630
   async ReadPortOffsetX(addr: number, index: number): Promise<number> {
     let num: number;
     let num2: number;
@@ -1459,7 +1460,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #5442
+  // #5680
   async SetPortOffsetX(
     addr: number,
     bBroadcast: boolean,
@@ -1543,7 +1544,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
-  // #5504
+  // #5742
   async ReadAllPortOffsetX(addr: number, index: number): Promise<Buffer> {
     const req = new Request(AddressMapping.Sender_AllDataSpaceOccupancy, 'ReadAllPortOffsetX');
     req.destination = addr;
@@ -1552,7 +1553,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
       ((AddressMapping.Sender_AllDataAddr + AddressMapping.PortOccupancy * index) & 65535);
     return (await this.connection.send(req)).data;
   }
-  // #5540
+  // #5778
   async ReadPortOffsetY(addr: number, index: number): Promise<number> {
     let num: number;
     let num2: number;
@@ -1630,7 +1631,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #5590
+  // #5828
   async SetPortOffsetY(
     addr: number,
     bBroadcast: boolean,
@@ -1714,14 +1715,14 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
-  // #5652
+  // #5890
   async ReadAllPortOffsetY(addr: number): Promise<Buffer> {
     const req = new Request(AddressMapping.Sender_AllDataSpaceOccupancy, 'ReadAllPortOffsetY');
     req.destination = addr;
     req.address = AddressMapping.Sender_AllDataAddr;
     return (await this.connection.send(req)).data;
   }
-  // #5688
+  // #5926
   async SetFreeSenderPorts(
     senderAddr: number,
     bBroadcast: boolean,
@@ -1734,7 +1735,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.SenderPortCardsAddr + portInde * 16384 + freeIndex * 16;
     await this.connection.send(req);
   }
-  // #5697
+  // #5935
   async SetSenderVideoEnclosingMode(
     senderindex: number,
     width: number,
@@ -1749,28 +1750,28 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.SenderVideoEnclosingAddr;
     await this.connection.send(req);
   }
-  // #5712
+  // #5950
   async ReadScaleEn(addr: number): Promise<number> {
     const req = new Request(AddressMapping.DVIScaleEnOccupancy, 'ReadScaleEn');
     req.destination = addr;
     req.address = AddressMapping.DVIScaleEnAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #5735
+  // #5973
   async SetScaleEn(addr: number, bBroadcast: boolean, isEnableScale: boolean): Promise<void> {
     const req = new Request(isEnableScale ? [88] : [255], bBroadcast, 'SetScaleEn');
     req.destination = addr;
     req.address = AddressMapping.DVIScaleEnAddr;
     await this.connection.send(req);
   }
-  // #5753
+  // #5991
   async ReadColScalePara(addr: number): Promise<number> {
     const req = new Request(AddressMapping.ColScaleParAOccupancy, 'ReadColScalePara');
     req.destination = addr;
     req.address = AddressMapping.ColScaleParaAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #5773
+  // #6011
   async SetColScalePara(addr: number, bBroadcast: boolean, colScalePar: number): Promise<void> {
     const $data = encodeUIntLE(colScalePar, AddressMapping.ColScaleParAOccupancy);
     const req = new Request($data, bBroadcast, 'SetColScalePara');
@@ -1778,14 +1779,14 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ColScaleParaAddr;
     await this.connection.send(req);
   }
-  // #5783
+  // #6021
   async ReadEndColScalePos(addr: number): Promise<number> {
     const req = new Request(AddressMapping.EndColScalePosOccupancy, 'ReadEndColScalePos');
     req.destination = addr;
     req.address = AddressMapping.EndColScalePosAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #5803
+  // #6041
   async SetEndColScalePos(
     addr: number,
     bBroadcast: boolean,
@@ -1797,14 +1798,14 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.EndColScalePosAddr;
     await this.connection.send(req);
   }
-  // #5813
+  // #6051
   async ReadRowScalePara(addr: number): Promise<number> {
     const req = new Request(AddressMapping.RowScaleParAOccupancy, 'ReadRowScalePara');
     req.destination = addr;
     req.address = AddressMapping.RowScaleParaAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #5833
+  // #6071
   async SetRowScalePara(addr: number, bBroadcast: boolean, rowScalePar: number): Promise<void> {
     const $data = encodeUIntLE(rowScalePar, AddressMapping.ColScaleParAOccupancy);
     const req = new Request($data, bBroadcast, 'SetRowScalePara');
@@ -1812,14 +1813,14 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.RowScaleParaAddr;
     await this.connection.send(req);
   }
-  // #5843
+  // #6081
   async ReadEndRowScalePos(addr: number): Promise<number> {
     const req = new Request(AddressMapping.EndRowScalePosOccupancy, 'ReadEndRowScalePos');
     req.destination = addr;
     req.address = AddressMapping.EndRowScalePosAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #5863
+  // #6101
   async SetEndRowScalePos(
     addr: number,
     bBroadcast: boolean,
@@ -1831,14 +1832,14 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.EndRowScalePosAddr;
     await this.connection.send(req);
   }
-  // #5873
+  // #6111
   async ReadAllScaleInfo(addr: number): Promise<Buffer> {
     const req = new Request(AddressMapping.AllScaleInfoOccupancy, 'ReadAllScaleInfo');
     req.destination = addr;
     req.address = AddressMapping.AllScaleInfoAddr;
     return (await this.connection.send(req)).data;
   }
-  // #5911
+  // #6149
   async SetAllScaleInfo(
     addr: number,
     bBroadcast: boolean,
@@ -1880,7 +1881,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
-  // #5942
+  // #6180
   async WriteDviOf4KInfo(
     addr: number,
     bBroadcast: boolean,
@@ -1891,14 +1892,14 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.DVIOf4KInfoAddr;
     await this.connection.send(req);
   }
-  // #5951
+  // #6189
   async ReadDviOf4KInfo(addr: number): Promise<Buffer> {
     const req = new Request(AddressMapping.DVIOf4KInfoOccupancy, 'ReadDviOf4KInfo');
     req.destination = addr;
     req.address = AddressMapping.DVIOf4KInfoAddr;
     return (await this.connection.send(req)).data;
   }
-  // #6037
+  // #6275
   async WriteDviOf1600Info(
     addr: number,
     bBroadcast: boolean,
@@ -1929,7 +1930,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
-  // #6055
+  // #6293
   async SetPortOfDVI(
     addr: number,
     bBroadcast: boolean,
@@ -1965,7 +1966,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
-  // #6075
+  // #6313
   async WriteDviOf1600OffestInfo(
     addr: number,
     bBroadcast: boolean,
@@ -1999,14 +2000,14 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
-  // #6100
+  // #6338
   async ReadDviOf1600OffestInfo(addr: number): Promise<Buffer> {
     const req = new Request(16, 'ReadDviOf1600OffestInfo');
     req.destination = addr;
     req.address = AddressMapping.DVIOfOffsetInfoAddr;
     return (await this.connection.send(req)).data;
   }
-  // #6110
+  // #6348
   async WriteDVIWHOf1600Info(
     addr: number,
     bBroadcast: boolean,
@@ -2036,28 +2037,28 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
-  // #6133
+  // #6371
   async SetBackUpOrRestoreCmd(addr: number, bBroadcast: boolean, writeData: number): Promise<void> {
     const req = new Request([writeData], bBroadcast, 'SetBackUpOrRestoreCmd');
     req.destination = addr;
     req.address = AddressMapping.SetBackUpOrRestoreAddr;
     await this.connection.send(req);
   }
-  // #6143
+  // #6381
   async ReadBackUpFinishFlag(addr: number): Promise<number> {
     const req = new Request(AddressMapping.BackUpFinishFlagAddrOccupancy, 'ReadBackUpFinishFlag');
     req.destination = addr;
     req.address = AddressMapping.BackUpFinishFlagAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #6163
+  // #6401
   async ReadBackUpFileHeader(addr: number): Promise<Buffer> {
     const req = new Request(AddressMapping.BackUpFileHeaderAddrOccupancy, 'ReadBackUpFileHeader');
     req.destination = addr;
     req.address = AddressMapping.BackUpFileHeaderAddr;
     return (await this.connection.send(req)).data;
   }
-  // #6172
+  // #6410
   async WriteBackUpFileHeader(
     addr: number,
     bBroadcast: boolean,
@@ -2070,35 +2071,35 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.BackUpFileHeaderAddr;
     await this.connection.send(req);
   }
-  // #6181
+  // #6419
   async SetRestoreFinishFlag(addr: number, bBroadcast: boolean, writeData: number): Promise<void> {
     const req = new Request([writeData], bBroadcast, 'SetRestoreFinishFlag');
     req.destination = addr;
     req.address = AddressMapping.RestoreFinishFlagAddr;
     await this.connection.send(req);
   }
-  // #6191
+  // #6429
   async ReadRestoreFinishFlag(addr: number, length: number): Promise<Buffer> {
     const req = new Request(length, 'ReadRestoreFinishFlag');
     req.destination = addr;
     req.address = AddressMapping.RestoreFinishFlagAddr;
     return (await this.connection.send(req)).data;
   }
-  // #6211
+  // #6449
   async ReadHWRestoreFinishFlag(addr: number, length: number): Promise<Buffer> {
     const req = new Request(length, 'ReadHWRestoreFinishFlag');
     req.destination = addr;
     req.address = AddressMapping.HWRestoreFinishFlagAddr;
     return (await this.connection.send(req)).data;
   }
-  // #6231
+  // #6469
   async ReadBackUpParamFromSender(addr: number, length: number): Promise<Buffer> {
     const req = new Request(length, 'ReadBackUpParamFromSender');
     req.destination = addr;
     req.address = AddressMapping.BackUpFileAddr;
     return (await this.connection.send(req)).data;
   }
-  // #6240
+  // #6478
   async RestoreSenderConfig(
     addr: number,
     bBroadcast: boolean,
@@ -2109,7 +2110,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.BackUpFileAddr;
     await this.connection.send(req);
   }
-  // #6249
+  // #6487
   async ReadEthernetPortScannerX(
     addr: number,
     portIndex: number,
@@ -2129,7 +2130,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
       AddressMapping.EthernetPortScannerXOccupancy;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #6273
+  // #6511
   async SetEthernetPortScannerX(
     addr: number,
     bBroadcast: boolean,
@@ -2149,7 +2150,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
       AddressMapping.EthernetPortScannerXOccupancy;
     await this.connection.send(req);
   }
-  // #6283
+  // #6521
   async ReadEthernetPortScannerY(
     addr: number,
     portIndex: number,
@@ -2169,7 +2170,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
         scannerIndex;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #6307
+  // #6545
   async SetEthernetPortScannerY(
     addr: number,
     bBroadcast: boolean,
@@ -2189,7 +2190,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
         scannerIndex;
     await this.connection.send(req);
   }
-  // #6317
+  // #6555
   async ReadEthernetPortScannerXY(
     addr: number,
     portIndex: number,
@@ -2208,7 +2209,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
         scannerIndex;
     return (await this.connection.send(req)).data;
   }
-  // #6344
+  // #6582
   async SetEthernetPortScannerXY(
     addr: number,
     bBroadcast: boolean,
@@ -2231,7 +2232,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
         scannerIndex;
     await this.connection.send(req);
   }
-  // #6391
+  // #6629
   async ReadNumberOfCardOrScanBoardInPort(
     addr: number,
     portIndex: number,
@@ -2277,7 +2278,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #6436
+  // #6674
   async SetNumberOfCardOrScanBoardInPort(
     addr: number,
     bBroadcast: boolean,
@@ -2323,7 +2324,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
-  // #6457
+  // #6695
   async SetFreeVirtualNetworkPort(
     addr: number,
     bBroadcast: boolean,
@@ -2336,14 +2337,14 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FreeVirtualNetPortAddr + portIndex * 2;
     await this.connection.send(req);
   }
-  // #6467
+  // #6705
   async ReadVirtualEnable(addr: number): Promise<number> {
     const req = new Request(AddressMapping.VirtualEnableOccupancy, 'ReadVirtualEnable');
     req.destination = addr;
     req.address = AddressMapping.VirtualEnableAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #6494
+  // #6732
   async SetVirtualEnable(
     addr: number,
     bBroadcast: boolean,
@@ -2355,21 +2356,21 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.VirtualEnableAddr;
     await this.connection.send(req);
   }
-  // #6504
+  // #6742
   async ReadDisplayMode(addr: number): Promise<number> {
     const req = new Request(AddressMapping.DisplayModeOccupancy, 'ReadDisplayMode');
     req.destination = addr;
     req.address = AddressMapping.DisplayModeAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #6524
+  // #6762
   async ReadHDEnable(addr: number): Promise<number> {
     const req = new Request(AddressMapping.HDEnableOccupancy, 'ReadHDEnable');
     req.destination = addr;
     req.address = AddressMapping.HDEnableAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #6553
+  // #6791
   async SetHDEnable(addr: number, bBroadcast: boolean, hdEnable: HDEnableModeEnum): Promise<void> {
     const $data = encodeUIntLE(hdEnable, AddressMapping.HDEnableOccupancy);
     const req = new Request($data, bBroadcast, 'SetHDEnable');
@@ -2377,21 +2378,41 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.HDEnableAddr;
     await this.connection.send(req);
   }
-  // #6563
+  // #6801
   async SetHDEnableEx(addr: number, bBroadcast: boolean, hdEnable: number): Promise<void> {
     const req = new Request([hdEnable], bBroadcast, 'SetHDEnableEx');
     req.destination = addr;
     req.address = AddressMapping.HDEnableAddr;
     await this.connection.send(req);
   }
-  // #6573
+  // #6811
   async ReadLoadMode(addr: number): Promise<number> {
     const req = new Request(AddressMapping.LoadModeOccupancy, 'ReadLoadMode');
     req.destination = addr;
     req.address = AddressMapping.LoadModeAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #6602
+  // #6820
+  async ReadSenderZoomEnable(addr: number): Promise<number> {
+    const req = new Request(
+      AddressMapping.Sender_VideoScalingModeOccupancy,
+      'ReadSenderZoomEnable',
+    );
+    req.destination = addr;
+    req.address = AddressMapping.Sender_VideoScalingModeAddr;
+    return decodeUIntLE(await this.connection.send(req));
+  }
+  // #6829
+  async ReadSenderZoomValue(addr: number): Promise<number> {
+    const req = new Request(
+      AddressMapping.Sender_Sender_CustomZoomValueOccupancy,
+      'ReadSenderZoomValue',
+    );
+    req.destination = addr;
+    req.address = AddressMapping.Sender_CustomZoomValueAddr;
+    return decodeUIntLE(await this.connection.send(req));
+  }
+  // #6858
   async SetLoadMode(
     addr: number,
     bBroadcast: boolean,
@@ -2403,7 +2424,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.LoadModeAddr;
     await this.connection.send(req);
   }
-  // #6612
+  // #6868
   async ReadMirrorMode(addr: number, isPreposition: boolean): Promise<number> {
     let num: number;
     let num2: number;
@@ -2419,7 +2440,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #6642
+  // #6898
   async SetMirrorMode(
     addr: number,
     bBroadcast: boolean,
@@ -2440,14 +2461,14 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
-  // #6662
+  // #6918
   async ReadLowDelayMode(addr: number): Promise<number> {
     const req = new Request(AddressMapping.LowDelayOccupancy, 'ReadLowDelayMode');
     req.destination = addr;
     req.address = AddressMapping.LowDelayAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #6691
+  // #6947
   async SetLowDelayMode(
     addr: number,
     bBroadcast: boolean,
@@ -2459,14 +2480,14 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.LowDelayAddr;
     await this.connection.send(req);
   }
-  // #6701
+  // #6957
   async ReadCabinetRotation(addr: number): Promise<number> {
     const req = new Request(AddressMapping.CabinetRotationOccupancy, 'ReadCabinetRotation');
     req.destination = addr;
     req.address = AddressMapping.CabinetRotationAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #6721
+  // #6977
   async SetAutoScreen(addr: number, bBroadcast: boolean, data: number[] | Buffer): Promise<void> {
     if (data.length !== AddressMapping.AutoScreenSettingOccupancy)
       throw new TypeError(`Invalid buffer size: ${data.length}`);
@@ -2475,7 +2496,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.AutoScreenSettingAddr;
     await this.connection.send(req);
   }
-  // #6730
+  // #6986
   async ReadSender_McuProgramLength(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.Sender_McuProgramLengthOccupancy,
@@ -2485,7 +2506,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_McuProgramLengthAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #6750
+  // #7006
   async SetSender_McuProgramLength(
     addr: number,
     portAddr: number,
@@ -2504,7 +2525,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_McuProgramLengthAddr;
     await this.connection.send(req);
   }
-  // #6760
+  // #7016
   async ReadSender_McuProgramEdition(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.Sender_McuProgramEditionOccupancy,
@@ -2514,7 +2535,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_McuProgramEditionAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #6780
+  // #7036
   async SetSender_McuProgramEdition(
     addr: number,
     portAddr: number,
@@ -2533,7 +2554,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_McuProgramEditionAddr;
     await this.connection.send(req);
   }
-  // #6790
+  // #7046
   async ReadSender_McuProgramRemarks(addr: number): Promise<Buffer> {
     const req = new Request(
       AddressMapping.Sender_McuProgramRemarksOccupancy,
@@ -2543,7 +2564,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_McuProgramRemarksAddr;
     return (await this.connection.send(req)).data;
   }
-  // #6812
+  // #7068
   async SetSender_McuProgramRemarks(
     addr: number,
     portAddr: number,
@@ -2560,7 +2581,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_McuProgramRemarksAddr;
     await this.connection.send(req);
   }
-  // #6850
+  // #7106
   async ReadSender_McuProgramInfo(addr: number): Promise<Buffer> {
     const req = new Request(
       AddressMapping.Sender_McuProgramInfoOccupancy,
@@ -2570,7 +2591,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_McuProgramInfoAddr;
     return (await this.connection.send(req)).data;
   }
-  // #6872
+  // #7128
   async SetSender_McuProgramInfo(
     addr: number,
     portAddr: number,
@@ -2587,7 +2608,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_McuProgramInfoAddr;
     await this.connection.send(req);
   }
-  // #6881
+  // #7137
   async SetSender_Reset(): Promise<void> {
     const req = new Request(Buffer.alloc(1), true, 'SetSender_Reset');
     req.destination = 255;
@@ -2596,7 +2617,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_McuResetAddr;
     await this.connection.send(req);
   }
-  // #6891
+  // #7147
   async SetSender_Reset_1(addr: number, bBroadcast: boolean): Promise<void> {
     const req = new Request(Buffer.alloc(1), bBroadcast, 'SetSender_Reset_1');
     req.destination = addr;
@@ -2605,7 +2626,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_McuResetAddr;
     await this.connection.send(req);
   }
-  // #6901
+  // #7157
   async SetSender_EncryptHandShake(addr: number, bBroadcast: boolean): Promise<void> {
     const req = new Request(
       [239, 254, 1, 128, 200, 58, 255, 71],
@@ -2618,7 +2639,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_McuEncryptHandShakeAddr;
     await this.connection.send(req);
   }
-  // #6910
+  // #7166
   async SetSender_McuUpdateProgrammFinish(
     addr: number,
     bBroadcast: boolean,
@@ -2631,7 +2652,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_McuUpdateProgrammFinishAddr;
     await this.connection.send(req);
   }
-  // #6920
+  // #7176
   async ReadSender_FPGAProgramLength(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.Sender_FPGAProgramLengthOccupancy,
@@ -2641,7 +2662,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_FPGAProgramLengthAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #6940
+  // #7196
   async SetSender_FPGAProgramLength(
     addr: number,
     portAddr: number,
@@ -2660,7 +2681,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_FPGAProgramLengthAddr;
     await this.connection.send(req);
   }
-  // #6950
+  // #7206
   async ReadSender_FPGAProgramEdition(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.Sender_FPGAProgramEditionOccupancy,
@@ -2670,7 +2691,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_FPGAProgramEditionAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #6970
+  // #7226
   async SetSender_FPGAProgramEdition(
     addr: number,
     portAddr: number,
@@ -2689,7 +2710,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_FPGAProgramEditionAddr;
     await this.connection.send(req);
   }
-  // #6980
+  // #7236
   async ReadSender_FPGAProgramRemarks(addr: number): Promise<Buffer> {
     const req = new Request(
       AddressMapping.Sender_FPGAProgramRemarksOccupancy,
@@ -2699,7 +2720,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_FPGAProgramRemarksAddr;
     return (await this.connection.send(req)).data;
   }
-  // #7002
+  // #7258
   async SetSender_FPGAProgramRemarks(
     addr: number,
     portAddr: number,
@@ -2716,7 +2737,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_FPGAProgramRemarksAddr;
     await this.connection.send(req);
   }
-  // #7040
+  // #7296
   async ReadSender_FPGAProgramInfo(addr: number): Promise<Buffer> {
     const req = new Request(
       AddressMapping.Sender_FPGAProgramInfoOccupancy,
@@ -2726,7 +2747,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_FPGAProgramInfoAddr;
     return (await this.connection.send(req)).data;
   }
-  // #7062
+  // #7318
   async SetSender_FPGAProgramInfo(
     addr: number,
     portAddr: number,
@@ -2743,7 +2764,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_FPGAProgramInfoAddr;
     await this.connection.send(req);
   }
-  // #7071
+  // #7327
   async ReadSender_SoftwareSpace(
     addr: number,
     dataLength: number,
@@ -2754,7 +2775,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_SoftwareSpaceAddr + addrOffset;
     return (await this.connection.send(req)).data;
   }
-  // #7097
+  // #7353
   async SetSender_SoftwareSpace(
     addr: number,
     bBroadcast: boolean,
@@ -2769,14 +2790,14 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_SoftwareSpaceAddr + addrOffset;
     await this.connection.send(req);
   }
-  // #7136
+  // #7392
   async ReadSender_EDIDSpace(addr: number): Promise<Buffer> {
     const req = new Request(AddressMapping.Sender_EDIDSpaceOccupancy, 'ReadSender_EDIDSpace');
     req.destination = addr;
     req.address = AddressMapping.Sender_EDIDSpaceAddr;
     return (await this.connection.send(req)).data;
   }
-  // #7145
+  // #7401
   async SetSender_C_ABL_ADDR(
     addr: number,
     portAddr: number,
@@ -2791,7 +2812,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.C_ABL_ADDR;
     await this.connection.send(req);
   }
-  // #7165
+  // #7421
   async SetSender_EDIDSpace(
     addr: number,
     portAddr: number,
@@ -2808,7 +2829,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_EDIDSpaceAddr;
     await this.connection.send(req);
   }
-  // #7174
+  // #7430
   async ReadSender_EdidInterlacedFlag(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.EdidInterlacedFlagOccupancy,
@@ -2818,14 +2839,14 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.EdidInterlacedFlagAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #7203
+  // #7459
   async ReadSender_NewFrame(addr: number): Promise<number> {
     const req = new Request(AddressMapping.Sender_NewFrameOccupancy, 'ReadSender_NewFrame');
     req.destination = addr;
     req.address = AddressMapping.Sender_NewFrameAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #7212
+  // #7468
   async ReadSender_ScreenConfigSpace(addr: number): Promise<Buffer> {
     const req = new Request(
       AddressMapping.Sender_ScreenConfigSpaceOccupancy,
@@ -2835,7 +2856,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_ScreenConfigSpaceAddr;
     return (await this.connection.send(req)).data;
   }
-  // #7232
+  // #7488
   async SetSender_ScreenConfigSpace(
     addr: number,
     bBroadcast: boolean,
@@ -2848,7 +2869,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_ScreenConfigSpaceAddr;
     await this.connection.send(req);
   }
-  // #7241
+  // #7497
   async ReadSender_ScreenConfigFlagSpace(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.Sender_ScreenConfigFlagOccupancy,
@@ -2858,7 +2879,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_ScreenConfigFlagAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #7261
+  // #7517
   async SetSender_ScreenConfigFlagSpace(
     addr: number,
     bBroadcast: boolean,
@@ -2871,7 +2892,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_ScreenConfigFlagAddr;
     await this.connection.send(req);
   }
-  // #7270
+  // #7526
   async ReadSender_RedundantStateSpace(addr: number): Promise<Buffer> {
     const req = new Request(
       AddressMapping.Sender_RedundantStateSpaceOccupancy,
@@ -2881,7 +2902,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_RedundantStateSpaceAddr;
     return (await this.connection.send(req)).data;
   }
-  // #7290
+  // #7546
   async SetSender_RedundantStateSpace(
     addr: number,
     bBroadcast: boolean,
@@ -2894,7 +2915,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_RedundantStateSpaceAddr;
     await this.connection.send(req);
   }
-  // #7299
+  // #7555
   async ReadSender_RedundantStateNewSpace(addr: number): Promise<Buffer> {
     const req = new Request(
       AddressMapping.Sender_RedundantStateSpaceOccupancy,
@@ -2904,7 +2925,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_RedundantStateSpaceNewAddr;
     return (await this.connection.send(req)).data;
   }
-  // #7319
+  // #7575
   async SetSender_RedundantStateNewSpace(
     addr: number,
     bBroadcast: boolean,
@@ -2917,7 +2938,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_RedundantStateSpaceNewAddr;
     await this.connection.send(req);
   }
-  // #7328
+  // #7584
   async ReadSender_RedundantStateSpaceAllData(addr: number): Promise<Buffer> {
     const req = new Request(
       AddressMapping.Sender_AllDataSpaceOccupancy,
@@ -2927,7 +2948,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_AllDataAddr;
     return (await this.connection.send(req)).data;
   }
-  // #7380
+  // #7636
   async ReadSender_RedundantStateOver32SpaceAllData(addr: number): Promise<Buffer> {
     const req = new Request(
       AddressMapping.Sender_AllData32SpaceOccupancy,
@@ -2937,14 +2958,14 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_All32DataAddr;
     return (await this.connection.send(req)).data;
   }
-  // #7400
+  // #7656
   async ReadSender_Enable3DStateSpace(addr: number): Promise<number> {
     const req = new Request(AddressMapping.Enable3DOccupancy, 'ReadSender_Enable3DStateSpace');
     req.destination = addr;
     req.address = AddressMapping.Enable3DAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #7420
+  // #7676
   async SetSender_Enable3DStateSpace(
     addr: number,
     bBroadcast: boolean,
@@ -2955,14 +2976,14 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Enable3DAddr;
     await this.connection.send(req);
   }
-  // #7431
+  // #7687
   async ReadSender_ThreeDPerSpace(addr: number): Promise<number> {
     const req = new Request(AddressMapping.ThreeDPerOccupancy, 'ReadSender_ThreeDPerSpace');
     req.destination = addr;
     req.address = AddressMapping.ThreeDPerAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #7451
+  // #7707
   async SetSender_ThreeDPerSpace(
     addr: number,
     bBroadcast: boolean,
@@ -2973,21 +2994,21 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ThreeDPerAddr;
     await this.connection.send(req);
   }
-  // #7460
+  // #7716
   async SetFlagEnableAccelerate(addr: number, bBroadcast: boolean, isOpen: boolean): Promise<void> {
     const req = new Request(isOpen ? [1] : [0], bBroadcast, 'SetFlagEnableAccelerate');
     req.destination = addr;
     req.address = AddressMapping.Sender_SetFlagForRemove3SecondAddr;
     await this.connection.send(req);
   }
-  // #7478
+  // #7734
   async ReadSender_OpticalWorkMode(addr: number): Promise<number> {
     const req = new Request(AddressMapping.OpticalWorkModeOccupancy, 'ReadSender_OpticalWorkMode');
     req.destination = addr;
     req.address = AddressMapping.OpticalWorkModeAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #7505
+  // #7761
   async SetSender_OpticalWorkMode(
     addr: number,
     bBroadcast: boolean,
@@ -2999,21 +3020,21 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.OpticalWorkModeAddr;
     await this.connection.send(req);
   }
-  // #7515
+  // #7771
   async ReadSender_HDRState(addr: number): Promise<number> {
     const req = new Request(AddressMapping.HDREnableInfoOccupancy, 'ReadSender_HDRState');
     req.destination = addr;
     req.address = AddressMapping.HDRInfoAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #7535
+  // #7791
   async ReadSender_HDRInfo(addr: number): Promise<number> {
     const req = new Request(AddressMapping.HDRInfoOccupancy, 'ReadSender_HDRInfo');
     req.destination = addr;
     req.address = AddressMapping.HDRInfoAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #7555
+  // #7811
   async SetSender_HDRState(
     addr: number,
     bBroadcast: boolean,
@@ -3024,14 +3045,14 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.HDRInfoAddr;
     await this.connection.send(req);
   }
-  // #7573
+  // #7829
   async ReadSender_HDR10MinLum(addr: number): Promise<number> {
     const req = new Request(AddressMapping.HDR10MinLumOccupancy, 'ReadSender_HDR10MinLum');
     req.destination = addr;
     req.address = AddressMapping.HDR10MinLum;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #7593
+  // #7849
   async SetSender_HDR10MinLum(
     addr: number,
     bBroadcast: boolean,
@@ -3042,7 +3063,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.HDR10MinLum;
     await this.connection.send(req);
   }
-  // #7604
+  // #7860
   async SetSender_ScreenPeakLight(
     addr: number,
     bBroadcast: boolean,
@@ -3055,7 +3076,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.HDRScreenPeakLightAddr;
     await this.connection.send(req);
   }
-  // #7613
+  // #7869
   async SetSender_AmbientLight(
     addr: number,
     bBroadcast: boolean,
@@ -3066,7 +3087,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.HDRAmbientLightAddr;
     await this.connection.send(req);
   }
-  // #7624
+  // #7880
   async SetSender_HLGModel(
     addr: number,
     bBroadcast: boolean,
@@ -3078,14 +3099,14 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.HLGModelAddr;
     await this.connection.send(req);
   }
-  // #7652
+  // #7908
   async ReadSender_HLGModel(addr: number): Promise<number> {
     const req = new Request(AddressMapping.HLGModelOccupancy, 'ReadSender_HLGModel');
     req.destination = addr;
     req.address = AddressMapping.HLGModelAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #7661
+  // #7917
   async SetSender_GrayDepthAndBit(
     addr: number,
     bBroadcast: boolean,
@@ -3098,7 +3119,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_GrayDepthAndBitAddr;
     await this.connection.send(req);
   }
-  // #7670
+  // #7926
   async SetSender_SetHDRType(
     addr: number,
     bBroadcast: boolean,
@@ -3110,7 +3131,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.HDRInfoAddr;
     await this.connection.send(req);
   }
-  // #7680
+  // #7936
   async ReadSender_IsSupportBackUpTestMode(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.IsSupportBackUpTestModeOccupancy,
@@ -3120,7 +3141,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.IsSupportBackUpTestModeAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #7703
+  // #7959
   async SetSender_BackUpTestMode(
     addr: number,
     bBroadcast: boolean,
@@ -3131,7 +3152,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.BackUpTestModeAddr;
     await this.connection.send(req);
   }
-  // #7721
+  // #7977
   async ReadSender_ComplexCfgScreenFlagSpace(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.ComplexCfgScreenFlagOccupancy,
@@ -3141,7 +3162,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ComplexCfgScreenFlagAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #7744
+  // #8000
   async SetSender_ComplexCfgScreenFlagSpace(
     addr: number,
     bBroadcast: boolean,
@@ -3156,7 +3177,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ComplexCfgScreenFlagAddr;
     await this.connection.send(req);
   }
-  // #7758
+  // #8014
   async ReadSender_AuthorizeTime(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.Sender_AuthorizeTimeOccupancy,
@@ -3166,7 +3187,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_AuthorizeTimeAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #7779
+  // #8035
   async SetSender_AuthorizeTime(
     addr: number,
     bBroadcast: boolean,
@@ -3179,7 +3200,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_AuthorizeTimeAddr;
     await this.connection.send(req);
   }
-  // #7788
+  // #8044
   async ReadSender_AuthorizePassward(addr: number): Promise<Buffer> {
     const req = new Request(
       AddressMapping.Sender_AuthorizePasswardOccupancy,
@@ -3189,7 +3210,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_AuthorizePasswardAddr;
     return (await this.connection.send(req)).data;
   }
-  // #7808
+  // #8064
   async SetSender_AuthorizePassward(
     addr: number,
     bBroadcast: boolean,
@@ -3202,7 +3223,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_AuthorizePasswardAddr;
     await this.connection.send(req);
   }
-  // #7817
+  // #8073
   async ReadSender_EnableProgramBright(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.Sender_EnableProgramBrightOccupancy,
@@ -3212,7 +3233,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_EnableProgramBrightAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #7840
+  // #8096
   async SetSender_EnableProgramBright(
     addr: number,
     bBroadcast: boolean,
@@ -3223,7 +3244,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_EnableProgramBrightAddr;
     await this.connection.send(req);
   }
-  // #7851
+  // #8107
   async SetSender_EnableProgramBright_1(
     addr: number,
     bBroadcast: boolean,
@@ -3234,7 +3255,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_EnableProgramBrightAddr;
     await this.connection.send(req);
   }
-  // #7862
+  // #8118
   async ReadSender_HWProBrightSegemntCnt(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.Sender_BrightSegemntCntOccupancy,
@@ -3244,7 +3265,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_BrightSegemntCntAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #7887
+  // #8143
   async SetSender_HWProBrightSegemntCnt(
     addr: number,
     bBroadcast: boolean,
@@ -3256,7 +3277,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_BrightSegemntCntAddr;
     await this.connection.send(req);
   }
-  // #7898
+  // #8154
   async ReadSender_EnablePartBrightOfHWPro(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.Sender_EnablePartOfBrightOccupancy,
@@ -3266,7 +3287,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_EnablePartOfBrightAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #7921
+  // #8177
   async SetSender_EnablePartBrightOfHWPro(
     addr: number,
     bBroadcast: boolean,
@@ -3277,7 +3298,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_EnablePartOfBrightAddr;
     await this.connection.send(req);
   }
-  // #7932
+  // #8188
   async ReadSender_EnableGammaOfHWPro(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.Sender_EnableGammaOccupancy,
@@ -3287,7 +3308,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_EnableGammaAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #7955
+  // #8211
   async SetSender_EnableGammaOfHWPro(
     addr: number,
     bBroadcast: boolean,
@@ -3298,7 +3319,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_EnableGammaAddr;
     await this.connection.send(req);
   }
-  // #7966
+  // #8222
   async ReadSender_EnableGainOfHWPro(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.Sender_EnableGainOccupancy,
@@ -3308,7 +3329,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_EnableGainAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #7989
+  // #8245
   async SetSender_EnableGainOfHWPro(
     addr: number,
     bBroadcast: boolean,
@@ -3319,7 +3340,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_EnableGainAddr;
     await this.connection.send(req);
   }
-  // #8000
+  // #8256
   async ReadSender_EnableAndSegementOfHWPro(addr: number): Promise<Buffer> {
     const req = new Request(
       AddressMapping.Sender_EnableAndSegemntOccupancy,
@@ -3329,7 +3350,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_EnableAndSegemntAddr;
     return (await this.connection.send(req)).data;
   }
-  // #8054
+  // #8310
   async SetSender_EnableAndSegementOfHWPro(
     addr: number,
     bBroadcast: boolean,
@@ -3379,7 +3400,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num2 * 65536 + num3;
     await this.connection.send(req);
   }
-  // #8076
+  // #8332
   async SetSender_HWProgramBrightInfo(
     addr: number,
     bBroadcast: boolean,
@@ -3531,7 +3552,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num11 * 65536 + num12;
     await this.connection.send(req);
   }
-  // #8163
+  // #8419
   async SetSender_HWProgramAllCtrlInfo(
     addr: number,
     bBroadcast: boolean,
@@ -3805,7 +3826,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num21 * 65536 + num22;
     await this.connection.send(req);
   }
-  // #8300
+  // #8556
   async ReadSender_HWProgramAllInfo(addr: number): Promise<Buffer> {
     const req = new Request(
       AddressMapping.Sender_HWProgramAllInfoccupancy,
@@ -3815,14 +3836,14 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_HWProgramAllInfoAddr;
     return (await this.connection.send(req)).data;
   }
-  // #8509
+  // #8765
   async ReadSender_EnableSmartBright(addr: number, dataLength: number): Promise<Buffer> {
     const req = new Request(dataLength, 'ReadSender_EnableSmartBright');
     req.destination = addr;
     req.address = AddressMapping.Sender_EnableProgramBrightAddr;
     return (await this.connection.send(req)).data;
   }
-  // #8518
+  // #8774
   async SetSender_HWSmartBright(
     addr: number,
     bBoradcast: boolean,
@@ -3833,7 +3854,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_EnableProgramBrightAddr;
     await this.connection.send(req);
   }
-  // #8527
+  // #8783
   async SetHWSmartBrightIsEnable(
     addr: number,
     bBoradcast: boolean,
@@ -3844,7 +3865,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_EnableProgramBrightAddr + 12;
     await this.connection.send(req);
   }
-  // #8545
+  // #8801
   async ReadSender_HWBrightAdjustType(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.Sender_HWBrightAdjustTypeOccupancy,
@@ -3854,7 +3875,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_HWBrightAdjustTypeAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #8572
+  // #8828
   async SetSender_HWBrightAdjustType(
     addr: number,
     bBroadcast: boolean,
@@ -3873,7 +3894,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_HWBrightAdjustTypeAddr;
     await this.connection.send(req);
   }
-  // #8595
+  // #8851
   async ReadSender_EnableReadHWAutoBright(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.Sender_EnableHWAutoBrightOccupancy,
@@ -3883,7 +3904,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_EnableHWAutoBrightAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #8618
+  // #8874
   async SetSender_EnableHWAutoBright(
     addr: number,
     bBroadcast: boolean,
@@ -3898,7 +3919,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_EnableHWAutoBrightAddr;
     await this.connection.send(req);
   }
-  // #8637
+  // #8893
   async ReadSender_ReadHWAutoBright(addr: number): Promise<Buffer> {
     const req = new Request(
       AddressMapping.Sender_HWAutoBrightOccupancy,
@@ -3911,7 +3932,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
   SetSender_WriteHWAutoBright = (): void => {
     throw new TypeError('Not implemented');
   };
-  // #8668
+  // #8924
   async ReadSender_EnableDVIEncrypt(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.Sender_EnableDVIEncryptOccupancy,
@@ -3921,7 +3942,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_EnableDVIEncryptAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #8699
+  // #8955
   async SetSender_EnableDVIEncrypt(
     addr: number,
     bBroadcast: boolean,
@@ -3942,7 +3963,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_EnableDVIEncryptAddr;
     await this.connection.send(req);
   }
-  // #8721
+  // #8977
   async Sender_UnLock(addr: number, bBroadcast: boolean, passWord: number): Promise<void> {
     const $data = encodeUIntLE(passWord, AddressMapping.Sender_UnLockOccupancy);
     const req = new Request($data, bBroadcast, 'Sender_UnLock');
@@ -3950,7 +3971,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_UnLockAddr;
     await this.connection.send(req);
   }
-  // #8731
+  // #8987
   async Scaner_UnLock(addr: number, bBroadcast: boolean, passWord: number): Promise<void> {
     const $data = encodeUIntLE(passWord, AddressMapping.Scaner_UnLockOccupancy);
     const req = new Request($data, bBroadcast, 'Scaner_UnLock');
@@ -3958,14 +3979,14 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scaner_UnLockAddr;
     await this.connection.send(req);
   }
-  // #8741
+  // #8997
   async ReadUseRecordInfo(addr: number, offaddr: number): Promise<Buffer> {
     const req = new Request(AddressMapping.UseRecordInfoOccupancy, 'ReadUseRecordInfo');
     req.destination = addr;
     req.address = AddressMapping.UseRecordInfoAddr + offaddr;
     return (await this.connection.send(req)).data;
   }
-  // #8761
+  // #9017
   async ReadSender_EncryptKeyLength(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.Sender_EncryptKeyLengthOccupancy,
@@ -3975,7 +3996,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_EncryptKeyLengthAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #8781
+  // #9037
   async SetSender_EncryptKeyLength(
     addr: number,
     bBroadcast: boolean,
@@ -3987,14 +4008,14 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_EncryptKeyLengthAddr;
     await this.connection.send(req);
   }
-  // #8791
+  // #9047
   async ReadSender_EncryptKey(addr: number): Promise<Buffer> {
     const req = new Request(AddressMapping.Sender_EncryptKeyOccupancy, 'ReadSender_EncryptKey');
     req.destination = addr;
     req.address = AddressMapping.Sender_EncryptKeyAddr;
     return (await this.connection.send(req)).data;
   }
-  // #8811
+  // #9067
   async SetSender_EncryptKey(
     addr: number,
     bBroadcast: boolean,
@@ -4007,7 +4028,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_EncryptKeyAddr;
     await this.connection.send(req);
   }
-  // #8820
+  // #9076
   async ReadSender_EncryptKeyRegion(addr: number): Promise<Buffer> {
     const req = new Request(
       AddressMapping.Sender_EncryptKeyRegionOccupancy,
@@ -4017,7 +4038,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_EncryptKeyRegionAddr;
     return (await this.connection.send(req)).data;
   }
-  // #8876
+  // #9132
   async SetSender_EncryptKeyRegion(
     addr: number,
     bBroadcast: boolean,
@@ -4148,7 +4169,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num2 * 65536 + num3;
     await this.connection.send(req);
   }
-  // #8891
+  // #9147
   async ReadSender_EncryptPassword(addr: number): Promise<Buffer> {
     const req = new Request(
       AddressMapping.Sender_EncryptPasswordOccupancy,
@@ -4158,7 +4179,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_EncryptPasswordAddr;
     return (await this.connection.send(req)).data;
   }
-  // #8911
+  // #9167
   async SetSender_EncryptPassword(
     addr: number,
     bBroadcast: boolean,
@@ -4171,7 +4192,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_EncryptPasswordAddr;
     await this.connection.send(req);
   }
-  // #8920
+  // #9176
   async ReadSender_DVIResolutionWidth(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.Sender_DVIWidthOccupancy,
@@ -4181,7 +4202,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_DVIWidthAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #8940
+  // #9196
   async SetSender_DVIResolutionWidth(
     addr: number,
     bBroadcast: boolean,
@@ -4193,7 +4214,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_DVIWidthAddr;
     await this.connection.send(req);
   }
-  // #8950
+  // #9206
   async ReadSender_DVIResolutionHeight(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.Sender_DVIHeightOccupancy,
@@ -4203,7 +4224,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_DVIHeightAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #8970
+  // #9226
   async SetSender_DVIResolutionHeight(
     addr: number,
     bBroadcast: boolean,
@@ -4215,14 +4236,14 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_DVIHeightAddr;
     await this.connection.send(req);
   }
-  // #8980
+  // #9236
   async ReadSender_DVIRows(addr: number): Promise<number> {
     const req = new Request(AddressMapping.Sender_DVIRowsOccupancy, 'ReadSender_DVIRows');
     req.destination = addr;
     req.address = AddressMapping.Sender_DVIRowsAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #9000
+  // #9256
   async SetSender_DVIRows(addr: number, bBroadcast: boolean, dviRows: number): Promise<void> {
     const $data = encodeUIntLE(dviRows, AddressMapping.Sender_DVIRowsOccupancy);
     const req = new Request($data, bBroadcast, 'SetSender_DVIRows');
@@ -4230,14 +4251,14 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_DVIRowsAddr;
     await this.connection.send(req);
   }
-  // #9010
+  // #9266
   async ReadSender_DVICols(addr: number): Promise<number> {
     const req = new Request(AddressMapping.Sender_DVIColsOccupancy, 'ReadSender_DVICols');
     req.destination = addr;
     req.address = AddressMapping.Sender_DVIColsAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #9030
+  // #9286
   async SetSender_DVICols(addr: number, bBroadcast: boolean, dviCols: number): Promise<void> {
     const $data = encodeUIntLE(dviCols, AddressMapping.Sender_DVIColsOccupancy);
     const req = new Request($data, bBroadcast, 'SetSender_DVICols');
@@ -4245,7 +4266,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_DVIColsAddr;
     await this.connection.send(req);
   }
-  // #9040
+  // #9296
   async ReadSender_EncryptAllInfo(addr: number): Promise<Buffer> {
     const req = new Request(
       AddressMapping.Sender_EncryptAllInfoOccupancy,
@@ -4255,7 +4276,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_EncryptAllInfoAddr;
     return (await this.connection.send(req)).data;
   }
-  // #9133
+  // #9389
   async SetSender_EncryptAllInfo(
     addr: number,
     bBroadcast: boolean,
@@ -4440,7 +4461,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num3 * 65536 + num4;
     await this.connection.send(req);
   }
-  // #9181
+  // #9437
   async SetSender_ResetDVIEncrypt(addr: number, bBroadcast: boolean): Promise<void> {
     let array: Buffer | null = Buffer.alloc(AddressMapping.Sender_EncryptAllInfoOccupancy);
     for (let i = 0; i < AddressMapping.Sender_EncryptAllInfoOccupancy; i++) {
@@ -4455,7 +4476,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
-  // #9294
+  // #9550
   async SetSender_10bitGammaValue(
     addr: number,
     bBroadcast: boolean,
@@ -4466,7 +4487,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_10bitGammaValueAddr;
     await this.connection.send(req);
   }
-  // #9303
+  // #9559
   async ReadSender_10bitGammaValue(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.Sender_10bitGammaValueOccupancy,
@@ -4476,7 +4497,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_10bitGammaValueAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #9312
+  // #9568
   async SetSender_12bitGammaValue(
     addr: number,
     bBroadcast: boolean,
@@ -4487,7 +4508,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_12bitGammaValueAddr;
     await this.connection.send(req);
   }
-  // #9321
+  // #9577
   async ReadSender_12bitGammaValue(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.Sender_12bitGammaValueOccupancy,
@@ -4497,14 +4518,14 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_12bitGammaValueAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #9384
+  // #9682
   async ReadDoorSwitchDetection(addr: number): Promise<number> {
     const req = new Request(AddressMapping.DoorSwitchDetectionOccupancy, 'ReadDoorSwitchDetection');
     req.destination = addr;
     req.address = AddressMapping.DoorSwitchDetectionAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #9403
+  // #9701
   async SetDoorSwitchDetection(addr: number, bBroadcast: boolean, data: number): Promise<void> {
     const $data = encodeUIntLE(data, AddressMapping.IsDoorSwitchDetectionOccupancy);
     const req = new Request($data, bBroadcast, 'SetDoorSwitchDetection');
@@ -4512,7 +4533,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.IsDoorSwitchDetectionAddr;
     await this.connection.send(req);
   }
-  // #9413
+  // #9711
   async SetShowNormal(addr: number, bBroadcast: boolean, data: number): Promise<void> {
     const $data = encodeUIntLE(data, AddressMapping.ShowNormalOccupancy);
     const req = new Request($data, bBroadcast, 'SetShowNormal');
@@ -4520,7 +4541,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ShowNormalAddr;
     await this.connection.send(req);
   }
-  // #9423
+  // #9721
   async SetLCDSwitch(
     addr: number,
     portAddr: number,
@@ -4537,7 +4558,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.LCDSwitchAddr;
     await this.connection.send(req);
   }
-  // #9434
+  // #9732
   async ReadLCDSwitch(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.LCDSwitchOccupancy, 'ReadLCDSwitch');
     req.destination = addr;
@@ -4547,28 +4568,28 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.LCDSwitchAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #9454
+  // #9752
   async SetWorkModeIn660Pro(addr: number, bBroadcast: boolean, data: number): Promise<void> {
     const req = new Request([data], bBroadcast, 'SetWorkModeIn660Pro');
     req.destination = addr;
     req.address = AddressMapping.WorkModeIn660ProAddr;
     await this.connection.send(req);
   }
-  // #9465
+  // #9763
   async ReadWorkModeIn660Pro(addr: number): Promise<number> {
     const req = new Request(AddressMapping.WorkModeIn660ProOccupancy, 'ReadWorkModeIn660Pro');
     req.destination = addr;
     req.address = AddressMapping.WorkModeIn660ProAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #9474
+  // #9772
   async ReadVirtualMap(addr: number): Promise<number> {
     const req = new Request(AddressMapping.VirtualMapOccupancy, 'ReadVirtualMap');
     req.destination = addr;
     req.address = AddressMapping.VirtualMapAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #9494
+  // #9792
   async SetVirtualMap(addr: number, bBroadcast: boolean, virtualMap: number): Promise<void> {
     const $data = encodeUIntLE(virtualMap, AddressMapping.VirtualMapOccupancy);
     const req = new Request($data, bBroadcast, 'SetVirtualMap');
@@ -4576,7 +4597,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.VirtualMapAddr;
     await this.connection.send(req);
   }
-  // #9504
+  // #9802
   async Set660ConfigFileSendOver(addr: number, bBroadcast: boolean, data: number): Promise<void> {
     const $data = encodeUIntLE(data, AddressMapping.Sender660ConfigFileSendOverOccupancy);
     const req = new Request($data, bBroadcast, 'Set660ConfigFileSendOver');
@@ -4584,7 +4605,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender660ConfigFileSendOverAddr;
     await this.connection.send(req);
   }
-  // #9514
+  // #9812
   async ReadSender_VideoScalingMode(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.Sender_VideoScalingModeOccupancy,
@@ -4594,7 +4615,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_VideoScalingModeAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #9534
+  // #9832
   async SetSender_VideoScalingMode(
     addr: number,
     bBoradcast: boolean,
@@ -4605,7 +4626,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_VideoScalingModeAddr;
     await this.connection.send(req);
   }
-  // #9544
+  // #9842
   async ReadSender_VideoScreenOffset(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.Sender_VideoScreenOffsetOccupancy,
@@ -4615,7 +4636,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_VideoScreenOffsetAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #9564
+  // #9862
   async SetSender_VideoScreenOffset(
     addr: number,
     bBoradcast: boolean,
@@ -4628,7 +4649,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_VideoScreenOffsetAddr;
     await this.connection.send(req);
   }
-  // #9573
+  // #9871
   async ReadSender_VideoInputCut(addr: number): Promise<Buffer> {
     const req = new Request(
       AddressMapping.Sender_VideoInputCutOccupancy,
@@ -4638,7 +4659,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_VideoInputCutAddr;
     return (await this.connection.send(req)).data;
   }
-  // #9593
+  // #9891
   async SetSender_VideoInputCut(
     addr: number,
     bBoradcast: boolean,
@@ -4651,7 +4672,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_VideoInputCutAddr;
     await this.connection.send(req);
   }
-  // #9602
+  // #9900
   async ReadSender_VideoWindowRect(addr: number): Promise<Buffer> {
     const req = new Request(
       AddressMapping.Sender_VideoWindowRectOccupancy,
@@ -4661,7 +4682,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_VideoWindowRectAddr;
     return (await this.connection.send(req)).data;
   }
-  // #9622
+  // #9920
   async SetSender_VideoWindowRect(
     addr: number,
     bBoradcast: boolean,
@@ -4674,7 +4695,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_VideoWindowRectAddr;
     await this.connection.send(req);
   }
-  // #9631
+  // #9929
   async ReadSender_VideoMosaicData(addr: number): Promise<Buffer> {
     const req = new Request(
       AddressMapping.Sender_VideoMosaicOccupancy,
@@ -4684,7 +4705,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_VideoMosaicAddr;
     return (await this.connection.send(req)).data;
   }
-  // #9651
+  // #9949
   async SetSender_VideoMosaicData(
     addr: number,
     bBoradcast: boolean,
@@ -4697,7 +4718,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_VideoMosaicAddr;
     await this.connection.send(req);
   }
-  // #9660
+  // #9958
   async ReadSender_InputVedioSource(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.Sender_InputVedioSourceOccupancy,
@@ -4707,14 +4728,14 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_InputVedioSourceAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #9680
+  // #9978
   async SetSender_InputVedioSource(addr: number, bBoradcast: boolean, data: number): Promise<void> {
     const req = new Request([data], bBoradcast, 'SetSender_InputVedioSource');
     req.destination = addr;
     req.address = AddressMapping.Sender_InputVedioSourceAddr;
     await this.connection.send(req);
   }
-  // #9690
+  // #9988
   async ReadSender_VideoInputSource(addr: number): Promise<Buffer> {
     const req = new Request(
       AddressMapping.Sender_VideoInputSourceOccupancy,
@@ -4724,7 +4745,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_VideoInputSourceAddr;
     return (await this.connection.send(req)).data;
   }
-  // #9710
+  // #10008
   async SetSender_VideoInputSource(
     addr: number,
     bBoradcast: boolean,
@@ -4737,7 +4758,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_VideoInputSourceAddr;
     await this.connection.send(req);
   }
-  // #9719
+  // #10017
   async ReadSender_VideoRealDvi(addr: number): Promise<Buffer> {
     const req = new Request(
       AddressMapping.Sender_VideoRealDviAddrOccupancy,
@@ -4747,7 +4768,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_VideoRealDviAddr;
     return (await this.connection.send(req)).data;
   }
-  // #9739
+  // #10037
   async ReadSender_EnableSyncAndTotalData(addr: number): Promise<Buffer> {
     const req = new Request(
       AddressMapping.Sender_EnableSyncAndTotalDataOccupancy,
@@ -4757,7 +4778,20 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_EnableSyncAndTotalDataAddr;
     return (await this.connection.send(req)).data;
   }
-  // #9759
+  // #10057
+  async SetSender_TopuUpdateParams(
+    addr: number,
+    bBoradcast: boolean,
+    data: number[] | Buffer,
+  ): Promise<void> {
+    if (data.length !== AddressMapping.Sender_TopoEndCmdAddrOccupancy)
+      throw new TypeError(`Invalid buffer size: ${data.length}`);
+    const req = new Request(data, bBoradcast, 'SetSender_TopuUpdateParams');
+    req.destination = addr;
+    req.address = AddressMapping.Sender_TopoEndCmdAddraAddr;
+    await this.connection.send(req);
+  }
+  // #10066
   async SetSender_EnableSyncAndTotalData(
     addr: number,
     bBoradcast: boolean,
@@ -4770,7 +4804,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_EnableSyncAndTotalDataAddr;
     await this.connection.send(req);
   }
-  // #9768
+  // #10075
   async SetSoftToHWHeartbeatTime(
     addr: number,
     bBroadcast: boolean,
@@ -4781,14 +4815,14 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = 33554495;
     await this.connection.send(req);
   }
-  // #9777
+  // #10084
   async ReadSender_HardWareBackupInfos(addr: number, dataLength: number): Promise<Buffer> {
     const req = new Request(dataLength, 'ReadSender_HardWareBackupInfos');
     req.destination = addr;
     req.address = AddressMapping.Sender_HardWareBackupInfoAddr;
     return (await this.connection.send(req)).data;
   }
-  // #9797
+  // #10104
   async SetSender_HardWareBackupInfos(
     addr: number,
     bBoradcast: boolean,
@@ -4799,7 +4833,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_HardWareBackupInfoAddr;
     await this.connection.send(req);
   }
-  // #9806
+  // #10113
   async ReadSender_ScreenAdjustBrightFlag(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.BrightnessSyncAdjustFlagOccupancy,
@@ -4809,7 +4843,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.BrightnessSyncAdjustFlagAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #9830
+  // #10137
   async SetSender_ScreenAdjustBrightCommand(
     addr: number,
     bBoradcast: boolean,
@@ -4820,21 +4854,21 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_ScreenAdjustBrightAddr;
     await this.connection.send(req);
   }
-  // #9839
+  // #10146
   async Read_EquipmentIP(addr: number): Promise<Buffer> {
     const req = new Request(AddressMapping.Sender_VideoEquipmentIPOccupancy, 'Read_EquipmentIP');
     req.destination = addr;
     req.address = AddressMapping.Sender_VideoEquipmentIPAddr;
     return (await this.connection.send(req)).data;
   }
-  // #9848
+  // #10155
   async Set_EquipmentIP(addr: number, bBoradcast: boolean, data: number[] | Buffer): Promise<void> {
     const req = new Request(data, bBoradcast, 'Set_EquipmentIP');
     req.destination = addr;
     req.address = AddressMapping.Sender_VideoEquipmentIPAddr;
     await this.connection.send(req);
   }
-  // #9868
+  // #10175
   async Read_VideoSourceState(addr: number): Promise<Buffer> {
     const req = new Request(
       AddressMapping.Sender_VideoSourceStateOccupancy,
@@ -4844,7 +4878,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_VideoSourceStateAddr;
     return (await this.connection.send(req)).data;
   }
-  // #9888
+  // #10195
   async ReadSender_HWScreenDisplayFlag(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.Sender_HWScreenDisplayFlagOccupancy,
@@ -4854,7 +4888,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_HWScreenDisplayBaseAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #9897
+  // #10204
   async WriteSender_HWScreenDisplayInfo(
     addr: number,
     bBoradcast: boolean,
@@ -4865,7 +4899,52 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_HWScreenDisplayBaseAddr;
     await this.connection.send(req);
   }
-  // #9920
+  // #10213
+  async WriteSender_HWScreenDisplayInfoYXP(
+    addr: number,
+    bBoradcast: boolean,
+    data: number[] | Buffer,
+  ): Promise<void> {
+    const req = new Request(data, bBoradcast, 'WriteSender_HWScreenDisplayInfoYXP');
+    req.destination = addr;
+    req.address = AddressMapping.Sender_HWScreenDisplayYXPParamAddr;
+    await this.connection.send(req);
+  }
+  // #10222
+  async WriteSender_HWScreenDisplayParamEnable(
+    addr: number,
+    bBoradcast: boolean,
+    data: number[] | Buffer,
+  ): Promise<void> {
+    const req = new Request(data, bBoradcast, 'WriteSender_HWScreenDisplayParamEnable');
+    req.destination = addr;
+    req.address = AddressMapping.Sender_HWScreenDisplayParamEnableAddr;
+    await this.connection.send(req);
+  }
+  // #10231
+  async WriteSender_HWScreenDisplayDataParam(
+    addr: number,
+    bBoradcast: boolean,
+    data: number[] | Buffer,
+  ): Promise<void> {
+    const req = new Request(data, bBoradcast, 'WriteSender_HWScreenDisplayDataParam');
+    req.destination = addr;
+    req.address = AddressMapping.Sender_HWScreenDisplayDataParamAddr;
+    await this.connection.send(req);
+  }
+  // #10240
+  async WriteSender_HWScreenDisplayYXPDataValue(
+    addr: number,
+    bBoradcast: boolean,
+    data: number[] | Buffer,
+    sendAddr: number,
+  ): Promise<void> {
+    const req = new Request(data, bBoradcast, 'WriteSender_HWScreenDisplayYXPDataValue');
+    req.destination = addr;
+    req.address = sendAddr;
+    await this.connection.send(req);
+  }
+  // #10249
   async WriteSender_HWScreenData(
     addr: number,
     bBoradcast: boolean,
@@ -4876,7 +4955,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_HWScreenDisplayDataAddr;
     await this.connection.send(req);
   }
-  // #9929
+  // #10258
   async ReadMasterOrSlaveState(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.MasterOrSlaveDeviceStateOccupancy,
@@ -4886,21 +4965,21 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.MasterOrSlaveDeviceStateAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #9938
+  // #10267
   async ReadSenderCPUIdData(addr: number): Promise<Buffer> {
     const req = new Request(12, 'ReadSenderCPUIdData');
     req.destination = addr;
     req.address = 32;
     return (await this.connection.send(req)).data;
   }
-  // #9947
+  // #10276
   async ReadSenderDVIStatus(addr: number): Promise<number> {
     const req = new Request(1, 'ReadSenderDVIStatus');
     req.destination = addr;
     req.address = 33554455;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #9956
+  // #10285
   async SetMasterOrSlaveState(addr: number, stateType: DeviceStateTypesEnum): Promise<void> {
     let data: Buffer | null;
     data = (($stateType1: DeviceStateTypesEnum) => {
@@ -4929,7 +5008,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
-  // #10040
+  // #10369
   async SetSender_AllFileLength(addr: number, bBroadcast: boolean, fileLen: number): Promise<void> {
     let num: number = (AddressMapping.Sender_AllFileProgramLengthAddr >>> 16) & 65535;
     let num2: number = AddressMapping.Sender_AllFileProgramLengthAddr & 65535;
@@ -4942,7 +5021,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
-  // #10054
+  // #10383
   async SetSender_CurSendFileLength(
     addr: number,
     bBroadcast: boolean,
@@ -4959,7 +5038,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
-  // #10068
+  // #10397
   async SetSender5C_FPGA(
     addr: number,
     bBroadcast: boolean,
@@ -4990,7 +5069,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num3 * 65536 + num4;
     await this.connection.send(req);
   }
-  // #10098
+  // #10427
   async SetSender4C_FPGA(
     addr: number,
     bBroadcast: boolean,
@@ -5018,7 +5097,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num3 * 65536 + num4;
     await this.connection.send(req);
   }
-  // #10124
+  // #10453
   async SetSender8028_FPGA(
     addr: number,
     bBroadcast: boolean,
@@ -5046,7 +5125,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num3 * 65536 + num4;
     await this.connection.send(req);
   }
-  // #10150
+  // #10479
   async SetSender207_Mcu(
     addr: number,
     bBroadcast: boolean,
@@ -5074,7 +5153,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num3 * 65536 + num4;
     await this.connection.send(req);
   }
-  // #10176
+  // #10505
   async SetSender_ImageFileData(
     addr: number,
     bBroadcast: boolean,
@@ -5102,7 +5181,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num3 * 65536 + num4;
     await this.connection.send(req);
   }
-  // #10202
+  // #10531
   async SetSender_WordStockFileData(
     addr: number,
     bBroadcast: boolean,
@@ -5130,7 +5209,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num3 * 65536 + num4;
     await this.connection.send(req);
   }
-  // #10228
+  // #10557
   async SetSender_WebpageFileData(
     addr: number,
     bBroadcast: boolean,
@@ -5158,7 +5237,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num3 * 65536 + num4;
     await this.connection.send(req);
   }
-  // #10254
+  // #10583
   async ReadSender_ImageProgramEdition(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.Sender_ImageProgramEditionOccupancy,
@@ -5168,7 +5247,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_ImageProgramEditionAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #10263
+  // #10592
   async ReadSender_ImageProgramTailEdition(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.Sender_ImageProgramTailEditionOccupancy,
@@ -5178,7 +5257,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_ImageProgramTailEditAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #10272
+  // #10601
   async ReadSender_WebProgramEdition(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.Sender_WebProgramEditionOccupancy,
@@ -5188,7 +5267,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_WebProgramEditAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #10281
+  // #10610
   async ReadSender_WebProgramTailEdition(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.Sender_WebProgramTailEditionOccupancy,
@@ -5198,7 +5277,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_WebProgramTailEditAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #10290
+  // #10619
   async ReadSender_WordStockProgramEdition(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.Sender_WordStockProgramEditionOccupancy,
@@ -5208,7 +5287,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_WordStockProgramEditAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #10299
+  // #10628
   async ReadSender_WordStockProgramTailEdition(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.Sender_WordStockProgramTailEditionOccupancy,
@@ -5218,14 +5297,14 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_WordStockProgramTailEditAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #10308
+  // #10637
   async ReadSender_V900IsInBoot(addr: number): Promise<number> {
     const req = new Request(AddressMapping.Sender_V900IsInBootOccupancy, 'ReadSender_V900IsInBoot');
     req.destination = addr;
     req.address = AddressMapping.Sender_V900IsInBootAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #10328
+  // #10657
   async WriteSourceBackupInfo(
     addr: number,
     bBroadcast: boolean,
@@ -5249,7 +5328,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num2 * 65536 + num3;
     await this.connection.send(req);
   }
-  // #10349
+  // #10678
   async WriteSourceBackupInfoNew(
     addr: number,
     bBroadcast: boolean,
@@ -5273,21 +5352,21 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num2 * 65536 + num3;
     await this.connection.send(req);
   }
-  // #10410
+  // #10739
   async ReadSourceBackupInfo(addr: number, readLength: number): Promise<Buffer> {
     const req = new Request(readLength, 'ReadSourceBackupInfo');
     req.destination = addr;
     req.address = AddressMapping.SourceBackupAddr;
     return (await this.connection.send(req)).data;
   }
-  // #10419
+  // #10748
   async ReadDeviceTable(addr: number, readLen: number): Promise<Buffer> {
     const req = new Request(readLen, 'ReadDeviceTable');
     req.destination = addr;
     req.address = AddressMapping.DeviceTableAddr;
     return (await this.connection.send(req)).data;
   }
-  // #10428
+  // #10757
   async ReadSupportDeviceTableTag(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.SupportDeviceTableOccupancy,
@@ -5297,24 +5376,21 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.SupportDeviceTableAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #10437
+  // #10766
   async ReadDeviceExtendType(addr: number): Promise<number> {
     const req = new Request(AddressMapping.DeviceExtendTypeOccupancy, 'ReadDeviceExtendType');
     req.destination = addr;
     req.address = AddressMapping.DeviceExtendTypeAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #10446
-  async ReadResolutionExtend(addr: number): Promise<Buffer> {
-    const req = new Request(
-      AddressMapping.Sender_ResolutionExtendOccupancy,
-      'ReadResolutionExtend',
-    );
+  // #10775
+  async ReadSenderPararms(addr: number): Promise<Buffer> {
+    const req = new Request(AddressMapping.Sender_AllDataSpaceOccupancy, 'ReadSenderPararms');
     req.destination = addr;
-    req.address = AddressMapping.Sender_ResolutionExtendAddr;
+    req.address = AddressMapping.Sender_AllDataAddr;
     return (await this.connection.send(req)).data;
   }
-  // #10466
+  // #10795
   async ReadBlackScreenSleepParam(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.Sender_BlackScreenSleepLength,
@@ -5324,7 +5400,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_BlackScreenSleepAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #10475
+  // #10804
   async SetBlackScreenSleepParam(
     addr: number,
     bBoradcast: boolean,
@@ -5335,14 +5411,14 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender_BlackScreenSleepAddr;
     await this.connection.send(req);
   }
-  // #10484
+  // #10813
   async ReadToneValue(addr: number): Promise<number> {
     const req = new Request(AddressMapping.SenderToneResultOccupancy, 'ReadToneValue');
     req.destination = addr;
     req.address = AddressMapping.SenderToneResultddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #10505
+  // #10834
   async SetToneValue(addr: number, bBroadcast: boolean, dht: number): Promise<void> {
     const $data = encodeUIntLE(dht, AddressMapping.SenderToneResultOccupancy);
     const req = new Request($data, bBroadcast, 'SetToneValue');
@@ -5350,14 +5426,14 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.SenderToneResultddr;
     await this.connection.send(req);
   }
-  // #10516
+  // #10845
   async ReadSaturationValue(addr: number): Promise<number> {
     const req = new Request(AddressMapping.SenderSaturationResultOccupancy, 'ReadSaturationValue');
     req.destination = addr;
     req.address = AddressMapping.SenderSaturationResultAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #10536
+  // #10865
   async SetSaturationValue(addr: number, bBroadcast: boolean, dht: number): Promise<void> {
     const $data = encodeUIntLE(dht, AddressMapping.SenderSaturationResultOccupancy);
     const req = new Request($data, bBroadcast, 'SetSaturationValue');
@@ -5365,14 +5441,14 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.SenderSaturationResultAddr;
     await this.connection.send(req);
   }
-  // #10547
+  // #10876
   async ReadContrastValue(addr: number): Promise<number> {
     const req = new Request(AddressMapping.SenderContrastResultOccupancy, 'ReadContrastValue');
     req.destination = addr;
     req.address = AddressMapping.SenderContrastResultAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #10567
+  // #10896
   async SetContrastValue(addr: number, bBroadcast: boolean, dht: number): Promise<void> {
     const $data = encodeUIntLE(dht, AddressMapping.SenderContrastResultOccupancy);
     const req = new Request($data, bBroadcast, 'SetContrastValue');
@@ -5380,14 +5456,14 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.SenderContrastResultAddr;
     await this.connection.send(req);
   }
-  // #10578
+  // #10907
   async GetDeviceLevel(addr: number): Promise<number> {
     const req = new Request(AddressMapping.SenderContrastResultOccupancy, 'GetDeviceLevel');
     req.destination = addr;
     req.address = AddressMapping.SenderLevelAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #10587
+  // #10916
   async ReadBlankingTime5253Value(
     addr: number,
     portAddr: number,
@@ -5401,7 +5477,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.BlankingTime5253Addr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #10609
+  // #10938
   async SetBlankingTime5253Value(
     addr: number,
     portAddr: number,
@@ -5419,7 +5495,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.BlankingTime5253Addr;
     await this.connection.send(req);
   }
-  // #10618
+  // #10947
   async ReadLowAshCompensationOne5253Value(
     addr: number,
     portAddr: number,
@@ -5436,7 +5512,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.LowAshCompensationOne5253Addr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #10638
+  // #10967
   async SetLowAshCompensationOne5253Value(
     addr: number,
     portAddr: number,
@@ -5456,7 +5532,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.LowAshCompensationOne5253Addr;
     await this.connection.send(req);
   }
-  // #10649
+  // #10978
   async ReadLowAshCompensationTwo5253Value(
     addr: number,
     portAddr: number,
@@ -5473,7 +5549,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.LowAshCompensationTwo5253Addr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #10669
+  // #10998
   async SetLowAshCompensationTwo5253Value(
     addr: number,
     portAddr: number,
@@ -5493,7 +5569,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.LowAshCompensationTwo5253Addr;
     await this.connection.send(req);
   }
-  // #10680
+  // #11009
   async SetConfigRegisterWrite7(
     addr: number,
     portAddr: number,
@@ -5511,7 +5587,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ConfigRegisterWriteAddr7;
     await this.connection.send(req);
   }
-  // #10689
+  // #11018
   async ReadDeltaTValue(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.DeltaTOccupancy, 'ReadDeltaTValue');
     req.destination = addr;
@@ -5521,7 +5597,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.DeltaTAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #10709
+  // #11038
   async SetDeltaTValue(
     addr: number,
     portAddr: number,
@@ -5537,7 +5613,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.DeltaTAddr;
     await this.connection.send(req);
   }
-  // #10720
+  // #11049
   async ReadDHTValue(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.DHTOccupancy, 'ReadDHTValue');
     req.destination = addr;
@@ -5547,7 +5623,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.DHTAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #10740
+  // #11069
   async SetDHTValue(
     addr: number,
     portAddr: number,
@@ -5563,7 +5639,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.DHTAddr;
     await this.connection.send(req);
   }
-  // #10751
+  // #11080
   async WriteSUM2033GammaSwitchState(
     addr: number,
     portAddr: number,
@@ -5571,8 +5647,6 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     bBroadcast: boolean,
     mutiChipRamA: number[] | Buffer,
   ): Promise<void> {
-    if (mutiChipRamA.length !== 0)
-      throw new TypeError(`Invalid buffer size: ${mutiChipRamA.length}`);
     const req = new Request(mutiChipRamA, bBroadcast, 'WriteSUM2033GammaSwitchState');
     req.destination = addr;
     req.deviceType = 1;
@@ -5581,7 +5655,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.SUM2033WriteGammaSwitchStateAddr;
     await this.connection.send(req);
   }
-  // #10775
+  // #11104
   async ReadSUM2033GammaSwitchState(
     addr: number,
     portAddr: number,
@@ -5596,7 +5670,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.SUM2033WriteGammaSwitchStateAddr;
     return (await this.connection.send(req)).data;
   }
-  // #10784
+  // #11113
   async SetMBI5252ChannelState(
     addr: number,
     portAddr: number,
@@ -5604,8 +5678,6 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     bBroadcast: boolean,
     mutiChipRamA: number[] | Buffer,
   ): Promise<void> {
-    if (mutiChipRamA.length !== 0)
-      throw new TypeError(`Invalid buffer size: ${mutiChipRamA.length}`);
     const req = new Request(mutiChipRamA, bBroadcast, 'SetMBI5252ChannelState');
     req.destination = addr;
     req.deviceType = 1;
@@ -5614,7 +5686,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.MBI5252SetChannelStateAddr;
     await this.connection.send(req);
   }
-  // #10795
+  // #11124
   async SetMBI5252AutoResetState(
     addr: number,
     portAddr: number,
@@ -5622,8 +5694,6 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     bBroadcast: boolean,
     mutiChipRamA: number[] | Buffer,
   ): Promise<void> {
-    if (mutiChipRamA.length !== 0)
-      throw new TypeError(`Invalid buffer size: ${mutiChipRamA.length}`);
     const req = new Request(mutiChipRamA, bBroadcast, 'SetMBI5252AutoResetState');
     req.destination = addr;
     req.deviceType = 1;
@@ -5632,7 +5702,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.MBI5252SetResetStateAddr;
     await this.connection.send(req);
   }
-  // #10806
+  // #11135
   async SetMBI5252ManualReset(
     addr: number,
     portAddr: number,
@@ -5647,7 +5717,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.MBI5252SetManualResetAddr;
     await this.connection.send(req);
   }
-  // #10817
+  // #11146
   async SetMBI5252AutoReset(
     addr: number,
     portAddr: number,
@@ -5655,8 +5725,6 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     bBroadcast: boolean,
     mutiChipRamA: number[] | Buffer,
   ): Promise<void> {
-    if (mutiChipRamA.length !== 0)
-      throw new TypeError(`Invalid buffer size: ${mutiChipRamA.length}`);
     const req = new Request(mutiChipRamA, bBroadcast, 'SetMBI5252AutoReset');
     req.destination = addr;
     req.deviceType = 1;
@@ -5665,7 +5733,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.MBI5252SetAutoResetAddr;
     await this.connection.send(req);
   }
-  // #10828
+  // #11157
   async SetMBI5252AutoResetTime(
     addr: number,
     portAddr: number,
@@ -5673,8 +5741,6 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     bBroadcast: boolean,
     mutiChipRamA: number[] | Buffer,
   ): Promise<void> {
-    if (mutiChipRamA.length !== 0)
-      throw new TypeError(`Invalid buffer size: ${mutiChipRamA.length}`);
     const req = new Request(mutiChipRamA, bBroadcast, 'SetMBI5252AutoResetTime');
     req.destination = addr;
     req.deviceType = 1;
@@ -5683,7 +5749,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.MBI5252SetAutoResetTimeAddr;
     await this.connection.send(req);
   }
-  // #10839
+  // #11168
   async ReadMBI5252AutoResetTime(
     addr: number,
     portAddr: number,
@@ -5700,7 +5766,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.MBI5252SetAutoResetTimeAddr;
     return (await this.connection.send(req)).data;
   }
-  // #10861
+  // #11190
   async ReadScannerMouldeState(
     addr: number,
     portAddr: number,
@@ -5715,7 +5781,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.SUM6060ReadMouldeStateAddr;
     return (await this.connection.send(req)).data;
   }
-  // #10883
+  // #11212
   async WriteScannerMouldeState(
     addr: number,
     portAddr: number,
@@ -5723,8 +5789,6 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     bBroadcast: boolean,
     mutiChipRamA: number[] | Buffer,
   ): Promise<void> {
-    if (mutiChipRamA.length !== 0)
-      throw new TypeError(`Invalid buffer size: ${mutiChipRamA.length}`);
     const req = new Request(mutiChipRamA, bBroadcast, 'WriteScannerMouldeState');
     req.destination = addr;
     req.deviceType = 1;
@@ -5733,7 +5797,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.SUM6060WriteMouldeStateAddr;
     await this.connection.send(req);
   }
-  // #10894
+  // #11223
   async ReadScannerRT5958TinyAfterglow(
     addr: number,
     portAddr: number,
@@ -5748,7 +5812,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ReadRT5958TinyAfterglowAddr;
     return (await this.connection.send(req)).data;
   }
-  // #10916
+  // #11245
   async WriteScannerRT5958TinyAfterglow(
     addr: number,
     portAddr: number,
@@ -5756,8 +5820,6 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     bBroadcast: boolean,
     mutiChipRamA: number[] | Buffer,
   ): Promise<void> {
-    if (mutiChipRamA.length !== 0)
-      throw new TypeError(`Invalid buffer size: ${mutiChipRamA.length}`);
     const req = new Request(mutiChipRamA, bBroadcast, 'WriteScannerRT5958TinyAfterglow');
     req.destination = addr;
     req.deviceType = 1;
@@ -5766,7 +5828,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ReadRT5958TinyAfterglowAddr;
     await this.connection.send(req);
   }
-  // #10927
+  // #11256
   async ReadScannerRT5958TinyLineFeed(
     addr: number,
     portAddr: number,
@@ -5781,7 +5843,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ReadRT5958TinyLineFeedAddr;
     return (await this.connection.send(req)).data;
   }
-  // #10949
+  // #11278
   async WriteScannerRT5958TinyLineFeed(
     addr: number,
     portAddr: number,
@@ -5789,8 +5851,6 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     bBroadcast: boolean,
     mutiChipRamA: number[] | Buffer,
   ): Promise<void> {
-    if (mutiChipRamA.length !== 0)
-      throw new TypeError(`Invalid buffer size: ${mutiChipRamA.length}`);
     const req = new Request(mutiChipRamA, bBroadcast, 'WriteScannerRT5958TinyLineFeed');
     req.destination = addr;
     req.deviceType = 1;
@@ -5799,7 +5859,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ReadRT5958TinyLineFeedAddr;
     await this.connection.send(req);
   }
-  // #10960
+  // #11289
   async ReadScanCardModle(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.ScanCardModleOccupancy, 'ReadScanCardModle');
     req.destination = addr;
@@ -5809,7 +5869,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScanCardModleAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #10980
+  // #11309
   async ReadA4ScanCardModle(
     addr: number,
     portAddr: number,
@@ -5823,7 +5883,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.A4ScanCardModleAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #10989
+  // #11318
   async ReadScanCardGoldenFPGAProgramVerion(
     addr: number,
     portAddr: number,
@@ -5840,7 +5900,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScanCardGoldenFPGAProgramVerionAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #11009
+  // #11338
   async SetRealPhysicalGroup(
     addr: number,
     portAddr: number,
@@ -5856,7 +5916,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.RealPhysicalGroupNumAddr;
     await this.connection.send(req);
   }
-  // #11019
+  // #11348
   async SetIrregularCabinetRealGroup(
     addr: number,
     portAddr: number,
@@ -5872,7 +5932,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.IrRegular_RealPhysicalGroupsAddr;
     await this.connection.send(req);
   }
-  // #11028
+  // #11357
   async ReadIrregularCabinetRealGroup(
     addr: number,
     portAddr: number,
@@ -5887,7 +5947,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.IrRegular_RealPhysicalGroupsAddr;
     return (await this.connection.send(req)).data;
   }
-  // #11037
+  // #11366
   async SetIrregularCabinetDataGroupOutputInfo(
     addr: number,
     portAddr: number,
@@ -5903,7 +5963,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.IrRegular_DataGroupOutputInfoAddr;
     await this.connection.send(req);
   }
-  // #11046
+  // #11375
   async ReadIrregularCabinetDataGroupOutputInfo(
     addr: number,
     portAddr: number,
@@ -5918,7 +5978,23 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.IrRegular_DataGroupOutputInfoAddr;
     return (await this.connection.send(req)).data;
   }
-  // #11055
+  // #11384
+  async SetIrregularCabinetDataGroupOutputInfoNew(
+    addr: number,
+    portAddr: number,
+    scanBoardAddr: number,
+    bBroadcast: boolean,
+    data: number[] | Buffer,
+  ): Promise<void> {
+    const req = new Request(data, bBroadcast, 'SetIrregularCabinetDataGroupOutputInfoNew');
+    req.destination = addr;
+    req.deviceType = 1;
+    req.port = portAddr;
+    req.rcvIndex = scanBoardAddr;
+    req.address = AddressMapping.IrRegular_DataGroupOutputInfoAddrNew;
+    await this.connection.send(req);
+  }
+  // #11393
   async SetCabinetData64GroupOutputInfo(
     addr: number,
     portAddr: number,
@@ -5934,7 +6010,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Data64GroupOutputInfoAddr;
     await this.connection.send(req);
   }
-  // #11064
+  // #11402
   async SetRemoveChipChannelData(
     addr: number,
     portAddr: number,
@@ -5950,7 +6026,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Module_RemoveChipChannelAddr;
     await this.connection.send(req);
   }
-  // #11073
+  // #11411
   async ReadRemoveChipChannelData(
     addr: number,
     portAddr: number,
@@ -5965,7 +6041,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Module_RemoveChipChannelAddr;
     return (await this.connection.send(req)).data;
   }
-  // #11082
+  // #11420
   async SetScannerDehumidPara(
     addr: number,
     portAddr: number,
@@ -5983,7 +6059,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.DehumidParaAddr;
     await this.connection.send(req);
   }
-  // #11091
+  // #11429
   async ReadScannerDehumidPara(
     addr: number,
     portAddr: number,
@@ -5997,7 +6073,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.DehumidParaAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #11100
+  // #11438
   async SetDehumidAdjustTime(
     addr: number,
     portAddr: number,
@@ -6015,7 +6091,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.DehumidAdjustTimeAddr;
     await this.connection.send(req);
   }
-  // #11109
+  // #11447
   async ReadDehumidAdjustTime(
     addr: number,
     portAddr: number,
@@ -6029,7 +6105,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.DehumidAdjustTimeAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #11118
+  // #11456
   async SetScreenEncrypt(
     addr: number,
     portAddr: number,
@@ -6046,7 +6122,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScreenEncryptAddr;
     await this.connection.send(req);
   }
-  // #11128
+  // #11466
   async SetScreenDecrypt(
     addr: number,
     portAddr: number,
@@ -6063,7 +6139,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScreenDecryptAddr;
     await this.connection.send(req);
   }
-  // #11138
+  // #11476
   async SetCoefficientStore2SpiFlash(
     addr: number,
     portAddr: number,
@@ -6083,7 +6159,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.CoefficientStore2SpiFlashAddr;
     await this.connection.send(req);
   }
-  // #11149
+  // #11487
   async SaveBrightDarkLineFixCoefsToFlash(
     addr: number,
     portAddr: number,
@@ -6103,7 +6179,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.CoefficientStore2SpiFlashAddr;
     await this.connection.send(req);
   }
-  // #11160
+  // #11498
   async RecoveryCoefficientStore2SpiFlash(
     addr: number,
     portAddr: number,
@@ -6123,7 +6199,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.RecoveryCoefficientStore2SpiFlashAddr;
     await this.connection.send(req);
   }
-  // #11171
+  // #11509
   async SetCoefficientStore2IIcFlash(
     addr: number,
     portAddr: number,
@@ -6143,7 +6219,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.CoefficientStore2IIcFlashAddr;
     await this.connection.send(req);
   }
-  // #11182
+  // #11520
   async SetCoefficientReloadFromSpiFlash(
     addr: number,
     portAddr: number,
@@ -6163,7 +6239,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.CoefficientReloadFromSpiFlashAddr;
     await this.connection.send(req);
   }
-  // #11193
+  // #11531
   async SetCheckModuleFlashCmd(
     addr: number,
     portAddr: number,
@@ -6180,7 +6256,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.CheckModuleFlashCmdAddr;
     await this.connection.send(req);
   }
-  // #11204
+  // #11542
   async ReadCheckModuleFlashResult(
     addr: number,
     portAddr: number,
@@ -6197,7 +6273,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.CheckModuleFlashResultAddr;
     return (await this.connection.send(req)).data;
   }
-  // #11213
+  // #11551
   async ReadCheckModuleFlashResult_1(
     addr: number,
     portAddr: number,
@@ -6214,7 +6290,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
       ((AddressMapping.CheckModuleFlashResultAddr + 16) & 65535);
     return (await this.connection.send(req)).data;
   }
-  // #11267
+  // #11605
   async SetCheckModuleFlashResult(
     addr: number,
     portAddr: number,
@@ -6254,7 +6330,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
-  // #11294
+  // #11632
   async SetUpdateCorrectionCoefficientCmd(
     addr: number,
     portAddr: number,
@@ -6271,7 +6347,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.UpdateCorrectionCoefficientCmdAddr;
     await this.connection.send(req);
   }
-  // #11304
+  // #11642
   async GetScanerFunctionTable(Sender: number, portAddr: number, Scan: number): Promise<Buffer> {
     const req = new Request(AddressMapping.ScannerFunctionTableOccupancy, 'GetScanerFunctionTable');
     req.destination = Sender;
@@ -6281,7 +6357,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScannerFunctionTableAddr;
     return (await this.connection.send(req)).data;
   }
-  // #11313
+  // #11651
   async GetGrayCoefficientEN(Sender: number, portAddr: number, Scan: number): Promise<number> {
     const req = new Request(AddressMapping.GrayCoefficientENAddrOccupancy, 'GetGrayCoefficientEN');
     req.destination = Sender;
@@ -6291,7 +6367,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.GrayCoefficientENAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #11322
+  // #11660
   async SetGrayCoefficientEN(
     Sender: number,
     portAddr: number,
@@ -6307,7 +6383,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.GrayCoefficientENAddr;
     await this.connection.send(req);
   }
-  // #11331
+  // #11669
   async SetMaskOpreation(
     Sender: number,
     portAddr: number,
@@ -6323,7 +6399,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.MaskAddr;
     await this.connection.send(req);
   }
-  // #11340
+  // #11678
   async GetScannerSpiSpeedAdjust(Sender: number, portAddr: number, Scan: number): Promise<number> {
     const req = new Request(
       AddressMapping.ScannerSpiSpeedAdjustOccupancy,
@@ -6336,7 +6412,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScannerSpiSpeedAdjustAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #11349
+  // #11687
   async SetScannerSpiSpeedAdjust(
     Sender: number,
     portAddr: number,
@@ -6354,7 +6430,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScannerSpiSpeedAdjustAddr;
     await this.connection.send(req);
   }
-  // #11358
+  // #11696
   async SetSoftwareCoefficientAccelerateFlag(
     Sender: number,
     portAddr: number,
@@ -6370,7 +6446,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.SoftwareCoefficientAccelerateFlag;
     await this.connection.send(req);
   }
-  // #11376
+  // #11714
   async ModuleOperCmd(
     addr: number,
     portAddr: number,
@@ -6388,7 +6464,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ModuleOperCmdAddr;
     await this.connection.send(req);
   }
-  // #11385
+  // #11723
   async ReadLightPlankFlashTopology(
     addr: number,
     portAddr: number,
@@ -6405,7 +6481,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.LightPlankFlashTopologyAddr;
     return (await this.connection.send(req)).data;
   }
-  // #11405
+  // #11743
   async SetLightPlankFlashTopology(
     addr: number,
     portAddr: number,
@@ -6421,7 +6497,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.LightPlankFlashTopologyAddr;
     await this.connection.send(req);
   }
-  // #11414
+  // #11752
   async ReadLightPlankFlashTopology1(
     addr: number,
     portAddr: number,
@@ -6438,7 +6514,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.LightPlankFlashTopologyAddr1;
     return (await this.connection.send(req)).data;
   }
-  // #11423
+  // #11761
   async SetLightPlankFlashTopology1(
     addr: number,
     portAddr: number,
@@ -6458,7 +6534,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.LightPlankFlashTopologyAddr1;
     await this.connection.send(req);
   }
-  // #11432
+  // #11770
   async SetCoefficientReloadFromIIcFlash(
     addr: number,
     portAddr: number,
@@ -6478,7 +6554,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.CoefficientReloadFromIIcFlashAddr;
     await this.connection.send(req);
   }
-  // #11443
+  // #11781
   async SetCoefficientInSpiFlashErase(
     addr: number,
     portAddr: number,
@@ -6498,7 +6574,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.CoefficientInSpiFlashEraseAddr;
     await this.connection.send(req);
   }
-  // #11454
+  // #11792
   async SetBrightDarkLineCoefsErase(
     addr: number,
     portAddr: number,
@@ -6518,7 +6594,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.BrightDarkLineCoefsInSpiFlashEraseAddr;
     await this.connection.send(req);
   }
-  // #11465
+  // #11803
   async ReadBrightDarkLineFixState(
     addr: number,
     portAddr: number,
@@ -6535,7 +6611,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.BrightDarkLineFixStateAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #11474
+  // #11812
   async ReadCorrectionState(
     addr: number,
     portAddr: number,
@@ -6549,7 +6625,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.CorrectionOnAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #11483
+  // #11821
   async SetLowlumCoefficientErase(
     addr: number,
     portAddr: number,
@@ -6565,7 +6641,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.CoefficientInIIcFlashEraseAddr;
     await this.connection.send(req);
   }
-  // #11492
+  // #11830
   async SetCoefficientInIIcFlashErase(
     addr: number,
     portAddr: number,
@@ -6585,7 +6661,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.CoefficientInIIcFlashEraseAddr;
     await this.connection.send(req);
   }
-  // #11503
+  // #11841
   async SetRebootGoldenFPGAProgram(
     addr: number,
     portAddr: number,
@@ -6605,7 +6681,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.RebootGoldenFPGAProgramAddr;
     await this.connection.send(req);
   }
-  // #11514
+  // #11852
   async SetRebootWorkFPGAProgram(
     addr: number,
     portAddr: number,
@@ -6625,7 +6701,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.RebootWorkFPGAProgramAddr;
     await this.connection.send(req);
   }
-  // #11525
+  // #11863
   async SetFPGAWorkProgramStore(
     addr: number,
     portAddr: number,
@@ -6642,7 +6718,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FPGAWorkProgramStoreAddr;
     await this.connection.send(req);
   }
-  // #11536
+  // #11874
   async SetRebootWorkMCUProgram(
     addr: number,
     portAddr: number,
@@ -6659,7 +6735,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.RebootWorkMCUProgramAddr;
     await this.connection.send(req);
   }
-  // #11547
+  // #11885
   async SetMCUWorkProgramStore(
     addr: number,
     portAddr: number,
@@ -6676,7 +6752,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.MCUWorkProgramStoreAddr;
     await this.connection.send(req);
   }
-  // #11558
+  // #11896
   async SetFPGAGoldenProgramStore(
     addr: number,
     portAddr: number,
@@ -6696,7 +6772,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FPGAGoldenProgramStoreAddr;
     await this.connection.send(req);
   }
-  // #11569
+  // #11907
   async SetParameterReloadFromSpiFlash(
     addr: number,
     portAddr: number,
@@ -6716,7 +6792,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ParameterReloadFromSpiFlashAddr;
     await this.connection.send(req);
   }
-  // #11580
+  // #11918
   async SetParameterStore2SpiFlash(
     addr: number,
     portAddr: number,
@@ -6736,7 +6812,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ParameterStore2SpiFlashAddr;
     await this.connection.send(req);
   }
-  // #11591
+  // #11929
   async SetParameterSender3D(
     addr: number,
     portAddr: number,
@@ -6753,7 +6829,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ParameterStore2SpiFlashAddr;
     await this.connection.send(req);
   }
-  // #11602
+  // #11940
   async SetParameterCorrectCoefficientComponent(
     addr: number,
     portAddr: number,
@@ -6773,7 +6849,23 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.CorrectCoefficientComponent;
     await this.connection.send(req);
   }
-  // #11613
+  // #11951
+  async SetExtendLoadData(
+    addr: number,
+    portAddr: number,
+    scanBoardAddr: number,
+    bBroadcast: boolean,
+    data: number[] | Buffer,
+  ): Promise<void> {
+    const req = new Request(data, bBroadcast, 'SetExtendLoadData');
+    req.destination = addr;
+    req.deviceType = 1;
+    req.port = portAddr;
+    req.rcvIndex = scanBoardAddr;
+    req.address = AddressMappingScanner.ExtendLoadParameterAddr;
+    await this.connection.send(req);
+  }
+  // #11960
   async SetRecaculateParameter(
     addr: number,
     portAddr: number,
@@ -6790,7 +6882,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.RecaculateParameterAddr;
     await this.connection.send(req);
   }
-  // #11623
+  // #11970
   async SetGenLinearScanBoardRunLineTable(
     addr: number,
     portAddr: number,
@@ -6810,7 +6902,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.GenLinearScanBoardRunLineTableAddr;
     await this.connection.send(req);
   }
-  // #11633
+  // #11980
   async SetCoefficienceFromDvi(
     addr: number,
     portAddr: number,
@@ -6830,7 +6922,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.WriteCoefficienceFromDviAddr;
     await this.connection.send(req);
   }
-  // #11643
+  // #11990
   async SetCoefficienceFromDviCommon(
     addr: number,
     portAddr: number,
@@ -6845,7 +6937,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.WriteCommonCoefficienceFromDviAddr;
     await this.connection.send(req);
   }
-  // #11653
+  // #12000
   async SaveCoefficienceCommon(
     addr: number,
     portAddr: number,
@@ -6861,7 +6953,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.SaveCommonCoefficienceAddr;
     await this.connection.send(req);
   }
-  // #11663
+  // #12010
   async SetStoreStartingLogoImage(
     addr: number,
     portAddr: number,
@@ -6881,7 +6973,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.StoreStartingLogoImageAddr;
     await this.connection.send(req);
   }
-  // #11673
+  // #12020
   async SetStoreNoSignalLogoImage(
     addr: number,
     portAddr: number,
@@ -6901,7 +6993,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.StoreNoSignalLogoImageAddr;
     await this.connection.send(req);
   }
-  // #11683
+  // #12030
   async SetStartLedCheck(
     addr: number,
     portAddr: number,
@@ -6918,7 +7010,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.StartLedCheckAddr;
     await this.connection.send(req);
   }
-  // #11693
+  // #12040
   async SetReadColorCoef(
     addr: number,
     portAddr: number,
@@ -6934,7 +7026,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.SetReadColorCoefAddr;
     await this.connection.send(req);
   }
-  // #11703
+  // #12050
   async SetConfigRegister(
     addr: number,
     portAddr: number,
@@ -6942,8 +7034,6 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     bBroadcast: boolean,
     data: number[] | Buffer,
   ): Promise<void> {
-    if (data.length !== AddressMapping.WriteConfigRegisterOccupancy)
-      throw new TypeError(`Invalid buffer size: ${data.length}`);
     const req = new Request(data, bBroadcast, 'SetConfigRegister');
     req.destination = addr;
     req.deviceType = 1;
@@ -6952,7 +7042,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.WriteConfigRegisterAddr;
     await this.connection.send(req);
   }
-  // #11712
+  // #12059
   async SetConfigRegister2017(
     addr: number,
     portAddr: number,
@@ -6970,7 +7060,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.WriteConfigRegisterAddr2017TD;
     await this.connection.send(req);
   }
-  // #11721
+  // #12068
   async SetConfigRegisterFor2200(
     addr: number,
     portAddr: number,
@@ -6986,7 +7076,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.WriteConfigRegisterAddrFor2200;
     await this.connection.send(req);
   }
-  // #11734
+  // #12081
   async Read2200RegisterData(
     addr: number,
     portAddr: number,
@@ -7003,7 +7093,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.WriteConfigRegisterAddrFor2200;
     return (await this.connection.send(req)).data;
   }
-  // #11743
+  // #12090
   async SetConfigRegisterFor2020(
     addr: number,
     portAddr: number,
@@ -7020,7 +7110,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.WriteConfigRegisterAddrFor2020;
     await this.connection.send(req);
   }
-  // #11752
+  // #12099
   async Set5359RegAddress(
     addr: number,
     portAddr: number,
@@ -7036,7 +7126,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Register5359Addres;
     await this.connection.send(req);
   }
-  // #11761
+  // #12108
   async Read5359RegAddress(
     addr: number,
     portAddr: number,
@@ -7051,7 +7141,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Register5359Addres;
     return (await this.connection.send(req)).data;
   }
-  // #11770
+  // #12117
   async Write6867RegData(
     addr: number,
     portAddr: number,
@@ -7067,7 +7157,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Register6867RegAddress;
     await this.connection.send(req);
   }
-  // #11779
+  // #12126
   async Read6867RegData(
     addr: number,
     portAddr: number,
@@ -7082,7 +7172,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Register6867RegAddress;
     return (await this.connection.send(req)).data;
   }
-  // #11788
+  // #12135
   async SetAreaCoefsOperate(
     addr: number,
     portAddr: number,
@@ -7100,7 +7190,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.AreaCoefsOperateAddr;
     await this.connection.send(req);
   }
-  // #11797
+  // #12144
   async SetConfigRegisterWriteType2(
     addr: number,
     portAddr: number,
@@ -7116,7 +7206,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ConfigRegisterWriteType2Addr;
     await this.connection.send(req);
   }
-  // #11811
+  // #12158
   async SetConfigRegisterWrite3(
     addr: number,
     portAddr: number,
@@ -7124,8 +7214,6 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     bBroadcast: boolean,
     data: number[] | Buffer,
   ): Promise<void> {
-    if (data.length !== AddressMapping.ConfigRegisterWrite3Occupancy)
-      throw new TypeError(`Invalid buffer size: ${data.length}`);
     const req = new Request(data, bBroadcast, 'SetConfigRegisterWrite3');
     req.destination = addr;
     req.deviceType = 1;
@@ -7134,7 +7222,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ConfigRegisterWrite3Addr;
     await this.connection.send(req);
   }
-  // #11820
+  // #12167
   async SetIntialRegConfigData(
     addr: number,
     portAddr: number,
@@ -7152,7 +7240,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.IntialRegConfigAddr;
     await this.connection.send(req);
   }
-  // #11829
+  // #12176
   async SetUseColorAdjustMatrix(
     addr: number,
     portAddr: number,
@@ -7168,7 +7256,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.UseColorAdjustMatrixAddr;
     await this.connection.send(req);
   }
-  // #11847
+  // #12194
   async ReadConfigRegiste3rRead(
     addr: number,
     portAddr: number,
@@ -7182,7 +7270,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Config3RegisterWriteAddr;
     return (await this.connection.send(req)).data;
   }
-  // #11867
+  // #12214
   async SetConfigRegisterWrite4(
     addr: number,
     portAddr: number,
@@ -7190,8 +7278,6 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     bBroadcast: boolean,
     data: number[] | Buffer,
   ): Promise<void> {
-    if (data.length !== AddressMapping.Config3RegisterOccupancy)
-      throw new TypeError(`Invalid buffer size: ${data.length}`);
     const req = new Request(data, bBroadcast, 'SetConfigRegisterWrite4');
     req.destination = addr;
     req.deviceType = 1;
@@ -7200,7 +7286,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Config3RegisterWriteAddr;
     await this.connection.send(req);
   }
-  // #11876
+  // #12223
   async SetConfigRegisterWrite4_1(
     addr: number,
     portAddr: number,
@@ -7218,7 +7304,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ConfigRegisterWriteAddr4;
     await this.connection.send(req);
   }
-  // #11884
+  // #12231
   async SetConfigRegisterWrite5(
     addr: number,
     portAddr: number,
@@ -7226,8 +7312,6 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     bBroadcast: boolean,
     data: number[] | Buffer,
   ): Promise<void> {
-    if (data.length !== AddressMapping.Config3RegisterOccupancy)
-      throw new TypeError(`Invalid buffer size: ${data.length}`);
     const req = new Request(data, bBroadcast, 'SetConfigRegisterWrite5');
     req.destination = addr;
     req.deviceType = 1;
@@ -7236,7 +7320,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ConfigRegisterWriteAddr5;
     await this.connection.send(req);
   }
-  // #11892
+  // #12239
   async SetConfigRegisterWrite6(
     addr: number,
     portAddr: number,
@@ -7254,7 +7338,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ConfigRegisterWriteAddr6;
     await this.connection.send(req);
   }
-  // #11900
+  // #12247
   async SetConfigSpecialRegisterWrite(
     addr: number,
     portAddr: number,
@@ -7272,7 +7356,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ConfigSpecialRegisterAddr;
     await this.connection.send(req);
   }
-  // #11909
+  // #12256
   async Set2055RegisterWrite(
     addr: number,
     portAddr: number,
@@ -7290,7 +7374,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Config2055RegisterAddr;
     await this.connection.send(req);
   }
-  // #11918
+  // #12265
   async Read2055RegisterData(
     addr: number,
     portAddr: number,
@@ -7304,7 +7388,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Config2055RegisterAddr;
     return (await this.connection.send(req)).data;
   }
-  // #11939
+  // #12286
   async Set2055UnitRegisterWrite(
     addr: number,
     portAddr: number,
@@ -7313,8 +7397,6 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     data: number[] | Buffer,
     unit: number,
   ): Promise<void> {
-    if (data.length !== AddressMapping.Config2055UnitRegisterOccupancy)
-      throw new TypeError(`Invalid buffer size: ${data.length}`);
     const req = new Request(data, bBroadcast, 'Set2055UnitRegisterWrite');
     req.destination = addr;
     req.deviceType = 1;
@@ -7323,7 +7405,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Config2055RegisterAddr + unit * 8;
     await this.connection.send(req);
   }
-  // #11949
+  // #12296
   async Read2055UnitRegisterData(
     addr: number,
     portAddr: number,
@@ -7341,7 +7423,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Config2055RegisterAddr + unit * 8;
     return (await this.connection.send(req)).data;
   }
-  // #11992
+  // #12339
   async ReadWheelReadingCureParameterToFactoryAreaData(
     addr: number,
     portAddr: number,
@@ -7358,7 +7440,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.GeneralPurposeRegisterAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #12013
+  // #12360
   async ReadOnePackageSBParameters(
     addr: number,
     portAddr: number,
@@ -7372,7 +7454,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = 33554432;
     return (await this.connection.send(req)).data;
   }
-  // #12023
+  // #12370
   async ReadOnePackageSBParameters_1(
     addr: number,
     portAddr: number,
@@ -7387,7 +7469,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = 33554432;
     return (await this.connection.send(req)).data;
   }
-  // #12057
+  // #12404
   async SetOnePackageSBParameters(
     addr: number,
     portAddr: number,
@@ -7405,7 +7487,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = 33554432;
     await this.connection.send(req);
   }
-  // #12067
+  // #12414
   async ReadLowAshCompensation(
     addr: number,
     portAddr: number,
@@ -7419,7 +7501,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.LowAshCompensationAddr;
     return (await this.connection.send(req)).data;
   }
-  // #12088
+  // #12435
   async SetLowAshCompensation(
     addr: number,
     portAddr: number,
@@ -7437,7 +7519,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.LowAshCompensationAddr;
     await this.connection.send(req);
   }
-  // #12097
+  // #12444
   async ReadReduceHighContrast(
     addr: number,
     portAddr: number,
@@ -7451,7 +7533,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ReduceHighContrastAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #12118
+  // #12465
   async SetReduceHighContrast(
     addr: number,
     portAddr: number,
@@ -7468,7 +7550,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ReduceHighContrastAddr;
     await this.connection.send(req);
   }
-  // #12140
+  // #12487
   async SetEnSwipErrorPoint(
     addr: number,
     portAddr: number,
@@ -7486,7 +7568,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.EnSwipErrorPointAddr;
     await this.connection.send(req);
   }
-  // #12149
+  // #12496
   async Set16259EnSwipErrorPoint(
     addr: number,
     portAddr: number,
@@ -7504,7 +7586,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ErrorPoint16259Addr;
     await this.connection.send(req);
   }
-  // #12158
+  // #12505
   async ReadGamma(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.GammaOccupancy, 'ReadGamma');
     req.destination = addr;
@@ -7514,7 +7596,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.GammaAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #12178
+  // #12525
   async SetGamma(
     addr: number,
     portAddr: number,
@@ -7531,7 +7613,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.GammaAddr;
     await this.connection.send(req);
   }
-  // #12188
+  // #12535
   async SetLowGrayPull(
     addr: number,
     portAddr: number,
@@ -7544,27 +7626,264 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.deviceType = 1;
     req.port = portAddr;
     req.rcvIndex = scanBoardAddr;
-    req.address = AddressMapping.ScannerLowGrayAddr;
+    req.address = AddressMapping.ScannerLowGrayXbitCloseAddr;
     await this.connection.send(req);
   }
-  // #12197
-  async GetLowGrayPull(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
-    const req = new Request(AddressMapping.ScannerLowGreyOccupancy, 'GetLowGrayPull');
+  // #12544
+  async SetWhiteBrightValue(
+    tGScanPostion: {
+      PortIndex: number;
+      ScanIndex: number;
+      SenderIndex: number;
+    },
+    bBroadcast: boolean,
+    data: number[] | Buffer,
+  ): Promise<void> {
+    const req = new Request(data, bBroadcast, 'SetWhiteBrightValue');
+    req.destination = tGScanPostion.SenderIndex;
+    req.deviceType = 1;
+    req.port = tGScanPostion.PortIndex;
+    req.rcvIndex = tGScanPostion.ScanIndex;
+    req.address = AddressMappingScanner.Scanner_WhiteBrightAddr;
+    await this.connection.send(req);
+  }
+  // #12553
+  async SetCorrectionThresholdState(
+    tGScanPostion: {
+      PortIndex: number;
+      ScanIndex: number;
+      SenderIndex: number;
+    },
+    bBroadcast: boolean,
+    data: number[] | Buffer,
+  ): Promise<void> {
+    if (data.length !== AddressMappingScanner.Scanner_CorrectionThresholdStateAddr_length)
+      throw new TypeError(`Invalid buffer size: ${data.length}`);
+    const req = new Request(data, bBroadcast, 'SetCorrectionThresholdState');
+    req.destination = tGScanPostion.SenderIndex;
+    req.deviceType = 1;
+    req.port = tGScanPostion.PortIndex;
+    req.rcvIndex = tGScanPostion.ScanIndex;
+    req.address = AddressMappingScanner.Scanner_CorrectionThresholdStateAddr;
+    await this.connection.send(req);
+  }
+  // #12562
+  async SetCorrectionThresholdGamma(
+    tGScanPostion: {
+      PortIndex: number;
+      ScanIndex: number;
+      SenderIndex: number;
+    },
+    bBroadcast: boolean,
+    data: number[] | Buffer,
+  ): Promise<void> {
+    if (data.length !== AddressMappingScanner.Scanner_CorrectionThresholdGammaAddr_length)
+      throw new TypeError(`Invalid buffer size: ${data.length}`);
+    const req = new Request(data, bBroadcast, 'SetCorrectionThresholdGamma');
+    req.destination = tGScanPostion.SenderIndex;
+    req.deviceType = 1;
+    req.port = tGScanPostion.PortIndex;
+    req.rcvIndex = tGScanPostion.ScanIndex;
+    req.address = AddressMappingScanner.Scanner_CorrectionThresholdGammaAddr;
+    await this.connection.send(req);
+  }
+  // #12571
+  async SetCorrectionCommCoef(
+    tGScanPostion: {
+      PortIndex: number;
+      ScanIndex: number;
+      SenderIndex: number;
+    },
+    bBroadcast: boolean,
+    data: number[] | Buffer,
+  ): Promise<void> {
+    if (data.length !== AddressMappingScanner.Scanner_CorrectionCommCoefAddr_length)
+      throw new TypeError(`Invalid buffer size: ${data.length}`);
+    const req = new Request(data, bBroadcast, 'SetCorrectionCommCoef');
+    req.destination = tGScanPostion.SenderIndex;
+    req.deviceType = 1;
+    req.port = tGScanPostion.PortIndex;
+    req.rcvIndex = tGScanPostion.ScanIndex;
+    req.address = AddressMappingScanner.Scanner_CorrectionCommCoefAddr;
+    await this.connection.send(req);
+  }
+  // #12580
+  async SetHighThreshold(
+    tGScanPostion: {
+      PortIndex: number;
+      ScanIndex: number;
+      SenderIndex: number;
+    },
+    bBroadcast: boolean,
+    data: number[] | Buffer,
+  ): Promise<void> {
+    if (data.length !== AddressMappingScanner.Scanner_CorrectionMulitCoefAddr_length)
+      throw new TypeError(`Invalid buffer size: ${data.length}`);
+    const req = new Request(data, bBroadcast, 'SetHighThreshold');
+    req.destination = tGScanPostion.SenderIndex;
+    req.deviceType = 1;
+    req.port = tGScanPostion.PortIndex;
+    req.rcvIndex = tGScanPostion.ScanIndex;
+    req.address = AddressMappingScanner.Scanner_CorrectionMulitCoefAddr;
+    await this.connection.send(req);
+  }
+  // #12589
+  async SetCorrectionWhiteThresholdSate(
+    tGScanPostion: {
+      PortIndex: number;
+      ScanIndex: number;
+      SenderIndex: number;
+    },
+    bBroadcast: boolean,
+    data: number[] | Buffer,
+  ): Promise<void> {
+    if (data.length !== AddressMappingScanner.Scanner_Dynamic_ColorMode_length)
+      throw new TypeError(`Invalid buffer size: ${data.length}`);
+    const req = new Request(data, bBroadcast, 'SetCorrectionWhiteThresholdSate');
+    req.destination = tGScanPostion.SenderIndex;
+    req.deviceType = 1;
+    req.port = tGScanPostion.PortIndex;
+    req.rcvIndex = tGScanPostion.ScanIndex;
+    req.address = AddressMappingScanner.Scanner_Dynamic_ColorModeAddr;
+    await this.connection.send(req);
+  }
+  // #12598
+  async SetCorrectionWhiteThresholdValue(
+    tGScanPostion: {
+      PortIndex: number;
+      ScanIndex: number;
+      SenderIndex: number;
+    },
+    bBroadcast: boolean,
+    data: number[] | Buffer,
+  ): Promise<void> {
+    if (data.length !== AddressMappingScanner.Scanner_CorrectionWhiteThresholdValueAddr_length)
+      throw new TypeError(`Invalid buffer size: ${data.length}`);
+    const req = new Request(data, bBroadcast, 'SetCorrectionWhiteThresholdValue');
+    req.destination = tGScanPostion.SenderIndex;
+    req.deviceType = 1;
+    req.port = tGScanPostion.PortIndex;
+    req.rcvIndex = tGScanPostion.ScanIndex;
+    req.address = AddressMappingScanner.Scanner_CorrectionWhiteThresholdValueAddr;
+    await this.connection.send(req);
+  }
+  // #12607
+  async SetCorrectPaintThresholdValue(
+    tGScanPostion: {
+      PortIndex: number;
+      ScanIndex: number;
+      SenderIndex: number;
+    },
+    bBroadcast: boolean,
+    data: number[] | Buffer,
+  ): Promise<void> {
+    if (data.length !== AddressMappingScanner.Scanner_CorrectPaintThresholdValueAddr_length)
+      throw new TypeError(`Invalid buffer size: ${data.length}`);
+    const req = new Request(data, bBroadcast, 'SetCorrectPaintThresholdValue');
+    req.destination = tGScanPostion.SenderIndex;
+    req.deviceType = 1;
+    req.port = tGScanPostion.PortIndex;
+    req.rcvIndex = tGScanPostion.ScanIndex;
+    req.address = AddressMappingScanner.Scanner_CorrectPaintThresholdValueAddr;
+    await this.connection.send(req);
+  }
+  // #12616
+  async SetLowGrayPullNew(
+    addr: number,
+    portAddr: number,
+    scanBoardAddr: number,
+    bBroadcast: boolean,
+    data: number,
+  ): Promise<void> {
+    const req = new Request([data], bBroadcast, 'SetLowGrayPullNew');
     req.destination = addr;
     req.deviceType = 1;
     req.port = portAddr;
     req.rcvIndex = scanBoardAddr;
-    req.address = AddressMapping.ScannerLowGrayAddr;
+    req.address = AddressMapping.ScannerLowGrayXbitOpenAddr;
+    await this.connection.send(req);
+  }
+  // #12625
+  async GetWhiteBrightValue(
+    addr: number,
+    portAddr: number,
+    scanBoardAddr: number,
+  ): Promise<number> {
+    const req = new Request(AddressMapping.ScannerWhiteBrightAddOccupancy, 'GetWhiteBrightValue');
+    req.destination = addr;
+    req.deviceType = 1;
+    req.port = portAddr;
+    req.rcvIndex = scanBoardAddr;
+    req.address = AddressMapping.ScannerWhiteBrightAdd;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #12206
+  // #12634
+  async GetSoftSpacePull(addr: number, portAddr: number, scanBoardAddr: number): Promise<Buffer> {
+    const req = new Request(AddressMapping.ScannerSoftSpaceOccupancy, 'GetSoftSpacePull');
+    req.destination = addr;
+    req.deviceType = 1;
+    req.port = portAddr;
+    req.rcvIndex = scanBoardAddr;
+    req.address = AddressMapping.ScannerSoftSpace;
+    return (await this.connection.send(req)).data;
+  }
+  // #12643
+  async SetSoftSpacePull(
+    addr: number,
+    portAddr: number,
+    scanBoardAddr: number,
+    bBroadcast: boolean,
+    data: number[] | Buffer,
+  ): Promise<void> {
+    const req = new Request(data, bBroadcast, 'SetSoftSpacePull');
+    req.destination = addr;
+    req.deviceType = 1;
+    req.port = portAddr;
+    req.rcvIndex = scanBoardAddr;
+    req.address = AddressMapping.Scanner_LowPayValueAddr;
+    await this.connection.send(req);
+  }
+  // #12652
+  async SetLSGammatParameter(
+    addr: number,
+    portAddr: number,
+    scanBoardAddr: number,
+    bBroadcast: boolean,
+    data: number[] | Buffer,
+  ): Promise<void> {
+    const req = new Request(data, bBroadcast, 'SetLSGammatParameter');
+    req.destination = addr;
+    req.deviceType = 1;
+    req.port = portAddr;
+    req.rcvIndex = scanBoardAddr;
+    req.address = AddressMapping.Scanner_LSGammatParameterAddr;
+    await this.connection.send(req);
+  }
+  // #12661
+  async ReadCorrectThresholdInfo(tGScanPostion: {
+    PortIndex: number;
+    ScanIndex: number;
+    SenderIndex: number;
+  }): Promise<Buffer> {
+    const req = new Request(
+      AddressMappingScanner.Scanner_CorrectionThresholdBaseAddr_length,
+      'ReadCorrectThresholdInfo',
+    );
+    req.destination = tGScanPostion.SenderIndex;
+    req.deviceType = 1;
+    req.port = tGScanPostion.PortIndex;
+    req.rcvIndex = tGScanPostion.ScanIndex;
+    req.address = AddressMappingScanner.Scanner_CorrectionThresholdBaseAddr;
+    return (await this.connection.send(req)).data;
+  }
+  // #12670
   async SetSenderConrectionMode(addr: number, bBroadcast: boolean, isOpen: boolean): Promise<void> {
     const req = new Request(isOpen ? [168] : [0], bBroadcast, 'SetSenderConrectionMode');
     req.destination = addr;
     req.address = AddressMapping.SenderCorrectionModeAddr;
     await this.connection.send(req);
   }
-  // #12222
+  // #12686
   async SetScanConrectionMode(
     addr: number,
     portAddr: number,
@@ -7580,7 +7899,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScannerCorrectionModeAddr;
     await this.connection.send(req);
   }
-  // #12238
+  // #12702
   async ReadGrayBit(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.GrayBitOccupancy, 'ReadGrayBit');
     req.destination = addr;
@@ -7590,7 +7909,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.GrayBitAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #12258
+  // #12722
   async SetGrayBit(
     addr: number,
     portAddr: number,
@@ -7607,7 +7926,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.GrayBitAddr;
     await this.connection.send(req);
   }
-  // #12268
+  // #12732
   async ReadUCS512CDisplayMode(
     addr: number,
     portAddr: number,
@@ -7621,7 +7940,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.UCS512CDisplayModeAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #12288
+  // #12752
   async SetUCS512CDisplayMode(
     addr: number,
     portAddr: number,
@@ -7638,7 +7957,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.UCS512CDisplayModeAddr;
     await this.connection.send(req);
   }
-  // #12298
+  // #12762
   async ReadGlobalBrightness(
     addr: number,
     portAddr: number,
@@ -7652,7 +7971,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.GlobalBrightnessAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #12329
+  // #12793
   async SetGlobalBrightness(
     addr: number,
     portAddr: number,
@@ -7669,7 +7988,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.GlobalBrightnessAddr;
     await this.connection.send(req);
   }
-  // #12339
+  // #12803
   async SetAdaptiveFourSystemGlobalBrightness(
     addr: number,
     portAddr: number,
@@ -7687,7 +8006,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FourSystemAdaptiveBrightnessAddr;
     await this.connection.send(req);
   }
-  // #12348
+  // #12812
   async SetGlobalBrightnessOf2053(
     addr: number,
     portAddr: number,
@@ -7704,17 +8023,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.GlobalBrightnessOf2053Addr;
     await this.connection.send(req);
   }
-  // #12358
-  async ReadRedBrightness(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
-    const req = new Request(AddressMapping.RedBrightnessOccupancy, 'ReadRedBrightness');
-    req.destination = addr;
-    req.deviceType = 1;
-    req.port = portAddr;
-    req.rcvIndex = scanBoardAddr;
-    req.address = AddressMapping.RedBrightnessAddr;
-    return decodeUIntLE(await this.connection.send(req));
-  }
-  // #12378
+  // #12822
   async SetRedBrightness(
     addr: number,
     portAddr: number,
@@ -7731,21 +8040,23 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.RedBrightnessAddr;
     await this.connection.send(req);
   }
-  // #12388
-  async ReadGreenBrightness(
+  // #12832
+  async SetRedBrightnessEx(
     addr: number,
     portAddr: number,
     scanBoardAddr: number,
-  ): Promise<number> {
-    const req = new Request(AddressMapping.GreenBrightnessOccupancy, 'ReadGreenBrightness');
+    bBroadcast: boolean,
+    redBrightnessEx: number,
+  ): Promise<void> {
+    const req = new Request([redBrightnessEx], bBroadcast, 'SetRedBrightnessEx');
     req.destination = addr;
     req.deviceType = 1;
     req.port = portAddr;
     req.rcvIndex = scanBoardAddr;
-    req.address = AddressMapping.GreenBrightnessAddr;
-    return decodeUIntLE(await this.connection.send(req));
+    req.address = AddressMapping.RedBrightnessExAddr;
+    await this.connection.send(req);
   }
-  // #12408
+  // #12841
   async SetGreenBrightness(
     addr: number,
     portAddr: number,
@@ -7762,17 +8073,23 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.GreenBrightnessAddr;
     await this.connection.send(req);
   }
-  // #12424
-  async ReadBlueBrightness(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
-    const req = new Request(AddressMapping.BlueBrightnessOccupancy, 'ReadBlueBrightness');
+  // #12857
+  async SetGreenBrightnessEx(
+    addr: number,
+    portAddr: number,
+    scanBoardAddr: number,
+    bBroadcast: boolean,
+    greenBrightnessEx: number,
+  ): Promise<void> {
+    const req = new Request([greenBrightnessEx], bBroadcast, 'SetGreenBrightnessEx');
     req.destination = addr;
     req.deviceType = 1;
     req.port = portAddr;
     req.rcvIndex = scanBoardAddr;
-    req.address = AddressMapping.BlueBrightnessAddr;
-    return decodeUIntLE(await this.connection.send(req));
+    req.address = AddressMapping.GreenBrightnessExAddr;
+    await this.connection.send(req);
   }
-  // #12444
+  // #12866
   async SetBlueBrightness(
     addr: number,
     portAddr: number,
@@ -7789,7 +8106,43 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.BlueBrightnessAddr;
     await this.connection.send(req);
   }
-  // #12454
+  // #12876
+  async SetBlueBrightnessEx(
+    addr: number,
+    portAddr: number,
+    scanBoardAddr: number,
+    bBroadcast: boolean,
+    blueBrightnessEx: number,
+  ): Promise<void> {
+    const req = new Request([blueBrightnessEx], bBroadcast, 'SetBlueBrightnessEx');
+    req.destination = addr;
+    req.deviceType = 1;
+    req.port = portAddr;
+    req.rcvIndex = scanBoardAddr;
+    req.address = AddressMapping.BlueBrightnessExAddr;
+    await this.connection.send(req);
+  }
+  // #12885
+  async SetWhiteBrightness(
+    addr: number,
+    portAddr: number,
+    scanBoardAddr: number,
+    bBroadcast: boolean,
+    whiteBrightness: number,
+  ): Promise<void> {
+    const req = new Request(
+      [whiteBrightness, whiteBrightness >>> 8],
+      bBroadcast,
+      'SetWhiteBrightness',
+    );
+    req.destination = addr;
+    req.deviceType = 1;
+    req.port = portAddr;
+    req.rcvIndex = scanBoardAddr;
+    req.address = AddressMappingScanner.Scanner_WhiteBrightAddr;
+    await this.connection.send(req);
+  }
+  // #12899
   async ReadVRedBrightness(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.VRedBrightnessOccupancy, 'ReadVRedBrightness');
     req.destination = addr;
@@ -7799,7 +8152,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.VRedBrightnessAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #12474
+  // #12919
   async SetVRedBrightness(
     addr: number,
     portAddr: number,
@@ -7816,7 +8169,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.VRedBrightnessAddr;
     await this.connection.send(req);
   }
-  // #12484
+  // #12929
   async ReadScreenDriveType(
     addr: number,
     portAddr: number,
@@ -7830,7 +8183,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScreenDriveTypeAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #12512
+  // #12957
   async SetScreenDriveType(
     addr: number,
     portAddr: number,
@@ -7847,7 +8200,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScreenDriveTypeAddr;
     await this.connection.send(req);
   }
-  // #12522
+  // #12967
   async ReadAllBrightnessInfo(
     addr: number,
     portAddr: number,
@@ -7861,7 +8214,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.AllBrightnessInfoAddr;
     return (await this.connection.send(req)).data;
   }
-  // #12555
+  // #13000
   async ReadRGBBrightness(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.RGBBrightnessOccupancy, 'ReadRGBBrightness');
     req.destination = addr;
@@ -7871,7 +8224,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.RGBBrightnessAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #12585
+  // #13030
   async SetRGBBrightness(
     addr: number,
     portAddr: number,
@@ -7894,7 +8247,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.RGBBrightnessAddr;
     await this.connection.send(req);
   }
-  // #12599
+  // #13044
   async ReadDclkHighRatio(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.DclkHighRatioOccupancy, 'ReadDclkHighRatio');
     req.destination = addr;
@@ -7904,7 +8257,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.DclkHighRatioAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #12619
+  // #13064
   async SetDclkHighRatio(
     addr: number,
     portAddr: number,
@@ -7921,7 +8274,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.DclkHighRatioAddr;
     await this.connection.send(req);
   }
-  // #12629
+  // #13074
   async ReadDataDirection(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.DataDirectionOccupancy, 'ReadDataDirection');
     req.destination = addr;
@@ -7931,7 +8284,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.DataDirectionAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #12656
+  // #13101
   async SetDataDirection(
     addr: number,
     portAddr: number,
@@ -7948,7 +8301,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.DataDirectionAddr;
     await this.connection.send(req);
   }
-  // #12666
+  // #13111
   async ReadModuleWidth(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.ModuleWidthOccupancy, 'ReadModuleWidth');
     req.destination = addr;
@@ -7958,7 +8311,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ModuleWidthAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #12686
+  // #13131
   async SetModuleWidth(
     addr: number,
     portAddr: number,
@@ -7975,7 +8328,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ModuleWidthAddr;
     await this.connection.send(req);
   }
-  // #12696
+  // #13141
   async SetScanSwitchMode(
     addr: number,
     portAddr: number,
@@ -7992,7 +8345,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.SwitchModeAddr;
     await this.connection.send(req);
   }
-  // #12706
+  // #13151
   async ReadModuleHeight(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.ModuleHeightOccupancy, 'ReadModuleHeight');
     req.destination = addr;
@@ -8002,7 +8355,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ModuleHeightAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #12726
+  // #13171
   async SetModuleHeight(
     addr: number,
     portAddr: number,
@@ -8019,7 +8372,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ModuleHeightAddr;
     await this.connection.send(req);
   }
-  // #12736
+  // #13181
   async ReadModuleWidthAndHeigth(
     addr: number,
     portAddr: number,
@@ -8036,7 +8389,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ModuleWidthAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #12759
+  // #13204
   async ReadDriverType(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.DriverTypeOccupancy, 'ReadDriverType');
     req.destination = addr;
@@ -8046,7 +8399,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.DriverTypeAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #12786
+  // #13231
   async SetDriverType(
     addr: number,
     portAddr: number,
@@ -8063,7 +8416,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.DriverTypeAddr;
     await this.connection.send(req);
   }
-  // #12796
+  // #13241
   async ReadDriverType2Byte(
     addr: number,
     portAddr: number,
@@ -8077,7 +8430,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.DriverTypeAddr2Byte;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #12817
+  // #13262
   async SetDriverType2Byte(
     addr: number,
     portAddr: number,
@@ -8094,7 +8447,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.DriverTypeAddr2Byte;
     await this.connection.send(req);
   }
-  // #12827
+  // #13272
   async ReadScanMode(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.ScanModeOccupancy, 'ReadScanMode');
     req.destination = addr;
@@ -8104,7 +8457,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScanModeAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #12854
+  // #13299
   async SetScanMode(
     addr: number,
     portAddr: number,
@@ -8121,7 +8474,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScanModeAddr;
     await this.connection.send(req);
   }
-  // #12864
+  // #13309
   async ReadOEPority(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.OEPorityOccupancy, 'ReadOEPority');
     req.destination = addr;
@@ -8131,7 +8484,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.OEPorityAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #12891
+  // #13336
   async SetOEPority(
     addr: number,
     portAddr: number,
@@ -8148,7 +8501,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.OEPorityAddr;
     await this.connection.send(req);
   }
-  // #12901
+  // #13346
   async ReadDecodeType(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.DecodeTypeOccupancy, 'ReadDecodeType');
     req.destination = addr;
@@ -8158,7 +8511,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.DecodeTypeAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #12928
+  // #13373
   async SetDecodeType(
     addr: number,
     portAddr: number,
@@ -8175,7 +8528,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.DecodeTypeAddr;
     await this.connection.send(req);
   }
-  // #12938
+  // #13383
   async ReadGroupNumInModule(
     addr: number,
     portAddr: number,
@@ -8189,7 +8542,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.GroupNumInModuleAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #12958
+  // #13403
   async SetGroupNumInModule(
     addr: number,
     portAddr: number,
@@ -8206,7 +8559,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.GroupNumInModuleAddr;
     await this.connection.send(req);
   }
-  // #12968
+  // #13413
   async ReadDataGroupSequence(
     addr: number,
     portAddr: number,
@@ -8220,7 +8573,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.DataGroupSequenceAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #12993
+  // #13438
   async SetDataGroupSequence(
     addr: number,
     portAddr: number,
@@ -8258,7 +8611,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
-  // #13011
+  // #13456
   async ReadModuelCols(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.ModuleColsOccupancy, 'ReadModuelCols');
     req.destination = addr;
@@ -8268,7 +8621,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ModuleColsAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #13031
+  // #13476
   async SetModuelCols(
     addr: number,
     portAddr: number,
@@ -8285,7 +8638,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ModuleColsAddr;
     await this.connection.send(req);
   }
-  // #13041
+  // #13486
   async ReadModuelRows(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.ModuleRowsOccupancy, 'ReadModuelRows');
     req.destination = addr;
@@ -8295,7 +8648,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ModuleRowsAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #13061
+  // #13506
   async SetModuelRows(
     addr: number,
     portAddr: number,
@@ -8312,7 +8665,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ModuleRowsAddr;
     await this.connection.send(req);
   }
-  // #13071
+  // #13516
   async ReadControlWidth(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.ControlWidthOccupancy, 'ReadControlWidth');
     req.destination = addr;
@@ -8322,7 +8675,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ControlWidthAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #13091
+  // #13536
   async SetControlWidth(
     addr: number,
     portAddr: number,
@@ -8339,7 +8692,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ControlWidthAddr;
     await this.connection.send(req);
   }
-  // #13101
+  // #13546
   async ReadControlHeight(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.ControlHeightOccupancy, 'ReadControlHeight');
     req.destination = addr;
@@ -8349,7 +8702,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ControlHeightAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #13121
+  // #13566
   async SetControlHeight(
     addr: number,
     portAddr: number,
@@ -8366,7 +8719,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ControlHeightAddr;
     await this.connection.send(req);
   }
-  // #13131
+  // #13576
   async ReadPhysicalTotalDataGroupNum(
     addr: number,
     portAddr: number,
@@ -8383,7 +8736,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.PhysicalTotalDataGroupNumAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #13151
+  // #13596
   async SetPhysicalTotalDataGroupNum(
     addr: number,
     portAddr: number,
@@ -8403,7 +8756,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.PhysicalTotalDataGroupNumAddr;
     await this.connection.send(req);
   }
-  // #13161
+  // #13606
   async ReadICNumber(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.ICNumberOccupancy, 'ReadICNumber');
     req.destination = addr;
@@ -8413,7 +8766,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ICNumberAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #13181
+  // #13626
   async SetICNumber(
     addr: number,
     portAddr: number,
@@ -8430,7 +8783,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ICNumberAddr;
     await this.connection.send(req);
   }
-  // #13191
+  // #13636
   async ReadHalfFreqSetMode(
     addr: number,
     portAddr: number,
@@ -8444,7 +8797,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.HalfFreqSetModeAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #13211
+  // #13656
   async SetHalfFreqSetMode(
     addr: number,
     portAddr: number,
@@ -8464,7 +8817,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.HalfFreqSetModeAddr;
     await this.connection.send(req);
   }
-  // #13221
+  // #13666
   async ReadCascadeDiretion(
     addr: number,
     portAddr: number,
@@ -8478,7 +8831,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.CascadeDiretionAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #13248
+  // #13693
   async SetCascadeDiretion(
     addr: number,
     portAddr: number,
@@ -8495,7 +8848,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.CascadeDiretionAddr;
     await this.connection.send(req);
   }
-  // #13258
+  // #13703
   async ReadTotalPointInTable(
     addr: number,
     portAddr: number,
@@ -8509,7 +8862,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.TotalPointInTableAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #13278
+  // #13723
   async SetTotalPointInTable(
     addr: number,
     portAddr: number,
@@ -8526,7 +8879,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.TotalPointInTableAddr;
     await this.connection.send(req);
   }
-  // #13288
+  // #13733
   async ReadPointNumPerDrive(
     addr: number,
     portAddr: number,
@@ -8540,7 +8893,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.PointNumPerDriveAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #13308
+  // #13753
   async SetPointNumPerDrive(
     addr: number,
     portAddr: number,
@@ -8557,7 +8910,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.PointNumPerDriveAddr;
     await this.connection.send(req);
   }
-  // #13318
+  // #13763
   async ReadIrregularScreenDrive(
     addr: number,
     portAddr: number,
@@ -8574,7 +8927,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.IrregularScreenDriveAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #13346
+  // #13791
   async SetIrregularScreenDrive(
     addr: number,
     portAddr: number,
@@ -8594,7 +8947,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.IrregularScreenDriveAddr;
     await this.connection.send(req);
   }
-  // #13364
+  // #13809
   async ReadLogicalTotalDataGroupNum(
     addr: number,
     portAddr: number,
@@ -8611,7 +8964,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.LogicalTotalDataGroupNumAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #13384
+  // #13829
   async SetLogicalTotalDataGroupNum(
     addr: number,
     portAddr: number,
@@ -8631,7 +8984,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.LogicalTotalDataGroupNumAddr;
     await this.connection.send(req);
   }
-  // #13394
+  // #13839
   async ReadDriverFucntion(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.DriverFucntionOccupancy, 'ReadDriverFucntion');
     req.destination = addr;
@@ -8641,7 +8994,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.DriverFucntionAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #13414
+  // #13859
   async SetDriverFucntion(
     addr: number,
     portAddr: number,
@@ -8658,7 +9011,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.DriverFucntionAddr;
     await this.connection.send(req);
   }
-  // #13424
+  // #13869
   async ReadDExtendMode(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.DExtendModeOccupancy, 'ReadDExtendMode');
     req.destination = addr;
@@ -8668,7 +9021,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.DExtendModeAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #13444
+  // #13889
   async SetDExtendMode(
     addr: number,
     portAddr: number,
@@ -8685,7 +9038,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.DExtendModeAddr;
     await this.connection.send(req);
   }
-  // #13454
+  // #13899
   async ReadGrayDepth(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.GrayDepthOccupancy, 'ReadGrayDepth');
     req.destination = addr;
@@ -8695,7 +9048,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.GrayDepthAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #13474
+  // #13919
   async SetGrayDepth(
     addr: number,
     portAddr: number,
@@ -8712,7 +9065,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.GrayDepthAddr;
     await this.connection.send(req);
   }
-  // #13484
+  // #13929
   async ReadGrayMode(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.GrayModeOccupancy, 'ReadGrayMode');
     req.destination = addr;
@@ -8722,7 +9075,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.GrayModeAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #13522
+  // #13967
   async SetGrayMode(
     addr: number,
     portAddr: number,
@@ -8740,7 +9093,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.GrayModeAddr;
     await this.connection.send(req);
   }
-  // #13533
+  // #13978
   async ReadRefNumPerVs(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.RefNumPerVsOccupancy, 'ReadRefNumPerVs');
     req.destination = addr;
@@ -8750,7 +9103,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.RefNumPerVsAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #13553
+  // #13998
   async SetRefNumPerVs(
     addr: number,
     portAddr: number,
@@ -8767,7 +9120,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.RefNumPerVsAddr;
     await this.connection.send(req);
   }
-  // #13565
+  // #14010
   async ReadGhostRemoveMode(
     addr: number,
     portAddr: number,
@@ -8781,7 +9134,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.GhostRemoveModeAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #13592
+  // #14037
   async SetGhostRemoveMode(
     addr: number,
     portAddr: number,
@@ -8798,7 +9151,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.GhostRemoveModeAddr;
     await this.connection.send(req);
   }
-  // #13602
+  // #14047
   async ReadBlankUnitNumPerScan(
     addr: number,
     portAddr: number,
@@ -8812,7 +9165,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.BlankUnitNumPerScanAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #13622
+  // #14067
   async SetBlankUnitNumPerScan(
     addr: number,
     portAddr: number,
@@ -8829,7 +9182,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.BlankUnitNumPerScanAddr;
     await this.connection.send(req);
   }
-  // #13632
+  // #14077
   async ReadRowChangePoint(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.RowChangePointOccupancy, 'ReadRowChangePoint');
     req.destination = addr;
@@ -8839,7 +9192,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.RowChangePointAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #13652
+  // #14097
   async SetRowChangePoint(
     addr: number,
     portAddr: number,
@@ -8856,7 +9209,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.RowChangePointAddr;
     await this.connection.send(req);
   }
-  // #13662
+  // #14107
   async ReadABCDRollOver(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.ABCDRollOverOccupancy, 'ReadABCDRollOver');
     req.destination = addr;
@@ -8866,7 +9219,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ABCDRollOverAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #13694
+  // #14139
   async SetABCDRollOver(
     addr: number,
     portAddr: number,
@@ -8882,7 +9235,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ABCDRollOverAddr;
     await this.connection.send(req);
   }
-  // #13725
+  // #14170
   async SetABCDRollOver_1(
     addr: number,
     portAddr: number,
@@ -8911,7 +9264,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
-  // #13744
+  // #14189
   async ReadGclkNumPerScan(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.GclkNumPerScanOccupancy, 'ReadGclkNumPerScan');
     req.destination = addr;
@@ -8921,7 +9274,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.GclkNumPerScanAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #13764
+  // #14209
   async SetGclkNumPerScan(
     addr: number,
     portAddr: number,
@@ -8938,7 +9291,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.GclkNumPerScanAddr;
     await this.connection.send(req);
   }
-  // #13774
+  // #14219
   async ReadLightTimePerSubFieldRatio(
     addr: number,
     portAddr: number,
@@ -8955,7 +9308,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.LightTimePerSubFieldRatioAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #13794
+  // #14239
   async SetLightTimePerSubFieldRatio(
     addr: number,
     portAddr: number,
@@ -8975,7 +9328,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.LightTimePerSubFieldRatioAddr;
     await this.connection.send(req);
   }
-  // #13804
+  // #14249
   async ReadShiftUnitNumPerSubField(
     addr: number,
     portAddr: number,
@@ -8992,7 +9345,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ShiftUnitNumPerSubFieldAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #13824
+  // #14269
   async SetShiftUnitNumPerSubField(
     addr: number,
     portAddr: number,
@@ -9012,7 +9365,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ShiftUnitNumPerSubFieldAddr;
     await this.connection.send(req);
   }
-  // #13834
+  // #14279
   async ReadTotalLightCdfResault(
     addr: number,
     portAddr: number,
@@ -9029,7 +9382,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScannerTotalLightCdfResaultddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #13854
+  // #14299
   async SetTotalLightCdfResault(
     addr: number,
     portAddr: number,
@@ -9049,7 +9402,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScannerTotalLightCdfResaultddr;
     await this.connection.send(req);
   }
-  // #13864
+  // #14309
   async ReadTotalUnitNumPerSubField(
     addr: number,
     portAddr: number,
@@ -9066,7 +9419,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.TotalUnitNumPerSubFieldAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #13884
+  // #14329
   async SetTotalUnitNumPerSubField(
     addr: number,
     portAddr: number,
@@ -9086,7 +9439,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.TotalUnitNumPerSubFieldAddr;
     await this.connection.send(req);
   }
-  // #13894
+  // #14339
   async ReadLightTimePerSubField(
     addr: number,
     portAddr: number,
@@ -9103,7 +9456,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.LightTimePerSubFieldAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #13914
+  // #14359
   async SetLightTimePerSubField(
     addr: number,
     portAddr: number,
@@ -9120,7 +9473,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.LightTimePerSubFieldAddr;
     await this.connection.send(req);
   }
-  // #13924
+  // #14369
   async ReadDclkUnitCycle(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.DclkUnitCycleOccupancy, 'ReadDclkUnitCycle');
     req.destination = addr;
@@ -9130,7 +9483,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.DclkUnitCycleAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #13944
+  // #14389
   async SetDclkUnitCycle(
     addr: number,
     portAddr: number,
@@ -9147,7 +9500,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.DclkUnitCycleAddr;
     await this.connection.send(req);
   }
-  // #13954
+  // #14399
   async ReadDclkPhase(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.DclkPhaseOccupancy, 'ReadDclkPhase');
     req.destination = addr;
@@ -9157,7 +9510,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.DclkPhaseAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #13974
+  // #14419
   async SetDclkPhase(
     addr: number,
     portAddr: number,
@@ -9174,7 +9527,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.DclkPhaseAddr;
     await this.connection.send(req);
   }
-  // #13984
+  // #14429
   async ReadDclkHigh(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.DclkHighOccupancy, 'ReadDclkHigh');
     req.destination = addr;
@@ -9184,7 +9537,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.DclkHighAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #14004
+  // #14449
   async SetDclkHigh(
     addr: number,
     portAddr: number,
@@ -9201,7 +9554,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.DclkHighAddr;
     await this.connection.send(req);
   }
-  // #14014
+  // #14459
   async ReadGclkUnitCycle(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.GclkUnitCycleOccupancy, 'ReadGclkUnitCycle');
     req.destination = addr;
@@ -9211,7 +9564,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.GclkUnitCycleAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #14034
+  // #14479
   async SetGclkUnitCycle(
     addr: number,
     portAddr: number,
@@ -9228,7 +9581,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.GclkUnitCycleAddr;
     await this.connection.send(req);
   }
-  // #14044
+  // #14489
   async ReadGclkPhase(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.GclkPhaseOccupancy, 'ReadGclkPhase');
     req.destination = addr;
@@ -9238,7 +9591,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.GclkPhaseAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #14064
+  // #14509
   async SetGclkPhase(
     addr: number,
     portAddr: number,
@@ -9255,7 +9608,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.GclkPhaseAddr;
     await this.connection.send(req);
   }
-  // #14074
+  // #14519
   async ReadGclkHigh(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.GclkHighOccupancy, 'ReadGclkHigh');
     req.destination = addr;
@@ -9265,7 +9618,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.GclkHighAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #14094
+  // #14539
   async SetGclkHigh(
     addr: number,
     portAddr: number,
@@ -9282,7 +9635,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.GclkHighAddr;
     await this.connection.send(req);
   }
-  // #14104
+  // #14549
   async ReadSubField(addr: number, portAddr: number, scanBoardAddr: number): Promise<Buffer> {
     const req = new Request(
       AddressMapping.PartNumPerRefOccupancy +
@@ -9296,7 +9649,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.PartNumPerRefAddr;
     return (await this.connection.send(req)).data;
   }
-  // #14136
+  // #14581
   async SetSubField(
     addr: number,
     portAddr: number,
@@ -9330,7 +9683,23 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num2 * 65536 + num3;
     await this.connection.send(req);
   }
-  // #14150
+  // #14595
+  async SetThreeColor(
+    addr: number,
+    portAddr: number,
+    scanBoardAddr: number,
+    bBroadcast: boolean,
+    partNumPerRef: number,
+  ): Promise<void> {
+    const req = new Request([partNumPerRef], bBroadcast, 'SetThreeColor');
+    req.destination = addr;
+    req.deviceType = 1;
+    req.port = portAddr;
+    req.rcvIndex = scanBoardAddr;
+    req.address = AddressMapping.SerialDotsNumPerColorAddr;
+    await this.connection.send(req);
+  }
+  // #14606
   async ReadRowsCtrlByDataGroup(
     addr: number,
     portAddr: number,
@@ -9347,7 +9716,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.RowsCtrlByDataGroupAddr;
     return (await this.connection.send(req)).data;
   }
-  // #14170
+  // #14626
   async SetRowsCtrlByDataGroup(
     addr: number,
     portAddr: number,
@@ -9368,7 +9737,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.RowsCtrlByDataGroupAddr;
     await this.connection.send(req);
   }
-  // #14185
+  // #14641
   async ReadTotalGclkUnitNumPerScan(
     addr: number,
     portAddr: number,
@@ -9385,7 +9754,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.TotalGclkUnitNumPerScanAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #14205
+  // #14661
   async SetTotalGclkUnitNumPerScan(
     addr: number,
     portAddr: number,
@@ -9402,7 +9771,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.TotalGclkUnitNumPerScanAddr;
     await this.connection.send(req);
   }
-  // #14215
+  // #14671
   async ReadCorrectionOn(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.CorrectionOnOccupancy, 'ReadCorrectionOn');
     req.destination = addr;
@@ -9412,7 +9781,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.CorrectionOnAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #14224
+  // #14680
   async SetCorrectionOnROELine(
     addr: number,
     portAddr: number,
@@ -9430,7 +9799,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.CorrectionOnAddr;
     await this.connection.send(req);
   }
-  // #14286
+  // #14742
   async SetCorrectionOnEx(
     addr: number,
     portAddr: number,
@@ -9446,7 +9815,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.CorrectionOnExAddr;
     await this.connection.send(req);
   }
-  // #14305
+  // #14761
   async SetCorrectionOn(
     addr: number,
     portAddr: number,
@@ -9462,7 +9831,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.CorrectionOnAddr;
     await this.connection.send(req);
   }
-  // #14324
+  // #14780
   async SetCorrectionOn_1(
     addr: number,
     portAddr: number,
@@ -9489,7 +9858,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
-  // #14338
+  // #14794
   async SetCorrectionOn_2(
     addr: number,
     portAddr: number,
@@ -9505,7 +9874,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.CorrectionOnAddr;
     await this.connection.send(req);
   }
-  // #14349
+  // #14805
   async SetLowlumCorrectionOn(
     addr: number,
     portAddr: number,
@@ -9520,7 +9889,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.LowlumCorrectionOnAddr;
     await this.connection.send(req);
   }
-  // #14360
+  // #14816
   async SetCorrectionOnROE(
     addr: number,
     portAddr: number,
@@ -9550,7 +9919,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
-  // #14378
+  // #14834
   async SetCorrectionOnROELine_1(
     addr: number,
     portAddr: number,
@@ -9580,7 +9949,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
-  // #14396
+  // #14852
   async SetBrightDarkLineFixState(
     addr: number,
     portAddr: number,
@@ -9596,7 +9965,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.BrightDarkLineFixStateAddr;
     await this.connection.send(req);
   }
-  // #14407
+  // #14863
   async SetBrightDarkLineFixStateEx(
     addr: number,
     portAddr: number,
@@ -9619,7 +9988,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
-  // #14419
+  // #14875
   async ReadCoefficientSource(
     addr: number,
     portAddr: number,
@@ -9633,7 +10002,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.CoefficientSourceAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #14446
+  // #14902
   async SetCoefficientSource(
     addr: number,
     portAddr: number,
@@ -9650,7 +10019,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.CoefficientSourceAddr;
     await this.connection.send(req);
   }
-  // #14456
+  // #14912
   async ReadShowLastFrameWhenCableNotConected(
     addr: number,
     portAddr: number,
@@ -9667,7 +10036,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ShowLastFrameWhenCableNotConectedAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #14483
+  // #14939
   async SetShowLastFrameWhenCableNotConected(
     addr: number,
     portAddr: number,
@@ -9684,7 +10053,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ShowLastFrameWhenCableNotConectedAddr;
     await this.connection.send(req);
   }
-  // #14493
+  // #14949
   async ReadDisplayModeWhenNoSignal(
     addr: number,
     portAddr: number,
@@ -9701,7 +10070,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ShowLastFrameWhenCableNotConectedAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #14521
+  // #14977
   async SetDisplayModeWhenNoSignal(
     addr: number,
     portAddr: number,
@@ -9757,7 +10126,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
-  // #14540
+  // #14996
   async ReadABCDCode(addr: number, portAddr: number, scanBoardAddr: number): Promise<Buffer> {
     const req = new Request(AddressMapping.ABCDCodeOccupancy, 'ReadABCDCode');
     req.destination = addr;
@@ -9767,7 +10136,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ABCDCodeAddr;
     return (await this.connection.send(req)).data;
   }
-  // #14569
+  // #15025
   async SetABCDCode(
     addr: number,
     portAddr: number,
@@ -9801,7 +10170,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
-  // #14587
+  // #15043
   async ReadLineBias(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.LineBiasOccupancy, 'ReadLineBias');
     req.destination = addr;
@@ -9811,7 +10180,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.LineBiasAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #14607
+  // #15063
   async SetLineBias(
     addr: number,
     portAddr: number,
@@ -9828,7 +10197,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.LineBiasAddr;
     await this.connection.send(req);
   }
-  // #14617
+  // #15073
   async ReadRgbCode(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.RgbCodeOccupancy, 'ReadRgbCode');
     req.destination = addr;
@@ -9838,7 +10207,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.RgbCodeAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #14644
+  // #15100
   async SetRgbCode(
     addr: number,
     portAddr: number,
@@ -9861,7 +10230,30 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.RgbCodeAddr;
     await this.connection.send(req);
   }
-  // #14655
+  // #15111
+  async SetRgbCodeCbb(
+    addr: number,
+    portAddr: number,
+    scanBoardAddr: number,
+    bBroadcast: boolean,
+    red: number,
+    green: number,
+    blue: number,
+    virtualRed: number,
+  ): Promise<void> {
+    const $data = encodeUIntLE(
+      red | (green << 2) | (blue << 4) | (virtualRed << 6),
+      AddressMapping.RgbCodeOccupancy,
+    );
+    const req = new Request($data, bBroadcast, 'SetRgbCodeCbb');
+    req.destination = addr;
+    req.deviceType = 1;
+    req.port = portAddr;
+    req.rcvIndex = scanBoardAddr;
+    req.address = 33556606;
+    await this.connection.send(req);
+  }
+  // #15122
   async ReadRgain(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.RgainOccupancy, 'ReadRgain');
     req.destination = addr;
@@ -9871,7 +10263,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.RgainAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #14675
+  // #15142
   async SetRgain(
     addr: number,
     portAddr: number,
@@ -9888,7 +10280,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.RgainAddr;
     await this.connection.send(req);
   }
-  // #14685
+  // #15152
   async ReadGgain(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.GgainOccupancy, 'ReadGgain');
     req.destination = addr;
@@ -9898,7 +10290,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.GgainAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #14705
+  // #15172
   async SetGgain(
     addr: number,
     portAddr: number,
@@ -9915,7 +10307,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.GgainAddr;
     await this.connection.send(req);
   }
-  // #14715
+  // #15182
   async ReadBgain(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.BgainOccupancy, 'ReadBgain');
     req.destination = addr;
@@ -9925,7 +10317,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.BgainAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #14735
+  // #15202
   async SetBgain(
     addr: number,
     portAddr: number,
@@ -9942,7 +10334,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.BgainAddr;
     await this.connection.send(req);
   }
-  // #14745
+  // #15212
   async ReadVRgain(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.VRgainOccupancy, 'ReadVRgain');
     req.destination = addr;
@@ -9952,7 +10344,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.VRgainAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #14765
+  // #15232
   async SetVRgain(
     addr: number,
     portAddr: number,
@@ -9969,7 +10361,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.VRgainAddr;
     await this.connection.send(req);
   }
-  // #14775
+  // #15242
   async ReadThreshold(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.ThresholdOccupancy, 'ReadThreshold');
     req.destination = addr;
@@ -9979,7 +10371,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ThresholdAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #14795
+  // #15262
   async SetThreshold(
     addr: number,
     portAddr: number,
@@ -9996,7 +10388,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ThresholdAddr;
     await this.connection.send(req);
   }
-  // #14805
+  // #15272
   async ReadSymmetricalOutputMode(
     addr: number,
     portAddr: number,
@@ -10013,7 +10405,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.SymmetricalOutputModeAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #14825
+  // #15292
   async SetSymmetricalOutputMode(
     addr: number,
     portAddr: number,
@@ -10030,7 +10422,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.SymmetricalOutputModeAddr;
     await this.connection.send(req);
   }
-  // #14835
+  // #15302
   async ReadColorMatrix(addr: number, portAddr: number, scanBoardAddr: number): Promise<Buffer> {
     const req = new Request(
       AddressMapping.ColorMatrixOccupancy * AddressMapping.ColorMatrixNum,
@@ -10043,7 +10435,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ColorMatrixAddr;
     return (await this.connection.send(req)).data;
   }
-  // #14864
+  // #15331
   async SetColorMatrix(
     addr: number,
     portAddr: number,
@@ -10079,7 +10471,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
-  // #14883
+  // #15350
   async ReadStartPositionOfDataGroup(
     addr: number,
     portAddr: number,
@@ -10096,7 +10488,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.StartPositionOfDataGroupAddr;
     return (await this.connection.send(req)).data;
   }
-  // #14909
+  // #15376
   async SetStartPositionOfDataGroup(
     addr: number,
     portAddr: number,
@@ -10117,7 +10509,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.StartPositionOfDataGroupAddr;
     await this.connection.send(req);
   }
-  // #14922
+  // #15389
   async ReadCabinetSerialNum(
     addr: number,
     portAddr: number,
@@ -10131,7 +10523,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.CabinetSerialNumAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #14942
+  // #15409
   async SetvCabinetSerialNum(
     addr: number,
     portAddr: number,
@@ -10148,7 +10540,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.CabinetSerialNumAddr;
     await this.connection.send(req);
   }
-  // #14952
+  // #15419
   async ReadConfigRegister(addr: number, portAddr: number, scanBoardAddr: number): Promise<Buffer> {
     const req = new Request(AddressMapping.ReadConfigRegisterOccupancy, 'ReadConfigRegister');
     req.destination = addr;
@@ -10158,7 +10550,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ReadConfigRegisterAddr;
     return (await this.connection.send(req)).data;
   }
-  // #14972
+  // #15439
   async ReadMbi5042GrayEnhanced(
     addr: number,
     portAddr: number,
@@ -10172,7 +10564,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Mbi5042GrayEnhancedAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #14995
+  // #15462
   async SetMbi5042GrayEnhanced(
     addr: number,
     portAddr: number,
@@ -10188,7 +10580,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Mbi5042GrayEnhancedAddr;
     await this.connection.send(req);
   }
-  // #15013
+  // #15480
   async ReadNoCorrectionThreshold(
     addr: number,
     portAddr: number,
@@ -10205,7 +10597,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.NoCorrectionThresholdAddr;
     return (await this.connection.send(req)).data;
   }
-  // #15038
+  // #15505
   async SetNoCorrectionThreshold(
     addr: number,
     portAddr: number,
@@ -10240,7 +10632,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num2 * 65536 + num3;
     await this.connection.send(req);
   }
-  // #15062
+  // #15529
   async ReadNoCorrectionAttenuation(
     addr: number,
     portAddr: number,
@@ -10257,7 +10649,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.NoCorrectionAttenuationAddr;
     return (await this.connection.send(req)).data;
   }
-  // #15087
+  // #15554
   async SetNoCorrectionAttenuation(
     addr: number,
     portAddr: number,
@@ -10292,7 +10684,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num2 * 65536 + num3;
     await this.connection.send(req);
   }
-  // #15111
+  // #15578
   async ReadCtrlEndPoint(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.CtrlEndPointOccupancy, 'ReadCtrlEndPoint');
     req.destination = addr;
@@ -10302,7 +10694,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.CtrlEndPointAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #15131
+  // #15598
   async SetCtrlEndPoint(
     addr: number,
     portAddr: number,
@@ -10319,7 +10711,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.CtrlEndPointAddr;
     await this.connection.send(req);
   }
-  // #15141
+  // #15608
   async ReadLocalStartX(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.LocalStartXOccupancy, 'ReadLocalStartX');
     req.destination = addr;
@@ -10329,7 +10721,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.LocalStartXAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #15161
+  // #15628
   async ReadLocalStartY(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.LocalStartYOccupancy, 'ReadLocalStartY');
     req.destination = addr;
@@ -10339,7 +10731,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.LocalStartYAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #15181
+  // #15648
   async ReadNewOERamEnable(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.NewOERamEnableOccupancy, 'ReadNewOERamEnable');
     req.destination = addr;
@@ -10349,7 +10741,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.NewOERamEnableAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #15201
+  // #15668
   async SetNewOERamEnable(
     addr: number,
     portAddr: number,
@@ -10366,7 +10758,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.NewOERamEnableAddr;
     await this.connection.send(req);
   }
-  // #15234
+  // #15701
   async SetNewOERamEnable_1(
     addr: number,
     portAddr: number,
@@ -10398,7 +10790,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
-  // #15260
+  // #15727
   async ReadLowGrayCompensation(
     addr: number,
     portAddr: number,
@@ -10412,7 +10804,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.LowGrayCompensationAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #15280
+  // #15747
   async SetLowGrayCompensation(
     addr: number,
     portAddr: number,
@@ -10429,7 +10821,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.LowGrayCompensationAddr;
     await this.connection.send(req);
   }
-  // #15290
+  // #15757
   async ReadAddrExtend(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.AddrExtendOccupancy, 'ReadAddrExtend');
     req.destination = addr;
@@ -10439,7 +10831,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.AddrExtendAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #15310
+  // #15777
   async SetAddrExtend(
     addr: number,
     portAddr: number,
@@ -10456,7 +10848,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.AddrExtendAddr;
     await this.connection.send(req);
   }
-  // #15320
+  // #15787
   async ReadTwentyDataGroup(
     addr: number,
     portAddr: number,
@@ -10470,7 +10862,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.TwentyDataGroupAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #15343
+  // #15810
   async SetTwentyDataGroup(
     addr: number,
     portAddr: number,
@@ -10486,7 +10878,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.TwentyDataGroupAddr;
     await this.connection.send(req);
   }
-  // #15361
+  // #15828
   async ReadGroupSwapEn(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.GroupSwapEnOccupancy, 'ReadGroupSwapEn');
     req.destination = addr;
@@ -10496,7 +10888,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.GroupSwapEnAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #15384
+  // #15851
   async SetGroupSwapEn(
     addr: number,
     portAddr: number,
@@ -10512,7 +10904,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.GroupSwapEnAddr;
     await this.connection.send(req);
   }
-  // #15402
+  // #15869
   async ReadGroupSwapInfo(addr: number, portAddr: number, scanBoardAddr: number): Promise<Buffer> {
     const req = new Request(AddressMapping.GroupSwapInfoOccupancy, 'ReadGroupSwapInfo');
     req.destination = addr;
@@ -10522,7 +10914,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.GroupSwapInfoAddr;
     return (await this.connection.send(req)).data;
   }
-  // #15422
+  // #15889
   async SetGroupSwapInfo(
     addr: number,
     portAddr: number,
@@ -10540,7 +10932,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.GroupSwapInfoAddr;
     await this.connection.send(req);
   }
-  // #15431
+  // #15898
   async ReadSerialColorNum(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.SerialColorNumOccupancy, 'ReadSerialColorNum');
     req.destination = addr;
@@ -10550,7 +10942,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.SerialColorNumAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #15451
+  // #15918
   async SetSerialColorNum(
     addr: number,
     portAddr: number,
@@ -10567,7 +10959,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.SerialColorNumAddr;
     await this.connection.send(req);
   }
-  // #15461
+  // #15928
   async ReadSerialDotsNumPerColor(
     addr: number,
     portAddr: number,
@@ -10584,7 +10976,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.SerialDotsNumPerColorAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #15481
+  // #15948
   async SetSerialDotsNumPerColor(
     addr: number,
     portAddr: number,
@@ -10604,7 +10996,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.SerialDotsNumPerColorAddr;
     await this.connection.send(req);
   }
-  // #15491
+  // #15958
   async ReadSerialRGBCode(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.SerialRGBCodeOccupancy, 'ReadSerialRGBCode');
     req.destination = addr;
@@ -10614,7 +11006,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.SerialRGBCodeAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #15518
+  // #15985
   async SetSerialRGBCode(
     addr: number,
     portAddr: number,
@@ -10637,7 +11029,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.SerialRGBCodeAddr;
     await this.connection.send(req);
   }
-  // #15529
+  // #15996
   async ReadTVCardDVI0Width(
     addr: number,
     portAddr: number,
@@ -10651,7 +11043,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.TVCardDVI0WidthAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #15549
+  // #16016
   async SetTVCardDVI0Width(
     addr: number,
     portAddr: number,
@@ -10668,7 +11060,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.TVCardDVI0WidthAddr;
     await this.connection.send(req);
   }
-  // #15559
+  // #16026
   async ReadTVCardDVI0Height(
     addr: number,
     portAddr: number,
@@ -10682,7 +11074,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.TVCardDVI0HeightAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #15579
+  // #16046
   async SetTVCardDVI0Height(
     addr: number,
     portAddr: number,
@@ -10699,7 +11091,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.TVCardDVI0HeightAddr;
     await this.connection.send(req);
   }
-  // #15589
+  // #16056
   async ReadTVCardDVI0OffsetX(
     addr: number,
     portAddr: number,
@@ -10713,7 +11105,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.TVCardDVI0OffsetXAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #15609
+  // #16076
   async SetTVCardDVI0OffsetX(
     addr: number,
     portAddr: number,
@@ -10730,7 +11122,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.TVCardDVI0OffsetXAddr;
     await this.connection.send(req);
   }
-  // #15619
+  // #16086
   async ReadTVCardDVI0OffsetY(
     addr: number,
     portAddr: number,
@@ -10744,7 +11136,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.TVCardDVI0OffsetYAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #15639
+  // #16106
   async SetTVCardDVI0OffsetY(
     addr: number,
     portAddr: number,
@@ -10761,7 +11153,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.TVCardDVI0OffsetYAddr;
     await this.connection.send(req);
   }
-  // #15649
+  // #16116
   async ReadLogicShiftUnitNumPerSubField(
     addr: number,
     portAddr: number,
@@ -10778,7 +11170,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.LogicShiftUnitNumPerSubFieldAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #15669
+  // #16136
   async SetLogicShiftUnitNumPerSubField(
     addr: number,
     portAddr: number,
@@ -10795,7 +11187,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.LogicShiftUnitNumPerSubFieldAddr;
     await this.connection.send(req);
   }
-  // #15679
+  // #16146
   async ReadDviEncyptEn(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.DviEncyptEnOccupancy, 'ReadDviEncyptEn');
     req.destination = addr;
@@ -10805,7 +11197,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.DviEncyptEnAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #15702
+  // #16169
   async SetDviEncyptEn(
     addr: number,
     portAddr: number,
@@ -10821,7 +11213,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.DviEncyptEnAddr;
     await this.connection.send(req);
   }
-  // #15720
+  // #16187
   async ReadPCMacAddr(addr: number, portAddr: number, scanBoardAddr: number): Promise<Buffer> {
     const req = new Request(AddressMapping.PCMacAddrOccupancy, 'ReadPCMacAddr');
     req.destination = addr;
@@ -10831,7 +11223,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.PCMacAddrAddr;
     return (await this.connection.send(req)).data;
   }
-  // #15741
+  // #16208
   async SetPCMacAddr(
     addr: number,
     portAddr: number,
@@ -10849,7 +11241,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.PCMacAddrAddr;
     await this.connection.send(req);
   }
-  // #15750
+  // #16217
   async SetDVIEncryptAllInfo(
     addr: number,
     portAddr: number,
@@ -10880,7 +11272,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num2 * 65536 + num3;
     await this.connection.send(req);
   }
-  // #15771
+  // #16238
   async ResetDVIEncryptAllInfo(
     addr: number,
     portAddr: number,
@@ -10903,7 +11295,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
-  // #15785
+  // #16252
   async ReadKillMode(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.KillModeOccupancy, 'ReadKillMode');
     req.destination = addr;
@@ -10913,7 +11305,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.KillModeAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #15805
+  // #16272
   async SetKillMode(
     addr: number,
     portAddr: number,
@@ -10930,7 +11322,24 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.KillModeAddr;
     await this.connection.send(req);
   }
-  // #15815
+  // #16282
+  async SetRcfgxKillMode(
+    addr: number,
+    portAddr: number,
+    scanBoardAddr: number,
+    bBroadcast: boolean,
+    killMode: number,
+  ): Promise<void> {
+    const $data = encodeUIntLE(killMode, AddressMapping.RcfgxKillModeOccupancy);
+    const req = new Request($data, bBroadcast, 'SetRcfgxKillMode');
+    req.destination = addr;
+    req.deviceType = 1;
+    req.port = portAddr;
+    req.rcvIndex = scanBoardAddr;
+    req.address = AddressMapping.RcfgxKillModeAddr;
+    await this.connection.send(req);
+  }
+  // #16292
   async ReadSelfTestMode(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.SelfTestModeOccupancy, 'ReadSelfTestMode');
     req.destination = addr;
@@ -10940,7 +11349,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.SelfTestModeAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #15842
+  // #16319
   async SetSelfTestMode(
     addr: number,
     portAddr: number,
@@ -10957,7 +11366,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.SelfTestModeAddr;
     await this.connection.send(req);
   }
-  // #15853
+  // #16330
   async ReadLockMode(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.LockModeOccupancy, 'ReadLockMode');
     req.destination = addr;
@@ -10967,7 +11376,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.LockModeAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #15873
+  // #16350
   async SetLockMode(
     addr: number,
     portAddr: number,
@@ -10984,7 +11393,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.LockModeAddr;
     await this.connection.send(req);
   }
-  // #15884
+  // #16361
   async SetTemprature(
     addr: number,
     portAddr: number,
@@ -11001,7 +11410,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.TempratureAddr;
     await this.connection.send(req);
   }
-  // #15895
+  // #16372
   async ReadTemprature(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.TempratureOccupancy, 'ReadTemprature');
     req.destination = addr;
@@ -11011,7 +11420,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.TempratureAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #15915
+  // #16392
   async Set5pinControlLight(
     addr: number,
     portAddr: number,
@@ -11028,7 +11437,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ControlLightAddr;
     await this.connection.send(req);
   }
-  // #15926
+  // #16403
   async Read5pinControlLight(
     addr: number,
     portAddr: number,
@@ -11042,7 +11451,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ControlLightAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #15946
+  // #16423
   async ReadScreenEncrypt(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.ScreenEncryptedOccupancy, 'ReadScreenEncrypt');
     req.destination = addr;
@@ -11052,7 +11461,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScreenEncryptedAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #15966
+  // #16443
   async ReadSmartSetMode(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.SmartSetModeOccupancy, 'ReadSmartSetMode');
     req.destination = addr;
@@ -11062,7 +11471,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.SmartSetModeAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #15992
+  // #16469
   async SetSmartSetMode(
     addr: number,
     portAddr: number,
@@ -11079,7 +11488,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.SmartSetModeAddr;
     await this.connection.send(req);
   }
-  // #16003
+  // #16480
   async SetSmartSetMode_1(
     addr: number,
     portAddr: number,
@@ -11096,7 +11505,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.SmartSetModeAddr;
     await this.connection.send(req);
   }
-  // #16014
+  // #16491
   async ReadAverMatrix(addr: number, portAddr: number, scanBoardAddr: number): Promise<Buffer> {
     const req = new Request(AddressMapping.AverMatrixOccupancy, 'ReadAverMatrix');
     req.destination = addr;
@@ -11106,7 +11515,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.AverMatrixAddr;
     return (await this.connection.send(req)).data;
   }
-  // #16034
+  // #16511
   async ReadColorAdjustEnable(
     addr: number,
     portAddr: number,
@@ -11120,7 +11529,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ColorAdjustEnableAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #16057
+  // #16534
   async SetColorAdjustEnable(
     addr: number,
     portAddr: number,
@@ -11136,7 +11545,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ColorAdjustEnableAddr;
     await this.connection.send(req);
   }
-  // #16076
+  // #16553
   async ReadAdjustMatrixAndEnable(
     addr: number,
     portAddr: number,
@@ -11150,7 +11559,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ColorAdjustMatrixAndEnableAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #16102
+  // #16579
   async SetColorAdjustMatrixAndEnable(
     addr: number,
     portAddr: number,
@@ -11180,7 +11589,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
-  // #16122
+  // #16599
   async SetColorAdjustMatrixAndEnableNew(
     addr: number,
     portAddr: number,
@@ -11196,7 +11605,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ColorAdjustMatrixAndEnableAddr;
     await this.connection.send(req);
   }
-  // #16136
+  // #16613
   async SetColorAdjustMatrixAndDataNew(
     addr: number,
     portAddr: number,
@@ -11212,7 +11621,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ColorAdjustMatrixAndEnableAddr;
     await this.connection.send(req);
   }
-  // #16146
+  // #16623
   async ReadScaleInfo(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.ScaleInfoOccupancy, 'ReadScaleInfo');
     req.destination = addr;
@@ -11222,7 +11631,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScaleInfoAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #16166
+  // #16643
   async SetScaleInfo(
     addr: number,
     portAddr: number,
@@ -11239,7 +11648,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScaleInfoAddr;
     await this.connection.send(req);
   }
-  // #16176
+  // #16653
   async SetNcpInfo(
     addr: number,
     portAddr: number,
@@ -11254,7 +11663,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.NcpCabinetInfoAddr;
     await this.connection.send(req);
   }
-  // #16186
+  // #16663
   async SetScanerDirectModeEnable(
     addr: number,
     portAddr: number,
@@ -11270,7 +11679,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScannderDirectModeEnableAddr;
     await this.connection.send(req);
   }
-  // #16204
+  // #16681
   async ReadScanerDirectModeEnable(
     addr: number,
     portAddr: number,
@@ -11287,7 +11696,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScannderDirectModeEnableAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #16227
+  // #16704
   async ReadTotalLightCdfRes(
     addr: number,
     portAddr: number,
@@ -11301,7 +11710,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.TotalLightCdfResAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #16247
+  // #16724
   async SetTotalLightCdfRes(
     addr: number,
     portAddr: number,
@@ -11318,7 +11727,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.TotalLightCdfResAddr;
     await this.connection.send(req);
   }
-  // #16290
+  // #16776
   async ReadModuleScanSequenceInfo(
     addr: number,
     portAddr: number,
@@ -11335,7 +11744,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Module_ScanSequenceInfoAddr;
     return (await this.connection.send(req)).data;
   }
-  // #16299
+  // #16785
   async SetModuleScanSequenceInfo(
     addr: number,
     portAddr: number,
@@ -11351,7 +11760,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Module_ScanSequenceInfoAddr;
     await this.connection.send(req);
   }
-  // #16308
+  // #16794
   async ReadScannerFunctionConfig(
     addr: number,
     portAddr: number,
@@ -11368,7 +11777,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScanBoardFunctionConfigAddr;
     return (await this.connection.send(req)).data;
   }
-  // #16339
+  // #16825
   async SetSender_ModuleFileData(
     addr: number,
     portAddr: number,
@@ -11401,7 +11810,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num3 * 65536 + num4;
     await this.connection.send(req);
   }
-  // #16365
+  // #16851
   async ReadModule_McuProgramLength(
     addr: number,
     portAddr: number,
@@ -11418,7 +11827,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Module_McuProgramLengthAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #16385
+  // #16871
   async ReadModule_McuProgramEdition(
     addr: number,
     portAddr: number,
@@ -11435,7 +11844,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Module_McuProgramEditionAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #16405
+  // #16891
   async ReadModule_McuProgramRemarks(
     addr: number,
     portAddr: number,
@@ -11452,7 +11861,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Module_McuProgramRemarksAddr;
     return (await this.connection.send(req)).data;
   }
-  // #16518
+  // #17013
   async SetRedGammaTableData(
     addr: number,
     portAddr: number,
@@ -11475,7 +11884,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
-  // #16679
+  // #17174
   async SetExtendRedGammaTableData(
     addr: number,
     portAddr: number,
@@ -11501,7 +11910,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
   SetByteOETable = (): void => {
     throw new TypeError('Not implemented');
   };
-  // #16934
+  // #17438
   async WriteCorrectionDataToScan(
     addr: number,
     portAddr: number,
@@ -11520,7 +11929,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = registerAddr;
     await this.connection.send(req);
   }
-  // #16943
+  // #17447
   async ReadCorrectionDataToScan(
     addr: number,
     portAddr: number,
@@ -11536,7 +11945,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = registerAddr;
     return (await this.connection.send(req)).data;
   }
-  // #16968
+  // #17472
   async WriteSwitchCommand(
     addr: number,
     portAddr: number,
@@ -11558,7 +11967,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
-  // #16979
+  // #17483
   async ReadScanerBurningProgramPackage(
     addr: number,
     portAddr: number,
@@ -11586,7 +11995,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     return (await this.connection.send(req)).data;
   }
-  // #17068
+  // #17572
   async ReadScanner_FPGAProgramLength(
     addr: number,
     portAddr: number,
@@ -11603,7 +12012,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner_FPGAProgramLengthAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #17088
+  // #17592
   async SetScanner_FPGAProgramLength(
     addr: number,
     portAddr: number,
@@ -11623,7 +12032,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner_FPGAProgramLengthAddr;
     await this.connection.send(req);
   }
-  // #17098
+  // #17602
   async ReadScanner_FPGAProgramEdition(
     addr: number,
     portAddr: number,
@@ -11640,7 +12049,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner_FPGAProgramEditionAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #17118
+  // #17622
   async SetScanner_FPGAProgramEdition(
     addr: number,
     portAddr: number,
@@ -11660,7 +12069,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner_FPGAProgramEditionAddr;
     await this.connection.send(req);
   }
-  // #17128
+  // #17632
   async ReadScanner_FPGAProgramRemarks(
     addr: number,
     portAddr: number,
@@ -11677,7 +12086,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner_FPGAProgramRemarksAddr;
     return (await this.connection.send(req)).data;
   }
-  // #17150
+  // #17654
   async SetScanner_FPGAProgramRemarks(
     addr: number,
     portAddr: number,
@@ -11699,7 +12108,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner_FPGAProgramRemarksAddr;
     await this.connection.send(req);
   }
-  // #17188
+  // #17692
   async ReadScanner_FPGAProgramInfo(
     addr: number,
     portAddr: number,
@@ -11716,7 +12125,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner_FPGAProgramInfoAddr;
     return (await this.connection.send(req)).data;
   }
-  // #17210
+  // #17714
   async SetScanner_FPGAProgramInfo(
     addr: number,
     portAddr: number,
@@ -11734,7 +12143,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner_FPGAProgramInfoAddr;
     await this.connection.send(req);
   }
-  // #17219
+  // #17723
   async ReadSender3D_FPGAProgramInfo(
     addr: number,
     portAddr: number,
@@ -11751,7 +12160,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender3D_FPGAProgramInfoAddr;
     return (await this.connection.send(req)).data;
   }
-  // #17241
+  // #17745
   async ReadSender3D_McuProgramInfo(
     addr: number,
     portAddr: number,
@@ -11768,7 +12177,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Sender3D_McuProgramInfoAddr;
     return (await this.connection.send(req)).data;
   }
-  // #17263
+  // #17767
   async SetSender_ScannerFPGAFileData(
     addr: number,
     portAddr: number,
@@ -11801,7 +12210,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num3 * 65536 + num4;
     await this.connection.send(req);
   }
-  // #17289
+  // #17793
   async ReadScanner_McuProgram(
     addr: number,
     portAddr: number,
@@ -11816,7 +12225,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner_McuProgramLengthAddr;
     return (await this.connection.send(req)).data;
   }
-  // #17298
+  // #17802
   async ReadScanner_McuProgramLength(
     addr: number,
     portAddr: number,
@@ -11833,7 +12242,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner_McuProgramLengthAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #17318
+  // #17822
   async SetScanner_McuProgramLength(
     addr: number,
     portAddr: number,
@@ -11853,7 +12262,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner_McuProgramLengthAddr;
     await this.connection.send(req);
   }
-  // #17328
+  // #17832
   async ReadScanner_McuProgramEdition(
     addr: number,
     portAddr: number,
@@ -11870,7 +12279,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner_McuProgramEditionAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #17348
+  // #17852
   async SetScanner_McuProgramEdition(
     addr: number,
     portAddr: number,
@@ -11890,7 +12299,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner_McuProgramEditionAddr;
     await this.connection.send(req);
   }
-  // #17358
+  // #17862
   async ReadScanner_McuProgramRemarks(
     addr: number,
     portAddr: number,
@@ -11907,7 +12316,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner_McuProgramRemarksAddr;
     return (await this.connection.send(req)).data;
   }
-  // #17380
+  // #17884
   async SetScanner_McuProgramRemarks(
     addr: number,
     portAddr: number,
@@ -11925,7 +12334,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner_McuProgramRemarksAddr;
     await this.connection.send(req);
   }
-  // #17418
+  // #17922
   async SetSender_ScannerMcuFileData(
     addr: number,
     portAddr: number,
@@ -11958,7 +12367,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num3 * 65536 + num4;
     await this.connection.send(req);
   }
-  // #17444
+  // #17948
   async ReadScanner_McuProgramInfo(
     addr: number,
     portAddr: number,
@@ -11975,7 +12384,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner_McuProgramInfoAddr;
     return (await this.connection.send(req)).data;
   }
-  // #17466
+  // #17970
   async SetScanner_McuProgramInfo(
     addr: number,
     portAddr: number,
@@ -11993,7 +12402,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner_McuProgramInfoAddr;
     await this.connection.send(req);
   }
-  // #17475
+  // #17979
   async ReadTempInfoOfScanCard(
     addr: number,
     portAddr: number,
@@ -12010,7 +12419,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner_TempInfoOfScanCardhAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #17504
+  // #18008
   async ReadHumiOfScanCard(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.Scanner_HumiOfScanCardOccupancy, 'ReadHumiOfScanCard');
     req.destination = addr;
@@ -12020,7 +12429,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner_HumiOfScanCardAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #17527
+  // #18031
   async ReadVoltageOfScanCard(
     addr: number,
     portAddr: number,
@@ -12037,7 +12446,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner_VoltageOfScanCardAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #17550
+  // #18054
   async ReadAttachedMonitorCardExist(
     addr: number,
     portAddr: number,
@@ -12054,7 +12463,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.AttachedMonitorCardExistAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #17579
+  // #18083
   async ReadAttachedMonitorCardModle(
     addr: number,
     portAddr: number,
@@ -12071,7 +12480,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.AttachedMonitorCardModleAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #17599
+  // #18103
   async ReadAttachedMonitorCardProgramVersion(
     addr: number,
     portAddr: number,
@@ -12088,7 +12497,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.AttachedMonitorCardProgramVersionAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #17619
+  // #18123
   async ReadTempInfoOfMonitorCard(
     addr: number,
     portAddr: number,
@@ -12105,7 +12514,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner_TempInfoOfMonitorCardAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #17648
+  // #18152
   async ReadHumiOfMonitorCard(
     addr: number,
     portAddr: number,
@@ -12122,7 +12531,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner_HumiOfMonitorCardAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #17671
+  // #18175
   async ReadSmokeWarningOfMonitorCard(
     addr: number,
     portAddr: number,
@@ -12139,7 +12548,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner_SmokeWarningOfMonitorCardAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #17703
+  // #18207
   async ReadFanSpeedOfMonitorCard(
     addr: number,
     portAddr: number,
@@ -12160,7 +12569,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
       AddressMapping.Scanner_FanSpeedOfMonitorCardOccupancy * beginIdnexOfFan;
     return (await this.connection.send(req)).data;
   }
-  // #17731
+  // #18235
   async ReadVoltageOfMonitorCard(
     addr: number,
     portAddr: number,
@@ -12181,7 +12590,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
       AddressMapping.Scanner_VoltageOfMonitorCardOccupancy * beginIdnexOfValtage;
     return (await this.connection.send(req)).data;
   }
-  // #17759
+  // #18263
   async ReadAllStatus(addr: number, portAddr: number, scanBoardAddr: number): Promise<Buffer> {
     const req = new Request(AddressMapping.Scanner_AllMonitorDataOccupancy, 'ReadAllStatus');
     req.destination = addr;
@@ -12191,7 +12600,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner_AllMonitorDataAddr;
     return (await this.connection.send(req)).data;
   }
-  // #17768
+  // #18272
   async ReadAllStatus_1(
     addr: number,
     portAddr: number,
@@ -12206,7 +12615,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner_AllMonitorDataAddr;
     return (await this.connection.send(req)).data;
   }
-  // #17777
+  // #18281
   async ReadAllModuelStatus(
     addr: number,
     portAddr: number,
@@ -12221,7 +12630,22 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner_AllMonitorModuelDataAddr;
     return (await this.connection.send(req)).data;
   }
-  // #17916
+  // #18290
+  async ReadAllModuelTBS614Status(
+    addr: number,
+    portAddr: number,
+    scanBoardAddr: number,
+    readLength: number,
+  ): Promise<Buffer> {
+    const req = new Request(readLength, 'ReadAllModuelTBS614Status');
+    req.destination = addr;
+    req.deviceType = 1;
+    req.port = portAddr;
+    req.rcvIndex = scanBoardAddr;
+    req.address = AddressMapping.Scanner_AllMonitorModuelTBS614DataAddr;
+    return (await this.connection.send(req)).data;
+  }
+  // #18429
   async ReadHubMonitorStatus(
     addr: number,
     portAddr: number,
@@ -12235,7 +12659,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner_HubMonitorAllDataAddr;
     return (await this.connection.send(req)).data;
   }
-  // #17925
+  // #18438
   async ReadHubMonitorStatus_1(
     addr: number,
     portAddr: number,
@@ -12250,7 +12674,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner_HubMonitorAllDataAddr;
     return (await this.connection.send(req)).data;
   }
-  // #18047
+  // #18560
   async ReadAutoCorrectUpload(
     addr: number,
     portAddr: number,
@@ -12264,7 +12688,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.AutoCorrectUploadAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #18074
+  // #18587
   async SetAutoCorrectUpload(
     addr: number,
     portAddr: number,
@@ -12280,7 +12704,23 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.AutoCorrectUploadAddr;
     await this.connection.send(req);
   }
-  // #18092
+  // #18605
+  async SetAutoHotCorrectUpload(
+    addr: number,
+    portAddr: number,
+    scanBoardAddr: number,
+    bBroadcast: boolean,
+    autoHotCorrect: boolean,
+  ): Promise<void> {
+    const req = new Request(autoHotCorrect ? [128] : [0], bBroadcast, 'SetAutoHotCorrectUpload');
+    req.destination = addr;
+    req.deviceType = 1;
+    req.port = portAddr;
+    req.rcvIndex = scanBoardAddr;
+    req.address = AddressMappingScanner.AutoHotCorrectUploadAddr;
+    await this.connection.send(req);
+  }
+  // #18623
   async ReadScanCardAllStatus(
     addr: number,
     portAddr: number,
@@ -12297,7 +12737,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner_ScanCardAllStatusAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #18135
+  // #18666
   async ReadScanner_MutiChipRamA(
     addr: number,
     portAddr: number,
@@ -12312,7 +12752,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner_MutiChipRamAAddr;
     return (await this.connection.send(req)).data;
   }
-  // #18157
+  // #18688
   async SetScanner_MutiChipRamA(
     addr: number,
     portAddr: number,
@@ -12320,8 +12760,6 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     bBroadcast: boolean,
     mutiChipRamA: number[] | Buffer,
   ): Promise<void> {
-    if (mutiChipRamA.length !== 0)
-      throw new TypeError(`Invalid buffer size: ${mutiChipRamA.length}`);
     const req = new Request(mutiChipRamA, bBroadcast, 'SetScanner_MutiChipRamA');
     req.destination = addr;
     req.deviceType = 1;
@@ -12330,7 +12768,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner_MutiChipRamAAddr;
     await this.connection.send(req);
   }
-  // #18197
+  // #18728
   async ReadScanner_MutiChipRamB(
     addr: number,
     portAddr: number,
@@ -12345,7 +12783,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner_MutiChipRamBAddr;
     return (await this.connection.send(req)).data;
   }
-  // #18219
+  // #18750
   async SetScanner_MutiChipRamB(
     addr: number,
     portAddr: number,
@@ -12353,8 +12791,6 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     bBroadcast: boolean,
     mutiChipRamB: number[] | Buffer,
   ): Promise<void> {
-    if (mutiChipRamB.length !== 0)
-      throw new TypeError(`Invalid buffer size: ${mutiChipRamB.length}`);
     const req = new Request(mutiChipRamB, bBroadcast, 'SetScanner_MutiChipRamB');
     req.destination = addr;
     req.deviceType = 1;
@@ -12363,7 +12799,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner_MutiChipRamBAddr;
     await this.connection.send(req);
   }
-  // #18259
+  // #18790
   async ReadScanner_MutiChipRamC(
     addr: number,
     portAddr: number,
@@ -12378,7 +12814,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner_MutiChipRamCAddr;
     return (await this.connection.send(req)).data;
   }
-  // #18281
+  // #18812
   async SetScanner_MutiChipRamC(
     addr: number,
     portAddr: number,
@@ -12386,8 +12822,6 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     bBroadcast: boolean,
     mutiChipRamC: number[] | Buffer,
   ): Promise<void> {
-    if (mutiChipRamC.length !== 0)
-      throw new TypeError(`Invalid buffer size: ${mutiChipRamC.length}`);
     const req = new Request(mutiChipRamC, bBroadcast, 'SetScanner_MutiChipRamC');
     req.destination = addr;
     req.deviceType = 1;
@@ -12396,7 +12830,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner_MutiChipRamCAddr;
     await this.connection.send(req);
   }
-  // #18292
+  // #18823
   async SetScanner_MutiChipRamD(
     addr: number,
     portAddr: number,
@@ -12404,8 +12838,6 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     bBroadcast: boolean,
     mutiChipRamD: number[] | Buffer,
   ): Promise<void> {
-    if (mutiChipRamD.length !== 0)
-      throw new TypeError(`Invalid buffer size: ${mutiChipRamD.length}`);
     const req = new Request(mutiChipRamD, bBroadcast, 'SetScanner_MutiChipRamD');
     req.destination = addr;
     req.deviceType = 1;
@@ -12414,7 +12846,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner_MutiChipRamDAddr;
     await this.connection.send(req);
   }
-  // #18332
+  // #18863
   async SetScanner_MutiChipICRamA(
     addr: number,
     portAddr: number,
@@ -12422,8 +12854,6 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     bBroadcast: boolean,
     mutiChipRamA: number[] | Buffer,
   ): Promise<void> {
-    if (mutiChipRamA.length !== 0)
-      throw new TypeError(`Invalid buffer size: ${mutiChipRamA.length}`);
     const req = new Request(mutiChipRamA, bBroadcast, 'SetScanner_MutiChipICRamA');
     req.destination = addr;
     req.deviceType = 1;
@@ -12432,7 +12862,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner_MutiChipICRamAAddr;
     await this.connection.send(req);
   }
-  // #18343
+  // #18874
   async SetScanner_MutiChipICRamD(
     addr: number,
     portAddr: number,
@@ -12440,8 +12870,6 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     bBroadcast: boolean,
     mutiChipRamD: number[] | Buffer,
   ): Promise<void> {
-    if (mutiChipRamD.length !== 0)
-      throw new TypeError(`Invalid buffer size: ${mutiChipRamD.length}`);
     const req = new Request(mutiChipRamD, bBroadcast, 'SetScanner_MutiChipICRamD');
     req.destination = addr;
     req.deviceType = 1;
@@ -12450,7 +12878,39 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner_MutiChipICRamDAddr;
     await this.connection.send(req);
   }
-  // #18354
+  // #18885
+  async SetScanner_MutiChipRamA_100(
+    addr: number,
+    portAddr: number,
+    scanBoardAddr: number,
+    bBroadcast: boolean,
+    mutiChipRamA_100: number[] | Buffer,
+  ): Promise<void> {
+    const req = new Request(mutiChipRamA_100, bBroadcast, 'SetScanner_MutiChipRamA_100');
+    req.destination = addr;
+    req.deviceType = 1;
+    req.port = portAddr;
+    req.rcvIndex = scanBoardAddr;
+    req.address = AddressMapping.Scanner_MutiChipRamA_100Addr;
+    await this.connection.send(req);
+  }
+  // #18896
+  async SetScanner_MutiChipRamD_100(
+    addr: number,
+    portAddr: number,
+    scanBoardAddr: number,
+    bBroadcast: boolean,
+    mutiChipRamD_100: number[] | Buffer,
+  ): Promise<void> {
+    const req = new Request(mutiChipRamD_100, bBroadcast, 'SetScanner_MutiChipRamD_100');
+    req.destination = addr;
+    req.deviceType = 1;
+    req.port = portAddr;
+    req.rcvIndex = scanBoardAddr;
+    req.address = AddressMapping.Scanner_MutiChipRamD_100Addr;
+    await this.connection.send(req);
+  }
+  // #18907
   async Set2038SBlankOptimizationLevel1(
     addr: number,
     portAddr: number,
@@ -12466,7 +12926,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner_2038SBlankOptimizationLevelAddr1;
     await this.connection.send(req);
   }
-  // #18365
+  // #18918
   async Read2038SBlankOptimizationLevel1(
     addr: number,
     portAddr: number,
@@ -12483,7 +12943,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner_2038SBlankOptimizationLevelAddr1;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #18385
+  // #18938
   async Set2038SBlankOptimizationLevel2(
     addr: number,
     portAddr: number,
@@ -12499,7 +12959,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner_2038SBlankOptimizationLevelAddr2;
     await this.connection.send(req);
   }
-  // #18396
+  // #18949
   async Read2038SBlankOptimizationLevel2(
     addr: number,
     portAddr: number,
@@ -12516,7 +12976,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner_2038SBlankOptimizationLevelAddr2;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #18416
+  // #18969
   async Set2038SPhotoBlankOptimizationLevel1(
     addr: number,
     portAddr: number,
@@ -12532,7 +12992,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner_2038SPhotoBlankOptimizationLevelAddr1;
     await this.connection.send(req);
   }
-  // #18427
+  // #18980
   async Set2038SPhotoBlankOptimizationLevel2(
     addr: number,
     portAddr: number,
@@ -12548,7 +13008,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner_2038SPhotoBlankOptimizationLevelAddr2;
     await this.connection.send(req);
   }
-  // #18438
+  // #18991
   async Set9868ABlankOptimizationLevel1(
     addr: number,
     portAddr: number,
@@ -12564,7 +13024,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner_9868ABlankOptimizationLevelAddr1;
     await this.connection.send(req);
   }
-  // #18449
+  // #19002
   async Read9868ABlankOptimizationLevel1(
     addr: number,
     portAddr: number,
@@ -12581,7 +13041,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner_9868ABlankOptimizationLevelAddr1;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #18469
+  // #19022
   async Set9868ABlankOptimizationLevel2(
     addr: number,
     portAddr: number,
@@ -12597,7 +13057,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner_9868ABlankOptimizationLevelAddr2;
     await this.connection.send(req);
   }
-  // #18480
+  // #19033
   async Read9868ABlankOptimizationLevel2(
     addr: number,
     portAddr: number,
@@ -12614,7 +13074,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner_9868ABlankOptimizationLevelAddr2;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #18500
+  // #19053
   async Set9868APhotoBlankOptimizationLevel1(
     addr: number,
     portAddr: number,
@@ -12630,7 +13090,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner_9868APhotoBlankOptimizationLevelAddr1;
     await this.connection.send(req);
   }
-  // #18511
+  // #19064
   async Set9868APhotoBlankOptimizationLevel2(
     addr: number,
     portAddr: number,
@@ -12646,7 +13106,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner_9868APhotoBlankOptimizationLevelAddr2;
     await this.connection.send(req);
   }
-  // #18522
+  // #19075
   async ReadScanner_NewOETable(
     addr: number,
     portAddr: number,
@@ -12660,7 +13120,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.NewOETableAddr;
     return (await this.connection.send(req)).data;
   }
-  // #18542
+  // #19095
   async SetScanner_NewOETable(
     addr: number,
     portAddr: number,
@@ -12678,7 +13138,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.NewOETableAddr;
     await this.connection.send(req);
   }
-  // #18556
+  // #19109
   async ReadScanner_NewOEHighTable(
     addr: number,
     portAddr: number,
@@ -12692,7 +13152,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.NewOEHighTableAddr;
     return (await this.connection.send(req)).data;
   }
-  // #18576
+  // #19129
   async SetScanner_NewOEHighTable(
     addr: number,
     portAddr: number,
@@ -12710,7 +13170,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.NewOEHighTableAddr;
     await this.connection.send(req);
   }
-  // #18585
+  // #19138
   async ReadScanner_ColorRestore(
     addr: number,
     portAddr: number,
@@ -12724,7 +13184,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ColorRestoreAddr;
     return (await this.connection.send(req)).data;
   }
-  // #18605
+  // #19158
   async SetScanner_ColorRestore(
     addr: number,
     portAddr: number,
@@ -12742,7 +13202,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ColorRestoreAddr;
     await this.connection.send(req);
   }
-  // #18614
+  // #19167
   async SetScanner_DMFirst(
     addr: number,
     portAddr: number,
@@ -12750,7 +13210,6 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     bBroadcast: boolean,
     DMFirst: number[] | Buffer,
   ): Promise<void> {
-    if (DMFirst.length !== 0) throw new TypeError(`Invalid buffer size: ${DMFirst.length}`);
     const req = new Request(DMFirst, bBroadcast, 'SetScanner_DMFirst');
     req.destination = addr;
     req.deviceType = 1;
@@ -12759,7 +13218,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner_DmFirstAddr;
     await this.connection.send(req);
   }
-  // #18624
+  // #19177
   async SetScanner_DMPM(
     addr: number,
     portAddr: number,
@@ -12767,7 +13226,6 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     bBroadcast: boolean,
     DMPM: number[] | Buffer,
   ): Promise<void> {
-    if (DMPM.length !== 0) throw new TypeError(`Invalid buffer size: ${DMPM.length}`);
     const req = new Request(DMPM, bBroadcast, 'SetScanner_DMPM');
     req.destination = addr;
     req.deviceType = 1;
@@ -12776,7 +13234,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner_DmPMAAddr;
     await this.connection.send(req);
   }
-  // #18634
+  // #19187
   async SetScanner_DMSecond(
     addr: number,
     portAddr: number,
@@ -12784,7 +13242,6 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     bBroadcast: boolean,
     DMSecond: number[] | Buffer,
   ): Promise<void> {
-    if (DMSecond.length !== 0) throw new TypeError(`Invalid buffer size: ${DMSecond.length}`);
     const req = new Request(DMSecond, bBroadcast, 'SetScanner_DMSecond');
     req.destination = addr;
     req.deviceType = 1;
@@ -12793,7 +13250,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner_DmSecondAddr;
     await this.connection.send(req);
   }
-  // #18644
+  // #19197
   async SetScanner_DMThird(
     addr: number,
     portAddr: number,
@@ -12810,7 +13267,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner_DmThirdAAddr;
     await this.connection.send(req);
   }
-  // #18666
+  // #19219
   async SetScanner_OE(
     addr: number,
     portAddr: number,
@@ -12827,7 +13284,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner_OEAAddr;
     await this.connection.send(req);
   }
-  // #18688
+  // #19241
   async SetScanner_DMWSP(
     addr: number,
     portAddr: number,
@@ -12835,7 +13292,6 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     bBroadcast: boolean,
     DMWSP: number[] | Buffer,
   ): Promise<void> {
-    if (DMWSP.length !== 0) throw new TypeError(`Invalid buffer size: ${DMWSP.length}`);
     const req = new Request(DMWSP, bBroadcast, 'SetScanner_DMWSP');
     req.destination = addr;
     req.deviceType = 1;
@@ -12844,7 +13300,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner_DmWSPAAddr;
     await this.connection.send(req);
   }
-  // #18763
+  // #19316
   async ReadScanner_DMFirst(
     addr: number,
     portAddr: number,
@@ -12859,7 +13315,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner_DmFirstAddr;
     return (await this.connection.send(req)).data;
   }
-  // #18771
+  // #19324
   async ReadScanner_DMPM(
     addr: number,
     portAddr: number,
@@ -12874,7 +13330,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner_DmPMAAddr;
     return (await this.connection.send(req)).data;
   }
-  // #18779
+  // #19332
   async ReadScanner_DMSecond(
     addr: number,
     portAddr: number,
@@ -12889,7 +13345,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner_DmSecondAddr;
     return (await this.connection.send(req)).data;
   }
-  // #18787
+  // #19340
   async ReadScanner_DMThird(
     addr: number,
     portAddr: number,
@@ -12904,7 +13360,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner_DmThirdAAddr;
     return (await this.connection.send(req)).data;
   }
-  // #18795
+  // #19348
   async ReadScanner_DMWSP(
     addr: number,
     portAddr: number,
@@ -12919,7 +13375,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner_DmWSPAAddr;
     return (await this.connection.send(req)).data;
   }
-  // #18803
+  // #19356
   async ReadScanner_LowGrayCodeTable(
     addr: number,
     portAddr: number,
@@ -12936,7 +13392,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.LowGrayCodeTableAddr;
     return (await this.connection.send(req)).data;
   }
-  // #18823
+  // #19376
   async SetScanner_LowGrayCodeTable(
     addr: number,
     portAddr: number,
@@ -12954,7 +13410,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.LowGrayCodeTableAddr;
     await this.connection.send(req);
   }
-  // #18832
+  // #19385
   async SetScanner_AutoRefreshRate(
     addr: number,
     portAddr: number,
@@ -12970,7 +13426,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.AutoRefreshRateAddr;
     await this.connection.send(req);
   }
-  // #18841
+  // #19394
   async ReadSingleChipMicyocoSpaceAuto(
     addr: number,
     portAddr: number,
@@ -12987,7 +13443,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.SingleChipMicyocoSpaceAutoAddr;
     return (await this.connection.send(req)).data;
   }
-  // #18865
+  // #19418
   async ReadSingleChipMicyocoSpace(
     addr: number,
     portAddr: number,
@@ -13004,7 +13460,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.SingleChipMicyocoSpaceAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #18885
+  // #19438
   async SetSingleChipMicyocoSpace(
     addr: number,
     portAddr: number,
@@ -13024,7 +13480,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.SingleChipMicyocoSpaceAddr;
     await this.connection.send(req);
   }
-  // #18895
+  // #19448
   async ReadConnectRelayTemperature(
     addr: number,
     portAddr: number,
@@ -13041,7 +13497,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ConnectRelayTemperatureAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #18917
+  // #19470
   async SetConnectRelayTemperature(
     addr: number,
     portAddr: number,
@@ -13063,7 +13519,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
-  // #18928
+  // #19481
   async ReadDisConnectRelayTemperature(
     addr: number,
     portAddr: number,
@@ -13080,7 +13536,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.DisConnectRelayTemperatureAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #18950
+  // #19503
   async SetDisConnectRelayTemperature(
     addr: number,
     portAddr: number,
@@ -13105,7 +13561,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
-  // #18961
+  // #19514
   async ReadFanSpeedGearCircuitInfo(
     addr: number,
     portAddr: number,
@@ -13119,7 +13575,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FanSpeedGearAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #18982
+  // #19535
   async ReadScannerRecordTime(
     addr: number,
     portAddr: number,
@@ -13133,7 +13589,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScannerRecordTimeAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #19002
+  // #19555
   async SetScannerRecordTime(
     addr: number,
     portAddr: number,
@@ -13149,7 +13605,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScannerRecordTimeAddr;
     await this.connection.send(req);
   }
-  // #19012
+  // #19565
   async ReadPowerWorkState(
     addr: number,
     portAddr: number,
@@ -13164,7 +13620,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.PowerWorkStateAddr;
     return (await this.connection.send(req)).data;
   }
-  // #19032
+  // #19585
   async ReadScannerDigitalTubeSwitch(
     addr: number,
     portAddr: number,
@@ -13181,7 +13637,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScannerDigitalTubeSwitchAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #19055
+  // #19608
   async SetScannerDigitalTubeSwitch(
     addr: number,
     portAddr: number,
@@ -13197,7 +13653,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScannerDigitalTubeSwitchAddr;
     await this.connection.send(req);
   }
-  // #19069
+  // #19622
   async ReadConfigFileID(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.ScannerConfigFileIDOccupancy, 'ReadConfigFileID');
     req.destination = addr;
@@ -13207,7 +13663,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScannerConfigFileIDAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #19089
+  // #19642
   async SetConfigFileID(
     addr: number,
     portAddr: number,
@@ -13224,7 +13680,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScannerConfigFileIDAddr;
     await this.connection.send(req);
   }
-  // #19099
+  // #19652
   async ReadScannerIrCabientCfg(
     addr: number,
     portAddr: number,
@@ -13241,7 +13697,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScannerIrCanbinetCfgAddr;
     return (await this.connection.send(req)).data;
   }
-  // #19120
+  // #19673
   async SetScannerIrCabientCfg(
     addr: number,
     portAddr: number,
@@ -13257,7 +13713,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScannerIrCanbinetCfgAddr;
     await this.connection.send(req);
   }
-  // #19129
+  // #19682
   async ReadScannerCabinetID(
     addr: number,
     portAddr: number,
@@ -13271,7 +13727,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScannerCabinetIDAddr;
     return (await this.connection.send(req)).data;
   }
-  // #19173
+  // #19726
   async SetScannerCabinetID(
     addr: number,
     portAddr: number,
@@ -13308,7 +13764,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
-  // #19197
+  // #19750
   async ReadScannerCabinetCorrectLocationSize(
     addr: number,
     portAddr: number,
@@ -13325,7 +13781,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScannerCabinetCorrectLocationSizeAddr;
     return (await this.connection.send(req)).data;
   }
-  // #19231
+  // #19784
   async SetScannerCabinetCorrectLocationSize(
     addr: number,
     portAddr: number,
@@ -13367,7 +13823,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
-  // #19258
+  // #19811
   async ReadSpecialFrameRate(
     addr: number,
     portAddr: number,
@@ -13381,7 +13837,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.SpecialFrameRateAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #19279
+  // #19832
   async SetSpecialFrameRate(
     addr: number,
     portAddr: number,
@@ -13401,7 +13857,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
-  // #19290
+  // #19843
   async ReadMoudleNumber(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.ScannerMoudleNumberOccupancy, 'ReadMoudleNumber');
     req.destination = addr;
@@ -13411,7 +13867,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScanneMoudleNumberAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #19311
+  // #19864
   async SetMoudleNumber(
     addr: number,
     portAddr: number,
@@ -13428,7 +13884,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScanneMoudleNumberAddr;
     await this.connection.send(req);
   }
-  // #19321
+  // #19874
   async ReadDoubleCardSpace(
     addr: number,
     portAddr: number,
@@ -13445,7 +13901,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.DoubleModelCardSpaceCardSpace;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #19341
+  // #19894
   async SetScannerRecordCmd(
     addr: number,
     portAddr: number,
@@ -13461,7 +13917,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.DoubleModelCardSpaceRecordCmd;
     await this.connection.send(req);
   }
-  // #19359
+  // #19912
   async ReadDoubleCardRecordCmd(
     addr: number,
     portAddr: number,
@@ -13478,7 +13934,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.DoubleModelCardSpaceRecordCmd;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #19379
+  // #19932
   async ReadDoubleCardEaraseState(
     addr: number,
     portAddr: number,
@@ -13495,7 +13951,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.DoubleModelCardSpaceEaraseState;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #19408
+  // #19961
   async SetDoubleCardEaraseState(
     addr: number,
     portAddr: number,
@@ -13515,7 +13971,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.DoubleModelCardSpaceNandFlashEarase;
     await this.connection.send(req);
   }
-  // #19418
+  // #19971
   async ReadDoubleEaraseStateCmd(
     addr: number,
     portAddr: number,
@@ -13532,7 +13988,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.DoubleModelCardSpaceNandFlashEarase;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #19438
+  // #19991
   async ReadDoubleModelFrameRate(
     addr: number,
     portAddr: number,
@@ -13549,7 +14005,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.DoubleModelCardSpaceRecordFre;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #19458
+  // #20011
   async SetScannerFrameRate(
     addr: number,
     portAddr: number,
@@ -13566,7 +14022,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.DoubleModelCardSpaceRecordFre;
     await this.connection.send(req);
   }
-  // #19468
+  // #20021
   async ReadModuleConfigInfo(
     addr: number,
     portAddr: number,
@@ -13581,7 +14037,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ModuleConfigInfoAddr;
     return (await this.connection.send(req)).data;
   }
-  // #19490
+  // #20043
   async SetModuleConfigInfo(
     addr: number,
     portAddr: number,
@@ -13597,7 +14053,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ModuleConfigInfoAddr;
     await this.connection.send(req);
   }
-  // #19499
+  // #20052
   async ExtendModuleOperCmd(
     addr: number,
     portAddr: number,
@@ -13615,7 +14071,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ModuleOperCmdAddr;
     await this.connection.send(req);
   }
-  // #19508
+  // #20061
   async ReadExtendModuleConfigInfo(
     addr: number,
     portAddr: number,
@@ -13630,7 +14086,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ModuleConfigInfoAddr;
     return (await this.connection.send(req)).data;
   }
-  // #19530
+  // #20083
   async ReadScannerBacklightSwitch(
     addr: number,
     portAddr: number,
@@ -13647,7 +14103,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScannerBacklightSwitchAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #19553
+  // #20106
   async SetScannerBacklightSwitch(
     addr: number,
     portAddr: number,
@@ -13663,7 +14119,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScannerBacklightSwitchAddr;
     await this.connection.send(req);
   }
-  // #19567
+  // #20120
   async ReadBitErrorRateData(
     addr: number,
     portAddr: number,
@@ -13677,7 +14133,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.BitErrorRateAddr;
     return (await this.connection.send(req)).data;
   }
-  // #19591
+  // #20155
   async WriteBitErrorRateClearData(
     addr: number,
     portAddr: number,
@@ -13692,7 +14148,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.BitErrorRateClearAddr;
     await this.connection.send(req);
   }
-  // #19601
+  // #20165
   async WriteScanerSlavaFlashToSdram(
     addr: number,
     portAddr: number,
@@ -13707,7 +14163,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScannerSlavaFlashToSdramAddr;
     await this.connection.send(req);
   }
-  // #19611
+  // #20175
   async WriteScanerSdramToSlaveFlash(
     addr: number,
     portAddr: number,
@@ -13722,7 +14178,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScannerSdramToSlaveFlash;
     await this.connection.send(req);
   }
-  // #19621
+  // #20185
   async MoveCorrectionFromSlaveFlashToSdram(
     addr: number,
     portAddr: number,
@@ -13745,7 +14201,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
         : AddressMapping.Correction_FactoryAddr;
     await this.connection.send(req);
   }
-  // #19632
+  // #20196
   async ReadScannerState(addr: number, portAddr: number, scanBoardAddr: number): Promise<Buffer> {
     const req = new Request(AddressMapping.ScannerStateBaseOccupancy, 'ReadScannerState');
     req.destination = addr;
@@ -13755,7 +14211,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScannerStateBaseAddr;
     return (await this.connection.send(req)).data;
   }
-  // #19641
+  // #20205
   async MoveCorrectionFromMasterFlashToSdram(
     addr: number,
     portAddr: number,
@@ -13774,7 +14230,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
         : AddressMapping.Correction_ApplicationAddr;
     await this.connection.send(req);
   }
-  // #19652
+  // #20216
   async MoveCorrectionFromSdramToSlaveFlash(
     addr: number,
     portAddr: number,
@@ -13797,7 +14253,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
         : AddressMapping.Correction_SolidificationAddr;
     await this.connection.send(req);
   }
-  // #19663
+  // #20227
   async MoveCorrectionFromSdramToMasterFlash(
     addr: number,
     portAddr: number,
@@ -13816,7 +14272,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
         : AddressMapping.Correction_RestitutionAddr;
     await this.connection.send(req);
   }
-  // #19674
+  // #20238
   async WriteMappingFrontToScaner(
     addr: number,
     portAddr: number,
@@ -13834,7 +14290,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.WriteScannerMappingFrontAddr;
     await this.connection.send(req);
   }
-  // #19683
+  // #20247
   async WriteScanerMapping(
     addr: number,
     portAddr: number,
@@ -13856,7 +14312,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
-  // #19694
+  // #20258
   async SaveScannerFontLibToFlash(
     addr: number,
     portAddr: number,
@@ -13871,7 +14327,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.SaveScannerFontLibAddr;
     await this.connection.send(req);
   }
-  // #19704
+  // #20268
   async WriteScannerResetEn(
     addr: number,
     portAddr: number,
@@ -13890,7 +14346,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScannerResetEnAddr;
     await this.connection.send(req);
   }
-  // #19717
+  // #20281
   async ReadScannerResetEn(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.ResetEnPointOccupancy, 'ReadScannerResetEn');
     req.destination = addr;
@@ -13900,7 +14356,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScannerResetEnAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #19737
+  // #20301
   async WriteScannerResetCycleNum(
     addr: number,
     portAddr: number,
@@ -13919,7 +14375,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScannerResetCycleNumAddr;
     await this.connection.send(req);
   }
-  // #19748
+  // #20312
   async ReadScannerResetCycleNum(
     addr: number,
     portAddr: number,
@@ -13933,7 +14389,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScannerResetCycleNumAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #19768
+  // #20332
   async WriteScannerResetCommand(
     addr: number,
     portAddr: number,
@@ -13949,7 +14405,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScannerResetAndSwitchAddr;
     await this.connection.send(req);
   }
-  // #19778
+  // #20342
   async Switch2053IP(
     addr: number,
     portAddr: number,
@@ -13966,7 +14422,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.SwitchIP2053Addr;
     await this.connection.send(req);
   }
-  // #19793
+  // #20357
   async SwitchAutoOrManualLinearTable(
     addr: number,
     portAddr: number,
@@ -13986,7 +14442,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.SwitchAutoOrManualLinearTableAddr;
     await this.connection.send(req);
   }
-  // #19805
+  // #20369
   async StartAutoLinearTable(
     addr: number,
     portAddr: number,
@@ -14002,7 +14458,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.StartAutoLinearTableAddr;
     await this.connection.send(req);
   }
-  // #19816
+  // #20380
   async SetSpecialParam(
     addr: number,
     portAddr: number,
@@ -14019,7 +14475,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.StartAutoLinearTableAddr;
     await this.connection.send(req);
   }
-  // #19826
+  // #20390
   async ReadGammaMaxValue2053(
     addr: number,
     portAddr: number,
@@ -14033,7 +14489,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.GammaMaxValue2053Addr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #19846
+  // #20410
   async SetGammaMaxValue2053(
     addr: number,
     portAddr: number,
@@ -14061,7 +14517,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num2 * 65536 + num3;
     await this.connection.send(req);
   }
-  // #19862
+  // #20426
   async ReadGammaMaxValue(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.GammaMaxValue2053Occupancy, 'ReadGammaMaxValue');
     req.destination = addr;
@@ -14071,7 +14527,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.GammaMaxValue2053Addr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #19871
+  // #20435
   async SetGammaMaxValue(
     addr: number,
     portAddr: number,
@@ -14088,7 +14544,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.GammaMaxValue2053Addr;
     await this.connection.send(req);
   }
-  // #19881
+  // #20445
   async ReadEnhancedMode2053(
     addr: number,
     portAddr: number,
@@ -14102,7 +14558,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.EnhancedMode2053Addr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #19919
+  // #20483
   async SetEnhancedMode2053(
     addr: number,
     portAddr: number,
@@ -14128,7 +14584,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
-  // #19934
+  // #20498
   async SetScanBoardDataTo2000(
     addr: number,
     portIndex: number,
@@ -14145,7 +14601,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.SDKReadOrWriteAddr;
     await this.connection.send(req);
   }
-  // #19943
+  // #20507
   async ReadScanBoardDataTo2000(
     addr: number,
     portAddr: number,
@@ -14160,7 +14616,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.SDKReadOrWriteAddr;
     return (await this.connection.send(req)).data;
   }
-  // #19952
+  // #20516
   async SetScanBoardDataTo2500(
     addr: number,
     portIndex: number,
@@ -14177,7 +14633,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.SDKNewReadOrWriteAddr;
     await this.connection.send(req);
   }
-  // #19961
+  // #20525
   async ReadScanBoardDataTo2500(
     addr: number,
     portAddr: number,
@@ -14192,7 +14648,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.SDKNewReadOrWriteAddr;
     return (await this.connection.send(req)).data;
   }
-  // #19970
+  // #20534
   async ReadABCDESignalDelay(
     addr: number,
     portAddr: number,
@@ -14206,7 +14662,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ABCDESignalDelayAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #20008
+  // #20572
   async SetABCDESignalDelay(
     addr: number,
     portAddr: number,
@@ -14222,7 +14678,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ABCDESignalDelayAddr;
     await this.connection.send(req);
   }
-  // #20018
+  // #20582
   async ReadScannerColorSupportInfo(
     addr: number,
     portAddr: number,
@@ -14239,7 +14695,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScannerColorSupportInfoAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #20038
+  // #20602
   async SetScannerRGBColor(
     addr: number,
     portAddr: number,
@@ -14255,7 +14711,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScannerRGBColorAddr;
     await this.connection.send(req);
   }
-  // #20047
+  // #20611
   async SetScanner18bitGrayScale(
     addr: number,
     portAddr: number,
@@ -14308,7 +14764,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
-  // #20099
+  // #20663
   async SetScanner18bitWhiteGrayScale(
     addr: number,
     portAddr: number,
@@ -14361,7 +14817,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
-  // #20151
+  // #20715
   async SetScannerGrayScale(
     addr: number,
     portAddr: number,
@@ -14398,7 +14854,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
-  // #20179
+  // #20743
   async SetScannerWhiteGrayScale(
     addr: number,
     portAddr: number,
@@ -14435,7 +14891,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
-  // #20207
+  // #20771
   async SetScanner22bitGrayScale(
     addr: number,
     portAddr: number,
@@ -14472,7 +14928,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
-  // #20235
+  // #20799
   async SetScannerGrayScaleCoef(
     addr: number,
     portAddr: number,
@@ -14509,7 +14965,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
-  // #20263
+  // #20827
   async ReadScannerGrayScaleCoef(
     addr: number,
     portAddr: number,
@@ -14547,7 +15003,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     return (await this.connection.send(req)).data;
   }
-  // #20291
+  // #20855
   async SetMagnitudes(
     addr: number,
     portAddr: number,
@@ -14563,7 +15019,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.MagnitudesAddr;
     await this.connection.send(req);
   }
-  // #20300
+  // #20864
   async ReadMagnitudes(addr: number, portAddr: number, scanBoardAddr: number): Promise<Buffer> {
     const req = new Request(AddressMapping.MagnitudesAddrOccupancy, 'ReadMagnitudes');
     req.destination = addr;
@@ -14573,7 +15029,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.MagnitudesAddr;
     return (await this.connection.send(req)).data;
   }
-  // #20309
+  // #20873
   async ReadScannerColorInfo(
     addr: number,
     portAddr: number,
@@ -14587,7 +15043,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScannerColorInfoAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #20329
+  // #20893
   async SetScannerColorInfo(
     addr: number,
     portAddr: number,
@@ -14603,7 +15059,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScannerColorInfoAddr;
     await this.connection.send(req);
   }
-  // #20338
+  // #20902
   async SetColorAdjustMatrixType(
     addr: number,
     portAddr: number,
@@ -14619,7 +15075,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ColorAdjustMatrixTypeAddr;
     await this.connection.send(req);
   }
-  // #20347
+  // #20911
   async ReadColorAdjustMatrixType(
     addr: number,
     portAddr: number,
@@ -14633,7 +15089,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ColorAdjustMatrixTypeAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #20356
+  // #20920
   async ReadColorManageCoefData(
     addr: number,
     portAddr: number,
@@ -14647,7 +15103,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ColorManageInfoAddr;
     return (await this.connection.send(req)).data;
   }
-  // #20376
+  // #20940
   async SetScanner_ColorManageCoefData(
     addr: number,
     portAddr: number,
@@ -14663,7 +15119,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ColorManageInfoAddr;
     await this.connection.send(req);
   }
-  // #20385
+  // #20949
   async ReadMGCoefData(
     addr: number,
     portAddr: number,
@@ -14693,7 +15149,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     return (await this.connection.send(req)).data;
   }
-  // #20429
+  // #20993
   async SetScanner_MGCoefData(
     addr: number,
     portAddr: number,
@@ -14722,7 +15178,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
-  // #20449
+  // #21013
   async ReadMGParmData(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.MGParmccupancy, 'ReadMGParmData');
     req.destination = addr;
@@ -14732,7 +15188,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.MGParmAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #20469
+  // #21033
   async SetScanner_MGParmData(
     addr: number,
     portAddr: number,
@@ -14748,7 +15204,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.MGParmAddr;
     await this.connection.send(req);
   }
-  // #20478
+  // #21042
   async ReadMGEnParmData(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.MGEnParmccupancy, 'ReadMGEnParmData');
     req.destination = addr;
@@ -14758,7 +15214,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.MGEnParmAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #20498
+  // #21062
   async SetScanner_MGEnParmData(
     addr: number,
     portAddr: number,
@@ -14774,7 +15230,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.MGEnParmAddr;
     await this.connection.send(req);
   }
-  // #20507
+  // #21071
   async ReadScanner18BitEnable(
     addr: number,
     portAddr: number,
@@ -14788,7 +15244,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner18BitEnableAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #20516
+  // #21080
   async GetSannerFunctionList(
     addr: number,
     portAddr: number,
@@ -14802,7 +15258,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScannerFunctionTableAddr;
     return (await this.connection.send(req)).data;
   }
-  // #20539
+  // #21103
   async SetScanner18BitEnable(
     addr: number,
     portAddr: number,
@@ -14818,7 +15274,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner18BitEnableAddr;
     await this.connection.send(req);
   }
-  // #20557
+  // #21121
   async SetScannerxBitEnable(
     addr: number,
     portAddr: number,
@@ -14834,7 +15290,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Scanner22bitEnableAddr;
     await this.connection.send(req);
   }
-  // #20567
+  // #21131
   async SetScannerxBit1d8(
     addr: number,
     portAddr: number,
@@ -14850,7 +15306,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScannerxbitTwinkleOptiAddr;
     await this.connection.send(req);
   }
-  // #20576
+  // #21140
   async SetScannerxBit1d9(
     addr: number,
     portAddr: number,
@@ -14866,7 +15322,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScannerxbitOptiAddr;
     await this.connection.send(req);
   }
-  // #20585
+  // #21149
   async ReadClearViewInfo(addr: number, portAddr: number, scanBoardAddr: number): Promise<Buffer> {
     const req = new Request(AddressMapping.ScannerClearViewOccupancy, 'ReadClearViewInfo');
     req.destination = addr;
@@ -14876,7 +15332,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScannerClearViewAddr;
     return (await this.connection.send(req)).data;
   }
-  // #20623
+  // #21187
   async SetClearViewInfo(
     addr: number,
     portAddr: number,
@@ -14909,7 +15365,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
-  // #20647
+  // #21211
   async ReadClearViewEnableInfo(
     addr: number,
     portAddr: number,
@@ -14923,7 +15379,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScannerClearViewAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #20670
+  // #21234
   async SetClearViewEnableInfo(
     addr: number,
     portAddr: number,
@@ -14939,7 +15395,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScannerClearViewAddr;
     await this.connection.send(req);
   }
-  // #20688
+  // #21252
   async Set2038SDelayTime(
     addr: number,
     portAddr: number,
@@ -14956,7 +15412,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.DelayTimeAddr;
     await this.connection.send(req);
   }
-  // #20698
+  // #21262
   async Read2038SDelayTime(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.DelayTimeOccupancy, 'Read2038SDelayTime');
     req.destination = addr;
@@ -14966,7 +15422,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.DelayTimeAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #20718
+  // #21282
   async SetCustomGammaConfigInfo(
     addr: number,
     portAddr: number,
@@ -14983,7 +15439,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.CustomGammaConfigInfoAddr;
     await this.connection.send(req);
   }
-  // #20728
+  // #21292
   async ReadCustomGammaConfigInfo(
     addr: number,
     portAddr: number,
@@ -14997,7 +15453,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.CustomGammaConfigInfoAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #20737
+  // #21301
   async WriteScannerDoubleLock(
     addr: number,
     portAddr: number,
@@ -15014,7 +15470,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScannerDoubleLockAddr;
     await this.connection.send(req);
   }
-  // #20746
+  // #21310
   async ReadScannerDoubleLock(
     addr: number,
     portAddr: number,
@@ -15028,7 +15484,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScannerDoubleLockAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #20766
+  // #21330
   async ReadScannerLowDelayEnable(
     addr: number,
     portAddr: number,
@@ -15045,7 +15501,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScannerLowDelayEnableAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #20793
+  // #21357
   async SetScannerLowDelayEnable(
     addr: number,
     portAddr: number,
@@ -15061,14 +15517,14 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScannerLowDelayEnableAddr;
     await this.connection.send(req);
   }
-  // #20811
+  // #21375
   async ReadSenderLowDelayEnable(addr: number): Promise<number> {
     const req = new Request(AddressMapping.LowDelayOccupancy, 'ReadSenderLowDelayEnable');
     req.destination = addr;
     req.address = AddressMapping.LowDelayAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #20838
+  // #21402
   async SetSenderLowDelayEnable(
     addr: number,
     bBroadcast: boolean,
@@ -15079,14 +15535,14 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.LowDelayAddr;
     await this.connection.send(req);
   }
-  // #20856
+  // #21420
   async FuncCard_ReadCompanyID(addr: number): Promise<number> {
     const req = new Request(AddressMapping.FuncCard_CompanyIDOccupancy, 'FuncCard_ReadCompanyID');
     req.destination = addr;
     req.address = AddressMapping.FuncCard_CompanyIDAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #20865
+  // #21429
   async FuncCard_ReadCompanyID_1(
     addr: number,
     portAddr: number,
@@ -15100,14 +15556,14 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_CompanyIDAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #20885
+  // #21449
   async FuncCard_ReadFuncCardModle(addr: number): Promise<number> {
     const req = new Request(AddressMapping.FuncCard_ModleOccupancy, 'FuncCard_ReadFuncCardModle');
     req.destination = addr;
     req.address = AddressMapping.FuncCard_ModleAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #20894
+  // #21458
   async FuncCard_ReadFuncCardModle_1(
     addr: number,
     portAddr: number,
@@ -15121,7 +15577,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_ModleAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #20914
+  // #21478
   async FuncCard_ReadGoldenFPGAVersion(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.FuncCard_GoldenFPGAVersionOccupancy,
@@ -15131,7 +15587,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_GoldenFPGAVersionAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #20923
+  // #21487
   async FuncCard_ReadGoldenFPGAVersion_1(
     addr: number,
     portAddr: number,
@@ -15148,7 +15604,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_GoldenFPGAVersionAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #20943
+  // #21507
   async FuncCard_ReadIsMonitorCardExist(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.FuncCard_IsMonitorCardExistOccupancy,
@@ -15158,7 +15614,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_IsMonitorCardExistAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #20952
+  // #21516
   async FuncCard_ReadIsMonitorCardExist_1(
     addr: number,
     portAddr: number,
@@ -15175,7 +15631,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_IsMonitorCardExistAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #20984
+  // #21548
   async FuncCard_ReadMonitorCardModle(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.FuncCard_MonitorCardModleOccupancy,
@@ -15185,7 +15641,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_MonitorCardModleAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #20993
+  // #21557
   async FuncCard_ReadMonitorCardModle_1(
     addr: number,
     portAddr: number,
@@ -15202,7 +15658,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_MonitorCardModleAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #21013
+  // #21577
   async FuncCard_ReadMonitorFPGAVersion(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.FuncCard_MonitorFPGAVersionOccupancy,
@@ -15212,7 +15668,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_MonitorFPGAVersionAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #21022
+  // #21586
   async FuncCard_ReadMonitorFPGAVersion_1(
     addr: number,
     portAddr: number,
@@ -15229,7 +15685,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_MonitorFPGAVersionAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #21042
+  // #21606
   async FuncCard_ReadFuncCardFPGALength(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.FuncCard_FPGALengthOccupancy,
@@ -15239,7 +15695,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_FPGALengthAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #21051
+  // #21615
   async FuncCard_ReadFuncCardFPGALength_1(
     addr: number,
     portAddr: number,
@@ -15256,7 +15712,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_FPGALengthAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #21071
+  // #21635
   async FuncCard_SetFuncCardFPGALength(
     addr: number,
     bBroadcast: boolean,
@@ -15268,7 +15724,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_FPGALengthAddr;
     await this.connection.send(req);
   }
-  // #21081
+  // #21645
   async FuncCard_SetFuncCardFPGALength_1(
     addr: number,
     portAddr: number,
@@ -15285,7 +15741,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_FPGALengthAddr;
     await this.connection.send(req);
   }
-  // #21091
+  // #21655
   async FuncCard_ReadFuncCardFPGAVersion(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.FuncCard_FPGAVersionOccupancy,
@@ -15295,7 +15751,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_FPGAVersionAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #21100
+  // #21664
   async FuncCard_ReadFuncCardFPGAVersion_1(
     addr: number,
     portAddr: number,
@@ -15312,7 +15768,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_FPGAVersionAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #21120
+  // #21684
   async FuncCard_SetFuncCardFPGAVersion(
     addr: number,
     bBroadcast: boolean,
@@ -15324,7 +15780,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_FPGAVersionAddr;
     await this.connection.send(req);
   }
-  // #21130
+  // #21694
   async FuncCard_SetFuncCardFPGAVersion_1(
     addr: number,
     portAddr: number,
@@ -15341,7 +15797,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_FPGAVersionAddr;
     await this.connection.send(req);
   }
-  // #21140
+  // #21704
   async FuncCard_ReadFuncCardFPGADescription(addr: number): Promise<Buffer> {
     const req = new Request(
       AddressMapping.FuncCard_FPGADescriptionnOccupancy,
@@ -15351,7 +15807,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_FPGADescriptionAddr;
     return (await this.connection.send(req)).data;
   }
-  // #21149
+  // #21713
   async FuncCard_ReadFuncCardFPGADescription_1(
     addr: number,
     portAddr: number,
@@ -15368,7 +15824,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_FPGADescriptionAddr;
     return (await this.connection.send(req)).data;
   }
-  // #21171
+  // #21735
   async FuncCard_SetFuncCardFPGADescription(
     addr: number,
     bBroadcast: boolean,
@@ -15385,7 +15841,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_FPGADescriptionAddr;
     await this.connection.send(req);
   }
-  // #21180
+  // #21744
   async FuncCard_SetFuncCardFPGADescription_1(
     addr: number,
     portAddr: number,
@@ -15407,7 +15863,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_FPGADescriptionAddr;
     await this.connection.send(req);
   }
-  // #21236
+  // #21800
   async FuncCard_SetFPGAData(
     addr: number,
     portAddr: number,
@@ -15424,7 +15880,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_FPGALengthAddr + offset;
     await this.connection.send(req);
   }
-  // #21245
+  // #21809
   async FuncCard_ReadFuncCardMCULength(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.FuncCard_MCUProgramLengthOccupancy,
@@ -15434,7 +15890,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_MCUProgramLengthAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #21254
+  // #21818
   async FuncCard_ReadFuncCardMCULength_1(
     addr: number,
     portAddr: number,
@@ -15451,7 +15907,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_MCUProgramLengthAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #21274
+  // #21838
   async FuncCard_SetFuncCardMCULength(
     addr: number,
     bBroadcast: boolean,
@@ -15463,7 +15919,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_MCUProgramLengthAddr;
     await this.connection.send(req);
   }
-  // #21284
+  // #21848
   async FuncCard_SetFuncCardMCULength_1(
     addr: number,
     portAddr: number,
@@ -15480,7 +15936,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_MCUProgramLengthAddr;
     await this.connection.send(req);
   }
-  // #21294
+  // #21858
   async FuncCard_ReadFuncCardMCUVersion(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.FuncCard_MCUVersionOccupancy,
@@ -15490,7 +15946,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_MCUVersionAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #21303
+  // #21867
   async FuncCard_ReadFuncCardMCUVersion_1(
     addr: number,
     portAddr: number,
@@ -15507,7 +15963,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_MCUVersionAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #21323
+  // #21887
   async FuncCard_SetFuncCardMCUVersion(
     addr: number,
     bBroadcast: boolean,
@@ -15519,7 +15975,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_MCUVersionAddr;
     await this.connection.send(req);
   }
-  // #21333
+  // #21897
   async FuncCard_SetFuncCardMCUVersion_1(
     addr: number,
     portAddr: number,
@@ -15536,7 +15992,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_MCUVersionAddr;
     await this.connection.send(req);
   }
-  // #21343
+  // #21907
   async FuncCard_ReadFuncCardMCUDescription(addr: number): Promise<Buffer> {
     const req = new Request(
       AddressMapping.FuncCard_MCUDescriptionOccupancy,
@@ -15546,7 +16002,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_MCUDescriptionAddr;
     return (await this.connection.send(req)).data;
   }
-  // #21352
+  // #21916
   async FuncCard_ReadFuncCardMCUDescription_1(
     addr: number,
     portAddr: number,
@@ -15563,7 +16019,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_MCUDescriptionAddr;
     return (await this.connection.send(req)).data;
   }
-  // #21374
+  // #21938
   async FuncCard_SetFuncCardMCUDescription(
     addr: number,
     bBroadcast: boolean,
@@ -15580,7 +16036,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_MCUDescriptionAddr;
     await this.connection.send(req);
   }
-  // #21383
+  // #21947
   async FuncCard_SetFuncCardMCUDescription_1(
     addr: number,
     portAddr: number,
@@ -15598,7 +16054,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_MCUDescriptionAddr;
     await this.connection.send(req);
   }
-  // #21439
+  // #22003
   async FuncCard_SetRebootBootFpgaProgram(
     addr: number,
     bBroadcast: boolean,
@@ -15613,7 +16069,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_RebootBootFpgaProgramAddr;
     await this.connection.send(req);
   }
-  // #21449
+  // #22013
   async FuncCard_SetRebootBootFpgaProgram_1(
     addr: number,
     portAddr: number,
@@ -15633,7 +16089,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_RebootBootFpgaProgramAddr;
     await this.connection.send(req);
   }
-  // #21459
+  // #22023
   async FuncCard_SetRebootAppFpgaProgram(
     addr: number,
     bBroadcast: boolean,
@@ -15648,7 +16104,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_RebootAppFpgaProgramAddr;
     await this.connection.send(req);
   }
-  // #21469
+  // #22033
   async FuncCard_SetRebootAppFpgaProgram_1(
     addr: number,
     portAddr: number,
@@ -15668,7 +16124,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_RebootAppFpgaProgramAddr;
     await this.connection.send(req);
   }
-  // #21479
+  // #22043
   async FuncCard_SetStoreFpgaBootProgram(
     addr: number,
     bBroadcast: boolean,
@@ -15683,7 +16139,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_StoreFpgaBootProgramAddr;
     await this.connection.send(req);
   }
-  // #21489
+  // #22053
   async FuncCard_SetStoreFpgaBootProgram_1(
     addr: number,
     portAddr: number,
@@ -15703,7 +16159,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_StoreFpgaBootProgramAddr;
     await this.connection.send(req);
   }
-  // #21499
+  // #22063
   async FuncCard_SetStoreFpgaAppProgram(
     addr: number,
     bBroadcast: boolean,
@@ -15715,7 +16171,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_StoreFpgaAppProgramAddr;
     await this.connection.send(req);
   }
-  // #21509
+  // #22073
   async FuncCard_SetStoreFpgaAppProgram_1(
     addr: number,
     portAddr: number,
@@ -15732,7 +16188,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_StoreFpgaAppProgramAddr;
     await this.connection.send(req);
   }
-  // #21519
+  // #22083
   async FuncCard_ReadTempInfoOfFuncCard(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.FuncCard_TempInfoOfFuncCardOccupancy,
@@ -15742,7 +16198,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_TempInfoOfFuncCardAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #21528
+  // #22092
   async FuncCard_ReadTempInfoOfFuncCard_1(
     addr: number,
     portAddr: number,
@@ -15759,7 +16215,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_TempInfoOfFuncCardAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #21557
+  // #22121
   async FuncCard_ReadHumiOfFuncCard(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.FuncCard_HumidityOfFuncCardOccupancy,
@@ -15769,7 +16225,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_HumidityOfFuncCardAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #21566
+  // #22130
   async FuncCard_ReadHumiOfFuncCard_1(
     addr: number,
     portAddr: number,
@@ -15786,7 +16242,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_HumidityOfFuncCardAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #21589
+  // #22153
   async FuncCard_ReadVoltageOfFuncCard(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.FuncCard_VoltageOfFuncCardOccupancy,
@@ -15796,7 +16252,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_VoltageOfFuncCardAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #21598
+  // #22162
   async FuncCard_ReadVoltageOfFuncCard_1(
     addr: number,
     portAddr: number,
@@ -15813,7 +16269,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_VoltageOfFuncCardAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #21621
+  // #22185
   async FuncCard_ReadLinkStateOfMonitorCard(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.FuncCard_LinkStateOfMonitorCardOccupancy,
@@ -15823,7 +16279,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_LinkStateOfMonitorCardAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #21630
+  // #22194
   async FuncCard_ReadLinkStateOfMonitorCard_1(
     addr: number,
     portAddr: number,
@@ -15840,7 +16296,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_LinkStateOfMonitorCardAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #21655
+  // #22219
   async FuncCard_ReadTempInfoOfMonitorCard(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.FuncCard_TempInfoOfMonitorCardOccupancy,
@@ -15850,7 +16306,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_TempInfoOfMonitorCardAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #21664
+  // #22228
   async FuncCard_ReadTempInfoOfMonitorCard_1(
     addr: number,
     portAddr: number,
@@ -15867,7 +16323,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_TempInfoOfMonitorCardAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #21693
+  // #22257
   async FuncCard_ReadHumiOfMonitorCard(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.FuncCard_HumiOfMonitorCardOccupancy,
@@ -15877,7 +16333,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_HumiOfMonitorCardAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #21702
+  // #22266
   async FuncCard_ReadHumiOfMonitorCard_1(
     addr: number,
     portAddr: number,
@@ -15894,7 +16350,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_HumiOfMonitorCardAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #21725
+  // #22289
   async FuncCard_ReadSmokeWarningOfMonitorCard(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.FuncCard_SmokeWarningOfMonitorCardOccupancy,
@@ -15904,7 +16360,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_SmokeWarningOfMonitorCardAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #21734
+  // #22298
   async FuncCard_ReadSmokeWarningOfMonitorCard_1(
     addr: number,
     portAddr: number,
@@ -15921,7 +16377,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_SmokeWarningOfMonitorCardAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #21766
+  // #22330
   async FuncCard_ReadFanSpeedOfMonitorCard(
     addr: number,
     readCountOfFan: number,
@@ -15937,7 +16393,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
       AddressMapping.FuncCard_FanSpeedOfMonitorCardOccupancy * beginIdnexOfFan;
     return (await this.connection.send(req)).data;
   }
-  // #21779
+  // #22343
   async FuncCard_ReadFanSpeedOfMonitorCard_1(
     addr: number,
     portAddr: number,
@@ -15958,7 +16414,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
       AddressMapping.FuncCard_FanSpeedOfMonitorCardOccupancy * beginIdnexOfFan;
     return (await this.connection.send(req)).data;
   }
-  // #21811
+  // #22375
   async FuncCard_ReadVoltageOfMonitorCard(
     addr: number,
     readCountOfValtage: number,
@@ -15974,7 +16430,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
       AddressMapping.FuncCard_VoltageOfMonitorCardOccupancy * beginIdnexOfValtage;
     return (await this.connection.send(req)).data;
   }
-  // #21824
+  // #22388
   async FuncCard_ReadVoltageOfMonitorCard_1(
     addr: number,
     portAddr: number,
@@ -15995,7 +16451,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
       AddressMapping.FuncCard_VoltageOfMonitorCardOccupancy * beginIdnexOfValtage;
     return (await this.connection.send(req)).data;
   }
-  // #21856
+  // #22420
   async FuncCard_ReadFuncCardAllStatus(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.FuncCard_FuncCardAllStatusOccupancy,
@@ -16005,7 +16461,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_FuncCardAllStatusAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #21865
+  // #22429
   async FuncCard_ReadFuncCardAllStatus_1(
     addr: number,
     portAddr: number,
@@ -16022,7 +16478,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_FuncCardAllStatusAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #21908
+  // #22472
   async FuncCard_ReadMonitorCardAllInfo(addr: number): Promise<Buffer> {
     const req = new Request(
       AddressMapping.FuncCard_MonitorCardAllInfoOccupancy,
@@ -16032,7 +16488,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_MonitorCardAllInfoAddr;
     return (await this.connection.send(req)).data;
   }
-  // #21917
+  // #22481
   async FuncCard_ReadMonitorCardAllInfo_1(
     addr: number,
     portAddr: number,
@@ -16049,7 +16505,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_MonitorCardAllInfoAddr;
     return (await this.connection.send(req)).data;
   }
-  // #22000
+  // #22564
   async FuncCard_ReadMonitorCardAllStatus(addr: number): Promise<Buffer> {
     const req = new Request(
       AddressMapping.FuncCard_MonitorCardAllStatusOccupancy,
@@ -16059,7 +16515,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_MonitorCardAllStatusAddr;
     return (await this.connection.send(req)).data;
   }
-  // #22009
+  // #22573
   async FuncCard_ReadMonitorCardAllStatus_1(
     addr: number,
     portAddr: number,
@@ -16076,7 +16532,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_MonitorCardAllStatusAddr;
     return (await this.connection.send(req)).data;
   }
-  // #22081
+  // #22645
   async FuncCard_ReadTimeOnFuncCard(addr: number): Promise<Buffer> {
     const req = new Request(
       AddressMapping.FuncCard_TimeOnFuncCardOccupancy,
@@ -16086,7 +16542,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_TimeOnFuncCardAddr;
     return (await this.connection.send(req)).data;
   }
-  // #22090
+  // #22654
   async FuncCard_ReadTimeOnFuncCard_1(
     addr: number,
     portAddr: number,
@@ -16103,7 +16559,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_TimeOnFuncCardAddr;
     return (await this.connection.send(req)).data;
   }
-  // #22116
+  // #22680
   async FuncCard_SetTimeOnFuncCard(
     addr: number,
     bBroadcast: boolean,
@@ -16167,7 +16623,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
-  // #22127
+  // #22691
   async FuncCard_SetTimeOnFuncCard_1(
     addr: number,
     portAddr: number,
@@ -16236,7 +16692,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
-  // #22138
+  // #22702
   async FuncCard_ReadPowerPortCtrl(addr: number, powerIndex: number): Promise<number> {
     const req = new Request(
       AddressMapping.FuncCard_PowerPortCtrlOccupancy,
@@ -16248,7 +16704,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
       powerIndex * AddressMapping.FuncCard_PowerPortCtrlOccupancy;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #22147
+  // #22711
   async FuncCard_ReadPowerPortCtrl_1(
     addr: number,
     portAddr: number,
@@ -16268,7 +16724,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
       powerIndex * AddressMapping.FuncCard_PowerPortCtrlOccupancy;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #22175
+  // #22739
   async FuncCard_SetPowerPortCtrl(
     addr: number,
     bBroadcast: boolean,
@@ -16283,7 +16739,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
       powerIndex * AddressMapping.FuncCard_PowerPortCtrlOccupancy;
     await this.connection.send(req);
   }
-  // #22185
+  // #22749
   async FuncCard_SetPowerPortCtrl_1(
     addr: number,
     portAddr: number,
@@ -16303,7 +16759,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
       powerIndex * AddressMapping.FuncCard_PowerPortCtrlOccupancy;
     await this.connection.send(req);
   }
-  // #22195
+  // #22759
   async FuncCard_ReadAllPowerPortCtrl(addr: number): Promise<Buffer> {
     const req = new Request(
       AddressMapping.FuncCard_PowerPortCtrlOccupancy * AddressMapping.FuncCard_PowerPortCtrlNum,
@@ -16313,7 +16769,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_PowerPortCtrlAddr;
     return (await this.connection.send(req)).data;
   }
-  // #22204
+  // #22768
   async FuncCard_ReadAllPowerPortCtrl_1(
     addr: number,
     portAddr: number,
@@ -16330,7 +16786,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_PowerPortCtrlAddr;
     return (await this.connection.send(req)).data;
   }
-  // #22236
+  // #22800
   async FuncCard_SetAllPowerPortCtrl(
     addr: number,
     bBroadcast: boolean,
@@ -16372,7 +16828,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
-  // #22246
+  // #22810
   async FuncCard_SetAllPowerPortCtrl_1(
     addr: number,
     portAddr: number,
@@ -16419,7 +16875,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
-  // #22256
+  // #22820
   async FuncCard_ReadPowerOperTime(addr: number): Promise<Buffer> {
     const req = new Request(
       AddressMapping.FuncCard_OperPowerOccupancy,
@@ -16429,7 +16885,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_PowerOperTimeAddr;
     return (await this.connection.send(req)).data;
   }
-  // #22265
+  // #22829
   async FuncCard_ReadPowerOperTime_1(
     addr: number,
     portAddr: number,
@@ -16446,7 +16902,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_PowerOperTimeAddr;
     return (await this.connection.send(req)).data;
   }
-  // #22300
+  // #22864
   async FuncCard_SetPowerOperTime(
     addr: number,
     bBroadcast: boolean,
@@ -16527,7 +16983,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
-  // #22314
+  // #22878
   async FuncCard_SetPowerOperTime_1(
     addr: number,
     portAddr: number,
@@ -16613,7 +17069,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
-  // #22328
+  // #22892
   async FuncCard_ReadPowerCtrlMode(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.FuncCard_PowerCtrlModeOccupancy,
@@ -16623,7 +17079,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_PowerCtrlModeAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #22337
+  // #22901
   async FuncCard_ReadPowerCtrlMode_1(
     addr: number,
     portAddr: number,
@@ -16640,7 +17096,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_PowerCtrlModeAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #22365
+  // #22929
   async FuncCard_SetPowerCtrlMode(
     addr: number,
     bBroadcast: boolean,
@@ -16652,7 +17108,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_PowerCtrlModeAddr;
     await this.connection.send(req);
   }
-  // #22375
+  // #22939
   async FuncCard_SetPowerCtrlMode_1(
     addr: number,
     portAddr: number,
@@ -16669,14 +17125,14 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_PowerCtrlModeAddr;
     await this.connection.send(req);
   }
-  // #22385
+  // #22949
   async FuncCard_ReadDelayTime(addr: number): Promise<number> {
     const req = new Request(AddressMapping.FuncCard_DelayTimeOccupancy, 'FuncCard_ReadDelayTime');
     req.destination = addr;
     req.address = AddressMapping.FuncCard_DelayTimeAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #22394
+  // #22958
   async FuncCard_ReadDelayTime_1(
     addr: number,
     portAddr: number,
@@ -16690,7 +17146,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_DelayTimeAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #22414
+  // #22978
   async FuncCard_SetDelayTime(addr: number, bBroadcast: boolean, delayTime: number): Promise<void> {
     const $data = encodeUIntLE(delayTime, AddressMapping.FuncCard_DelayTimeOccupancy);
     const req = new Request($data, bBroadcast, 'FuncCard_SetDelayTime');
@@ -16698,7 +17154,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_DelayTimeAddr;
     await this.connection.send(req);
   }
-  // #22424
+  // #22988
   async FuncCard_SetDelayTime_1(
     addr: number,
     portAddr: number,
@@ -16715,7 +17171,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_DelayTimeAddr;
     await this.connection.send(req);
   }
-  // #22434
+  // #22998
   async FuncCard_ReadPowerPortCtrlTotal(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.FuncCard_PowerPortCtrlTotalOccupancy,
@@ -16725,7 +17181,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_PowerPortCtrlTotalAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #22443
+  // #23007
   async FuncCard_ReadPowerPortCtrlTotal_1(
     addr: number,
     portAddr: number,
@@ -16742,7 +17198,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_PowerPortCtrlTotalAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #22471
+  // #23035
   async FuncCard_SetPowerPortCtrlTotal(
     addr: number,
     bBroadcast: boolean,
@@ -16754,7 +17210,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_PowerPortCtrlTotalAddr;
     await this.connection.send(req);
   }
-  // #22481
+  // #23045
   async FuncCard_SetPowerPortCtrlTotal_1(
     addr: number,
     portAddr: number,
@@ -16771,7 +17227,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_PowerPortCtrlTotalAddr;
     await this.connection.send(req);
   }
-  // #22491
+  // #23055
   async FuncCard_ReadOutDeviceValue(addr: number): Promise<Buffer> {
     const req = new Request(
       AddressMapping.FuncCard_ReadOutDeviceOccupancy,
@@ -16781,7 +17237,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_ReadOutDeviceAddr;
     return (await this.connection.send(req)).data;
   }
-  // #22500
+  // #23064
   async FuncCard_ReadOutDeviceValue_1(
     addr: number,
     portAddr: number,
@@ -16798,14 +17254,14 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_ReadOutDeviceAddr;
     return (await this.connection.send(req)).data;
   }
-  // #22509
+  // #23073
   async FuncCard_ReadOutDeviceValue_2(addr: number, dataLength: number): Promise<Buffer> {
     const req = new Request(dataLength, 'FuncCard_ReadOutDeviceValue_2');
     req.destination = addr;
     req.address = AddressMapping.FuncCard_ReadOutDeviceAddr;
     return (await this.connection.send(req)).data;
   }
-  // #22518
+  // #23082
   async FuncCard_ReadOutDeviceValue_3(
     addr: number,
     portAddr: number,
@@ -16820,7 +17276,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_ReadOutDeviceAddr;
     return (await this.connection.send(req)).data;
   }
-  // #22559
+  // #23123
   async FuncCard_ReadOutTAndHumValue(addr: number): Promise<Buffer> {
     const req = new Request(
       AddressMapping.FuncCard_ReadTemAndHumOccupancy,
@@ -16830,7 +17286,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_ReadOutDeviceAddr;
     return (await this.connection.send(req)).data;
   }
-  // #22568
+  // #23132
   async FuncCard_ReadOutTAndHumValue_1(
     addr: number,
     portAddr: number,
@@ -16847,7 +17303,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_ReadOutDeviceAddr;
     return (await this.connection.send(req)).data;
   }
-  // #22630
+  // #23194
   async FuncCard_SetOutDevice(
     addr: number,
     bBroadcast: boolean,
@@ -16954,7 +17410,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
-  // #22657
+  // #23221
   async FuncCard_SetOutDevice_1(
     addr: number,
     portAddr: number,
@@ -17066,7 +17522,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
-  // #22684
+  // #23248
   async FuncCard_SetOutDevice_2(
     addr: number,
     bBroadcast: boolean,
@@ -17080,7 +17536,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_WriteOutDeviceAddr;
     await this.connection.send(req);
   }
-  // #22698
+  // #23262
   async FuncCard_SetOutDevice_3(
     addr: number,
     portAddr: number,
@@ -17099,14 +17555,14 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_WriteOutDeviceAddr;
     await this.connection.send(req);
   }
-  // #22712
+  // #23276
   async FuncCard_SaveToHWOutDevice(addr: number, bBroadcast: boolean): Promise<void> {
     const req = new Request(Buffer.alloc(1), bBroadcast, 'FuncCard_SaveToHWOutDevice');
     req.destination = addr;
     req.address = AddressMapping.FuncCard_SaveToHWOutDeviceAddr;
     await this.connection.send(req);
   }
-  // #22722
+  // #23286
   async FuncCard_SaveToHWOutDevice_1(
     addr: number,
     portAddr: number,
@@ -17121,7 +17577,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_SaveToHWOutDeviceAddr;
     await this.connection.send(req);
   }
-  // #22732
+  // #23296
   async FuncCard_ReadAudioFrequency(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.FuncCard_AudioFrequencyOccupancy,
@@ -17131,7 +17587,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_AudioFrequencyAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #22741
+  // #23305
   async FuncCard_ReadAudioFrequency_1(
     addr: number,
     portAddr: number,
@@ -17148,7 +17604,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_AudioFrequencyAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #22770
+  // #23334
   async FuncCard_SetAudioFrequency(
     addr: number,
     bBroadcast: boolean,
@@ -17159,7 +17615,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_AudioFrequencyAddr;
     await this.connection.send(req);
   }
-  // #22781
+  // #23345
   async FuncCard_SetAudioFrequency_1(
     addr: number,
     portAddr: number,
@@ -17175,14 +17631,14 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FuncCard_AudioFrequencyAddr;
     await this.connection.send(req);
   }
-  // #22792
+  // #23356
   async ReadVirtualFrameRate(addr: number): Promise<number> {
     const req = new Request(AddressMapping.VirtualFrameRateOccupancy, 'ReadVirtualFrameRate');
     req.destination = addr;
     req.address = AddressMapping.VirtualFrameRateAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #22812
+  // #23376
   async SetVirtualFrameRate(
     addr: number,
     bBroadcast: boolean,
@@ -17194,7 +17650,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.VirtualFrameRateAddr;
     await this.connection.send(req);
   }
-  // #22822
+  // #23386
   async ReadVirtualCaptureEnable(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.VirtualCaptureEnableOccupancy,
@@ -17204,7 +17660,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.VirtualCaptureEnableAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #22850
+  // #23414
   async SetVirtualCaptureEnable(
     addr: number,
     bBroadcast: boolean,
@@ -17219,7 +17675,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.VirtualCaptureEnableAddr;
     await this.connection.send(req);
   }
-  // #22865
+  // #23429
   async ReadVirtualImageDataSource(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.VirtualImageDataSourceOccupancy,
@@ -17229,7 +17685,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.VirtualImageDataSourceAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #22885
+  // #23449
   async SetVirtualImageDataSource(
     addr: number,
     bBroadcast: boolean,
@@ -17244,14 +17700,14 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.VirtualImageDataSourceAddr;
     await this.connection.send(req);
   }
-  // #22895
+  // #23459
   async ReadVirtualSendDataEnable(addr: number): Promise<number> {
     const req = new Request(AddressMapping.VirtualSendEnableOccupancy, 'ReadVirtualSendDataEnable');
     req.destination = addr;
     req.address = AddressMapping.VirtualSendEnableAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #22923
+  // #23487
   async SetVirtualSendEnable(
     addr: number,
     bBroadcast: boolean,
@@ -17266,7 +17722,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.VirtualSendEnableAddr;
     await this.connection.send(req);
   }
-  // #22938
+  // #23502
   async ReadWindowBmpTimeoutSet(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.VirtualWindowBmpTimeoutSetOccupancy,
@@ -17276,7 +17732,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.VirtualWindowBmpTimeoutSetAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #22958
+  // #23522
   async SetVirtualWindowBmpTimeoutSet(
     addr: number,
     bBroadcast: boolean,
@@ -17291,7 +17747,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.VirtualWindowBmpTimeoutSetAddr;
     await this.connection.send(req);
   }
-  // #22968
+  // #23532
   async ReadSender_DistributeEnable(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.DistributeEnableOccupancy,
@@ -17301,7 +17757,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.DistributeEnableAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #22991
+  // #23555
   async SetSender_DistributeEnable(
     addr: number,
     bBroadcast: boolean,
@@ -17321,7 +17777,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.DistributeEnableAddr;
     await this.connection.send(req);
   }
-  // #23011
+  // #23575
   async ReadSender_DistributePortSeting(addr: number): Promise<number> {
     const req = new Request(
       AddressMapping.DistributePortSetingAddrOccupancy,
@@ -17331,7 +17787,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.DistributePortSetingAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #23033
+  // #23597
   async SetSender_DistributePortSeting(
     addr: number,
     bBroadcast: boolean,
@@ -17344,7 +17800,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.DistributePortSetingAddr;
     await this.connection.send(req);
   }
-  // #23042
+  // #23606
   async ReadSaveDistributeParameters(
     addr: number,
     portAddr: number,
@@ -17361,7 +17817,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.SaveDistributeParameterAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #23062
+  // #23626
   async SetSaveDistributeParameters(
     addr: number,
     portAddr: number,
@@ -17377,7 +17833,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.SaveDistributeParameterAddr;
     await this.connection.send(req);
   }
-  // #23073
+  // #23637
   async ReadDistributeReturnFactoryValues(
     addr: number,
     portAddr: number,
@@ -17394,7 +17850,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.DistributeReturnFactoryValuesAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #23093
+  // #23657
   async SetDistributeReturnFactoryValues(
     addr: number,
     portAddr: number,
@@ -17414,7 +17870,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.DistributeReturnFactoryValuesAddr;
     await this.connection.send(req);
   }
-  // #23104
+  // #23668
   async Distribute_ReadCompanyID(
     addr: number,
     portAddr: number,
@@ -17431,7 +17887,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Distribute_CompanyIDAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #23124
+  // #23688
   async Distribute_ReadDistributeModle(
     addr: number,
     portAddr: number,
@@ -17448,7 +17904,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Distribute_ModleAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #23144
+  // #23708
   async Distribute_ReadGoldenFPGAVersion(
     addr: number,
     portAddr: number,
@@ -17465,7 +17921,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Distribute_GoldenFPGAVersionAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #23164
+  // #23728
   async Distribute_ReadDistributeFPGALength(
     addr: number,
     portAddr: number,
@@ -17482,7 +17938,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Distribute_FPGALengthAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #23184
+  // #23748
   async Distribute_SetDistributeFPGALength(
     addr: number,
     portAddr: number,
@@ -17499,7 +17955,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Distribute_FPGALengthAddr;
     await this.connection.send(req);
   }
-  // #23194
+  // #23758
   async Distribute_ReadFuncCardFPGAVersion(
     addr: number,
     portAddr: number,
@@ -17516,7 +17972,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Distribute_FPGAVersionAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #23214
+  // #23778
   async Distribute_SetFuncCardFPGAVersion(
     addr: number,
     portAddr: number,
@@ -17533,7 +17989,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Distribute_FPGAVersionAddr;
     await this.connection.send(req);
   }
-  // #23224
+  // #23788
   async Distribute_ReadDistributeFPGADescription(
     addr: number,
     portAddr: number,
@@ -17550,7 +18006,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Distribute_FPGADescriptionAddr;
     return (await this.connection.send(req)).data;
   }
-  // #23246
+  // #23810
   async Distribute_SetFuncCardFPGADescription(
     addr: number,
     portAddr: number,
@@ -17572,7 +18028,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Distribute_FPGADescriptionAddr;
     await this.connection.send(req);
   }
-  // #23284
+  // #23848
   async Distribute_ReadDistributeMCULength(
     addr: number,
     portAddr: number,
@@ -17589,7 +18045,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Distribute_MCUProgramLengthAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #23304
+  // #23868
   async Distribute_SetDistributeMCULength(
     addr: number,
     portAddr: number,
@@ -17606,7 +18062,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Distribute_MCUProgramLengthAddr;
     await this.connection.send(req);
   }
-  // #23314
+  // #23878
   async Distribute_ReadDistributeMCUVersion(
     addr: number,
     portAddr: number,
@@ -17623,7 +18079,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Distribute_MCUVersionAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #23334
+  // #23898
   async Distribute_SetDistributeMCUVersion(
     addr: number,
     portAddr: number,
@@ -17640,7 +18096,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Distribute_MCUVersionAddr;
     await this.connection.send(req);
   }
-  // #23344
+  // #23908
   async Distribute_ReadDistributeMCUDescription(
     addr: number,
     portAddr: number,
@@ -17657,7 +18113,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Distribute_MCUDescriptionAddr;
     return (await this.connection.send(req)).data;
   }
-  // #23366
+  // #23930
   async Distribute_SetDistributeMCUDescription(
     addr: number,
     portAddr: number,
@@ -17675,7 +18131,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Distribute_MCUDescriptionAddr;
     await this.connection.send(req);
   }
-  // #23404
+  // #23968
   async Distribute_SetRebootBootFpgaProgram(
     addr: number,
     portAddr: number,
@@ -17695,7 +18151,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Distribute_RebootBootFpgaProgramAddr;
     await this.connection.send(req);
   }
-  // #23414
+  // #23978
   async Distribute_SetRebootAppFpgaProgram(
     addr: number,
     portAddr: number,
@@ -17715,7 +18171,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Distribute_RebootAppFpgaProgramAddr;
     await this.connection.send(req);
   }
-  // #23424
+  // #23988
   async Distribute_SetStoreFpgaBootProgram(
     addr: number,
     portAddr: number,
@@ -17735,7 +18191,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Distribute_StoreFpgaBootProgramAddr;
     await this.connection.send(req);
   }
-  // #23434
+  // #23998
   async Distribute_SetStoreFpgaAppProgram(
     addr: number,
     portAddr: number,
@@ -17755,7 +18211,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.Distribute_StoreFpgaAppProgramAddr;
     await this.connection.send(req);
   }
-  // #23444
+  // #24008
   async ReadDistributeEthernetPortScannerX(
     addr: number,
     portAddr: number,
@@ -17780,7 +18236,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
       AddressMapping.DistributeEthernetPortScannerXOccupancy;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #23468
+  // #24032
   async SetDistributeEthernetPortScannerX(
     addr: number,
     portAddr: number,
@@ -17808,7 +18264,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
       AddressMapping.DistributeEthernetPortScannerXOccupancy;
     await this.connection.send(req);
   }
-  // #23478
+  // #24042
   async ReadDistributeEthernetPortScannerY(
     addr: number,
     portAddr: number,
@@ -17833,7 +18289,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
         scannerIndex;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #23502
+  // #24066
   async SetDistributeEthernetPortScannerY(
     addr: number,
     portAddr: number,
@@ -17861,7 +18317,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
         scannerIndex;
     await this.connection.send(req);
   }
-  // #23512
+  // #24076
   async ReadDistributeEthernetPortScannerXY(
     addr: number,
     portAddr: number,
@@ -17886,7 +18342,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
         scannerIndex;
     return (await this.connection.send(req)).data;
   }
-  // #23539
+  // #24103
   async SetDistributeEthernetPortScannerXY(
     addr: number,
     portAddr: number,
@@ -17915,7 +18371,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
         scannerIndex;
     await this.connection.send(req);
   }
-  // #23586
+  // #24150
   async ReadDistributeNumberOfCardOrScanBoardInPort(
     addr: number,
     portAddr: number,
@@ -17974,7 +18430,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #23629
+  // #24193
   async SetDistributeNumberOfCardOrScanBoardInPort(
     addr: number,
     portAddr: number,
@@ -18033,7 +18489,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num * 65536 + num2;
     await this.connection.send(req);
   }
-  // #23899
+  // #24463
   async WriteGroupSwapInfo(
     addr: number,
     portAddr: number,
@@ -18061,7 +18517,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num2 * 65536 + num3;
     await this.connection.send(req);
   }
-  // #23941
+  // #24505
   async ReadGroupSwapInfo_1(
     addr: number,
     portAddr: number,
@@ -18076,7 +18532,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.GroupSwapInfoAndEnAddr;
     return (await this.connection.send(req)).data;
   }
-  // #23950
+  // #24514
   async WriteMonitorDataSwapInfo(
     addr: number,
     portAddr: number,
@@ -18110,7 +18566,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = num2 * 65536 + num3;
     await this.connection.send(req);
   }
-  // #23998
+  // #24562
   async ReadMonitorDataSwapInfo(
     addr: number,
     portAddr: number,
@@ -18125,7 +18581,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.MonitorGroupSwapInfoAndEnAddr;
     return (await this.connection.send(req)).data;
   }
-  // #24007
+  // #24571
   async WriteFirstGroupRegistorGain(
     addr: number,
     portAddr: number,
@@ -18143,7 +18599,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FirstGroupRegistorGainAddr;
     await this.connection.send(req);
   }
-  // #24016
+  // #24580
   async WriteSecondGroupRegistorGain(
     addr: number,
     portAddr: number,
@@ -18161,7 +18617,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.SecondGroupRegistorGainAddr;
     await this.connection.send(req);
   }
-  // #24025
+  // #24589
   async WriteThirdGroupRegistorGain(
     addr: number,
     portAddr: number,
@@ -18179,7 +18635,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ThirdGroupRegistorGainAddr;
     await this.connection.send(req);
   }
-  // #24034
+  // #24598
   async WriteFourthGroupRegistorGain(
     addr: number,
     portAddr: number,
@@ -18197,7 +18653,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FourthGroupRegistorGainAddr;
     await this.connection.send(req);
   }
-  // #24043
+  // #24607
   async WriteFifthGroupRegistorGain(
     addr: number,
     portAddr: number,
@@ -18215,7 +18671,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FifthGroupRegistorGainAddr;
     await this.connection.send(req);
   }
-  // #24052
+  // #24616
   async WriteSixthGroupRegistorGain(
     addr: number,
     portAddr: number,
@@ -18233,7 +18689,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.SixthGroupRegistorGainAddr;
     await this.connection.send(req);
   }
-  // #24061
+  // #24625
   async WriteSeventhGroupRegistorGain(
     addr: number,
     portAddr: number,
@@ -18251,7 +18707,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.SeventhGroupRegistorGainAddr;
     await this.connection.send(req);
   }
-  // #24070
+  // #24634
   async WriteFirstGroupRegistorRGBGain(
     addr: number,
     portAddr: number,
@@ -18269,7 +18725,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FirstGroupRegistorGainAddr;
     await this.connection.send(req);
   }
-  // #24079
+  // #24643
   async WriteSecGroupRegistorRGBGain(
     addr: number,
     portAddr: number,
@@ -18287,7 +18743,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.SecondGroupRegistorGainAddr;
     await this.connection.send(req);
   }
-  // #24088
+  // #24652
   async WriteRotateAngleInfo(
     addr: number,
     portAddr: number,
@@ -18305,7 +18761,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.RotateAngleAddr;
     await this.connection.send(req);
   }
-  // #24110
+  // #24674
   async ReadRotateAngle(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.RotateAngleOccupancy, 'ReadRotateAngle');
     req.destination = addr;
@@ -18315,7 +18771,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.RotateAngleAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #24119
+  // #24683
   async WriteCabinetInfo(
     addr: number,
     portAddr: number,
@@ -18333,7 +18789,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.CabinetAddr;
     await this.connection.send(req);
   }
-  // #24139
+  // #24703
   async ReadCabinetInfo(addr: number, portAddr: number, scanBoardAddr: number): Promise<Buffer> {
     const req = new Request(AddressMapping.CabinetOccupancy, 'ReadCabinetInfo');
     req.destination = addr;
@@ -18343,7 +18799,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.CabinetAddr;
     return (await this.connection.send(req)).data;
   }
-  // #24148
+  // #24712
   async WriteSaveCabinetInfo(
     addr: number,
     portAddr: number,
@@ -18361,7 +18817,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.FlashCabinetAddr;
     await this.connection.send(req);
   }
-  // #24157
+  // #24721
   async WriteBrightPriorityMode(
     addr: number,
     portAddr: number,
@@ -18379,7 +18835,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.BrightPriorityModeAddr;
     await this.connection.send(req);
   }
-  // #24179
+  // #24743
   async ReadBrightnessModel(
     addr: number,
     portAddr: number,
@@ -18393,7 +18849,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.BrightnessModelAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #24199
+  // #24763
   async SetBrightnessModel(
     addr: number,
     portAddr: number,
@@ -18410,7 +18866,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.BrightnessModelAddr;
     await this.connection.send(req);
   }
-  // #24209
+  // #24773
   async ReadStandbyMode(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
     const req = new Request(AddressMapping.StandbyModeOccupancy, 'ReadStandbyMode');
     req.destination = addr;
@@ -18420,7 +18876,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.StandbyModeAddr;
     return decodeUIntLE(await this.connection.send(req));
   }
-  // #24238
+  // #24802
   async SetStandbyMode(
     addr: number,
     portAddr: number,
@@ -18436,7 +18892,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.StandbyModeAddr;
     await this.connection.send(req);
   }
-  // #24248
+  // #24812
   async ReadScannerFunctionInfo(
     addr: number,
     portAddr: number,
@@ -18450,7 +18906,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.ScanCardFunctionAddr;
     return (await this.connection.send(req)).data;
   }
-  // #24257
+  // #24821
   async WriteLowCoef(
     addr: number,
     portAddr: number,
@@ -18468,7 +18924,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.CoefLowAddr;
     await this.connection.send(req);
   }
-  // #24266
+  // #24830
   async WriteHighCoef(
     addr: number,
     portAddr: number,
@@ -18486,7 +18942,7 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.CoefHighAddr;
     await this.connection.send(req);
   }
-  // #24275
+  // #24839
   async SetXbitGammaMode(
     addr: number,
     portAddr: number,
@@ -18502,7 +18958,141 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = AddressMapping.XbitGammaModeAddr;
     await this.connection.send(req);
   }
-  // #24295
+  // #24849
+  async SetAdditionalFunParam(
+    tGScanPostion: {
+      PortIndex: number;
+      ScanIndex: number;
+      SenderIndex: number;
+    },
+    bBroadcast: boolean,
+    data: number[] | Buffer,
+  ): Promise<void> {
+    const req = new Request(data, bBroadcast, 'SetAdditionalFunParam');
+    req.destination = tGScanPostion.SenderIndex;
+    req.deviceType = 1;
+    req.port = tGScanPostion.PortIndex;
+    req.rcvIndex = tGScanPostion.ScanIndex;
+    req.address = 33555811;
+    await this.connection.send(req);
+  }
+  // #24858
+  async GetAdditionalFunParam(
+    addr: number,
+    portAddr: number,
+    scanBoardAddr: number,
+  ): Promise<Buffer> {
+    const req = new Request(3, 'GetAdditionalFunParam');
+    req.destination = addr;
+    req.deviceType = 1;
+    req.port = portAddr;
+    req.rcvIndex = scanBoardAddr;
+    req.address = 33555811;
+    return (await this.connection.send(req)).data;
+  }
+  // #25096
+  async ReadScanerCountOfSenderCard(addr: number): Promise<Buffer> {
+    const req = new Request(
+      AddressMapping.ScanCardCountOfSenderOccupancy,
+      'ReadScanerCountOfSenderCard',
+    );
+    req.destination = addr;
+    req.address = AddressMapping.ReadScanCardCountOfSenderAddr;
+    return (await this.connection.send(req)).data;
+  }
+  // #25106
+  async WriteSenderCardToGetScanerCount(
+    addr: number,
+    portAddr: number,
+    scanBoardAddr: number,
+    bBroadcast: boolean,
+  ): Promise<void> {
+    const req = new Request([1], bBroadcast, 'WriteSenderCardToGetScanerCount');
+    req.destination = addr;
+    req.port = portAddr;
+    req.rcvIndex = scanBoardAddr;
+    req.address = AddressMapping.ScanCardCountOfSenderAddr;
+    await this.connection.send(req);
+  }
+  // #25116
+  async ReadOutputScreenPixel(addr: number): Promise<number> {
+    const req = new Request(AddressMapping.OutputScreenPixelOccupancy, 'ReadOutputScreenPixel');
+    req.destination = addr;
+    req.address = AddressMapping.OutputScreenPixelAddr;
+    return decodeUIntLE(await this.connection.send(req));
+  }
+  // #25136
+  async ReadSenderOutputResolution(addr: number): Promise<Buffer> {
+    const req = new Request(AddressMapping.OutputResolutionOccupancy, 'ReadSenderOutputResolution');
+    req.destination = addr;
+    req.address = 33554432;
+    return (await this.connection.send(req)).data;
+  }
+  // #25156
+  async ReadSenderZoom(addr: number): Promise<number> {
+    const req = new Request(AddressMapping.SenderZoomAddrOccupancy, 'ReadSenderZoom');
+    req.destination = addr;
+    req.address = AddressMapping.SenderZoomAddr;
+    return decodeUIntLE(await this.connection.send(req));
+  }
+  /** @deprecated Removed from NovaLCT 5.9.4. Retained for compatibility with older devices. */
+  // #15
+  async ReadResolutionExtend(addr: number): Promise<Buffer> {
+    const req = new Request(8, 'ReadResolutionExtend');
+    req.destination = addr;
+    req.address = AddressMapping.Sender_ResolutionExtendAddr;
+    return (await this.connection.send(req)).data;
+  }
+  /** @deprecated Removed from NovaLCT 5.9.4. Retained for compatibility with older devices. */
+  // #22
+  async GetLowGrayPull(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
+    const req = new Request(AddressMapping.ScannerLowGreyOccupancy, 'GetLowGrayPull');
+    req.destination = addr;
+    req.deviceType = 1;
+    req.port = portAddr;
+    req.rcvIndex = scanBoardAddr;
+    req.address = AddressMapping.ScannerLowGrayAddr;
+    return decodeUIntLE(await this.connection.send(req));
+  }
+  /** @deprecated Removed from NovaLCT 5.9.4. Retained for compatibility with older devices. */
+  // #29
+  async ReadRedBrightness(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
+    const req = new Request(AddressMapping.RedBrightnessOccupancy, 'ReadRedBrightness');
+    req.destination = addr;
+    req.deviceType = 1;
+    req.port = portAddr;
+    req.rcvIndex = scanBoardAddr;
+    req.address = AddressMapping.RedBrightnessAddr;
+    return decodeUIntLE(await this.connection.send(req));
+  }
+  /** @deprecated Removed from NovaLCT 5.9.4. Retained for compatibility with older devices. */
+  // #36
+  async ReadGreenBrightness(
+    addr: number,
+    portAddr: number,
+    scanBoardAddr: number,
+  ): Promise<number> {
+    const req = new Request(AddressMapping.GreenBrightnessOccupancy, 'ReadGreenBrightness');
+    req.destination = addr;
+    req.deviceType = 1;
+    req.port = portAddr;
+    req.rcvIndex = scanBoardAddr;
+    req.address = AddressMapping.GreenBrightnessAddr;
+    return decodeUIntLE(await this.connection.send(req));
+  }
+  /** @deprecated Removed from NovaLCT 5.9.4. Retained for compatibility with older devices. */
+  // #43
+  async ReadBlueBrightness(addr: number, portAddr: number, scanBoardAddr: number): Promise<number> {
+    const req = new Request(AddressMapping.BlueBrightnessOccupancy, 'ReadBlueBrightness');
+    req.destination = addr;
+    req.deviceType = 1;
+    req.port = portAddr;
+    req.rcvIndex = scanBoardAddr;
+    req.address = AddressMapping.BlueBrightnessAddr;
+    return decodeUIntLE(await this.connection.send(req));
+  }
+  /** @deprecated Removed from NovaLCT 5.9.4. Retained for compatibility with older devices. */
+  // #50
   async SendFunctionToHW(
     addr: number,
     portAddr: number,
@@ -18518,7 +19108,8 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.address = 33554940;
     await this.connection.send(req);
   }
-  // #24305
+  /** @deprecated Removed from NovaLCT 5.9.4. Retained for compatibility with older devices. */
+  // #58
   async SaveFunctionToHW(
     addr: number,
     portAddr: number,
@@ -18532,30 +19123,6 @@ export default class SessionAPI<S extends Duplex> implements Session<S> {
     req.port = portAddr;
     req.rcvIndex = scanBoardAddr;
     req.address = 16777233;
-    await this.connection.send(req);
-  }
-  // #24534
-  async ReadScanerCountOfSenderCard(addr: number): Promise<Buffer> {
-    const req = new Request(
-      AddressMapping.ScanCardCountOfSenderOccupancy,
-      'ReadScanerCountOfSenderCard',
-    );
-    req.destination = addr;
-    req.address = AddressMapping.ReadScanCardCountOfSenderAddr;
-    return (await this.connection.send(req)).data;
-  }
-  // #24544
-  async WriteSenderCardToGetScanerCount(
-    addr: number,
-    portAddr: number,
-    scanBoardAddr: number,
-    bBroadcast: boolean,
-  ): Promise<void> {
-    const req = new Request([1], bBroadcast, 'WriteSenderCardToGetScanerCount');
-    req.destination = addr;
-    req.port = portAddr;
-    req.rcvIndex = scanBoardAddr;
-    req.address = AddressMapping.ScanCardCountOfSenderAddr;
     await this.connection.send(req);
   }
 }

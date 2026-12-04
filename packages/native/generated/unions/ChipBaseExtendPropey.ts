@@ -2,6 +2,8 @@
 import type * as t from 'io-ts';
 import { type XMLSubtype, type XMLSubtypeOutput, xmlSubtypeUnion } from '../../lib/common';
 import { ChipBaseExtendPropey as Base } from '../ChipBaseExtendPropey';
+import { CabinetToolChipExtendProperty } from '../CabinetToolChipExtendProperty';
+import { CabinetToolChipRGBVExtendProperty } from '../CabinetToolChipRGBVExtendProperty';
 import { Chip16159ExtendProperty } from '../Chip16159ExtendProperty';
 import { Chip16159RGBExtendProperty } from '../Chip16159RGBExtendProperty';
 import { Chip16169sExtendProperty } from '../Chip16169sExtendProperty';
@@ -48,16 +50,22 @@ import { ChipC8325ExtendProperty } from '../ChipC8325ExtendProperty';
 import { ChipC8325RGBVExtendProperty } from '../ChipC8325RGBVExtendProperty';
 import { ChipCFD135AExtendProperty } from '../ChipCFD135AExtendProperty';
 import { ChipCFD135ARGBVExtendProperty } from '../ChipCFD135ARGBVExtendProperty';
+import { ChipCFD304ExtendProperty } from '../ChipCFD304ExtendProperty';
+import { ChipCFD304RGBVExtendProperty } from '../ChipCFD304RGBVExtendProperty';
 import { ChipCFD325AExtendProperty } from '../ChipCFD325AExtendProperty';
 import { ChipCFD325ARGBVExtendProperty } from '../ChipCFD325ARGBVExtendProperty';
 import { ChipCFD335AExtendProperty } from '../ChipCFD335AExtendProperty';
 import { ChipCFD335ARGBVExtendProperty } from '../ChipCFD335ARGBVExtendProperty';
+import { ChipCFD335BExtendProperty } from '../ChipCFD335BExtendProperty';
+import { ChipCFD335BRGBVExtendProperty } from '../ChipCFD335BRGBVExtendProperty';
 import { ChipCFD435AExtendProperty } from '../ChipCFD435AExtendProperty';
 import { ChipCFD435ARGBVExtendProperty } from '../ChipCFD435ARGBVExtendProperty';
 import { ChipCFD455AExtendProperty } from '../ChipCFD455AExtendProperty';
 import { ChipCFD455ARGBVExtendProperty } from '../ChipCFD455ARGBVExtendProperty';
 import { ChipCFD455CExtendProperty } from '../ChipCFD455CExtendProperty';
 import { ChipCFD455CRGBVExtendProperty } from '../ChipCFD455CRGBVExtendProperty';
+import { ChipCFD455JExtendProperty } from '../ChipCFD455JExtendProperty';
+import { ChipCFD455JRGBVExtendProperty } from '../ChipCFD455JRGBVExtendProperty';
 import { ChipCFD465AExtendProperty } from '../ChipCFD465AExtendProperty';
 import { ChipCFD465ARGBVExtendProperty } from '../ChipCFD465ARGBVExtendProperty';
 import { ChipCFD555AExtendProperty } from '../ChipCFD555AExtendProperty';
@@ -72,6 +80,8 @@ import { ChipCFD955AExtendProperty } from '../ChipCFD955AExtendProperty';
 import { ChipCFD955ARGBVExtendProperty } from '../ChipCFD955ARGBVExtendProperty';
 import { ChipCFD955BExtendProperty } from '../ChipCFD955BExtendProperty';
 import { ChipCFD955BRGBVExtendProperty } from '../ChipCFD955BRGBVExtendProperty';
+import { ChipCFD955CExtendProperty } from '../ChipCFD955CExtendProperty';
+import { ChipCFD955CRGBVExtendProperty } from '../ChipCFD955CRGBVExtendProperty';
 import { ChipCNS7153ExtendProperty } from '../ChipCNS7153ExtendProperty';
 import { ChipCNS7153RGBVExtendProperty } from '../ChipCNS7153RGBVExtendProperty';
 import { ChipCNS7253ExtendProperty } from '../ChipCNS7253ExtendProperty';
@@ -133,6 +143,8 @@ import { ChipFM6356ExtendProperty } from '../ChipFM6356ExtendProperty';
 import { ChipFM6356RGBVExtendProperty } from '../ChipFM6356RGBVExtendProperty';
 import { ChipFM6363ExtendProperty } from '../ChipFM6363ExtendProperty';
 import { ChipFM6363RGBVExtendProperty } from '../ChipFM6363RGBVExtendProperty';
+import { ChipFM6373CExtendProperty } from '../ChipFM6373CExtendProperty';
+import { ChipFM6373CRGBVExtendProperty } from '../ChipFM6373CRGBVExtendProperty';
 import { ChipFM6373ExtendProperty } from '../ChipFM6373ExtendProperty';
 import { ChipFM6373RGBVExtendProperty } from '../ChipFM6373RGBVExtendProperty';
 import { ChipFM6518ExtendProperty } from '../ChipFM6518ExtendProperty';
@@ -141,8 +153,12 @@ import { ChipFM6555ExtendProperty } from '../ChipFM6555ExtendProperty';
 import { ChipFM6555RGBVExtendProperty } from '../ChipFM6555RGBVExtendProperty';
 import { ChipFM6565CEExtendProperty } from '../ChipFM6565CEExtendProperty';
 import { ChipFM6565CERGBVExtendProperty } from '../ChipFM6565CERGBVExtendProperty';
+import { ChipFM6565EExtendProperty } from '../ChipFM6565EExtendProperty';
+import { ChipFM6565ERGBVExtendProperty } from '../ChipFM6565ERGBVExtendProperty';
 import { ChipFM6565ExtendProperty } from '../ChipFM6565ExtendProperty';
 import { ChipFM6565RGBVExtendProperty } from '../ChipFM6565RGBVExtendProperty';
+import { ChipGS6112ExtendProperty } from '../ChipGS6112ExtendProperty';
+import { ChipGS6112RGBVExtendProperty } from '../ChipGS6112RGBVExtendProperty';
 import { ChipGS8208RGBVExtendProperty } from '../ChipGS8208RGBVExtendProperty';
 import { ChipGW6808ExtendProperty } from '../ChipGW6808ExtendProperty';
 import { ChipHB200BRGBVExtendProperty } from '../ChipHB200BRGBVExtendProperty';
@@ -152,8 +168,12 @@ import { ChipHG2248RGBVExtendProperty } from '../ChipHG2248RGBVExtendProperty';
 import { ChipHS3257ExtendProperty } from '../ChipHS3257ExtendProperty';
 import { ChipHS3257RGBVExtendProperty } from '../ChipHS3257RGBVExtendProperty';
 import { ChipHX5011RGBVExtendProperty } from '../ChipHX5011RGBVExtendProperty';
+import { ChipHX8016HExtendProperty } from '../ChipHX8016HExtendProperty';
+import { ChipHX8016HRGBVExtendProperty } from '../ChipHX8016HRGBVExtendProperty';
 import { ChipHX8055ExtendProperty } from '../ChipHX8055ExtendProperty';
 import { ChipHX8055RGBVExtendProperty } from '../ChipHX8055RGBVExtendProperty';
+import { ChipHX8065ExtendProperty } from '../ChipHX8065ExtendProperty';
+import { ChipHX8065RGBVExtendProperty } from '../ChipHX8065RGBVExtendProperty';
 import { ChipHX8128ExtendProperty } from '../ChipHX8128ExtendProperty';
 import { ChipHX8128RGBVExtendProperty } from '../ChipHX8128RGBVExtendProperty';
 import { ChipHX8863ExtendProperty } from '../ChipHX8863ExtendProperty';
@@ -217,11 +237,17 @@ import { ChipICND3065RGBVExtendProperty } from '../ChipICND3065RGBVExtendPropert
 import { ChipICND3069ExtendProperty } from '../ChipICND3069ExtendProperty';
 import { ChipICND3069RGBVExtendProperty } from '../ChipICND3069RGBVExtendProperty';
 import { ChipIT1505ExtendProperty } from '../ChipIT1505ExtendProperty';
+import { ChipKXRSL9838BRGBVExtendProperty } from '../ChipKXRSL9838BRGBVExtendProperty';
 import { ChipLD1074ExtendProperty } from '../ChipLD1074ExtendProperty';
 import { ChipLD1074RGBVExtendProperty } from '../ChipLD1074RGBVExtendProperty';
+import { ChipLS6850ExtendProperty } from '../ChipLS6850ExtendProperty';
+import { ChipLS6853ExtendProperty } from '../ChipLS6853ExtendProperty';
+import { ChipLS9001BExtendProperty } from '../ChipLS9001BExtendProperty';
 import { ChipLS9001ExtendProperty } from '../ChipLS9001ExtendProperty';
+import { ChipLS9001HExtendProperty } from '../ChipLS9001HExtendProperty';
 import { ChipLS9004ExtendProperty } from '../ChipLS9004ExtendProperty';
 import { ChipLS9005ExtendProperty } from '../ChipLS9005ExtendProperty';
+import { ChipLS9025ExtendProperty } from '../ChipLS9025ExtendProperty';
 import { ChipLS9903ExtendProperty } from '../ChipLS9903ExtendProperty';
 import { ChipLS9917ExtendProperty } from '../ChipLS9917ExtendProperty';
 import { ChipLS9919ExtendProperty } from '../ChipLS9919ExtendProperty';
@@ -231,13 +257,18 @@ import { ChipLS9928ExtendProperty } from '../ChipLS9928ExtendProperty';
 import { ChipLS9929ExtendProperty } from '../ChipLS9929ExtendProperty';
 import { ChipLS9930ExtendProperty } from '../ChipLS9930ExtendProperty';
 import { ChipLS9931ExtendProperty } from '../ChipLS9931ExtendProperty';
+import { ChipLS9932ExtendProperty } from '../ChipLS9932ExtendProperty';
 import { ChipLS9935BExtendProperty } from '../ChipLS9935BExtendProperty';
 import { ChipLS9935ExtendProperty } from '../ChipLS9935ExtendProperty';
 import { ChipLS9936ExtendProperty } from '../ChipLS9936ExtendProperty';
+import { ChipLS9937DExtendProperty } from '../ChipLS9937DExtendProperty';
 import { ChipLS9937ExtendProperty } from '../ChipLS9937ExtendProperty';
+import { ChipLS9952ExtendProperty } from '../ChipLS9952ExtendProperty';
 import { ChipLS9956ExtendProperty } from '../ChipLS9956ExtendProperty';
 import { ChipLS9961ExtendProperty } from '../ChipLS9961ExtendProperty';
 import { ChipLSExtendProperty } from '../ChipLSExtendProperty';
+import { ChipLYD2200ExtendProperty } from '../ChipLYD2200ExtendProperty';
+import { ChipLYD2200RGBVExtendProperty } from '../ChipLYD2200RGBVExtendProperty';
 import { ChipMBI5034BExtendProperty } from '../ChipMBI5034BExtendProperty';
 import { ChipMBI5034BRGBVExtendProperty } from '../ChipMBI5034BRGBVExtendProperty';
 import { ChipMBI5038ExtendProperty } from '../ChipMBI5038ExtendProperty';
@@ -266,6 +297,8 @@ import { ChipMBI5754BExtendProperty } from '../ChipMBI5754BExtendProperty';
 import { ChipMBI5754BRGBVExtendProperty } from '../ChipMBI5754BRGBVExtendProperty';
 import { ChipMBI5754ExtendProperty } from '../ChipMBI5754ExtendProperty';
 import { ChipMBI5754RGBVExtendProperty } from '../ChipMBI5754RGBVExtendProperty';
+import { ChipMBI5756ExtendProperty } from '../ChipMBI5756ExtendProperty';
+import { ChipMBI5756RGBVExtendProperty } from '../ChipMBI5756RGBVExtendProperty';
 import { ChipMBI5759BCustomExtendProperty } from '../ChipMBI5759BCustomExtendProperty';
 import { ChipMBI5759BExtendProperty } from '../ChipMBI5759BExtendProperty';
 import { ChipMBI5759BGRGBExtendProperty } from '../ChipMBI5759BGRGBExtendProperty';
@@ -281,9 +314,12 @@ import { ChipMBI5864ExtendProperty } from '../ChipMBI5864ExtendProperty';
 import { ChipMBI5864RGBVExtendProperty } from '../ChipMBI5864RGBVExtendProperty';
 import { ChipMBI6033ExtendProperty } from '../ChipMBI6033ExtendProperty';
 import { ChipMBI6033RGBVExtendProperty } from '../ChipMBI6033RGBVExtendProperty';
+import { ChipMBS7752ExtendProperty } from '../ChipMBS7752ExtendProperty';
+import { ChipMBS7752RGBVExtendProperty } from '../ChipMBS7752RGBVExtendProperty';
 import { ChipMT100RGBVExtendProperty } from '../ChipMT100RGBVExtendProperty';
 import { ChipMTS01ExtendProperty } from '../ChipMTS01ExtendProperty';
 import { ChipMTS01RGBVExtendProperty } from '../ChipMTS01RGBVExtendProperty';
+import { ChipMW1882RGBVExtendProperty } from '../ChipMW1882RGBVExtendProperty';
 import { ChipMY9221ExtendProperty } from '../ChipMY9221ExtendProperty';
 import { ChipMY9263ExtendProperty } from '../ChipMY9263ExtendProperty';
 import { ChipMY9366ExtendProperty } from '../ChipMY9366ExtendProperty';
@@ -350,6 +386,8 @@ import { ChipSM16389ExtendProperty } from '../ChipSM16389ExtendProperty';
 import { ChipSM16389RGBVExtendProperty } from '../ChipSM16389RGBVExtendProperty';
 import { ChipSM16389SFExtendProperty } from '../ChipSM16389SFExtendProperty';
 import { ChipSM16389SFRGBVExtendProperty } from '../ChipSM16389SFRGBVExtendProperty';
+import { ChipSM16399ExtendProperty } from '../ChipSM16399ExtendProperty';
+import { ChipSM16399RGBVExtendProperty } from '../ChipSM16399RGBVExtendProperty';
 import { ChipSM16609ExtendProperty } from '../ChipSM16609ExtendProperty';
 import { ChipSM16609RGBVExtendProperty } from '../ChipSM16609RGBVExtendProperty';
 import { ChipSUM2017TDExtendProperty } from '../ChipSUM2017TDExtendProperty';
@@ -360,6 +398,8 @@ import { ChipSUM2032ExtendProperty } from '../ChipSUM2032ExtendProperty';
 import { ChipSUM2033BaseExtendProperty } from '../ChipSUM2033BaseExtendProperty';
 import { ChipSUM2033ExtendProperty } from '../ChipSUM2033ExtendProperty';
 import { ChipSUM2117ExtendProperty } from '../ChipSUM2117ExtendProperty';
+import { ChipTA8028GRGBVExtendProperty } from '../ChipTA8028GRGBVExtendProperty';
+import { ChipTA8028RGBVExtendProperty } from '../ChipTA8028RGBVExtendProperty';
 import { ChipTBS2218ExtendProperty } from '../ChipTBS2218ExtendProperty';
 import { ChipTBS2218RGBVExtendProperty } from '../ChipTBS2218RGBVExtendProperty';
 import { ChipTBS5266AExtendProperty } from '../ChipTBS5266AExtendProperty';
@@ -392,6 +432,8 @@ import { ChipXM11920GRGBVExtendProperty } from '../ChipXM11920GRGBVExtendPropert
 import { ChipYY6018RGBVExtendProperty } from '../ChipYY6018RGBVExtendProperty';
 import { CustomRegExtendPropertyBase } from '../CustomRegExtendPropertyBase';
 export type {
+  CabinetToolChipExtendProperty,
+  CabinetToolChipRGBVExtendProperty,
   Chip16159ExtendProperty,
   Chip16159RGBExtendProperty,
   Chip16169sExtendProperty,
@@ -438,16 +480,22 @@ export type {
   ChipC8325RGBVExtendProperty,
   ChipCFD135AExtendProperty,
   ChipCFD135ARGBVExtendProperty,
+  ChipCFD304ExtendProperty,
+  ChipCFD304RGBVExtendProperty,
   ChipCFD325AExtendProperty,
   ChipCFD325ARGBVExtendProperty,
   ChipCFD335AExtendProperty,
   ChipCFD335ARGBVExtendProperty,
+  ChipCFD335BExtendProperty,
+  ChipCFD335BRGBVExtendProperty,
   ChipCFD435AExtendProperty,
   ChipCFD435ARGBVExtendProperty,
   ChipCFD455AExtendProperty,
   ChipCFD455ARGBVExtendProperty,
   ChipCFD455CExtendProperty,
   ChipCFD455CRGBVExtendProperty,
+  ChipCFD455JExtendProperty,
+  ChipCFD455JRGBVExtendProperty,
   ChipCFD465AExtendProperty,
   ChipCFD465ARGBVExtendProperty,
   ChipCFD555AExtendProperty,
@@ -462,6 +510,8 @@ export type {
   ChipCFD955ARGBVExtendProperty,
   ChipCFD955BExtendProperty,
   ChipCFD955BRGBVExtendProperty,
+  ChipCFD955CExtendProperty,
+  ChipCFD955CRGBVExtendProperty,
   ChipCNS7153ExtendProperty,
   ChipCNS7153RGBVExtendProperty,
   ChipCNS7253ExtendProperty,
@@ -523,6 +573,8 @@ export type {
   ChipFM6356RGBVExtendProperty,
   ChipFM6363ExtendProperty,
   ChipFM6363RGBVExtendProperty,
+  ChipFM6373CExtendProperty,
+  ChipFM6373CRGBVExtendProperty,
   ChipFM6373ExtendProperty,
   ChipFM6373RGBVExtendProperty,
   ChipFM6518ExtendProperty,
@@ -531,8 +583,12 @@ export type {
   ChipFM6555RGBVExtendProperty,
   ChipFM6565CEExtendProperty,
   ChipFM6565CERGBVExtendProperty,
+  ChipFM6565EExtendProperty,
+  ChipFM6565ERGBVExtendProperty,
   ChipFM6565ExtendProperty,
   ChipFM6565RGBVExtendProperty,
+  ChipGS6112ExtendProperty,
+  ChipGS6112RGBVExtendProperty,
   ChipGS8208RGBVExtendProperty,
   ChipGW6808ExtendProperty,
   ChipHB200BRGBVExtendProperty,
@@ -542,8 +598,12 @@ export type {
   ChipHS3257ExtendProperty,
   ChipHS3257RGBVExtendProperty,
   ChipHX5011RGBVExtendProperty,
+  ChipHX8016HExtendProperty,
+  ChipHX8016HRGBVExtendProperty,
   ChipHX8055ExtendProperty,
   ChipHX8055RGBVExtendProperty,
+  ChipHX8065ExtendProperty,
+  ChipHX8065RGBVExtendProperty,
   ChipHX8128ExtendProperty,
   ChipHX8128RGBVExtendProperty,
   ChipHX8863ExtendProperty,
@@ -607,11 +667,17 @@ export type {
   ChipICND3069ExtendProperty,
   ChipICND3069RGBVExtendProperty,
   ChipIT1505ExtendProperty,
+  ChipKXRSL9838BRGBVExtendProperty,
   ChipLD1074ExtendProperty,
   ChipLD1074RGBVExtendProperty,
+  ChipLS6850ExtendProperty,
+  ChipLS6853ExtendProperty,
+  ChipLS9001BExtendProperty,
   ChipLS9001ExtendProperty,
+  ChipLS9001HExtendProperty,
   ChipLS9004ExtendProperty,
   ChipLS9005ExtendProperty,
+  ChipLS9025ExtendProperty,
   ChipLS9903ExtendProperty,
   ChipLS9917ExtendProperty,
   ChipLS9919ExtendProperty,
@@ -621,13 +687,18 @@ export type {
   ChipLS9929ExtendProperty,
   ChipLS9930ExtendProperty,
   ChipLS9931ExtendProperty,
+  ChipLS9932ExtendProperty,
   ChipLS9935BExtendProperty,
   ChipLS9935ExtendProperty,
   ChipLS9936ExtendProperty,
+  ChipLS9937DExtendProperty,
   ChipLS9937ExtendProperty,
+  ChipLS9952ExtendProperty,
   ChipLS9956ExtendProperty,
   ChipLS9961ExtendProperty,
   ChipLSExtendProperty,
+  ChipLYD2200ExtendProperty,
+  ChipLYD2200RGBVExtendProperty,
   ChipMBI5034BExtendProperty,
   ChipMBI5034BRGBVExtendProperty,
   ChipMBI5038ExtendProperty,
@@ -656,6 +727,8 @@ export type {
   ChipMBI5754BRGBVExtendProperty,
   ChipMBI5754ExtendProperty,
   ChipMBI5754RGBVExtendProperty,
+  ChipMBI5756ExtendProperty,
+  ChipMBI5756RGBVExtendProperty,
   ChipMBI5759BCustomExtendProperty,
   ChipMBI5759BExtendProperty,
   ChipMBI5759BGRGBExtendProperty,
@@ -671,9 +744,12 @@ export type {
   ChipMBI5864RGBVExtendProperty,
   ChipMBI6033ExtendProperty,
   ChipMBI6033RGBVExtendProperty,
+  ChipMBS7752ExtendProperty,
+  ChipMBS7752RGBVExtendProperty,
   ChipMT100RGBVExtendProperty,
   ChipMTS01ExtendProperty,
   ChipMTS01RGBVExtendProperty,
+  ChipMW1882RGBVExtendProperty,
   ChipMY9221ExtendProperty,
   ChipMY9263ExtendProperty,
   ChipMY9366ExtendProperty,
@@ -740,6 +816,8 @@ export type {
   ChipSM16389RGBVExtendProperty,
   ChipSM16389SFExtendProperty,
   ChipSM16389SFRGBVExtendProperty,
+  ChipSM16399ExtendProperty,
+  ChipSM16399RGBVExtendProperty,
   ChipSM16609ExtendProperty,
   ChipSM16609RGBVExtendProperty,
   ChipSUM2017TDExtendProperty,
@@ -750,6 +828,8 @@ export type {
   ChipSUM2033BaseExtendProperty,
   ChipSUM2033ExtendProperty,
   ChipSUM2117ExtendProperty,
+  ChipTA8028GRGBVExtendProperty,
+  ChipTA8028RGBVExtendProperty,
   ChipTBS2218ExtendProperty,
   ChipTBS2218RGBVExtendProperty,
   ChipTBS5266AExtendProperty,
@@ -783,6 +863,8 @@ export type {
   CustomRegExtendPropertyBase,
 };
 const variants = {
+  CabinetToolChipExtendProperty,
+  CabinetToolChipRGBVExtendProperty,
   Chip16159ExtendProperty,
   Chip16159RGBExtendProperty,
   Chip16169sExtendProperty,
@@ -829,16 +911,22 @@ const variants = {
   ChipC8325RGBVExtendProperty,
   ChipCFD135AExtendProperty,
   ChipCFD135ARGBVExtendProperty,
+  ChipCFD304ExtendProperty,
+  ChipCFD304RGBVExtendProperty,
   ChipCFD325AExtendProperty,
   ChipCFD325ARGBVExtendProperty,
   ChipCFD335AExtendProperty,
   ChipCFD335ARGBVExtendProperty,
+  ChipCFD335BExtendProperty,
+  ChipCFD335BRGBVExtendProperty,
   ChipCFD435AExtendProperty,
   ChipCFD435ARGBVExtendProperty,
   ChipCFD455AExtendProperty,
   ChipCFD455ARGBVExtendProperty,
   ChipCFD455CExtendProperty,
   ChipCFD455CRGBVExtendProperty,
+  ChipCFD455JExtendProperty,
+  ChipCFD455JRGBVExtendProperty,
   ChipCFD465AExtendProperty,
   ChipCFD465ARGBVExtendProperty,
   ChipCFD555AExtendProperty,
@@ -853,6 +941,8 @@ const variants = {
   ChipCFD955ARGBVExtendProperty,
   ChipCFD955BExtendProperty,
   ChipCFD955BRGBVExtendProperty,
+  ChipCFD955CExtendProperty,
+  ChipCFD955CRGBVExtendProperty,
   ChipCNS7153ExtendProperty,
   ChipCNS7153RGBVExtendProperty,
   ChipCNS7253ExtendProperty,
@@ -914,6 +1004,8 @@ const variants = {
   ChipFM6356RGBVExtendProperty,
   ChipFM6363ExtendProperty,
   ChipFM6363RGBVExtendProperty,
+  ChipFM6373CExtendProperty,
+  ChipFM6373CRGBVExtendProperty,
   ChipFM6373ExtendProperty,
   ChipFM6373RGBVExtendProperty,
   ChipFM6518ExtendProperty,
@@ -922,8 +1014,12 @@ const variants = {
   ChipFM6555RGBVExtendProperty,
   ChipFM6565CEExtendProperty,
   ChipFM6565CERGBVExtendProperty,
+  ChipFM6565EExtendProperty,
+  ChipFM6565ERGBVExtendProperty,
   ChipFM6565ExtendProperty,
   ChipFM6565RGBVExtendProperty,
+  ChipGS6112ExtendProperty,
+  ChipGS6112RGBVExtendProperty,
   ChipGS8208RGBVExtendProperty,
   ChipGW6808ExtendProperty,
   ChipHB200BRGBVExtendProperty,
@@ -933,8 +1029,12 @@ const variants = {
   ChipHS3257ExtendProperty,
   ChipHS3257RGBVExtendProperty,
   ChipHX5011RGBVExtendProperty,
+  ChipHX8016HExtendProperty,
+  ChipHX8016HRGBVExtendProperty,
   ChipHX8055ExtendProperty,
   ChipHX8055RGBVExtendProperty,
+  ChipHX8065ExtendProperty,
+  ChipHX8065RGBVExtendProperty,
   ChipHX8128ExtendProperty,
   ChipHX8128RGBVExtendProperty,
   ChipHX8863ExtendProperty,
@@ -998,11 +1098,17 @@ const variants = {
   ChipICND3069ExtendProperty,
   ChipICND3069RGBVExtendProperty,
   ChipIT1505ExtendProperty,
+  ChipKXRSL9838BRGBVExtendProperty,
   ChipLD1074ExtendProperty,
   ChipLD1074RGBVExtendProperty,
+  ChipLS6850ExtendProperty,
+  ChipLS6853ExtendProperty,
+  ChipLS9001BExtendProperty,
   ChipLS9001ExtendProperty,
+  ChipLS9001HExtendProperty,
   ChipLS9004ExtendProperty,
   ChipLS9005ExtendProperty,
+  ChipLS9025ExtendProperty,
   ChipLS9903ExtendProperty,
   ChipLS9917ExtendProperty,
   ChipLS9919ExtendProperty,
@@ -1012,13 +1118,18 @@ const variants = {
   ChipLS9929ExtendProperty,
   ChipLS9930ExtendProperty,
   ChipLS9931ExtendProperty,
+  ChipLS9932ExtendProperty,
   ChipLS9935BExtendProperty,
   ChipLS9935ExtendProperty,
   ChipLS9936ExtendProperty,
+  ChipLS9937DExtendProperty,
   ChipLS9937ExtendProperty,
+  ChipLS9952ExtendProperty,
   ChipLS9956ExtendProperty,
   ChipLS9961ExtendProperty,
   ChipLSExtendProperty,
+  ChipLYD2200ExtendProperty,
+  ChipLYD2200RGBVExtendProperty,
   ChipMBI5034BExtendProperty,
   ChipMBI5034BRGBVExtendProperty,
   ChipMBI5038ExtendProperty,
@@ -1047,6 +1158,8 @@ const variants = {
   ChipMBI5754BRGBVExtendProperty,
   ChipMBI5754ExtendProperty,
   ChipMBI5754RGBVExtendProperty,
+  ChipMBI5756ExtendProperty,
+  ChipMBI5756RGBVExtendProperty,
   ChipMBI5759BCustomExtendProperty,
   ChipMBI5759BExtendProperty,
   ChipMBI5759BGRGBExtendProperty,
@@ -1062,9 +1175,12 @@ const variants = {
   ChipMBI5864RGBVExtendProperty,
   ChipMBI6033ExtendProperty,
   ChipMBI6033RGBVExtendProperty,
+  ChipMBS7752ExtendProperty,
+  ChipMBS7752RGBVExtendProperty,
   ChipMT100RGBVExtendProperty,
   ChipMTS01ExtendProperty,
   ChipMTS01RGBVExtendProperty,
+  ChipMW1882RGBVExtendProperty,
   ChipMY9221ExtendProperty,
   ChipMY9263ExtendProperty,
   ChipMY9366ExtendProperty,
@@ -1131,6 +1247,8 @@ const variants = {
   ChipSM16389RGBVExtendProperty,
   ChipSM16389SFExtendProperty,
   ChipSM16389SFRGBVExtendProperty,
+  ChipSM16399ExtendProperty,
+  ChipSM16399RGBVExtendProperty,
   ChipSM16609ExtendProperty,
   ChipSM16609RGBVExtendProperty,
   ChipSUM2017TDExtendProperty,
@@ -1141,6 +1259,8 @@ const variants = {
   ChipSUM2033BaseExtendProperty,
   ChipSUM2033ExtendProperty,
   ChipSUM2117ExtendProperty,
+  ChipTA8028GRGBVExtendProperty,
+  ChipTA8028RGBVExtendProperty,
   ChipTBS2218ExtendProperty,
   ChipTBS2218RGBVExtendProperty,
   ChipTBS5266AExtendProperty,

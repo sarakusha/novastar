@@ -18,6 +18,6 @@ export enum LowGrayColorAdjTypeEnum {
 /**
  * Codec for {@link LowGrayColorAdjTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:66716
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:69107
  */
 export const LowGrayColorAdjType = EnumFromString(LowGrayColorAdjTypeEnum, 'LowGrayColorAdjType');

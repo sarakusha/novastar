@@ -13,20 +13,20 @@ export const ChipSM16388RGBVExtendPropertyBase: t.Type<
   [
     ChipBaseExtendPropey,
     t.type({
-      IsAdvancedMode: common.Bool_true, // #3585
+      IsAdvancedMode: common.Bool_true, // #3579
       CurrentGainGrade: common.UInt8_2,
     }),
     t.partial({
-      RedExtendProperty: ChipSM16388ExtendProperty, // #3541
-      GreenExtendProperty: ChipSM16388ExtendProperty, // #3543
-      BlueExtendProperty: ChipSM16388ExtendProperty, // #3545
-      VRedExtendProperty: ChipSM16388ExtendProperty, // #3547
-      IsUseNewModule: common.Bool, // #3555
-      SubFields: common.UInt8, // #3557
-      ScanCount: common.UInt8, // #3571
-      FailureEliminationEn: common.Bool, // #3599
-      FrequencyDoublingEn: common.Bool, // #3601
-      SpecialDataLen: common.Int32, // #3615
+      RedExtendProperty: ChipSM16388ExtendProperty, // #3535
+      GreenExtendProperty: ChipSM16388ExtendProperty, // #3537
+      BlueExtendProperty: ChipSM16388ExtendProperty, // #3539
+      VRedExtendProperty: ChipSM16388ExtendProperty, // #3541
+      IsUseNewModule: common.Bool, // #3549
+      SubFields: common.UInt8, // #3551
+      ScanCount: common.UInt8, // #3565
+      FailureEliminationEn: common.Bool, // #3593
+      FrequencyDoublingEn: common.Bool, // #3595
+      SpecialDataLen: common.Int32, // #3609
       SpecialRegisterAddr: common.UInt32,
     }),
   ],
@@ -35,7 +35,7 @@ export const ChipSM16388RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipSM16388RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipSM16388.decompiled.cs:3538
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipSM16388.decompiled.cs:3532
  */
 export const ChipSM16388RGBVExtendProperty: t.Type<
   ChipSM16388RGBVExtendProperty,

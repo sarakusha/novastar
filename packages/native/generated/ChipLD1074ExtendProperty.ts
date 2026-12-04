@@ -1,6 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipLD1074ExtendPropertyBase: t.Type<
   ChipLD1074ExtendPropertyBase,
   ChipLD1074ExtendPropertyBaseEncoded,
@@ -47,8 +47,19 @@ export interface ChipLD1074ExtendPropertyBase extends ChipBaseExtendPropey {
   ChooseChannelSpeed?: number;
   Gain?: number;
 }
-export type ChipLD1074ExtendPropertyBaseEncoded = ChipLD1074ExtendPropertyBase;
+export interface ChipLD1074ExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  FirstRegValue?: number;
+  AlgorithmMode?: number;
+  DataSysMode?: number;
+  NumCountMode?: number;
+  TemperatureProtectMode?: boolean;
+  ErrorCheck?: boolean;
+  ChooseChannelSpeed?: number;
+  Gain?: number;
+}
 export interface ChipLD1074ExtendProperty extends ChipLD1074ExtendPropertyBase {
   '@_xsi:type'?: 'ChipLD1074ExtendProperty';
 }
-export type ChipLD1074ExtendPropertyEncoded = ChipLD1074ExtendProperty;
+export interface ChipLD1074ExtendPropertyEncoded extends ChipLD1074ExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipLD1074ExtendProperty';
+}

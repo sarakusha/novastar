@@ -8,7 +8,7 @@ export enum CoefficientSourceTypeEnum {
 /**
  * Codec for {@link CoefficientSourceTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:1996
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2060
  */
 export const CoefficientSourceType = EnumFromString(
   CoefficientSourceTypeEnum,

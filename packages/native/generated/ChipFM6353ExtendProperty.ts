@@ -1,6 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipFM6353ExtendPropertyBase: t.Type<
   ChipFM6353ExtendPropertyBase,
   ChipFM6353ExtendPropertyBaseEncoded,
@@ -61,8 +61,25 @@ export interface ChipFM6353ExtendPropertyBase extends ChipBaseExtendPropey {
   FirstLineSlantsDarkOptimization?: number;
   IsUseNewModule?: boolean;
 }
-export type ChipFM6353ExtendPropertyBaseEncoded = ChipFM6353ExtendPropertyBase;
+export interface ChipFM6353ExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RegFirst: number;
+  RegSecond: number;
+  RegThird: number;
+  RegFourth: number;
+  LowAshPitsImprove?: number;
+  IsElimateShadow?: boolean;
+  Gain?: number;
+  LowGrayAdjustGrade?: number;
+  IsLowGrayAdjust?: boolean;
+  IsLowGrayCompensate?: boolean;
+  LowGrayCompensateGrade?: number;
+  IsFirstLineSlantsDark?: boolean;
+  FirstLineSlantsDarkOptimization?: number;
+  IsUseNewModule?: boolean;
+}
 export interface ChipFM6353ExtendProperty extends ChipFM6353ExtendPropertyBase {
   '@_xsi:type'?: 'ChipFM6353ExtendProperty';
 }
-export type ChipFM6353ExtendPropertyEncoded = ChipFM6353ExtendProperty;
+export interface ChipFM6353ExtendPropertyEncoded extends ChipFM6353ExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipFM6353ExtendProperty';
+}

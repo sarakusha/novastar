@@ -16,25 +16,25 @@ export const ChipHX8866RGBVExtendPropertyBase: t.Type<
       REG_LENGTH: common.Int32_11,
     }),
     t.partial({
-      RedProperty: ChipHX8866ExtendProperty, // #3481
-      GreenProperty: ChipHX8866ExtendProperty, // #3483
-      BlueProperty: ChipHX8866ExtendProperty, // #3485
-      VRedProperty: ChipHX8866ExtendProperty, // #3487
-      IsAdvancedMode: common.Bool, // #3512
-      SubField: common.UInt8, // #3524
-      GrayDepth: common.UInt8, // #3545
-      IsUseNewModule: common.Bool, // #3569
-      SpecialDataLen: common.Int32, // #3571
-      SpecialRegisterAddr: common.UInt32, // #3573
-      RemoveBadPoint: common.Bool, // #3575
-      M: common.UInt8, // #3590
-      N: common.UInt8, // #3611
-      P: common.UInt8, // #3632
-      FirstDataLen: common.Int32, // #3727
-      FirstStartIndex: common.Int32, // #3729
-      FirstRegisterAddr: common.Int32, // #3731
-      ErrRedGain: common.Int32, // #3733
-      ErrGreenGain: common.Int32, // #3745
+      RedProperty: ChipHX8866ExtendProperty, // #3491
+      GreenProperty: ChipHX8866ExtendProperty, // #3493
+      BlueProperty: ChipHX8866ExtendProperty, // #3495
+      VRedProperty: ChipHX8866ExtendProperty, // #3497
+      IsAdvancedMode: common.Bool, // #3522
+      SubField: common.UInt8, // #3534
+      GrayDepth: common.UInt8, // #3555
+      IsUseNewModule: common.Bool, // #3579
+      SpecialDataLen: common.Int32, // #3581
+      SpecialRegisterAddr: common.UInt32, // #3583
+      RemoveBadPoint: common.Bool, // #3585
+      M: common.UInt8, // #3600
+      N: common.UInt8, // #3621
+      P: common.UInt8, // #3642
+      FirstDataLen: common.Int32, // #3737
+      FirstStartIndex: common.Int32, // #3739
+      FirstRegisterAddr: common.Int32, // #3741
+      ErrRedGain: common.Int32, // #3743
+      ErrGreenGain: common.Int32, // #3755
       ErrBlueGain: common.Int32,
     }),
   ],
@@ -43,7 +43,7 @@ export const ChipHX8866RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipHX8866RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipHX8866.decompiled.cs:3476
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipHX8866.decompiled.cs:3486
  */
 export const ChipHX8866RGBVExtendProperty: t.Type<
   ChipHX8866RGBVExtendProperty,

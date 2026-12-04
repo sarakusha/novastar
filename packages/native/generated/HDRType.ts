@@ -7,6 +7,6 @@ export enum HDRTypeEnum {
 /**
  * Codec for {@link HDRTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2373
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2484
  */
 export const HDRType = EnumFromString(HDRTypeEnum, 'HDRType');

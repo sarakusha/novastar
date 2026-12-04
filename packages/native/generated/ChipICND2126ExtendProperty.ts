@@ -1,6 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipICND2126ExtendPropertyBase: t.Type<
   ChipICND2126ExtendPropertyBase,
   ChipICND2126ExtendPropertyBaseEncoded,
@@ -9,15 +9,15 @@ export const ChipICND2126ExtendPropertyBase: t.Type<
   [
     ChipBaseExtendPropey,
     t.partial({
-      FirstRegValue: common.UInt16, // #1220
-      SecondRegValue: common.UInt16, // #1222
-      ShortDetection: common.UInt8, // #1224
-      ErrorSurvey_OnTime: common.Bool, // #1236
-      SavingPowerMode: common.UInt8, // #1248
-      CurrentGain: common.UInt16, // #1269
-      ShadowEliminationEn: common.Bool, // #1281
-      InflectionPiont: common.UInt8, // #1293
-      ShadowEliminationElectric: common.UInt8, // #1305
+      FirstRegValue: common.UInt16, // #1234
+      SecondRegValue: common.UInt16, // #1236
+      ShortDetection: common.UInt8, // #1238
+      ErrorSurvey_OnTime: common.Bool, // #1250
+      SavingPowerMode: common.UInt8, // #1262
+      CurrentGain: common.UInt16, // #1283
+      ShadowEliminationEn: common.Bool, // #1295
+      InflectionPiont: common.UInt8, // #1307
+      ShadowEliminationElectric: common.UInt8, // #1319
     }),
   ],
   'ChipICND2126ExtendPropertyBase',
@@ -25,7 +25,7 @@ export const ChipICND2126ExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipICND2126ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICN2126.decompiled.cs:1219
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICN2126.decompiled.cs:1233
  */
 export const ChipICND2126ExtendProperty: t.Type<
   ChipICND2126ExtendProperty,
@@ -49,8 +49,20 @@ export interface ChipICND2126ExtendPropertyBase extends ChipBaseExtendPropey {
   InflectionPiont?: number;
   ShadowEliminationElectric?: number;
 }
-export type ChipICND2126ExtendPropertyBaseEncoded = ChipICND2126ExtendPropertyBase;
+export interface ChipICND2126ExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  FirstRegValue?: number;
+  SecondRegValue?: number;
+  ShortDetection?: number;
+  ErrorSurvey_OnTime?: boolean;
+  SavingPowerMode?: number;
+  CurrentGain?: number;
+  ShadowEliminationEn?: boolean;
+  InflectionPiont?: number;
+  ShadowEliminationElectric?: number;
+}
 export interface ChipICND2126ExtendProperty extends ChipICND2126ExtendPropertyBase {
   '@_xsi:type'?: 'ChipICND2126ExtendProperty';
 }
-export type ChipICND2126ExtendPropertyEncoded = ChipICND2126ExtendProperty;
+export interface ChipICND2126ExtendPropertyEncoded extends ChipICND2126ExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipICND2126ExtendProperty';
+}

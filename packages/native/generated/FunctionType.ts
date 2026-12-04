@@ -24,6 +24,6 @@ export enum FunctionTypeEnum {
 /**
  * Codec for {@link FunctionTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:76660
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:79654
  */
 export const FunctionType = EnumFromString(FunctionTypeEnum, 'FunctionType');

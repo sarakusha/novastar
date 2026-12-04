@@ -1,6 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipCX5721ExtendPropertyBase: t.Type<
   ChipCX5721ExtendPropertyBase,
   ChipCX5721ExtendPropertyBaseEncoded,
@@ -9,24 +9,24 @@ export const ChipCX5721ExtendPropertyBase: t.Type<
   [
     ChipBaseExtendPropey,
     t.type({
-      REG_LENGTH: common.Int32_5, // #44
+      REG_LENGTH: common.Int32_5, // #45
       RegisterArray: common.XMLArray(common.UInt16, 'ushort'),
     }),
     t.partial({
-      BrightBlockCouplingLevel: common.UInt8, // #48
-      BrightBlockCouplingEn: common.Bool, // #60
-      CompensationMode: common.UInt8, // #72
-      CompensationLevel: common.UInt8, // #84
-      ShadowEliminationLevel: common.UInt8, // #96
-      ExtinctionEnhancementEn: common.Bool, // #108
-      DarkBlockCouplingLevel: common.UInt8, // #120
-      DarkBlockCouplingEn: common.Bool, // #132
-      BestEnergySaving: common.Bool, // #144
-      BlackScreenEnergySaving: common.Bool, // #156
-      DynamicEnergySaving: common.Bool, // #168
-      LevelOfPreDecoupling: common.UInt8, // #180
-      CurrentGain: common.UInt8, // #192
-      IntensityOfDecoupling: common.UInt8, // #204
+      BrightBlockCouplingLevel: common.UInt8, // #49
+      BrightBlockCouplingEn: common.Bool, // #61
+      CompensationMode: common.UInt8, // #73
+      CompensationLevel: common.UInt8, // #85
+      ShadowEliminationLevel: common.UInt8, // #97
+      ExtinctionEnhancementEn: common.Bool, // #109
+      DarkBlockCouplingLevel: common.UInt8, // #121
+      DarkBlockCouplingEn: common.Bool, // #133
+      BestEnergySaving: common.Bool, // #145
+      BlackScreenEnergySaving: common.Bool, // #157
+      DynamicEnergySaving: common.Bool, // #169
+      LevelOfPreDecoupling: common.UInt8, // #181
+      CurrentGain: common.UInt8, // #193
+      IntensityOfDecoupling: common.UInt8, // #205
       LowAshHighBrushLevel: common.UInt8,
     }),
   ],
@@ -35,7 +35,7 @@ export const ChipCX5721ExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipCX5721ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCX5721.decompiled.cs:43
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCX5721.decompiled.cs:44
  */
 export const ChipCX5721ExtendProperty: t.Type<
   ChipCX5721ExtendProperty,
@@ -67,8 +67,28 @@ export interface ChipCX5721ExtendPropertyBase extends ChipBaseExtendPropey {
   IntensityOfDecoupling?: number;
   LowAshHighBrushLevel?: number;
 }
-export type ChipCX5721ExtendPropertyBaseEncoded = ChipCX5721ExtendPropertyBase;
+export interface ChipCX5721ExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  REG_LENGTH: number;
+  RegisterArray: number[];
+  BrightBlockCouplingLevel?: number;
+  BrightBlockCouplingEn?: boolean;
+  CompensationMode?: number;
+  CompensationLevel?: number;
+  ShadowEliminationLevel?: number;
+  ExtinctionEnhancementEn?: boolean;
+  DarkBlockCouplingLevel?: number;
+  DarkBlockCouplingEn?: boolean;
+  BestEnergySaving?: boolean;
+  BlackScreenEnergySaving?: boolean;
+  DynamicEnergySaving?: boolean;
+  LevelOfPreDecoupling?: number;
+  CurrentGain?: number;
+  IntensityOfDecoupling?: number;
+  LowAshHighBrushLevel?: number;
+}
 export interface ChipCX5721ExtendProperty extends ChipCX5721ExtendPropertyBase {
   '@_xsi:type'?: 'ChipCX5721ExtendProperty';
 }
-export type ChipCX5721ExtendPropertyEncoded = ChipCX5721ExtendProperty;
+export interface ChipCX5721ExtendPropertyEncoded extends ChipCX5721ExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipCX5721ExtendProperty';
+}

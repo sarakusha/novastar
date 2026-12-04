@@ -15,9 +15,9 @@ export const Chip16169sRGBExtendPropertyBase: t.Type<
   [
     CustomRegExtendPropertyBaseBase,
     t.partial({
-      RedProperty: Chip16169sExtendProperty, // #66572
-      GreenProperty: Chip16169sExtendProperty, // #66574
-      BlueProperty: Chip16169sExtendProperty, // #66576
+      RedProperty: Chip16169sExtendProperty, // #68963
+      GreenProperty: Chip16169sExtendProperty, // #68965
+      BlueProperty: Chip16169sExtendProperty, // #68967
     }),
   ],
   'Chip16169sRGBExtendPropertyBase',
@@ -25,7 +25,7 @@ export const Chip16169sRGBExtendPropertyBase: t.Type<
 /**
  * Codec for {@link Chip16169sRGBExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:66571
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:68962
  */
 export const Chip16169sRGBExtendProperty: t.Type<
   Chip16169sRGBExtendProperty,

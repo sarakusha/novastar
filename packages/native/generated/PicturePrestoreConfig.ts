@@ -6,18 +6,18 @@ import { PictureShowMode, PictureShowModeEnum } from './PictureShowMode'; // imp
 /**
  * Codec for interface {@link PicturePrestoreConfig}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.GigabitController.ProgramInnerData.decompiled.cs:731
+ * @see Automatically generated from ../decompiled/Nova.GigabitController.ProgramInnerData.decompiled.cs:735
  */
 export const PicturePrestoreConfig = t.intersection(
   [
     t.type({
-      PictureName: common.string_empty, // #748
-      StoreEffect: common.withDefault(CabinetStoreEffect, 'FullScreen'), // #760
-      FullScreenShowMode: common.withDefault(PictureShowMode, 'Stretch'), // #772
-      OneCabinetShowMode: common.withDefault(PictureShowMode, 'Stretch'), // #784
-      IsUseStartPicture: common.Bool_false, // #796
-      StartPictureTime: common.Int32_2, // #808
-      OfflineMode: common.withDefault(NoSignalMode, 'BlackScreen'), // #820
+      PictureName: common.string_empty, // #752
+      StoreEffect: common.withDefault(CabinetStoreEffect, 'FullScreen'), // #764
+      FullScreenShowMode: common.withDefault(PictureShowMode, 'Stretch'), // #776
+      OneCabinetShowMode: common.withDefault(PictureShowMode, 'Stretch'), // #788
+      IsUseStartPicture: common.Bool_false, // #800
+      StartPictureTime: common.Int32_2, // #812
+      OfflineMode: common.withDefault(NoSignalMode, 'BlackScreen'), // #824
       NoDviMode: common.withDefault(NoSignalMode, 'BlackScreen'),
     }),
     t.partial({}),

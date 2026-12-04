@@ -4,6 +4,7 @@ import {
   ChipMBI5762AExtendPropertyDao,
   ChipMBI5762AExtendPropertyDaoEncoded,
 } from './ChipMBI5762AExtendPropertyDao'; // import
+import { PointDetectParameter } from './PointDetectParameter'; // import
 import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipMBI5762ARGBVExtendPropertyDaoBase: t.Type<
   ChipMBI5762ARGBVExtendPropertyDaoBase,
@@ -16,50 +17,51 @@ export const ChipMBI5762ARGBVExtendPropertyDaoBase: t.Type<
       REG_LENGTH: common.Int32_128,
     }),
     t.partial({
-      RedProperty: ChipMBI5762AExtendPropertyDao, // #4316
-      GreenProperty: ChipMBI5762AExtendPropertyDao, // #4318
-      BlueProperty: ChipMBI5762AExtendPropertyDao, // #4320
-      VRedProperty: ChipMBI5762AExtendPropertyDao, // #4322
-      IsUseNewModule: common.Bool, // #4324
-      ChipLibVersion: common.UInt8, // #4326
-      ScanType: common.UInt8, // #4328
-      GrayDepth: common.UInt8, // #4342
-      SubField: common.UInt8, // #4356
-      LowGrayHomogeneityEnhance: common.UInt8, // #4370
-      LineScanSynchronization: common.Bool, // #4384
-      HighGrayMissTimeOne: common.UInt8, // #4398
-      BlankingTime: common.UInt16, // #4412
-      GrayScaleEnhanceMode: common.Bool, // #4427
-      RemoveBadPointsEnable: common.Bool, // #4441
-      DIV: common.UInt8, // #4455
-      GradientTransitionOptimizationTime: common.UInt16, // #4469
-      CoefficientM: common.UInt8, // #4484
-      GetCoefficientMValue: common.UInt8, // #4500
-      DLLRange: common.Bool, // #4524
-      DCLKReset: common.Bool, // #4540
-      DigitalReset: common.Bool, // #4556
-      DLLFunction: common.UInt8, // #4572
-      EnhanceDynamicPlusPowerSaving: common.Bool, // #4588
-      PowerSavingMode: common.Bool, // #4604
-      PerFrameOriginWaitTime: common.UInt16, // #4620
-      DLLReset: common.Bool, // #4634
-      AdvanceLowGrayscaleColorShiftCompensationOne: common.UInt8, // #4650
-      AdvanceLowGrayscaleUniformityOptimization: common.UInt8, // #4666
-      GradientCompensation: common.Bool, // #4682
-      NTimesRefreshFun: common.Bool, // #4698
-      NTimesRefreshNumber: common.UInt8, // #4714
-      LowGrayColorCompensationThreeR: common.UInt8, // #4730
-      LowGrayColorCompensationThreeG: common.UInt8, // #4747
-      LowGrayColorCompensationThreeB: common.UInt8, // #4764
-      LowGrayColorCompensationFourR: common.UInt8, // #4781
-      LowGrayColorCompensationFourG: common.UInt8, // #4798
-      LowGrayColorCompensationFourB: common.UInt8, // #4815
-      LowGrayColorCompensationFiveR: common.UInt8, // #4832
-      LowGrayColorCompensationFiveG: common.UInt8, // #4846
-      LowGrayColorCompensationFiveB: common.UInt8, // #4860
-      IsAdvancedMode: common.Bool, // #4874
-      SpecialDataLen: common.Int32, // #4886
-      SpecialRegisterAddr: common.UInt32,
+      RedProperty: ChipMBI5762AExtendPropertyDao, // #4411
+      GreenProperty: ChipMBI5762AExtendPropertyDao, // #4413
+      BlueProperty: ChipMBI5762AExtendPropertyDao, // #4415
+      VRedProperty: ChipMBI5762AExtendPropertyDao, // #4417
+      IsUseNewModule: common.Bool, // #4419
+      ChipLibVersion: common.UInt8, // #4421
+      ScanType: common.UInt8, // #4423
+      GrayDepth: common.UInt8, // #4437
+      SubField: common.UInt8, // #4451
+      LowGrayHomogeneityEnhance: common.UInt8, // #4465
+      LineScanSynchronization: common.Bool, // #4479
+      HighGrayMissTimeOne: common.UInt8, // #4493
+      BlankingTime: common.UInt16, // #4507
+      GrayScaleEnhanceMode: common.Bool, // #4522
+      RemoveBadPointsEnable: common.Bool, // #4536
+      DIV: common.UInt8, // #4550
+      GradientTransitionOptimizationTime: common.UInt16, // #4564
+      CoefficientM: common.UInt8, // #4579
+      GetCoefficientMValue: common.UInt8, // #4595
+      DLLRange: common.Bool, // #4619
+      DCLKReset: common.Bool, // #4635
+      DigitalReset: common.Bool, // #4651
+      DLLFunction: common.UInt8, // #4667
+      EnhanceDynamicPlusPowerSaving: common.Bool, // #4683
+      PowerSavingMode: common.Bool, // #4699
+      PerFrameOriginWaitTime: common.UInt16, // #4715
+      DLLReset: common.Bool, // #4729
+      AdvanceLowGrayscaleColorShiftCompensationOne: common.UInt8, // #4745
+      AdvanceLowGrayscaleUniformityOptimization: common.UInt8, // #4761
+      GradientCompensation: common.Bool, // #4777
+      NTimesRefreshFun: common.Bool, // #4793
+      NTimesRefreshNumber: common.UInt8, // #4809
+      LowGrayColorCompensationThreeR: common.UInt8, // #4825
+      LowGrayColorCompensationThreeG: common.UInt8, // #4842
+      LowGrayColorCompensationThreeB: common.UInt8, // #4859
+      LowGrayColorCompensationFourR: common.UInt8, // #4876
+      LowGrayColorCompensationFourG: common.UInt8, // #4893
+      LowGrayColorCompensationFourB: common.UInt8, // #4910
+      LowGrayColorCompensationFiveR: common.UInt8, // #4927
+      LowGrayColorCompensationFiveG: common.UInt8, // #4941
+      LowGrayColorCompensationFiveB: common.UInt8, // #4955
+      IsAdvancedMode: common.Bool, // #4969
+      SpecialDataLen: common.Int32, // #4981
+      SpecialRegisterAddr: common.UInt32, // #4983
+      PointDetectParameter,
     }),
   ],
   'ChipMBI5762ARGBVExtendPropertyDaoBase',
@@ -67,7 +69,7 @@ export const ChipMBI5762ARGBVExtendPropertyDaoBase: t.Type<
 /**
  * Codec for {@link ChipMBI5762ARGBVExtendPropertyDao}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMBI5762C.decompiled.cs:4307
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMBI5762C.decompiled.cs:4402
  */
 export const ChipMBI5762ARGBVExtendPropertyDao: t.Type<
   ChipMBI5762ARGBVExtendPropertyDao,
@@ -126,6 +128,7 @@ export interface ChipMBI5762ARGBVExtendPropertyDaoBase extends ChipBaseExtendPro
   IsAdvancedMode?: boolean;
   SpecialDataLen?: number;
   SpecialRegisterAddr?: number;
+  PointDetectParameter?: PointDetectParameter;
 }
 export interface ChipMBI5762ARGBVExtendPropertyDaoBaseEncoded extends ChipBaseExtendPropeyEncoded {
   REG_LENGTH: number;
@@ -173,6 +176,7 @@ export interface ChipMBI5762ARGBVExtendPropertyDaoBaseEncoded extends ChipBaseEx
   IsAdvancedMode?: boolean;
   SpecialDataLen?: number;
   SpecialRegisterAddr?: number;
+  PointDetectParameter?: t.OutputOf<typeof PointDetectParameter>;
 }
 export interface ChipMBI5762ARGBVExtendPropertyDao extends ChipMBI5762ARGBVExtendPropertyDaoBase {
   '@_xsi:type'?: 'ChipMBI5762ARGBVExtendPropertyDao';

@@ -16,25 +16,25 @@ export const Chip5354RGBVExtendPropeyBase: t.Type<
       GlobalCurrentGainAdjust: common.UInt8_5,
     }),
     t.partial({
-      RedProperty: Chip5354ExtendProperty, // #56253
-      GreenProperty: Chip5354ExtendProperty, // #56255
-      BlueProperty: Chip5354ExtendProperty, // #56257
-      VRedProperty: Chip5354ExtendProperty, // #56259
-      GlobalCurrentGainConst: common.UInt8, // #56308
-      FailureLEDElimination: common.Bool, // #56321
-      EnableLowImprovement: common.Bool, // #56334
-      LowImprovementFirst: common.UInt8, // #56347
-      LowImprovementTwo: common.UInt8, // #56360
-      EnableLowAshUniformity: common.Bool, // #56373
-      EnableEnergyConserve: common.Bool, // #56386
-      EnableGCLKMutiplier: common.Bool, // #56399
-      RedRegValueConfigThird: common.UInt16, // #56412
-      GreenRegValueConfigThird: common.UInt16, // #56425
-      BlueRegValueConfigThird: common.UInt16, // #56438
-      VRedRegValueConfigThird: common.UInt16, // #56451
-      RedRegValueConfigSpecial: common.UInt16, // #56464
-      GreenRegValueConfigSpecial: common.UInt16, // #56477
-      BlueRegValueConfigSpecial: common.UInt16, // #56490
+      RedProperty: Chip5354ExtendProperty, // #58644
+      GreenProperty: Chip5354ExtendProperty, // #58646
+      BlueProperty: Chip5354ExtendProperty, // #58648
+      VRedProperty: Chip5354ExtendProperty, // #58650
+      GlobalCurrentGainConst: common.UInt8, // #58699
+      FailureLEDElimination: common.Bool, // #58712
+      EnableLowImprovement: common.Bool, // #58725
+      LowImprovementFirst: common.UInt8, // #58738
+      LowImprovementTwo: common.UInt8, // #58751
+      EnableLowAshUniformity: common.Bool, // #58764
+      EnableEnergyConserve: common.Bool, // #58777
+      EnableGCLKMutiplier: common.Bool, // #58790
+      RedRegValueConfigThird: common.UInt16, // #58803
+      GreenRegValueConfigThird: common.UInt16, // #58816
+      BlueRegValueConfigThird: common.UInt16, // #58829
+      VRedRegValueConfigThird: common.UInt16, // #58842
+      RedRegValueConfigSpecial: common.UInt16, // #58855
+      GreenRegValueConfigSpecial: common.UInt16, // #58868
+      BlueRegValueConfigSpecial: common.UInt16, // #58881
       VRedRegValueConfigSpecial: common.UInt16,
     }),
   ],
@@ -43,7 +43,7 @@ export const Chip5354RGBVExtendPropeyBase: t.Type<
 /**
  * Codec for {@link Chip5354RGBVExtendPropey}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:56252
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:58643
  */
 export const Chip5354RGBVExtendPropey: t.Type<
   Chip5354RGBVExtendPropey,

@@ -16,11 +16,13 @@ export enum SourceSelectModeEnum {
   HDMI1_41 = 97, // 0x61
   HDMI1_42 = 98, // 0x62
   HDMI1_43 = 99, // 0x63
-  HDBaseT = 192,
+  HDBaseT = 192, // 0xC0
+  HDMI_1 = 161, // 0xA1
+  HDMI_2 = 162,
 }
 /**
  * Codec for {@link SourceSelectModeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2189
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2261
  */
 export const SourceSelectMode = EnumFromString(SourceSelectModeEnum, 'SourceSelectMode');

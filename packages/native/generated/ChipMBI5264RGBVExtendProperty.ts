@@ -17,31 +17,31 @@ export const ChipMBI5264RGBVExtendPropertyBase: t.Type<
       REG_LENGTH: common.Int32_16,
     }),
     t.partial({
-      RedProperty: ChipMBI5264ExtendProperty, // #5828
-      GreenProperty: ChipMBI5264ExtendProperty, // #5830
-      BlueProperty: ChipMBI5264ExtendProperty, // #5832
-      VRedProperty: ChipMBI5264ExtendProperty, // #5834
-      PointDetectParameter, // #5850
-      IsUseNewModule: common.Bool, // #5852
-      ChipLibVersion: common.UInt8, // #5854
-      FailureLEDElimination: common.Bool, // #5856
-      GclkAddedNumer: common.UInt8, // #5870
-      SubField: common.UInt8, // #5884
-      GrayDepth: common.UInt8, // #5898
-      ScanCount: common.UInt8, // #5925
-      CompsentionTime: common.UInt16, // #5942
-      GradientTransitionOptimizationTime: common.UInt16, // #5965
-      M: common.UInt8, // #5988
-      N: common.UInt8, // #6011
-      Div: common.UInt8, // #6034
-      IsAdvancedMode: common.Bool, // #6049
-      IsGrayEnhncedMode: common.Bool, // #6061
-      DefaultRegisterType: common.UInt8, // #6076
-      SpecialDataLen: common.Int32, // #6088
-      SpecialRegisterAddr: common.UInt32, // #6090
-      FirstDataLen: common.Int32, // #6092
-      FirstStartIndex: common.Int32, // #6094
-      FirstRegisterAddr: common.Int32, // #6096
+      RedProperty: ChipMBI5264ExtendProperty, // #5821
+      GreenProperty: ChipMBI5264ExtendProperty, // #5823
+      BlueProperty: ChipMBI5264ExtendProperty, // #5825
+      VRedProperty: ChipMBI5264ExtendProperty, // #5827
+      PointDetectParameter, // #5843
+      IsUseNewModule: common.Bool, // #5845
+      ChipLibVersion: common.UInt8, // #5847
+      FailureLEDElimination: common.Bool, // #5849
+      GclkAddedNumer: common.UInt8, // #5863
+      SubField: common.UInt8, // #5877
+      GrayDepth: common.UInt8, // #5891
+      ScanCount: common.UInt8, // #5918
+      CompsentionTime: common.UInt16, // #5935
+      GradientTransitionOptimizationTime: common.UInt16, // #5958
+      M: common.UInt8, // #5981
+      N: common.UInt8, // #6004
+      Div: common.UInt8, // #6027
+      IsAdvancedMode: common.Bool, // #6042
+      IsGrayEnhncedMode: common.Bool, // #6054
+      DefaultRegisterType: common.UInt8, // #6069
+      SpecialDataLen: common.Int32, // #6081
+      SpecialRegisterAddr: common.UInt32, // #6083
+      FirstDataLen: common.Int32, // #6085
+      FirstStartIndex: common.Int32, // #6087
+      FirstRegisterAddr: common.Int32, // #6089
       ThirdDataLen: common.Int32,
     }),
   ],
@@ -50,7 +50,7 @@ export const ChipMBI5264RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipMBI5264RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMBI5264.decompiled.cs:5819
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMBI5264.decompiled.cs:5812
  */
 export const ChipMBI5264RGBVExtendProperty: t.Type<
   ChipMBI5264RGBVExtendProperty,

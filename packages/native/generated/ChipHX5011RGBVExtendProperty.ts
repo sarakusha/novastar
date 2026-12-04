@@ -1,6 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipHX5011RGBVExtendPropertyBase: t.Type<
   ChipHX5011RGBVExtendPropertyBase,
   ChipHX5011RGBVExtendPropertyBaseEncoded,
@@ -71,8 +71,30 @@ export interface ChipHX5011RGBVExtendPropertyBase extends ChipBaseExtendPropey {
   RefreshRate?: number;
   WorkPattern?: boolean;
 }
-export type ChipHX5011RGBVExtendPropertyBaseEncoded = ChipHX5011RGBVExtendPropertyBase;
+export interface ChipHX5011RGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RedFirstReg1?: number;
+  GreenFirstReg1?: number;
+  BlueFirstReg1?: number;
+  VRedFirstReg1?: number;
+  RedFirstReg2?: number;
+  GreenFirstReg2?: number;
+  BlueFirstReg2?: number;
+  VRedFirstReg2?: number;
+  IsOpenChannelCheck: boolean;
+  IsUseNewModule?: boolean;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  FirstRegisterAddr?: number;
+  SecondDataLen?: number;
+  SecondStartIndex?: number;
+  SecondRegisterAddr?: number;
+  IsAdvancedMode?: boolean;
+  RefreshRate?: number;
+  WorkPattern?: boolean;
+}
 export interface ChipHX5011RGBVExtendProperty extends ChipHX5011RGBVExtendPropertyBase {
   '@_xsi:type'?: 'ChipHX5011RGBVExtendProperty';
 }
-export type ChipHX5011RGBVExtendPropertyEncoded = ChipHX5011RGBVExtendProperty;
+export interface ChipHX5011RGBVExtendPropertyEncoded extends ChipHX5011RGBVExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipHX5011RGBVExtendProperty';
+}

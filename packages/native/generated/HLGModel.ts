@@ -14,6 +14,6 @@ export enum HLGModelEnum {
 /**
  * Codec for {@link HLGModelEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2379
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2490
  */
 export const HLGModel = EnumFromString(HLGModelEnum, 'HLGModel');

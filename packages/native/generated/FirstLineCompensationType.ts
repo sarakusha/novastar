@@ -13,7 +13,7 @@ export enum FirstLineCompensationTypeEnum {
 /**
  * Codec for {@link FirstLineCompensationTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:66733
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:69124
  */
 export const FirstLineCompensationType = EnumFromString(
   FirstLineCompensationTypeEnum,

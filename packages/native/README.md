@@ -176,6 +176,11 @@ pnpm run generate
 
 This runs the C# converter, splits the API into request factories, packs shared codecs and runs ESLint before replacing `generated/` and `lib/common/types.ts`. Unsupported methods are listed by name and have a throwing stub in `generated/Session.ts`.
 
+The generator keeps previously published requests and XML fields from the C#
+snapshots in `src/legacy/` when their declarations are missing from the current
+DLLs. It marks those request factories and session methods with `@deprecated`.
+If NovaLCT restores a declaration, the generator uses the DLL again.
+
 | Command | Result |
 | --- | --- |
 | `pnpm run decompile` | Decompile the DLLs in `dll/` to C# in `decompiled/`. |

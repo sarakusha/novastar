@@ -1,6 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipDP3230RGBVExtendPropertyBase: t.Type<
   ChipDP3230RGBVExtendPropertyBase,
   ChipDP3230RGBVExtendPropertyBaseEncoded,
@@ -85,8 +85,37 @@ export interface ChipDP3230RGBVExtendPropertyBase extends ChipBaseExtendPropey {
   RZ_T0H?: number;
   RZ_DCLK?: number;
 }
-export type ChipDP3230RGBVExtendPropertyBaseEncoded = ChipDP3230RGBVExtendPropertyBase;
+export interface ChipDP3230RGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RedFirstReg1?: number;
+  GreenFirstReg1?: number;
+  BlueFirstReg1?: number;
+  VRedFirstReg1?: number;
+  RedFirstReg2?: number;
+  GreenFirstReg2?: number;
+  BlueFirstReg2?: number;
+  VRedFirstReg2?: number;
+  IsOpenChannelCheck: boolean;
+  IsUseNewModule?: boolean;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  FirstRegisterAddr?: number;
+  ThirdDataLen?: number;
+  ThirdDataStartIndex?: number;
+  ThirdRegisterAddr?: number;
+  IsAdvancedMode?: boolean;
+  VsCorner?: number;
+  GlckSet?: number;
+  DisshdEn?: boolean;
+  PwmAdd?: boolean;
+  PwmOpt?: boolean;
+  PowerSavePd?: boolean;
+  RZ_T1H?: number;
+  RZ_T0H?: number;
+  RZ_DCLK?: number;
+}
 export interface ChipDP3230RGBVExtendProperty extends ChipDP3230RGBVExtendPropertyBase {
   '@_xsi:type'?: 'ChipDP3230RGBVExtendProperty';
 }
-export type ChipDP3230RGBVExtendPropertyEncoded = ChipDP3230RGBVExtendProperty;
+export interface ChipDP3230RGBVExtendPropertyEncoded extends ChipDP3230RGBVExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipDP3230RGBVExtendProperty';
+}

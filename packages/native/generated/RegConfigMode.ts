@@ -7,6 +7,6 @@ export enum RegConfigModeEnum {
 /**
  * Codec for {@link RegConfigModeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2518
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2643
  */
 export const RegConfigMode = EnumFromString(RegConfigModeEnum, 'RegConfigMode');

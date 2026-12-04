@@ -11,6 +11,6 @@ export enum OutDeviceTypeEnum {
 /**
  * Codec for {@link OutDeviceTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2075
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2139
  */
 export const OutDeviceType = EnumFromString(OutDeviceTypeEnum, 'OutDeviceType');

@@ -1,6 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipXM11920GRGBVExtendPropertyBase: t.Type<
   ChipXM11920GRGBVExtendPropertyBase,
   ChipXM11920GRGBVExtendPropertyBaseEncoded,
@@ -45,8 +45,17 @@ export interface ChipXM11920GRGBVExtendPropertyBase extends ChipBaseExtendPropey
   SpecialDataLen?: number;
   SpecialRegisterAddr?: number;
 }
-export type ChipXM11920GRGBVExtendPropertyBaseEncoded = ChipXM11920GRGBVExtendPropertyBase;
+export interface ChipXM11920GRGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RegisterArray: bigint[];
+  IsUseNewModule?: boolean;
+  ConfigRegisterNum: number;
+  IsAdvancedMode: boolean;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+}
 export interface ChipXM11920GRGBVExtendProperty extends ChipXM11920GRGBVExtendPropertyBase {
   '@_xsi:type'?: 'ChipXM11920GRGBVExtendProperty';
 }
-export type ChipXM11920GRGBVExtendPropertyEncoded = ChipXM11920GRGBVExtendProperty;
+export interface ChipXM11920GRGBVExtendPropertyEncoded extends ChipXM11920GRGBVExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipXM11920GRGBVExtendProperty';
+}

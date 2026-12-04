@@ -10,49 +10,49 @@ export const ChipICND3065ExtendPropertyBase: t.Type<
   [
     ChipBaseExtendPropey,
     t.type({
-      RegLength: common.withDefault(common.Int32, 92), // #4169
+      RegLength: common.withDefault(common.Int32, 92), // #4168
       RegValue: common.XMLArray(common.UInt16, 'ushort'),
     }),
     t.partial({
-      ShadowEliminationLevel: common.UInt8, // #4173
-      ShadowEliminationTime: common.UInt8, // #4185
-      TheFirstSweepDarkCompensation: common.UInt8, // #4197
-      TheFirstLine: common.UInt8, // #4209
-      TheFirstLineSlantsDarkCompensationTuning1: common.UInt8, // #4221
-      TheFirstLineSlantsDarkCompensationTuning1En: common.Bool, // #4233
-      TheFirstLineSlantsDarkCompensationTime: common.UInt8, // #4245
-      TheFirstLineSlantsDarkCompensationTuning2: common.UInt8, // #4257
-      TheFirstLineSlantsDarkCompensationTuning2En: common.Bool, // #4269
-      LowAshColorCompensation: common.UInt8, // #4281
-      EnableCoupling: common.Bool, // #4294
-      CouplingToAdjust2: common.UInt8, // #4306
-      EnableCouplingToAdjust: common.Bool, // #4318
-      VerticalImprove: common.UInt8, // #4330
-      GradientoptimizationPro: common.Bool, // #4362
-      KneeVoltage: common.UInt8, // #4374
-      LowRefershMode: common.UInt8, // #4386
-      SlowOpen: common.UInt8, // #4409
-      CrossCouplingToAdjust: common.UInt8, // #4460
-      LowAdujustEn: common.Bool, // #4472
-      Q: common.UInt8, // #4488
-      LowAdujust1: common.UInt8, // #4500
-      LowAdujust2: common.UInt8, // #4512
-      LowAdujust3: common.UInt8, // #4524
-      LowAdujust4: common.UInt8, // #4536
-      LowAdujust5: common.UInt8, // #4548
-      EleAmend: common.UInt8, // #4560
-      LowGray: common.UInt8, // #4572
-      Gain: common.UInt16, // #4584
-      ScanType, // #4596
-      LowAshUniformity: common.UInt8, // #4610
-      RefreshTheNumberOfClusters: common.UInt16, // #4634
-      GclkNumber: common.Int32, // #4646
-      DisplayMode: common.UInt8, // #4658
-      EnergySavingMode: common.UInt8, // #4670
-      EnableToRemoveBadPoints: common.Bool, // #4696
-      GclkFreqP: common.UInt8, // #4712
-      GclkFreqM: common.UInt8, // #4724
-      GclkFreqN: common.UInt8, // #4737
+      ShadowEliminationLevel: common.UInt8, // #4172
+      ShadowEliminationTime: common.UInt8, // #4184
+      TheFirstSweepDarkCompensation: common.UInt8, // #4196
+      TheFirstLine: common.UInt8, // #4208
+      TheFirstLineSlantsDarkCompensationTuning1: common.UInt8, // #4220
+      TheFirstLineSlantsDarkCompensationTuning1En: common.Bool, // #4232
+      TheFirstLineSlantsDarkCompensationTime: common.UInt8, // #4244
+      TheFirstLineSlantsDarkCompensationTuning2: common.UInt8, // #4256
+      TheFirstLineSlantsDarkCompensationTuning2En: common.Bool, // #4268
+      LowAshColorCompensation: common.UInt8, // #4280
+      EnableCoupling: common.Bool, // #4293
+      CouplingToAdjust2: common.UInt8, // #4305
+      EnableCouplingToAdjust: common.Bool, // #4317
+      VerticalImprove: common.UInt8, // #4329
+      GradientoptimizationPro: common.Bool, // #4361
+      KneeVoltage: common.UInt8, // #4373
+      LowRefershMode: common.UInt8, // #4385
+      SlowOpen: common.UInt8, // #4408
+      CrossCouplingToAdjust: common.UInt8, // #4459
+      LowAdujustEn: common.Bool, // #4471
+      Q: common.UInt8, // #4487
+      LowAdujust1: common.UInt8, // #4499
+      LowAdujust2: common.UInt8, // #4511
+      LowAdujust3: common.UInt8, // #4523
+      LowAdujust4: common.UInt8, // #4535
+      LowAdujust5: common.UInt8, // #4547
+      EleAmend: common.UInt8, // #4559
+      LowGray: common.UInt8, // #4571
+      Gain: common.UInt16, // #4583
+      ScanType, // #4595
+      LowAshUniformity: common.UInt8, // #4609
+      RefreshTheNumberOfClusters: common.UInt16, // #4633
+      GclkNumber: common.Int32, // #4645
+      DisplayMode: common.UInt8, // #4657
+      EnergySavingMode: common.UInt8, // #4669
+      EnableToRemoveBadPoints: common.Bool, // #4695
+      GclkFreqP: common.UInt8, // #4711
+      GclkFreqM: common.UInt8, // #4723
+      GclkFreqN: common.UInt8, // #4736
       TestGainEn: common.Bool,
     }),
   ],
@@ -61,7 +61,7 @@ export const ChipICND3065ExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipICND3065ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND3065.decompiled.cs:4168
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND3065.decompiled.cs:4167
  */
 export const ChipICND3065ExtendProperty: t.Type<
   ChipICND3065ExtendProperty,

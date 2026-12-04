@@ -1,6 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipMBI5043ExtendPropertyBase: t.Type<
   ChipMBI5043ExtendPropertyBase,
   ChipMBI5043ExtendPropertyBaseEncoded,
@@ -9,11 +9,11 @@ export const ChipMBI5043ExtendPropertyBase: t.Type<
   [
     ChipBaseExtendPropey,
     t.partial({
-      GCLKShift: common.UInt8, // #57082
-      SelectChargeMode: common.UInt8, // #57095
-      ColorShiftCompensation: common.UInt8, // #57108
-      GCLKRising: common.Bool, // #57121
-      EnableCharge: common.Bool, // #57134
+      GCLKShift: common.UInt8, // #59473
+      SelectChargeMode: common.UInt8, // #59486
+      ColorShiftCompensation: common.UInt8, // #59499
+      GCLKRising: common.Bool, // #59512
+      EnableCharge: common.Bool, // #59525
     }),
   ],
   'ChipMBI5043ExtendPropertyBase',
@@ -21,7 +21,7 @@ export const ChipMBI5043ExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipMBI5043ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:57071
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:59462
  */
 export const ChipMBI5043ExtendProperty: t.Type<
   ChipMBI5043ExtendProperty,
@@ -41,8 +41,16 @@ export interface ChipMBI5043ExtendPropertyBase extends ChipBaseExtendPropey {
   GCLKRising?: boolean;
   EnableCharge?: boolean;
 }
-export type ChipMBI5043ExtendPropertyBaseEncoded = ChipMBI5043ExtendPropertyBase;
+export interface ChipMBI5043ExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  GCLKShift?: number;
+  SelectChargeMode?: number;
+  ColorShiftCompensation?: number;
+  GCLKRising?: boolean;
+  EnableCharge?: boolean;
+}
 export interface ChipMBI5043ExtendProperty extends ChipMBI5043ExtendPropertyBase {
   '@_xsi:type'?: 'ChipMBI5043ExtendProperty';
 }
-export type ChipMBI5043ExtendPropertyEncoded = ChipMBI5043ExtendProperty;
+export interface ChipMBI5043ExtendPropertyEncoded extends ChipMBI5043ExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipMBI5043ExtendProperty';
+}

@@ -7,11 +7,12 @@ export enum DisplayPatternTypeEnum {
   ReturnScreen = 4,
   SubpixelDotSpacingScreen = 5,
   SubpixelChessboardScreen = 6,
+  YiXingPingDotScreen = 7,
   CloseScreen = 0,
 }
 /**
  * Codec for {@link DisplayPatternTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.CorrectionProtocol.decompiled.cs:1645
+ * @see Automatically generated from ../decompiled/Nova.LCT.CorrectionProtocol.decompiled.cs:1686
  */
 export const DisplayPatternType = EnumFromString(DisplayPatternTypeEnum, 'DisplayPatternType');

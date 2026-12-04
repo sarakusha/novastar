@@ -24,7 +24,6 @@ export default function createSetScanner_DMWSP<Broadcast extends boolean>(
   bBroadcast: Broadcast,
   DMWSP: number[] | Buffer,
 ): Request<Broadcast> {
-  if (DMWSP.length !== 0) throw new TypeError(`Invalid buffer size: ${DMWSP.length}`);
   const req = new Request(DMWSP, bBroadcast, 'SetScanner_DMWSP');
   req.destination = addr;
   req.deviceType = 1;

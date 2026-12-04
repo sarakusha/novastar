@@ -7,10 +7,11 @@ export enum BurrnPackTypeEnum {
   GammaTable,
   FunctionTable,
   OTHER,
+  SoftwareTable,
 }
 /**
  * Codec for {@link BurrnPackTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2297
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2395
  */
 export const BurrnPackType = EnumFromString(BurrnPackTypeEnum, 'BurrnPackType');

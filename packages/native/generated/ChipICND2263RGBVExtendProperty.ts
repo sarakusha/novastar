@@ -16,19 +16,19 @@ export const ChipICND2263RGBVExtendPropertyBase: t.Type<
       REG_LENGTH: common.Int32_16,
     }),
     t.partial({
-      RedProperty: ChipICND2263ExtendProperty, // #251
-      GreenProperty: ChipICND2263ExtendProperty, // #253
-      BlueProperty: ChipICND2263ExtendProperty, // #255
-      VRedProperty: ChipICND2263ExtendProperty, // #257
-      IsUseNewModule: common.Bool, // #263
-      ChipLibVersion: common.UInt8, // #265
-      DefaultRegisterType: common.UInt8, // #282
-      EnhancedMode: common.Bool, // #294
-      IsAdvancedMode: common.Bool, // #306
-      SpecialDataLen: common.Int32, // #318
-      SpecialRegisterAddr: common.UInt32, // #320
-      LowAshUniformity: common.Bool, // #322
-      RefreshVS: common.UInt8, // #336
+      RedProperty: ChipICND2263ExtendProperty, // #252
+      GreenProperty: ChipICND2263ExtendProperty, // #254
+      BlueProperty: ChipICND2263ExtendProperty, // #256
+      VRedProperty: ChipICND2263ExtendProperty, // #258
+      IsUseNewModule: common.Bool, // #264
+      ChipLibVersion: common.UInt8, // #266
+      DefaultRegisterType: common.UInt8, // #283
+      EnhancedMode: common.Bool, // #295
+      IsAdvancedMode: common.Bool, // #307
+      SpecialDataLen: common.Int32, // #319
+      SpecialRegisterAddr: common.UInt32, // #321
+      LowAshUniformity: common.Bool, // #323
+      RefreshVS: common.UInt8, // #337
       LEDRefreshRate: common.UInt8,
     }),
   ],
@@ -37,7 +37,7 @@ export const ChipICND2263RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipICND2263RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND2263.decompiled.cs:248
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND2263.decompiled.cs:249
  */
 export const ChipICND2263RGBVExtendProperty: t.Type<
   ChipICND2263RGBVExtendProperty,

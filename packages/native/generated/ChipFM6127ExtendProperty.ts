@@ -1,6 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipFM6127ExtendPropertyBase: t.Type<
   ChipFM6127ExtendPropertyBase,
   ChipFM6127ExtendPropertyBaseEncoded,
@@ -71,8 +71,30 @@ export interface ChipFM6127ExtendPropertyBase extends ChipBaseExtendPropey {
   VRedRegValueConfigFourth: number;
   IsAdvancedMode: boolean;
 }
-export type ChipFM6127ExtendPropertyBaseEncoded = ChipFM6127ExtendPropertyBase;
+export interface ChipFM6127ExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  RedRegValueConfigFirst: number;
+  GreenRegValueConfigFirst: number;
+  BlueRegValueConfigFirst: number;
+  VRedRegValueConfigFirst: number;
+  RedRegValueConfigSecond: number;
+  GreenRegValueConfigSecond: number;
+  BlueRegValueConfigSecond: number;
+  VRedRegValueConfigSecond: number;
+  RedRegValueConfigThird: number;
+  GreenRegValueConfigThird: number;
+  BlueRegValueConfigThird: number;
+  VRedRegValueConfigThird: number;
+  RedRegValueConfigFourth: number;
+  GreenRegValueConfigFourth: number;
+  BlueRegValueConfigFourth: number;
+  VRedRegValueConfigFourth: number;
+  IsAdvancedMode: boolean;
+}
 export interface ChipFM6127ExtendProperty extends ChipFM6127ExtendPropertyBase {
   '@_xsi:type'?: 'ChipFM6127ExtendProperty';
 }
-export type ChipFM6127ExtendPropertyEncoded = ChipFM6127ExtendProperty;
+export interface ChipFM6127ExtendPropertyEncoded extends ChipFM6127ExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipFM6127ExtendProperty';
+}

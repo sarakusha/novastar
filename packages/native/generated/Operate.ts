@@ -9,6 +9,6 @@ export enum OperateEnum {
 /**
  * Codec for {@link OperateEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.CorrectionProtocol.decompiled.cs:208
+ * @see Automatically generated from ../decompiled/Nova.LCT.CorrectionProtocol.decompiled.cs:218
  */
 export const Operate = EnumFromString(OperateEnum, 'Operate');

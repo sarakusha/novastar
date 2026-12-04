@@ -1,6 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipMBI524ExtendPropertyBase: t.Type<
   ChipMBI524ExtendPropertyBase,
   ChipMBI524ExtendPropertyBaseEncoded,
@@ -9,15 +9,15 @@ export const ChipMBI524ExtendPropertyBase: t.Type<
   [
     ChipBaseExtendPropey,
     t.type({
-      ColorCompensate: common.UInt8_3, // #57212
+      ColorCompensate: common.UInt8_3, // #59603
       LowAshImproveEnable: common.Bool_true,
     }),
     t.partial({
-      SetBlanking: common.UInt8, // #57225
-      IsAdvancedMode: common.Bool, // #57238
-      RedRegValueConfigFirst: common.UInt16, // #57251
-      GreenRegValueConfigFirst: common.UInt16, // #57264
-      BlueRegValueConfigFirst: common.UInt16, // #57277
+      SetBlanking: common.UInt8, // #59616
+      IsAdvancedMode: common.Bool, // #59629
+      RedRegValueConfigFirst: common.UInt16, // #59642
+      GreenRegValueConfigFirst: common.UInt16, // #59655
+      BlueRegValueConfigFirst: common.UInt16, // #59668
       VRedRegValueConfigFirst: common.UInt16,
     }),
   ],
@@ -26,7 +26,7 @@ export const ChipMBI524ExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipMBI524ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:57182
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:59573
  */
 export const ChipMBI524ExtendProperty: t.Type<
   ChipMBI524ExtendProperty,
@@ -49,8 +49,19 @@ export interface ChipMBI524ExtendPropertyBase extends ChipBaseExtendPropey {
   BlueRegValueConfigFirst?: number;
   VRedRegValueConfigFirst?: number;
 }
-export type ChipMBI524ExtendPropertyBaseEncoded = ChipMBI524ExtendPropertyBase;
+export interface ChipMBI524ExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  ColorCompensate: number;
+  SetBlanking?: number;
+  LowAshImproveEnable: boolean;
+  IsAdvancedMode?: boolean;
+  RedRegValueConfigFirst?: number;
+  GreenRegValueConfigFirst?: number;
+  BlueRegValueConfigFirst?: number;
+  VRedRegValueConfigFirst?: number;
+}
 export interface ChipMBI524ExtendProperty extends ChipMBI524ExtendPropertyBase {
   '@_xsi:type'?: 'ChipMBI524ExtendProperty';
 }
-export type ChipMBI524ExtendPropertyEncoded = ChipMBI524ExtendProperty;
+export interface ChipMBI524ExtendPropertyEncoded extends ChipMBI524ExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipMBI524ExtendProperty';
+}

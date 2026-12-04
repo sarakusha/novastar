@@ -5,7 +5,7 @@ import { ModuleGroupInCabinet } from './ModuleGroupInCabinet'; // import
 /**
  * Codec for interface {@link ModuleInIrRegularCabinet}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:27589
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:29026
  */
 export const ModuleInIrRegularCabinet = t.intersection(
   [
@@ -13,14 +13,14 @@ export const ModuleInIrRegularCabinet = t.intersection(
       GroupInfoInCabinet: common.XMLArray(ModuleGroupInCabinet, 'ModuleGroupInCabinet'),
     }),
     t.partial({
-      Id: t.string, // #27590
-      ModuleProperty: LEDModuleProperty, // #27592
-      HubIndex: common.Int32, // #27594
-      XInCabinet: common.Int32, // #27596
-      YInCabinet: common.Int32, // #27598
-      PixelColInCabinet: common.Int32, // #27600
-      PixelRowInCabinet: common.Int32, // #27604
-      IsSector: common.Bool, // #27606
+      Id: t.string, // #29027
+      ModuleProperty: LEDModuleProperty, // #29029
+      HubIndex: common.Int32, // #29031
+      XInCabinet: common.Int32, // #29033
+      YInCabinet: common.Int32, // #29035
+      PixelColInCabinet: common.Int32, // #29037
+      PixelRowInCabinet: common.Int32, // #29041
+      IsSector: common.Bool, // #29043
       SectorPoint: common.PointFromString,
     }),
   ],

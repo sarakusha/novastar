@@ -3,74 +3,74 @@ import * as common from '../lib/common';
 /**
  * Codec for interface {@link LS9960Data}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:11462
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:11785
  */
 export const LS9960Data = t.intersection(
   [
     t.type({
-      FriedFreuquance: common.Int32_60, // #11663
-      ClkAndPhaseClock: common.Int32_100, // #11759
-      ConnnectUnitCount: common.Int32_1, // #11783
-      ICNumberOrder: common.string_empty, // #11879
-      RowElimination: common.Int32_10, // #11891
-      ColElimination: common.Int32_10, // #11903
-      ShiftClockList: common.XMLArray(common.Numeric, 'double'), // #12059
-      GammaStepupLength: common.Int32_1, // #12071
-      GammaModulus: common.Numeric_28, // #12239
+      FriedFreuquance: common.Int32_60, // #11986
+      ClkAndPhaseClock: common.Int32_100, // #12082
+      ConnnectUnitCount: common.Int32_1, // #12106
+      ICNumberOrder: common.string_empty, // #12202
+      RowElimination: common.Int32_10, // #12214
+      ColElimination: common.Int32_10, // #12226
+      ShiftClockList: common.XMLArray(common.Numeric, 'double'), // #12382
+      GammaStepupLength: common.Int32_1, // #12394
+      GammaModulus: common.Numeric_28, // #12562
       TableMode: common.Int32_2,
     }),
     t.partial({
-      PmData: common.Base64, // #11591
-      DmFirstData: common.Base64, // #11603
-      DmSecondData: common.Base64, // #11615
-      DmThridData: common.Base64, // #11627
-      WspData: common.Base64, // #11651
-      ScanType: common.Int32, // #11675
-      MaxFreshRate: common.Int32, // #11687
-      MinFreshRate: common.Int32, // #11699
-      MinGamaValue: common.Int32, // #11711
-      MaxGamaValue: common.Int32, // #11723
-      GameTable: common.Base64, // #11735
-      ContrastValue: common.Int32, // #11747
-      BirghtEfficty: common.Numeric, // #11771
-      UnitIcCount: common.Int32, // #11795
-      RedJump: common.Int32, // #11807
-      GreenJump: common.Int32, // #11819
-      BlueJump: common.Int32, // #11831
-      RedCurrentValue: common.Int32, // #11843
-      GreenCurrentValue: common.Int32, // #11855
-      BlueCurrentValue: common.Int32, // #11867
-      ClokPhase: common.Int32, // #11915
-      ShiftClock: common.Numeric, // #11927
-      ScanLineArray: common.Base64, // #11939
-      IsSelfMode: common.Bool, // #11951
-      MoudleWeidth: common.Int32, // #11963
-      MoudleHeight: common.Int32, // #11975
-      BrightMaxValue: common.Int32, // #11987
-      RGBSQ: common.Int32, // #11999
-      RedColPhase: common.Int32, // #12011
-      GreenColPhase: common.Int32, // #12023
-      BlueColPhase: common.Int32, // #12035
-      ConpensationValue: common.Int32, // #12047
-      ScanNum: common.Int32, // #12083
-      RgbSeq: common.Int32, // #12095
-      FirstDarkertoeliminateR: common.Int32, // #12107
-      FirstDarkertoeliminateG: common.Int32, // #12119
-      FirstDarkertoeliminateB: common.Int32, // #12131
-      Vol_blkl: common.Int32, // #12143
-      Mode_blkl: common.Int32, // #12155
-      MinPulseR: common.Int32, // #12167
-      MinPulseG: common.Int32, // #12179
-      MinPulseB: common.Int32, // #12191
-      BlkIC: common.Int32, // #12203
-      ColBankingMode: common.Int32, // #12215
-      PllMode: common.Int32, // #12227
-      NVersion: common.Int32, // #12251
-      CutTime: common.Int32, // #12263
-      LowPower: common.Int32, // #12275
-      PreVoltageRed: common.Int32, // #12287
-      PreVoltageGreen: common.Int32, // #12299
-      PreVoltageBlue: common.Int32, // #12311
+      PmData: common.Base64, // #11914
+      DmFirstData: common.Base64, // #11926
+      DmSecondData: common.Base64, // #11938
+      DmThridData: common.Base64, // #11950
+      WspData: common.Base64, // #11974
+      ScanType: common.Int32, // #11998
+      MaxFreshRate: common.Int32, // #12010
+      MinFreshRate: common.Int32, // #12022
+      MinGamaValue: common.Int32, // #12034
+      MaxGamaValue: common.Int32, // #12046
+      GameTable: common.Base64, // #12058
+      ContrastValue: common.Int32, // #12070
+      BirghtEfficty: common.Numeric, // #12094
+      UnitIcCount: common.Int32, // #12118
+      RedJump: common.Int32, // #12130
+      GreenJump: common.Int32, // #12142
+      BlueJump: common.Int32, // #12154
+      RedCurrentValue: common.Int32, // #12166
+      GreenCurrentValue: common.Int32, // #12178
+      BlueCurrentValue: common.Int32, // #12190
+      ClokPhase: common.Int32, // #12238
+      ShiftClock: common.Numeric, // #12250
+      ScanLineArray: common.Base64, // #12262
+      IsSelfMode: common.Bool, // #12274
+      MoudleWeidth: common.Int32, // #12286
+      MoudleHeight: common.Int32, // #12298
+      BrightMaxValue: common.Int32, // #12310
+      RGBSQ: common.Int32, // #12322
+      RedColPhase: common.Int32, // #12334
+      GreenColPhase: common.Int32, // #12346
+      BlueColPhase: common.Int32, // #12358
+      ConpensationValue: common.Int32, // #12370
+      ScanNum: common.Int32, // #12406
+      RgbSeq: common.Int32, // #12418
+      FirstDarkertoeliminateR: common.Int32, // #12430
+      FirstDarkertoeliminateG: common.Int32, // #12442
+      FirstDarkertoeliminateB: common.Int32, // #12454
+      Vol_blkl: common.Int32, // #12466
+      Mode_blkl: common.Int32, // #12478
+      MinPulseR: common.Int32, // #12490
+      MinPulseG: common.Int32, // #12502
+      MinPulseB: common.Int32, // #12514
+      BlkIC: common.Int32, // #12526
+      ColBankingMode: common.Int32, // #12538
+      PllMode: common.Int32, // #12550
+      NVersion: common.Int32, // #12574
+      CutTime: common.Int32, // #12586
+      LowPower: common.Int32, // #12598
+      PreVoltageRed: common.Int32, // #12610
+      PreVoltageGreen: common.Int32, // #12622
+      PreVoltageBlue: common.Int32, // #12634
       Pre96Port: common.Int32,
     }),
   ],

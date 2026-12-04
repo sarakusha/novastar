@@ -13,31 +13,31 @@ export const ChipICN2260miniRGBVExtendPropertyBase: t.Type<
   [
     ChipBaseExtendPropey,
     t.type({
-      REG_LENGTH: common.Int32_238, // #4312
-      PhaseTwo: common.Int32_3, // #4316
+      REG_LENGTH: common.Int32_238, // #4318
+      PhaseTwo: common.Int32_3, // #4322
       DclkUnitCycle: common.Int32_2,
     }),
     t.partial({
-      ScanPropertyRegister: ChipICN2260miniExtendProperty, // #4308
-      IsUseNewModule: common.Bool, // #4310
-      PhaseOne: common.Int32, // #4314
-      ShiftNum: common.Int32, // #4318
-      IsOpenICCorrect: common.Bool, // #4320
-      ChipLibVersion: common.UInt8, // #4322
-      P: common.UInt8, // #4324
-      M: common.UInt8, // #4336
-      N: common.UInt8, // #4348
-      SubFieldss: common.UInt8, // #4360
-      SubFields: common.UInt8, // #4362
-      GclkNumberEn: common.Bool, // #4403
-      Exp_timeR: common.UInt8, // #4415
-      Exp_timeG: common.UInt8, // #4427
-      Exp_timeB: common.UInt8, // #4439
-      SubFieldsAuto: common.UInt8, // #4451
-      FirstDataLen: common.Int32, // #4463
-      FirstStartIndex: common.Int32, // #4465
-      FirstRegisterAddr: common.Int32, // #4467
-      SpecialDataLen: common.Int32, // #4469
+      ScanPropertyRegister: ChipICN2260miniExtendProperty, // #4314
+      IsUseNewModule: common.Bool, // #4316
+      PhaseOne: common.Int32, // #4320
+      ShiftNum: common.Int32, // #4324
+      IsOpenICCorrect: common.Bool, // #4326
+      ChipLibVersion: common.UInt8, // #4328
+      P: common.UInt8, // #4330
+      M: common.UInt8, // #4342
+      N: common.UInt8, // #4354
+      SubFieldss: common.UInt8, // #4366
+      SubFields: common.UInt8, // #4368
+      GclkNumberEn: common.Bool, // #4409
+      Exp_timeR: common.UInt8, // #4421
+      Exp_timeG: common.UInt8, // #4433
+      Exp_timeB: common.UInt8, // #4445
+      SubFieldsAuto: common.UInt8, // #4457
+      FirstDataLen: common.Int32, // #4469
+      FirstStartIndex: common.Int32, // #4471
+      FirstRegisterAddr: common.Int32, // #4473
+      SpecialDataLen: common.Int32, // #4475
       SpecialRegisterAddr: common.UInt32,
     }),
   ],
@@ -46,7 +46,7 @@ export const ChipICN2260miniRGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipICN2260miniRGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICDD2260mini.decompiled.cs:4301
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICDD2260mini.decompiled.cs:4307
  */
 export const ChipICN2260miniRGBVExtendProperty: t.Type<
   ChipICN2260miniRGBVExtendProperty,

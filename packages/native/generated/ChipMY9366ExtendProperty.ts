@@ -1,6 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipMY9366ExtendPropertyBase: t.Type<
   ChipMY9366ExtendPropertyBase,
   ChipMY9366ExtendPropertyBaseEncoded,
@@ -9,27 +9,27 @@ export const ChipMY9366ExtendPropertyBase: t.Type<
   [
     ChipBaseExtendPropey,
     t.type({
-      RIsClearGhost: common.Bool_true, // #63107
-      GIsClearGhost: common.Bool_true, // #63120
-      BIsClearGhost: common.Bool_true, // #63133
+      RIsClearGhost: common.Bool_true, // #65498
+      GIsClearGhost: common.Bool_true, // #65511
+      BIsClearGhost: common.Bool_true, // #65524
       VRIsClearGhost: common.Bool_true,
     }),
     t.partial({
-      RFirstScancompensation: common.UInt8, // #62899
-      GFirstScancompensation: common.UInt8, // #62912
-      BFirstScancompensation: common.UInt8, // #62925
-      VRFirstScancompensation: common.UInt8, // #62938
-      RSmallAdjust: common.UInt8, // #62951
-      GSmallAdjust: common.UInt8, // #62964
-      BSmallAdjust: common.UInt8, // #62977
-      VRSmallAdjust: common.UInt8, // #62990
-      RCurrentCompensation: common.Bool, // #63003
-      GCurrentCompensation: common.Bool, // #63016
-      BCurrentCompensation: common.Bool, // #63029
-      VRCurrentCompensation: common.Bool, // #63042
-      RLowGrayValue: common.UInt8, // #63055
-      GLowGrayValue: common.UInt8, // #63068
-      BLowGrayValue: common.UInt8, // #63081
+      RFirstScancompensation: common.UInt8, // #65290
+      GFirstScancompensation: common.UInt8, // #65303
+      BFirstScancompensation: common.UInt8, // #65316
+      VRFirstScancompensation: common.UInt8, // #65329
+      RSmallAdjust: common.UInt8, // #65342
+      GSmallAdjust: common.UInt8, // #65355
+      BSmallAdjust: common.UInt8, // #65368
+      VRSmallAdjust: common.UInt8, // #65381
+      RCurrentCompensation: common.Bool, // #65394
+      GCurrentCompensation: common.Bool, // #65407
+      BCurrentCompensation: common.Bool, // #65420
+      VRCurrentCompensation: common.Bool, // #65433
+      RLowGrayValue: common.UInt8, // #65446
+      GLowGrayValue: common.UInt8, // #65459
+      BLowGrayValue: common.UInt8, // #65472
       VRLowGrayValue: common.UInt8,
     }),
   ],
@@ -38,7 +38,7 @@ export const ChipMY9366ExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipMY9366ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:62858
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:65249
  */
 export const ChipMY9366ExtendProperty: t.Type<
   ChipMY9366ExtendProperty,
@@ -73,8 +73,31 @@ export interface ChipMY9366ExtendPropertyBase extends ChipBaseExtendPropey {
   BIsClearGhost: boolean;
   VRIsClearGhost: boolean;
 }
-export type ChipMY9366ExtendPropertyBaseEncoded = ChipMY9366ExtendPropertyBase;
+export interface ChipMY9366ExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RFirstScancompensation?: number;
+  GFirstScancompensation?: number;
+  BFirstScancompensation?: number;
+  VRFirstScancompensation?: number;
+  RSmallAdjust?: number;
+  GSmallAdjust?: number;
+  BSmallAdjust?: number;
+  VRSmallAdjust?: number;
+  RCurrentCompensation?: boolean;
+  GCurrentCompensation?: boolean;
+  BCurrentCompensation?: boolean;
+  VRCurrentCompensation?: boolean;
+  RLowGrayValue?: number;
+  GLowGrayValue?: number;
+  BLowGrayValue?: number;
+  VRLowGrayValue?: number;
+  RIsClearGhost: boolean;
+  GIsClearGhost: boolean;
+  BIsClearGhost: boolean;
+  VRIsClearGhost: boolean;
+}
 export interface ChipMY9366ExtendProperty extends ChipMY9366ExtendPropertyBase {
   '@_xsi:type'?: 'ChipMY9366ExtendProperty';
 }
-export type ChipMY9366ExtendPropertyEncoded = ChipMY9366ExtendProperty;
+export interface ChipMY9366ExtendPropertyEncoded extends ChipMY9366ExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipMY9366ExtendProperty';
+}

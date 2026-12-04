@@ -13,36 +13,36 @@ export const ChipDP3153RGBVExtendPropertyBase: t.Type<
   [
     ChipBaseExtendPropey,
     t.type({
-      AsynchronousMaxRefresh: common.Int32_64, // #3855
-      GammaStepSize: common.UInt8_1, // #3867
+      AsynchronousMaxRefresh: common.Int32_64, // #3879
+      GammaStepSize: common.UInt8_1, // #3891
       GammaMaxRatio: common.Numeric_1,
     }),
     t.partial({
-      RedProperty: ChipDP3153ExtendProperty, // #3738
-      GreenProperty: ChipDP3153ExtendProperty, // #3740
-      BlueProperty: ChipDP3153ExtendProperty, // #3742
-      VRedProperty: ChipDP3153ExtendProperty, // #3744
-      SpecialRegisterAddr: common.UInt32, // #3750
-      IsUseNewModule: common.Bool, // #3752
-      ChipLibVersion: common.UInt8, // #3754
-      ScanType: common.UInt8, // #3756
-      DisplayRefreshRate: common.UInt16, // #3781
-      LineGraydepth: common.UInt16, // #3783
-      GclkFrequencyCoefficient: common.UInt8, // #3795
-      HighGrayIndependentRefresh: common.UInt8, // #3807
-      BlackScreenDynamicConserveEnergy: common.UInt8, // #3819
-      IsExternalResistor: common.UInt8, // #3831
-      RemoveBadPoints: common.Bool, // #3843
-      IsGammaDllMode: common.Bool, // #3869
-      IsAdvancedMode: common.Bool, // #3871
-      FourthDataLen: common.Int32, // #3883
-      FourthStartIndex: common.Int32, // #3885
-      FourthRegisterAddr: common.Int32, // #3887
-      SpecialDataLen: common.Int32, // #3889
-      SepcialRegisterAddr: common.UInt32, // #3891
-      RomoveBadPointsRedGain: common.Int32, // #3945
-      RomoveBadPointsGreenGain: common.Int32, // #3947
-      RomoveBadPointsBlueGain: common.Int32, // #3949
+      RedProperty: ChipDP3153ExtendProperty, // #3762
+      GreenProperty: ChipDP3153ExtendProperty, // #3764
+      BlueProperty: ChipDP3153ExtendProperty, // #3766
+      VRedProperty: ChipDP3153ExtendProperty, // #3768
+      SpecialRegisterAddr: common.UInt32, // #3774
+      IsUseNewModule: common.Bool, // #3776
+      ChipLibVersion: common.UInt8, // #3778
+      ScanType: common.UInt8, // #3780
+      DisplayRefreshRate: common.UInt16, // #3805
+      LineGraydepth: common.UInt16, // #3807
+      GclkFrequencyCoefficient: common.UInt8, // #3819
+      HighGrayIndependentRefresh: common.UInt8, // #3831
+      BlackScreenDynamicConserveEnergy: common.UInt8, // #3843
+      IsExternalResistor: common.UInt8, // #3855
+      RemoveBadPoints: common.Bool, // #3867
+      IsGammaDllMode: common.Bool, // #3893
+      IsAdvancedMode: common.Bool, // #3895
+      FourthDataLen: common.Int32, // #3907
+      FourthStartIndex: common.Int32, // #3909
+      FourthRegisterAddr: common.Int32, // #3911
+      SpecialDataLen: common.Int32, // #3913
+      SepcialRegisterAddr: common.UInt32, // #3915
+      RomoveBadPointsRedGain: common.Int32, // #3969
+      RomoveBadPointsGreenGain: common.Int32, // #3971
+      RomoveBadPointsBlueGain: common.Int32, // #3973
       RomoveBadPointsVRedGain: common.Int32,
     }),
   ],
@@ -51,7 +51,7 @@ export const ChipDP3153RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipDP3153RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipDP3153.decompiled.cs:3737
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipDP3153.decompiled.cs:3761
  */
 export const ChipDP3153RGBVExtendProperty: t.Type<
   ChipDP3153RGBVExtendProperty,

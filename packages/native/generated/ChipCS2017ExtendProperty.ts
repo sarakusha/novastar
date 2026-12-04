@@ -1,6 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipCS2017ExtendPropertyBase: t.Type<
   ChipCS2017ExtendPropertyBase,
   ChipCS2017ExtendPropertyBaseEncoded,
@@ -51,8 +51,20 @@ export interface ChipCS2017ExtendPropertyBase extends ChipBaseExtendPropey {
   DMAWriteMode?: number;
   CurrentGain?: number;
 }
-export type ChipCS2017ExtendPropertyBaseEncoded = ChipCS2017ExtendPropertyBase;
+export interface ChipCS2017ExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  FirstRegistor: number;
+  LineEliminationEnable?: boolean;
+  ShadowEliminationLevel?: number;
+  ResponseSpeed?: number;
+  WorkMode?: number;
+  SetCurrentPosition?: number;
+  InflectionCurrent?: number;
+  DMAWriteMode?: number;
+  CurrentGain?: number;
+}
 export interface ChipCS2017ExtendProperty extends ChipCS2017ExtendPropertyBase {
   '@_xsi:type'?: 'ChipCS2017ExtendProperty';
 }
-export type ChipCS2017ExtendPropertyEncoded = ChipCS2017ExtendProperty;
+export interface ChipCS2017ExtendPropertyEncoded extends ChipCS2017ExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipCS2017ExtendProperty';
+}

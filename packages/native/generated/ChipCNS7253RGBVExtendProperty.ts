@@ -16,23 +16,23 @@ export const ChipCNS7253RGBVExtendPropertyBase: t.Type<
       IsAdvancedMode: common.Bool_true,
     }),
     t.partial({
-      CNS7253_R: ChipCNS7253ExtendProperty, // #334
-      CNS7253_G: ChipCNS7253ExtendProperty, // #336
-      CNS7253_B: ChipCNS7253ExtendProperty, // #338
-      CNS7253_V: ChipCNS7253ExtendProperty, // #340
-      IsUseNewModule: common.Bool, // #367
-      IsStarSwipPoint: common.Bool, // #369
-      FirstDataLen: common.Int32, // #383
-      FirstStartIndex: common.Int32, // #385
-      FirstRegisterAddr: common.Int32, // #387
-      SecondDataLen: common.Int32, // #389
-      SecondStartIndex: common.Int32, // #391
-      SecondRegisterAddr: common.Int32, // #393
-      ThirdDataLen: common.Int32, // #395
-      ThirdDataStartIndex: common.Int32, // #397
-      ThirdRegisterAddr: common.Int32, // #399
-      FourthDataLen: common.Int32, // #401
-      FourthStartIndex: common.Int32, // #403
+      CNS7253_R: ChipCNS7253ExtendProperty, // #327
+      CNS7253_G: ChipCNS7253ExtendProperty, // #329
+      CNS7253_B: ChipCNS7253ExtendProperty, // #331
+      CNS7253_V: ChipCNS7253ExtendProperty, // #333
+      IsUseNewModule: common.Bool, // #360
+      IsStarSwipPoint: common.Bool, // #362
+      FirstDataLen: common.Int32, // #376
+      FirstStartIndex: common.Int32, // #378
+      FirstRegisterAddr: common.Int32, // #380
+      SecondDataLen: common.Int32, // #382
+      SecondStartIndex: common.Int32, // #384
+      SecondRegisterAddr: common.Int32, // #386
+      ThirdDataLen: common.Int32, // #388
+      ThirdDataStartIndex: common.Int32, // #390
+      ThirdRegisterAddr: common.Int32, // #392
+      FourthDataLen: common.Int32, // #394
+      FourthStartIndex: common.Int32, // #396
       FourthRegisterAddr: common.Int32,
     }),
   ],
@@ -41,7 +41,7 @@ export const ChipCNS7253RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipCNS7253RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCNS7253.decompiled.cs:329
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCNS7253.decompiled.cs:322
  */
 export const ChipCNS7253RGBVExtendProperty: t.Type<
   ChipCNS7253RGBVExtendProperty,

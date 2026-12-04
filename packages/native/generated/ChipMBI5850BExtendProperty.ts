@@ -1,6 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipMBI5850BExtendPropertyBase: t.Type<
   ChipMBI5850BExtendPropertyBase,
   ChipMBI5850BExtendPropertyBaseEncoded,
@@ -39,8 +39,14 @@ export interface ChipMBI5850BExtendPropertyBase extends ChipBaseExtendPropey {
   IsUseNewModule?: boolean;
   ChipLibVersion?: number;
 }
-export type ChipMBI5850BExtendPropertyBaseEncoded = ChipMBI5850BExtendPropertyBase;
+export interface ChipMBI5850BExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RegisterArray: number[];
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+}
 export interface ChipMBI5850BExtendProperty extends ChipMBI5850BExtendPropertyBase {
   '@_xsi:type'?: 'ChipMBI5850BExtendProperty';
 }
-export type ChipMBI5850BExtendPropertyEncoded = ChipMBI5850BExtendProperty;
+export interface ChipMBI5850BExtendPropertyEncoded extends ChipMBI5850BExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipMBI5850BExtendProperty';
+}

@@ -10,53 +10,53 @@ export const Chip5359RGBExtendPropertyBase: t.Type<
   [
     ChipBaseExtendPropey,
     t.type({
-      Global1_Register1: common.withDefault(common.UInt16, 16448), // #47603
-      Global1_Register2: common.withDefault(common.UInt16, 8252), // #47616
-      Global1_Register3: common.withDefault(common.UInt16, 3132), // #47642
-      Global2_Register2: common.UInt16_4096, // #47655
-      Global2_Register3: common.withDefault(common.UInt16, 16319), // #47707
-      R1_Register1: common.UInt16_16384, // #47746
-      G1_Register1: common.UInt16_16384, // #47785
-      B1_Register1: common.UInt16_16384, // #47824
-      R2_Register1: common.UInt16_508, // #47850
-      R2_Register3: common.UInt16_15872, // #47863
-      G2_Register1: common.UInt16_508, // #47889
-      G2_Register3: common.UInt16_15872, // #47902
-      B2_Register1: common.UInt16_508, // #47928
-      B2_Register3: common.UInt16_15872, // #48005
-      IsAmplifyCurrent: common.Bool_true, // #48031
-      M: common.withDefault(common.Int32, 127), // #48044
-      N: common.Int32_15, // #48057
-      Dvi: common.Int32_3, // #48083
+      Global1_Register1: common.withDefault(common.UInt16, 16448), // #49994
+      Global1_Register2: common.withDefault(common.UInt16, 8252), // #50007
+      Global1_Register3: common.withDefault(common.UInt16, 3132), // #50033
+      Global2_Register2: common.UInt16_4096, // #50046
+      Global2_Register3: common.withDefault(common.UInt16, 16319), // #50098
+      R1_Register1: common.UInt16_16384, // #50137
+      G1_Register1: common.UInt16_16384, // #50176
+      B1_Register1: common.UInt16_16384, // #50215
+      R2_Register1: common.UInt16_508, // #50241
+      R2_Register3: common.UInt16_15872, // #50254
+      G2_Register1: common.UInt16_508, // #50280
+      G2_Register3: common.UInt16_15872, // #50293
+      B2_Register1: common.UInt16_508, // #50319
+      B2_Register3: common.UInt16_15872, // #50396
+      IsAmplifyCurrent: common.Bool_true, // #50422
+      M: common.withDefault(common.Int32, 127), // #50435
+      N: common.Int32_15, // #50448
+      Dvi: common.Int32_3, // #50474
       ExcessiveTime: common.Int32_60,
     }),
     t.partial({
-      RextendProperty: Chip5359ExtendProperty, // #47554
-      GextendProperty: Chip5359ExtendProperty, // #47556
-      BextendProperty: Chip5359ExtendProperty, // #47558
-      IsAdvancedMode: common.Bool, // #47629
-      Global2_Register1: common.UInt16, // #47668
-      Global3_Register1: common.UInt16, // #47681
-      Global3_Register2: common.UInt16, // #47694
-      Global3_Register3: common.UInt16, // #47720
-      R1_Register2: common.UInt16, // #47733
-      R1_Register3: common.UInt16, // #47759
-      G1_Register2: common.UInt16, // #47772
-      G1_Register3: common.UInt16, // #47798
-      B1_Register2: common.UInt16, // #47811
-      B1_Register3: common.UInt16, // #47837
-      R2_Register2: common.UInt16, // #47876
-      G2_Register2: common.UInt16, // #47915
-      B2_Register2: common.UInt16, // #47941
-      IstwoWayTransmission: common.Bool, // #47954
-      IsGhostRemovalEnhance: common.Bool, // #47967
-      IsSavePower: common.Bool, // #47980
-      IsSavePowerPlus: common.Bool, // #47993
-      FineGrade: common.Int32, // #48018
-      GlobalGain: common.Int32, // #48070
-      Gclk: common.Int32, // #48096
-      EnDoubleRefresh: common.Bool, // #48109
-      IsDoublePower: common.Bool, // #48122
+      RextendProperty: Chip5359ExtendProperty, // #49945
+      GextendProperty: Chip5359ExtendProperty, // #49947
+      BextendProperty: Chip5359ExtendProperty, // #49949
+      IsAdvancedMode: common.Bool, // #50020
+      Global2_Register1: common.UInt16, // #50059
+      Global3_Register1: common.UInt16, // #50072
+      Global3_Register2: common.UInt16, // #50085
+      Global3_Register3: common.UInt16, // #50111
+      R1_Register2: common.UInt16, // #50124
+      R1_Register3: common.UInt16, // #50150
+      G1_Register2: common.UInt16, // #50163
+      G1_Register3: common.UInt16, // #50189
+      B1_Register2: common.UInt16, // #50202
+      B1_Register3: common.UInt16, // #50228
+      R2_Register2: common.UInt16, // #50267
+      G2_Register2: common.UInt16, // #50306
+      B2_Register2: common.UInt16, // #50332
+      IstwoWayTransmission: common.Bool, // #50345
+      IsGhostRemovalEnhance: common.Bool, // #50358
+      IsSavePower: common.Bool, // #50371
+      IsSavePowerPlus: common.Bool, // #50384
+      FineGrade: common.Int32, // #50409
+      GlobalGain: common.Int32, // #50461
+      Gclk: common.Int32, // #50487
+      EnDoubleRefresh: common.Bool, // #50500
+      IsDoublePower: common.Bool, // #50513
       RowChangePoint5359: common.UInt16,
     }),
   ],
@@ -65,7 +65,7 @@ export const Chip5359RGBExtendPropertyBase: t.Type<
 /**
  * Codec for {@link Chip5359RGBExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:47497
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:49888
  */
 export const Chip5359RGBExtendProperty: t.Type<
   Chip5359RGBExtendProperty,

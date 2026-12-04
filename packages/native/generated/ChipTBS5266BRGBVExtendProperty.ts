@@ -4,6 +4,7 @@ import {
   ChipTBS5266BExtendProperty,
   ChipTBS5266BExtendPropertyEncoded,
 } from './ChipTBS5266BExtendProperty'; // import
+import { PointDetectParameter } from './PointDetectParameter'; // import
 import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
 export const ChipTBS5266BRGBVExtendPropertyBase: t.Type<
   ChipTBS5266BRGBVExtendPropertyBase,
@@ -13,49 +14,51 @@ export const ChipTBS5266BRGBVExtendPropertyBase: t.Type<
   [
     ChipBaseExtendPropey,
     t.type({
-      REGLENGTH: common.Int32_47, // #3824
-      REGREMOVEBADPOINTSLENGTH: common.Int32_6, // #3826
-      PWM_LUT_LENGTH: common.Int32_15, // #4117
+      REGLENGTH: common.Int32_47, // #3878
+      REGREMOVEBADPOINTSLENGTH: common.Int32_6, // #3880
+      PWM_LUT_LENGTH: common.Int32_15, // #4133
       BitBase: common.UInt8_4,
     }),
     t.partial({
-      RedProperty: ChipTBS5266BExtendProperty, // #3832
-      GreenProperty: ChipTBS5266BExtendProperty, // #3834
-      BlueProperty: ChipTBS5266BExtendProperty, // #3836
-      VRedProperty: ChipTBS5266BExtendProperty, // #3838
-      SpecialRegisterAddr: common.UInt32, // #3840
-      IsUseNewModule: common.Bool, // #3842
-      ChipLibVersion: common.UInt8, // #3844
-      GrayPlus: common.Int32, // #3846
-      ScanType: common.UInt8, // #3848
-      RefNumPerVs: common.UInt8, // #3862
-      Subfield: common.UInt8, // #3876
-      RegFourteenBitFourteen: common.UInt8, // #3889
-      RegZeroBitNineToEight: common.UInt8, // #3903
-      SepTime: common.UInt8, // #3917
-      ChnDegTime: common.UInt8, // #3931
-      ChnPreDrv: common.UInt8, // #3945
-      DisTime: common.UInt8, // #3959
-      GclkFreqN: common.UInt8, // #3973
-      GclkFreqM: common.UInt8, // #3987
-      GclkFreqDIV: common.UInt8, // #4001
-      GrayDepth: common.UInt8, // #4034
-      DummyTime: common.UInt8, // #4049
-      LowPowerMode: common.UInt8, // #4063
-      PWMBitWidth: common.UInt8, // #4115
-      PAMBitWidth: common.UInt8, // #4119
-      MinPAM: common.UInt8, // #4121
-      MaxPAM: common.UInt8, // #4133
-      BitShift: common.UInt8, // #4145
-      EnableOpenCircuitProtection: common.Bool, // #4157
-      EnableShortCircuitProtection: common.Bool, // #4169
-      IsAdvancedMode: common.Bool, // #4181
-      IsOpenHighLightEffectiveMode: common.Bool, // #4193
-      MGEnable: common.Bool, // #4205
-      MG: common.UInt8, // #4217
-      TestGrade: common.UInt16, // #4229
-      SpecialDataLen: common.Int32, // #4241
-      GradualTransitionOptimization1: common.UInt8,
+      RedProperty: ChipTBS5266BExtendProperty, // #3886
+      GreenProperty: ChipTBS5266BExtendProperty, // #3888
+      BlueProperty: ChipTBS5266BExtendProperty, // #3890
+      VRedProperty: ChipTBS5266BExtendProperty, // #3892
+      SpecialRegisterAddr: common.UInt32, // #3894
+      IsUseNewModule: common.Bool, // #3896
+      ChipLibVersion: common.UInt8, // #3898
+      GrayPlus: common.Int32, // #3900
+      ScanType: common.UInt8, // #3902
+      RefNumPerVs: common.UInt8, // #3916
+      Subfield: common.UInt8, // #3930
+      RegFourteenBitFourteen: common.UInt8, // #3943
+      RegZeroBitNineToEight: common.UInt8, // #3957
+      SepTime: common.UInt8, // #3971
+      ChnDegTime: common.UInt8, // #3985
+      ChnPreDrv: common.UInt8, // #3987
+      DisTime: common.UInt8, // #3989
+      GclkFreqN: common.UInt8, // #4003
+      GclkFreqM: common.UInt8, // #4017
+      GclkFreqDIV: common.UInt8, // #4031
+      GrayDepth: common.UInt8, // #4064
+      LowPowerMode: common.UInt8, // #4079
+      PWMBitWidth: common.UInt8, // #4131
+      PAMBitWidth: common.UInt8, // #4135
+      MinPAM: common.UInt8, // #4137
+      MaxPAM: common.UInt8, // #4149
+      BitShift: common.UInt8, // #4161
+      EnableOpenCircuitProtection: common.Bool, // #4173
+      EnableShortCircuitProtection: common.Bool, // #4185
+      IsAdvancedMode: common.Bool, // #4197
+      IsOpenHighLightEffectiveMode: common.Bool, // #4209
+      MGEnable: common.Bool, // #4221
+      MG: common.UInt8, // #4233
+      TestGrade: common.UInt16, // #4245
+      SpecialDataLen: common.Int32, // #4257
+      GradualTransitionOptimization1: common.UInt8, // #4259
+      PointDetectParameter, // #4352
+      IsNeedConfigureReg: common.Bool, // #4354
+      DummyTime: common.UInt8,
     }),
   ],
   'ChipTBS5266BRGBVExtendPropertyBase',
@@ -63,7 +66,7 @@ export const ChipTBS5266BRGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipTBS5266BRGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipTBS5266B.decompiled.cs:3823
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipTBS5266B.decompiled.cs:3875
  */
 export const ChipTBS5266BRGBVExtendProperty: t.Type<
   ChipTBS5266BRGBVExtendProperty,
@@ -101,7 +104,6 @@ export interface ChipTBS5266BRGBVExtendPropertyBase extends ChipBaseExtendPropey
   GclkFreqM?: number;
   GclkFreqDIV?: number;
   GrayDepth?: number;
-  DummyTime?: number;
   LowPowerMode?: number;
   PWMBitWidth?: number;
   PAMBitWidth?: number;
@@ -118,6 +120,9 @@ export interface ChipTBS5266BRGBVExtendPropertyBase extends ChipBaseExtendPropey
   TestGrade?: number;
   SpecialDataLen?: number;
   GradualTransitionOptimization1?: number;
+  PointDetectParameter?: PointDetectParameter;
+  IsNeedConfigureReg?: boolean;
+  DummyTime?: number;
 }
 export interface ChipTBS5266BRGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
   REGLENGTH: number;
@@ -144,7 +149,6 @@ export interface ChipTBS5266BRGBVExtendPropertyBaseEncoded extends ChipBaseExten
   GclkFreqM?: number;
   GclkFreqDIV?: number;
   GrayDepth?: number;
-  DummyTime?: number;
   LowPowerMode?: number;
   PWMBitWidth?: number;
   PAMBitWidth?: number;
@@ -161,6 +165,9 @@ export interface ChipTBS5266BRGBVExtendPropertyBaseEncoded extends ChipBaseExten
   TestGrade?: number;
   SpecialDataLen?: number;
   GradualTransitionOptimization1?: number;
+  PointDetectParameter?: t.OutputOf<typeof PointDetectParameter>;
+  IsNeedConfigureReg?: boolean;
+  DummyTime?: number;
 }
 export interface ChipTBS5266BRGBVExtendProperty extends ChipTBS5266BRGBVExtendPropertyBase {
   '@_xsi:type'?: 'ChipTBS5266BRGBVExtendProperty';

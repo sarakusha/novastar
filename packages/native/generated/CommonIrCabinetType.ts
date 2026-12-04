@@ -8,6 +8,6 @@ export enum CommonIrCabinetTypeEnum {
 /**
  * Codec for {@link CommonIrCabinetTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2237
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2327
  */
 export const CommonIrCabinetType = EnumFromString(CommonIrCabinetTypeEnum, 'CommonIrCabinetType');
