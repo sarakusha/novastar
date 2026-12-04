@@ -340,6 +340,7 @@ screen and card indices are zero-based.
 | `reset()` | Synchronously clears all four local lists. The connection stays open. |
 | `await save()` | Writes the current screen topology to the software space of the senders it references. |
 | `await readTopology()` | Discovers already-addressed senders using reads and returns an independent `ScrConfig` for `saveScreenConfig`. |
+| `await diagnoseScreen(options?)` | Tests communication with each expected receiver and sender. Reports exact addresses, telemetry, timeouts and device errors. Optional receiver counts can use cached data or trigger a fresh measurement. [Screen diagnostics](./DIAGNOSTICS.md) |
 | `await applyTopology(layout)` | Checks geometry against the discovered senders, then applies the layout to the active sender and receiving-card registers. |
 | `await persistTopology(layout)` | Stores the supplied cabinet descriptions on the referenced senders after preparing every target image. |
 | `GetScreenAllPort(screen, toRead = false)` | Returns `SenderIndex`, `PortIndex` and `ScanIndex` targets, plus backup sender and port indices where configured. Pass `true` for individual receiving cards. The default yields a group address for every output port used by the screen. |

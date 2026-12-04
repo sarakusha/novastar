@@ -1,0 +1,49 @@
+<!-- cspell:ignore Scaner Refrsh -->
+
+# Screen diagnostics
+
+Use `diagnoseScreen(session, options?)` to check communication with a sender and expected receiving cards on an open session. This works before loading screen configuration. Supply zero-based addresses from your wiring or a previously loaded topology.
+
+```ts
+import { diagnoseScreen } from '@novastar/screen';
+
+const report = await diagnoseScreen(session, {
+  senders: [0],
+  receivingCards: [
+    { sender: 0, port: 1, receivingCard: 0 },
+    { sender: 0, port: 1, receivingCard: 2 },
+  ],
+});
+
+for (const sender of report.senders) {
+  console.log(sender.sender, sender.controller);
+  for (const card of sender.receivingCards) {
+    console.log(card.target, card.status);
+  }
+}
+```
+
+The function includes the sender of every requested receiving card and deduplicates addresses. With no supplied addresses, it probes sender 0. The regular diagnostic sends addressed read requests only. It uses the session's current request timeout and checks every requested receiving card even when its sender model probe fails.
+
+`controller.diagnoseScreen()` uses the senders and individual card addresses from the last loaded layout. Before discovery it probes sender 0. Pass `senders` to restrict the cached layout to those senders. Pass `receivingCards` to supply the exact card list, including an empty list for a sender-only probe. The standalone form has no layout cache.
+
+| Probe outcome | Meaning |
+| --- | --- |
+| `ok` | A valid reply; the value contains a numeric sender model ID or decoded receiving-card monitor telemetry. Use the individual `IsValid` flags for temperature, humidity and other sensor readings. |
+| `timeout` | No reply within the session's timeout, or a protocol timeout reply. In the latter case the result includes the ACK. |
+| `negative-ack` | The device replied with an error. The result includes the original ACK code. |
+| `invalid-response` | A successful ACK carried an unexpected payload length. The result includes the expected and received sizes in bytes. |
+
+A valid reply establishes communication at the probed address. The screen's visual output and cabinet placement require separate evidence. A timeout alone cannot identify the cause. Invalid or wildcard targets reject before any requests. A transport failure such as a closed connection rejects the call.
+
+## Receiver counts by port
+
+Pass `receiverCounts: 'read'` to read the sender's last available count table. Omit the option to skip the count. Pass `receiverCounts: 'refresh'` to start a new measurement on each addressed sender. Refresh writes a volatile measurement trigger and waits for its ACK. It then reads the count table after 3000 ms, retrying up to three reads in total while the table reports a non-ready state. A failed trigger, timeout or negative ACK is reported under `receiverCounts`.
+
+The firmware may leave the table in a non-ready state or return an unsupported-command ACK. Ready tables list the receiver count per reported port and omit inactive ports. Counts provide a wiring cross-check and contain no individual card addresses or cabinet coordinates. Applying or saving configuration is outside these operations.
+
+## NovaLCT reference
+
+The sender, receiving-card and count requests use `TGProtocolParser.ReadControllerModelId`, `ReadAllStatus`, `ReadScanerCountOfSenderCard` and `WriteSenderCardToGetScanerCount` from [Nova.Equipment.Protocol.TGProtocol.dll](../native/dll/Nova.Equipment.Protocol.TGProtocol.dll).
+
+NovaLCT.exe 5.4.2101.2901 uses `Nova.GigabitController.FormMain.timerRefrshScanCard_Tick`, `WriteSenderCardToGetScanerCount`, `ReadScanerCountOfSenderCard` and `RequestComplete2` for its recurring count of sender 0. This API performs one measurement per explicitly selected sender and leaves the count table available to subsequent reads. The count reply uses state 2 for a ready table and three-byte records with a port state and a little-endian count. A port state of 0 skips the record and 255 ends the table.

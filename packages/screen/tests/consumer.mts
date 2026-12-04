@@ -30,5 +30,8 @@ import { exportOscfg, saveReceivingCardConfig, type OscfgExportResult } from '@n
 const snapshot = await configurator.readReceivingCardConfig(target);
 saveReceivingCardConfig('cabinet.rcfgx', snapshot);
 const collected: ReadonlyMap<number, Buffer> = snapshot.registers;
+const diagnostic = await configurator.diagnoseScreen({ receivingCards: [target] });
+const status = diagnostic.senders[0].receivingCards[0].status;
+if (status.outcome === 'negative-ack') console.log(status.ack);
 const backup: OscfgExportResult = await exportOscfg(configurator, { receivingCards: [target] });
 await configurator.preflightOscfgRestore(backup, { receivingCards: { targets: [target] } });

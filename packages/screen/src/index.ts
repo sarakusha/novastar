@@ -4,6 +4,17 @@ export { default as ScreenConfigurator } from './ScreenConfigurator';
 export type { BrightnessRGBV, ScreenReadAsyncGenerator, ScreenWriter } from './ScreenConfigurator';
 export type { DeviceInfo } from './DeviceInfo';
 export * from './HWStatus';
+export { diagnoseScreen } from './ScreenDiagnostics';
+export type {
+  DiagnosticProbe,
+  ReceivingCardDiagnostic,
+  ReceiverCountDiagnostic,
+  ReceiverCountStatus,
+  ReceiverPortCount,
+  ScreenDiagnosticsOptions,
+  ScreenDiagnosticsReport,
+  SenderDiagnostic,
+} from './ScreenDiagnostics';
 export {
   isSimpleScreen,
   isStandardScreen,

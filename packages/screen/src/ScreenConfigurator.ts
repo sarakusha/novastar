@@ -70,6 +70,7 @@ import { applyReceivingCardConfig } from './RcfgxSender';
 import type { ReceivingCardTarget } from './ReceivingCardTarget';
 import type { ReceivingCardConfig } from './ReceivingCardConfig';
 import { ScreenConfigInfo } from './ScreenConfigInfo';
+import { diagnoseScreen, type ScreenDiagnosticsOptions } from './ScreenDiagnostics';
 import Session, { SessionAPI } from './Session';
 import { prepareScreenSoftSpace, readSoftSpaceScreens } from './ScreenSoftSpace';
 import {
@@ -85,6 +86,7 @@ import {
 } from './common';
 import { decodeScreenConfig, type ScrConfig } from './screenConfigFile';
 import { firstTopologySender, readTopologyVirtualMode } from './TopologyVirtual';
+import { screenCards } from './TopologyRegions';
 import { cloneConfigValue } from './cloneConfigValue';
 import { applyPreparedTopology, prepareLiveTopology } from './Topology';
 import convertLEDDisplayInfoToScreenDataInSoftSpace from './convertLEDDisplayInfoToScreenDataInSoftSpace';
@@ -184,6 +186,33 @@ export default class ScreenConfigurator {
    * @see Nova.LCT.GigabitSystem.CommonInfoAccessor.dll — ScreenInfoAccessor.LoadDviScreenInfoFromHW
    */
   readTopology = this.queue(this.readTopologyImpl);
+
+  /**
+   * Probe the loaded senders and expected receiving cards, or sender 0 before discovery.
+   * Explicit targets work without loading a topology. Only receiverCounts: 'refresh' starts a
+   * measurement on the sender. Each physical address has its own outcome in the returned report.
+   * @see Nova.Equipment.Protocol.TGProtocol.dll — TGProtocolParser.ReadControllerModelId and ReadAllStatus
+   */
+  diagnoseScreen(options: ScreenDiagnosticsOptions = {}) {
+    return this.#diagnose(cloneConfigValue(options));
+  }
+
+  #diagnose = this.queue((options: ScreenDiagnosticsOptions) => {
+    const senders =
+      options.senders ??
+      (options.receivingCards === undefined
+        ? this.devices.flatMap((device, index) => (IsSystemController(device.model) ? [index] : []))
+        : []);
+    const selected = options.senders && new Set(options.senders);
+    const receivingCards =
+      options.receivingCards ??
+      this.screens.flatMap((screen) =>
+        screenCards(screen)
+          .filter(({ sender }) => !selected || selected.has(sender))
+          .map(({ sender, port, card }) => ({ sender, port, receivingCard: card })),
+      );
+    return diagnoseScreen(this.session, { ...options, senders, receivingCards });
+  });
 
   private async readTopologyImpl(): Promise<ScrConfig> {
     await this.reloadImpl(false, true);
