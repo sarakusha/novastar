@@ -12,7 +12,7 @@ const debug = debugFactory('novastar:simple-screen');
 
 export const SimpleSingleScreen = new Struct('SimpleSingleScreen')
   .UInt8('Type', LEDDisplyTypeEnum.SimpleSingleType)
-  .UInt8('VirtualModeType', typed<VirtualModeTypeEnum>())
+  .UInt8('VirtualMode', typed<VirtualModeTypeEnum>())
   .UInt16LE('X')
   .UInt16LE('Y')
   .UInt8('SenderIndex')

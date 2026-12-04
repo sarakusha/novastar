@@ -14,8 +14,8 @@ export const StandardScreen = new Struct('StandardScreen')
   .UInt8('VirtualMode', typed<VirtualModeTypeEnum>())
   .UInt16LE('X')
   .UInt16LE('Y')
-  .UInt16LE('ScanBdCols')
-  .UInt16LE('ScanBdRows')
+  .UInt16LE('ScanBoardCols')
+  .UInt16LE('ScanBoardRows')
   .StructArray('ScannerRegionList', RegionInfo)
   .compile();
 

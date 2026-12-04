@@ -29,8 +29,13 @@ export { ZoomTypeEnum } from '@novastar/native/ZoomType';
 
 export type { API, SessionAPI } from './Session';
 
-export { decodeScreenConfig, loadScreenConfig } from './configs';
-export type { ScrConfig } from './configs';
+export {
+  decodeScreenConfig,
+  loadScreenConfig,
+  encodeScreenConfig,
+  saveScreenConfig,
+} from './screenConfigFile';
+export type { ScrConfig } from './screenConfigFile';
 
 export { getScreenLocation } from './getScreenLocation';
 

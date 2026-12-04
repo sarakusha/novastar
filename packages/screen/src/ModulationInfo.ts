@@ -42,14 +42,14 @@ export const decodeModulationInfo = (buf: Buffer): Required<SenderModulationInfo
   if (crc16(buf.slice(ModulationInfoHeader.getOffsetOf('crc') + 2), 0) !== header.crc)
     throw new Error('Invalid ModulationInfoHeader crc');
   const result: Required<SenderModulationInfo>[] = [];
-  for (
-    let SenderIndex = 0, offset = 0;
-    SenderIndex < header.count && offset < header.length;
-    SenderIndex += 1
-  ) {
+  let offset = 0;
+  for (let SenderIndex = 0; SenderIndex < header.count; SenderIndex += 1) {
+    if (offset >= header.length) throw new RangeError('Truncated sender modulation');
     const portIndex = header.data[offset];
     const length = ModulationInfo.baseSize + ModulationMode.baseSize * portIndex;
-    const info = new ModulationInfo(header.data.slice(offset, offset + length)).toJSON();
+    if (offset + length > header.data.length) throw new RangeError('Truncated modulation modes');
+    const record = header.data.subarray(offset, offset + length);
+    const info = new ModulationInfo(record).toJSON();
     const modes = info.modes.map(({ mode }) => mode);
     result.push(
       makeStruct(SenderModulationInfo, {
@@ -66,6 +66,7 @@ export const decodeModulationInfo = (buf: Buffer): Required<SenderModulationInfo
 
 export const encodeModulationInfo = (
   modulations: ReadonlyArray<Required<SenderModulationInfo>>,
+  previous?: Buffer,
 ): Buffer => {
   const length = modulations.reduce(
     (acc, item) =>
@@ -74,15 +75,34 @@ export const encodeModulationInfo = (
       item.ModulationModeTypeInfoList.length * ModulationMode.baseSize,
     0,
   );
-  const infoHeader = new ModulationInfoHeader(ModulationInfoHeader.baseSize + length);
-  infoHeader.length = length;
-  infoHeader.version = SenderModulationDataVer;
+  const original: Buffer[] = [];
+  let previousEnd = ModulationInfoHeader.baseSize;
+  if (previous?.length) {
+    for (let i = 0; i < previous[10]; i += 1) {
+      const start = previousEnd;
+      previousEnd += (1 + previous[start]) * ModulationMode.baseSize;
+      original.push(previous.subarray(start, previousEnd));
+    }
+  }
+  const suffix = previous?.subarray(previousEnd);
+  const totalLength = length + (suffix?.length ?? 0);
+  if (totalLength > 65535 || modulations.length > 255)
+    throw new RangeError('Modulation section is too large');
+  const infoHeader = new ModulationInfoHeader(ModulationInfoHeader.baseSize + totalLength);
+  previous?.copy(ModulationInfoHeader.raw(infoHeader), 0, 0, ModulationInfoHeader.baseSize);
+  suffix?.copy(infoHeader.data, length);
+  infoHeader.header = SenderModulationFlag;
+  infoHeader.length = totalLength;
+  infoHeader.version = previous?.length ? previous.readUInt16LE(4) : SenderModulationDataVer;
   infoHeader.count = modulations.length;
   for (let index = 0, offset = 0; index < modulations.length; index += 1) {
-    const { ModulationModeTypeInfoList } = modulations[index];
+    const { ModulationModeTypeInfoList, PortIndex, SenderIndex } = modulations[index];
+    if (SenderIndex !== index || PortIndex !== ModulationModeTypeInfoList.length)
+      throw new RangeError('Modulation sender or port count does not match the record');
     const size =
       ModulationInfo.baseSize + ModulationMode.baseSize * ModulationModeTypeInfoList.length;
     const info = new ModulationInfo(infoHeader.data.slice(offset, offset + size));
+    original[index]?.copy(infoHeader.data, offset, 0, size);
     info.portIndex = ModulationModeTypeInfoList.length;
     ModulationModeTypeInfoList.forEach((mode, i) => {
       info.modes[i].mode = mode;

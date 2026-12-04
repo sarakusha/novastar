@@ -10,13 +10,14 @@ export const DVIInfo = new Struct('DVIInfo')
   .UInt16LE('crc')
   .UInt8('DviPortCols')
   .UInt8('DviPortRows')
-  .UInt8('GraphicsWidth')
-  .UInt8('GraphicsHeight')
+  .UInt16LE('GraphicsWidth')
+  .UInt16LE('GraphicsHeight')
   .compile();
 
 export type DVIInfo = ExtractType<typeof DVIInfo, false>;
 
 export const decodeGraphicsDVIPortInfo = (data: Buffer): [GraphicsDVIPortInfo, number] => {
+  if (data.length < DVIInfo.baseSize) throw new RangeError('Truncated DVI information');
   const info = new DVIInfo(data);
   if (info.crc !== crc16(data.slice(4), 0)) throw new TypeError('Invalid dvi info crc');
   const validation = GraphicsDVIPortInfo.decode(info.toJSON());
