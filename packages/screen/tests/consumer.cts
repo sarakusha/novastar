@@ -18,3 +18,12 @@ const config = screen.loadReceivingCardConfig('receiver.rcfgx');
 const applied: Promise<void> = configurator.applyReceivingCardConfig(target, config);
 const direct: Promise<void> = screen.applyReceivingCardConfig(session, target, config);
 const topology: Buffer = screen.encodeScreenConfig(screen.loadScreenConfig('screen.scr'));
+
+async function readAndSaveCard() {
+  const snapshot = await screen.readReceivingCardConfig(session, target);
+  screen.saveReceivingCardConfig('cabinet.rcfgx', snapshot);
+  const layout: screen.ScrConfig = await configurator.readTopology();
+  await configurator.applyTopology(layout);
+  const backup: screen.OscfgConfig = screen.loadOscfg('backup.oscfg');
+  await screen.preflightOscfgRestore(configurator, backup, { topology: true });
+}

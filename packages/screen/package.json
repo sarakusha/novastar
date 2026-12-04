@@ -73,7 +73,8 @@
     "!**/*.tsbuildinfo",
     "CHANGELOG.md",
     "LICENSE",
-    "README.md"
+    "README.md",
+    "OSCFG.md"
   ],
   "jest": {
     "preset": "ts-jest",

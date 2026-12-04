@@ -1,4 +1,4 @@
-// cspell:ignore ScanBoradParamAccessor Borad Cofig Readback
+// cspell:ignore ScanBoradParamAccessor Borad Cofig OSCFG Oscfg Readback
 /* eslint-disable no-bitwise */
 import { Duplex } from 'stream';
 
@@ -56,6 +56,16 @@ import {
   readReceivingCardConfig,
   type ReceivingCardReadback,
 } from './RcfgxReader';
+import {
+  exportOscfg,
+  type OscfgController,
+  type OscfgExportOptions,
+  type OscfgRestoreOptions,
+  preflightOscfgRestore,
+  restoreOscfg,
+  withOscfgAccess,
+} from './Oscfg';
+import type { OscfgConfig } from './OscfgFile';
 import { applyReceivingCardConfig } from './RcfgxSender';
 import type { ReceivingCardTarget } from './ReceivingCardTarget';
 import type { ReceivingCardConfig } from './ReceivingCardConfig';
@@ -218,6 +228,44 @@ export default class ScreenConfigurator {
   }
 
   #persistLayout = this.queue((screens: LEDDisplayInfo[]) => this.writeScreenDescriptions(screens));
+
+  /** Export selected live receiver configurations and the screen layout in a NovaLCT OSCFG backup. */
+  exportOscfg(options?: OscfgExportOptions) {
+    return exportOscfg(this, options);
+  }
+
+  /** Check the selected backup sections and physical targets before a restore, using only reads. */
+  preflightOscfgRestore(config: OscfgConfig, options: OscfgRestoreOptions) {
+    return preflightOscfgRestore(this, config, options);
+  }
+
+  /** Restore explicitly selected OSCFG sections and, when requested, persist their settings. */
+  restoreOscfg(config: OscfgConfig, options: OscfgRestoreOptions): Promise<void> {
+    return restoreOscfg(this, config, options);
+  }
+
+  /** @internal Serialize a complete backup operation with the other queued configuration transfers. */
+  [withOscfgAccess]<T>(operation: (controller: OscfgController) => Promise<T>): Promise<T> {
+    // The scoped getters must see newly discovered devices after readTopology replaces the cache.
+    // eslint-disable-next-line @typescript-eslint/no-this-alias
+    const controller = this;
+    return this.queue(() =>
+      operation({
+        session: this.session,
+        get devices() {
+          return controller.devices;
+        },
+        get reduList() {
+          return controller.reduList;
+        },
+        readTopology: () => this.readTopologyImpl(),
+        onTopologyApplied: (config) => {
+          this.#screens = config.screens;
+        },
+        prepareTopologyPersistence: (config) => this.prepareScreenDescriptions(config.screens),
+      }),
+    )();
+  }
 
   /**
    * Apply the original RCFGX BIN to one physical card, waiting for each native write.

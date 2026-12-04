@@ -1,6 +1,6 @@
 # @novastar/screen
 
-<!-- cspell:ignore readback Cofig Configurator RCCB reseiving SoftWareSpaceAnalyser GetScanBordInfo ScanBoradParamAccessor -->
+<!-- cspell:ignore OSCFG Oscfg readback Cofig Configurator RCCB reseiving SoftWareSpaceAnalyser GetScanBordInfo ScanBoradParamAccessor -->
 
 Go to [API](https://sarakusha.github.io/novastar/modules/_novastar_screen.html) documentation.
 
@@ -28,6 +28,7 @@ The file functions run synchronously. `load…(path)` and `save…(path, config)
 | `.scfg` | `loadSystemConfig`, `saveSystemConfig` | `decodeSystemConfig`, `encodeSystemConfig` | Native `SystemParameterConfig`, including redundancy, receiving-card properties and the embedded screen description. |
 | `.scr` | `loadScreenConfig`, `saveScreenConfig` | `decodeScreenConfig`, `encodeScreenConfig` | DVI input, screen geometry and wiring, adjustment parameters and optional sender modulation. |
 | `.rcfgx` | `loadReceivingCardConfig`, `saveReceivingCardConfig` | `decodeReceivingCardConfig`, `encodeReceivingCardConfig` | A `ReceivingCardConfig` containing XML properties and, when present, the original RCCB register data. |
+| `.oscfg` | `loadOscfg`, `saveOscfg` | `decodeOscfg`, `encodeOscfg` | Screen topology, sender metadata, receiving-card files and their physical address map. |
 
 Edit the object returned by `loadSystemConfig` to retain its original XML, including
 unknown nodes. A new system configuration can also be encoded from a native model.
@@ -186,6 +187,15 @@ modes are rejected before the first write.
 sections. This stores the cabinet layout; the input geometry and receiver flash each have
 their own hardware operations.
 
+### Full configuration backups
+
+`controller.exportOscfg()` captures a screen layout and its receiving-card configurations.
+Use `saveOscfg(path, backup)` to write the archive. Check `backup.readErrors` for any cards
+that could not be read. Use `controller.preflightOscfgRestore(backup, selection)` to see the
+selected targets and check their compatibility before calling `controller.restoreOscfg`.
+The archive layout, section selection and persistence options are documented in the
+[OSCFG guide](./OSCFG.md).
+
 ### NCP cabinet packages
 
 `@novastar/screen` can inspect and decode current NovaLCT cabinet (`.ncp`)
@@ -319,6 +329,9 @@ screen and card indices are zero-based.
 | `reduList`, `modulations` | Read-only lists of sender redundancy mappings and modulation settings loaded by `reload()`. Stored REDU sender and port numbers are one-based. Methods which take physical targets use zero-based indices. |
 | `reset()` | Synchronously clears all four local lists. The connection stays open. |
 | `await save()` | Writes the current screen topology to the software space of the senders it references. |
+| `await readTopology()` | Discovers already-addressed senders using reads and returns an independent `ScrConfig` for `saveScreenConfig`. |
+| `await applyTopology(layout)` | Checks geometry against the discovered senders, then applies the layout to the active sender and receiving-card registers. |
+| `await persistTopology(layout)` | Stores the supplied cabinet descriptions on the referenced senders after preparing every target image. |
 | `GetScreenAllPort(screen, toRead = false)` | Returns `SenderIndex`, `PortIndex` and `ScanIndex` targets, plus backup sender and port indices where configured. Pass `true` for individual receiving cards. The default yields a group address for every output port used by the screen. |
 
 Screen reads default to screen `0`. Use `for await` to read the cards in order.
@@ -328,6 +341,16 @@ when there is none. An empty screen list yields no readings. An unknown
 screen index in a loaded topology raises a `TypeError`.
 
 ### Receiving-card settings
+
+| Configuration method | Result |
+| --- | --- |
+| `await readReceivingCardConfig(target)` | Captures one physical card's active registers as a saveable RCFGX. The result also exposes `observed` and `registers`. |
+| `await applyReceivingCardConfig(target, config)` | Sends the compiled records in an RCFGX to one addressed card. Each write requires an acknowledgement. |
+| `await persistReceivingCardConfig(target)` | Requests storage of the card's current parameters in SPI flash and waits for acknowledgement. |
+
+These three methods also have standalone forms taking `session` first. The standalone
+`readReceivingCardRegisters(session, target)` returns the raw tables and missing optional
+registers. All four take zero-based physical addresses.
 
 | Read all cards on a screen | Read the first available value | Write | Value |
 | --- | --- | --- | --- |

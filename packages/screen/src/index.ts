@@ -1,3 +1,4 @@
+// cspell:ignore Oscfg Readback
 export { default as ScreenConfigurator } from './ScreenConfigurator';
 
 export type { BrightnessRGBV, ScreenReadAsyncGenerator, ScreenWriter } from './ScreenConfigurator';
@@ -94,3 +95,19 @@ export {
 } from './RcfgxReader';
 export type { ReceivingCardReadback, ReceivingCardRegisters } from './RcfgxReader';
 export type { ReceivingCardReadbackProperty } from './ReceivingCardPropertyReadback';
+
+export { loadOscfg, saveOscfg, decodeOscfg, encodeOscfg } from './OscfgFile';
+export type {
+  OscfgConfig,
+  OscfgReceivingCardGroup,
+  OscfgSenderConfig,
+  OscfgVersion,
+} from './OscfgFile';
+export { exportOscfg, preflightOscfgRestore, restoreOscfg } from './Oscfg';
+export type {
+  OscfgController,
+  OscfgExportOptions,
+  OscfgExportResult,
+  OscfgRestoreOptions,
+  OscfgRestorePlan,
+} from './Oscfg';

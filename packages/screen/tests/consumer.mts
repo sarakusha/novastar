@@ -25,3 +25,10 @@ const config = loadReceivingCardConfig('receiver.rcfgx');
 const applied: Promise<void> = configurator.applyReceivingCardConfig(target, config);
 const direct: Promise<void> = applyReceivingCardConfig(session, target, config);
 const topology: Buffer = encodeScreenConfig(loadScreenConfig('screen.scr'));
+
+import { exportOscfg, saveReceivingCardConfig, type OscfgExportResult } from '@novastar/screen';
+const snapshot = await configurator.readReceivingCardConfig(target);
+saveReceivingCardConfig('cabinet.rcfgx', snapshot);
+const collected: ReadonlyMap<number, Buffer> = snapshot.registers;
+const backup: OscfgExportResult = await exportOscfg(configurator, { receivingCards: [target] });
+await configurator.preflightOscfgRestore(backup, { receivingCards: { targets: [target] } });
