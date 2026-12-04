@@ -20,41 +20,39 @@
   "types": "dist/index.d.cts",
   "module": "dist/index.mjs",
   "exports": {
-    "./*": {
-      "require": "./dist/*.cjs",
-      "import": "./dist/*.mjs",
-      "types": "./dist/*.d.cts"
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
     },
-    "./api/*": {
-      "require": "./dist/api/*.cjs",
-      "import": "./dist/api/*.mjs",
-      "types": "./dist/api/*.d.cts"
-    },
-    "./common": {
-      "require": "./dist/common.cjs",
-      "import": "./dist/common.mjs",
-      "types": "./dist/common.d.cts"
+    "./api": {
+      "import": "./dist/api/index.mjs",
+      "require": "./dist/api/index.cjs"
     },
     "./unions": {
-      "require": "./dist/unions/index.cjs",
       "import": "./dist/unions/index.mjs",
-      "types": "./dist/unions/index.d.cts"
+      "require": "./dist/unions/index.cjs"
+    },
+    "./_chunks/*": null,
+    "./*": {
+      "import": "./dist/*.mjs",
+      "require": "./dist/*.cjs"
     },
     "./package.json": "./package.json"
   },
   "typesVersions": {
     "*": {
-      "api/*": [
-        "./dist/api/*.d.cts",
-        "./dist/api/*.d.mts"
+      "dist/index.d.cts": [
+        "./dist/index.d.cts"
+      ],
+      "api": [
+        "./dist/api/index.d.cts"
       ],
       "unions": [
-        "./dist/unions/index.d.cts",
-        "./dist/unions/index.d.mts"
+        "./dist/unions/index.d.cts"
       ],
+      "_chunks/*": [],
       "*": [
-        "./dist/*.d.cts",
-        "./dist/*.d.mts"
+        "./dist/*.d.cts"
       ]
     }
   },
@@ -62,7 +60,7 @@
     "decompile": "node scripts/decompile.cjs",
     "generate": "node scripts/generate.cjs",
     "build": "tsdown",
-    "test": "pnpm run build && node --test tests/generated-api.test.cjs",
+    "test": "pnpm run build && node --test \"tests/*.test.cjs\"",
     "rebuild": "node scripts/requirements.cjs && rimraf decompiled && pnpm run decompile && pnpm run generate && pnpm run build",
     "clean": "rimraf bin obj build dist",
     "yalc:push": "yalc push"

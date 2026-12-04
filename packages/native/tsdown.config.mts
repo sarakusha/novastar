@@ -17,6 +17,10 @@ export default defineConfig({
   clean: true,
   dts: true,
   format: ['cjs', 'esm'],
+  outputOptions: (options, format) => ({
+    ...options,
+    chunkFileNames: `_chunks/[name]-[hash].${format === 'cjs' ? 'cjs' : 'mjs'}`,
+  }),
   minify: false,
   target: 'es2022',
   treeshake: true,
