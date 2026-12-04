@@ -708,7 +708,7 @@ export function GetGclkInfoByPartNumPerRef(
   }
 }
 
-export const isValidScanBdProp = hasProps(
+const requiredScanBoardKeys = [
   'IsDExtendMode',
   'TwentyDataGroupEnable',
   'Is24DataGroup',
@@ -719,7 +719,16 @@ export const isValidScanBdProp = hasProps(
   'IsIrRegular',
   'ChipPropey',
   'SpecialFrameRate',
-);
+] as const;
+
+type RequiredScanBoardKey = (typeof requiredScanBoardKeys)[number];
+type ValidScanBoardProperty = Omit<ScanBoardProperty, RequiredScanBoardKey> &
+  Required<Pick<ScanBoardProperty, RequiredScanBoardKey>>;
+
+const hasRequiredScanBoardProps = hasProps(...requiredScanBoardKeys);
+
+export const isValidScanBdProp = (props: ScanBoardProperty): props is ValidScanBoardProperty =>
+  hasRequiredScanBoardProps(props);
 
 export const isValidStandardLedModuleProp = hasProps('ScreenDriveType');
 

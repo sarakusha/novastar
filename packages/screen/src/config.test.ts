@@ -11,10 +11,17 @@ describe('cfg', () => {
     const config = await loadSystemConfig(pathname);
     expect(config.SacnBdProp?.ConfigFileVersion).toBeDefined();
   });
-  it('RCFG', async () => {
+  it('RCFGX', () => {
     const pathname = path.resolve(__dirname, '../../../cfg/Q8_ICND2153_40x40.rcfgx');
     const [cfg, params] = loadScanBoardConfig(pathname);
     expect(cfg.ConfigFileVersion).toBeDefined();
+    expect(cfg.ChipPropey).toMatchObject({
+      '@_xsi:type': 'Chip2053ExtendPropety',
+      EnhancedMode: 0,
+      EnhancedModeSwitch: true,
+      RedRegValueConfigFirst: 1136,
+      IsAdvancedMode: false,
+    });
     expect(params.length).toBeGreaterThan(0);
   });
   it('SCR', () => {

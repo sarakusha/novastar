@@ -1,12 +1,9 @@
 /* eslint-disable no-bitwise,no-param-reassign */
-import type { Chip2053ExtendPropety } from '@novastar/native/Chip2053ExtendPropety';
-import type { Chip2163ExtendPropety } from '@novastar/native/Chip2163ExtendPropety';
 import { ChipTypeEnum } from '@novastar/native/ChipType';
 import MaxValue from '@novastar/native/MaxValue';
 import MaxValueInfo from '@novastar/native/MaxValueInfo';
 import { RotateAngleEnum } from '@novastar/native/RotateAngle';
 import type { ScanBoardProperty } from '@novastar/native/ScanBoardProperty';
-import type { ChipBaseExtendPropey } from '@novastar/native/unions';
 import { ExtractType, Getter, Setter, Struct } from 'typed-struct';
 
 import { isValidScanBdProp } from './CommonCalculator';
@@ -422,17 +419,6 @@ export type ScanboardData = ExtractType<typeof ScanboardData, false>;
 
 const hasEnhancedMode = hasProps('EnhancedMode', 'EnhancedModeSwitch');
 
-const chipPropertyType = (chipProperty: ChipBaseExtendPropey): unknown =>
-  (chipProperty as unknown as Record<string, unknown>)['@_xsi:type'];
-
-const isChip2053ExtendPropety = (
-  chipPropey: ChipBaseExtendPropey,
-): chipPropey is Chip2053ExtendPropety => chipPropertyType(chipPropey) === 'Chip2053ExtendPropety';
-
-const isChip2163ExtendPropety = (
-  chipPropey: ChipBaseExtendPropey,
-): chipPropey is Chip2163ExtendPropety => chipPropertyType(chipPropey) === 'Chip2163ExtendPropety';
-
 export const encodeScanBoardProperty = (scanBdProp: ScanBoardProperty): Buffer => {
   if (!isValidScanBdProp(scanBdProp)) throw new TypeError('Invalid ScanBoardProperty');
   const scanData = new ScanboardData();
@@ -442,12 +428,13 @@ export const encodeScanBoardProperty = (scanBdProp: ScanBoardProperty): Buffer =
     MaxGammaValue,
     LS9960Data,
   } = scanBdProp;
-  if (isChip2053ExtendPropety(ChipPropey) || isChip2163ExtendPropety(ChipPropey)) {
-    if (hasEnhancedMode(ChipPropey)) {
-      const { EnhancedMode, EnhancedModeSwitch } = ChipPropey;
-      scanData.EnhancedMode = EnhancedMode;
-      scanData.EnhancedModeSwitch = EnhancedModeSwitch ? 1 : 0;
-    }
+  const chipType = ChipPropey['@_xsi:type'];
+  if (
+    (chipType === 'Chip2053ExtendPropety' || chipType === 'Chip2163ExtendPropety') &&
+    hasEnhancedMode(ChipPropey)
+  ) {
+    scanData.EnhancedMode = ChipPropey.EnhancedMode;
+    scanData.EnhancedModeSwitch = ChipPropey.EnhancedModeSwitch ? 1 : 0;
   }
   if (
     [
@@ -467,12 +454,6 @@ export const encodeScanBoardProperty = (scanBdProp: ScanBoardProperty): Buffer =
     scanData.MaxGammaValue = LS9960Data.MaxGamaValue;
   }
 
-  // let EnhancedMode;
-  // let EnhancedModeSwitch;
-  // if (hasEnhancedMode(ChipPropey)) {
-  //   EnhancedMode = ChipPropey.EnhancedMode;
-  //   EnhancedModeSwitch = ChipPropey.EnhancedModeSwitch;
-  // }
   // let UsingBright;
   // let UsingSUM2033Gamma;
   // if (is2033(ChipPropey)) {
