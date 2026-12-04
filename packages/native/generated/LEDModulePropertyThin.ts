@@ -40,14 +40,14 @@ export const LEDModulePropertyThin = t.intersection(
       NewScanABCDCode: common.buffer_MAX_SCAN_NEW, // #40372
       ScanABCDCodeSpecila: common.buffer_MAX_SCANSPECIAL, // #40374
       RGBCode: common.buffer_COLOR_COUNT, // #40378
-      PointTableData: common.buffer_256, // #40380
+      PointTableData: common.Base64, // #40380
       RowsCtrlByDataGroup: common.buffer_MAX_MODULEDATAGROUP, // #40382
       ScreenDriveType, // #40384
       LineBias: common.Int32, // #40386
       StartPositionOfDataGroup: common.buffer_MAX_MODULEDATAGROUP, // #40392
       SerialRGBCode: common.buffer_COLOR_COUNT, // #40396
       ChannelEnableData: common.buffer_2, // #40398
-      ChannelData: common.buffer_2, // #40400
+      ChannelData: common.Base64, // #40400
       ChipNumber: common.UInt8, // #40402
       IsIrregular: common.UInt8, // #40404
       IrregularPointInfo: t.string, // #40410

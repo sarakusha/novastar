@@ -172,7 +172,10 @@ const updateWithDefault = (prop: PropertyAssignment): PropertyAssignment => {
   return prop;
 };
 
-const updateBufferInitializer = (prop: PropertyAssignment): PropertyAssignment => {
+const updateBufferInitializer = (
+  prop: PropertyAssignment,
+  source: ts.SourceFile
+): PropertyAssignment => {
   if (isBufferInitializer(prop.initializer)) {
     const arg = prop.initializer.arguments?.[1];
     const key = bufferKey(arg);
@@ -180,10 +183,21 @@ const updateBufferInitializer = (prop: PropertyAssignment): PropertyAssignment =
       if (!typesStatements[key]) {
         typesStatements[key] = createExportStatement(key, arg);
       }
+      // FormatPainter.GetScanBoardPropertyByData sizes these two serialized arrays from
+      // the active point/channel count. The C# field initializer is only the default size.
+      // Keep creating the public fixed-size helper above for existing consumers.
+      const owner = path.basename(source.fileName, '.ts');
+      const field = prop.name.getText(source);
+      const variableSize =
+        (owner === 'LEDModuleProperty' || owner === 'LEDModulePropertyThin') &&
+        (field === 'PointTableData' || field === 'ChannelData');
       return factory.updatePropertyAssignment(
         prop,
         prop.name,
-        factory.createPropertyAccessExpression(factory.createIdentifier('common'), key)
+        factory.createPropertyAccessExpression(
+          factory.createIdentifier('common'),
+          variableSize ? 'Base64' : key
+        )
       );
     }
   }
@@ -195,7 +209,9 @@ const writes = files
   .flatMap(sourceName => {
     const source = program.getSourceFile(sourceName);
     if (!source) throw new Error(`Missing TypeScript source: ${sourceName}`);
-    const transformer = makeTransformer(updateWithDefault, updateBufferInitializer);
+    const transformer = makeTransformer(updateWithDefault, prop =>
+      updateBufferInitializer(prop, source)
+    );
     const result = ts.transform(source, [transformer], config);
     if (result.diagnostics?.length) {
       const messages = result.diagnostics.map(d => ts.flattenDiagnosticMessageText(d.messageText, '\n'));
