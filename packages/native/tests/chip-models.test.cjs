@@ -134,3 +134,29 @@ test('the DP32020x2 decode subtype belongs to the decode-chip union', () => {
   assert.equal(result.right.Registor, 8);
   assert.equal(ChipBaseExtendPropey.decode(raw)._tag, 'Left');
 });
+
+test('modern ChipType XML and legacy enum names decode to the same numeric model', () => {
+  const { ChipType, ChipTypeEnum, encodeChipTypeXml } = require('@novastar/native/ChipType');
+  const { LEDModuleProperty } = require('@novastar/native/LEDModuleProperty');
+  const chip = ChipTypeEnum.Chip_ICN2053;
+  for (const raw of [chip, '81', 'Chip_ICN2053', { ChipCode: '81', IsCabinetToolChip: 'false' }, { ChipCode: 81 }]) {
+    const result = LEDModuleProperty.decode({ DriverChipType: raw });
+    assert.equal(result._tag, 'Right');
+    assert.equal(result.right.DriverChipType, chip);
+    assert.equal(ChipType.encode(result.right.DriverChipType), 'Chip_ICN2053');
+  }
+  assert.deepEqual(encodeChipTypeXml(chip), { ChipCode: 81, IsCabinetToolChip: false });
+  for (const [member, number, cabinetTool] of [
+    ['Chip_LS9001H', 418, false], ['Chip_ICND3150S', 419, true], ['RT5967', 260, false],
+    ['Chip_HX5011', 225, false], ['MBI5864', 268, false], ['Chip_MBI5864', 186, false],
+  ]) {
+    assert.equal(ChipTypeEnum[member], number);
+    const serialized = encodeChipTypeXml(ChipTypeEnum[member]);
+    assert.deepEqual(serialized, { ChipCode: number, IsCabinetToolChip: cabinetTool });
+    assert.equal(ChipType.decode(serialized).right, number);
+  }
+  assert.throws(() => encodeChipTypeXml(9999), /Unknown/);
+  for (const raw of [{}, { ChipCode: '81.5' }, { ChipCode: 'No' }, { ChipCode: '9999' }]) {
+    assert.equal(ChipType.decode(raw)._tag, 'Left');
+  }
+});

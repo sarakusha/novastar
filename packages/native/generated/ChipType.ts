@@ -1,4 +1,4 @@
-import EnumFromString from '../lib/common/EnumFromString';
+import ChipTypeFromXml from '../lib/common/ChipTypeFromXml';
 /** @category Enums */
 export enum ChipTypeEnum {
   Chip_CommonBase = 0,
@@ -256,11 +256,254 @@ export enum ChipTypeEnum {
   Chip_TLC5945 = 252, // 0xFC
   Chip_CNS7263 = 253, // 0xFD
   Chip_CFD135A = 254, // 0xFE
-  Unknown = 255,
+  Unknown = 255, // 0xFF
+  Chip_SM16389SF = 256, // 0x100
+  Chip_ICN3100 = 257, // 0x101
+  Chip_ICND2153P = 258, // 0x102
+  Chip_ICND2150S = 259, // 0x103
+  RT5967 = 260, // 0x104
+  Chip_AP6111L = 261, // 0x105
+  Chip_ICND2263 = 262, // 0x106
+  TL3102UD = 263, // 0x107
+  Chip_CX5721 = 264, // 0x108
+  Chip_GS8208 = 266, // 0x10A
+  Chip_DP3246_Common = 267, // 0x10B
+  MBI5864 = 268, // 0x10C
+  Chip_MBI5759B = 269, // 0x10D
+  Chip_LS9929C = 270, // 0x10E
+  Chip_LS9933 = 271, // 0x10F
+  Chip_CFD955A = 272, // 0x110
+  Chip_ICND2165 = 274, // 0x112
+  Chip_ICND2055S = 275, // 0x113
+  Chip_UCS8603 = 276, // 0x114
+  Chip_LS9004 = 277, // 0x115
+  Chip_CFD325A = 278, // 0x116
+  Chip_SM16318 = 279, // 0x117
+  Chip_CFD455C = 281, // 0x119
+  Chip_LD1074 = 282, // 0x11A
+  Chip_ICND1063 = 283, // 0x11B
+  'Chip_HX8863/8865' = 284, // 0x11C
+  Chip_ICND2168 = 285, // 0x11D
+  Chip_DP3265I = 286, // 0x11E
+  Chip_ICND2169 = 288, // 0x120
+  Chip_ICND2152 = 289, // 0x121
+  Chip_MBI5261 = 290, // 0x122
+  'ICND2260TTL_V2.0' = 291, // 0x123
+  Chip_SM16609 = 293, // 0x125
+  Chip_ICND1065 = 294, // 0x126
+  Chip_ICND3065 = 295, // 0x127
+  Chip_DP3269 = 296, // 0x128
+  Chip_MBI5262 = 297, // 0x129
+  Chip_SM16208 = 298, // 0x12A
+  Chip_DP5125H = 299, // 0x12B
+  Chip_XM10486G = 300, // 0x12C
+  Chip_TA8028 = 301, // 0x12D
+  Chip_ICND1069 = 302, // 0x12E
+  Chip_MT100 = 303, // 0x12F
+  Chip_TBS2218 = 304, // 0x130
+  Chip_HX8128 = 305, // 0x131
+  Chip_LS9937 = 306, // 0x132
+  Chip_DP5125H_Common = 307, // 0x133
+  Chip_NT27052 = 310, // 0x136
+  Chip_C8455 = 311, // 0x137
+  Chip_ICND2260mini = 313, // 0x139
+  Chip_NT27003 = 316, // 0x13C
+  Chip_DP3265Series = 318, // 0x13E
+  Chip_DP3368 = 319, // 0x13F
+  Chip_SM16289 = 320, // 0x140
+  Chip_AXP020 = 321, // 0x141
+  Chip_CFD555B = 322, // 0x142
+  Chip_SM16169SH = 323, // 0x143
+  Chip_FM6864 = 324, // 0x144
+  Chip_SM16380SH = 326, // 0x146
+  Chip_DP3256 = 328, // 0x148
+  Chip_DP3356 = 329, // 0x149
+  Chip_DP3364 = 330, // 0x14A
+  Chip_ICND1065s = 331, // 0x14B
+  Chip_LS9956 = 334, // 0x14E
+  Chip_CFD535A = 335, // 0x14F
+  Chip_CFD855A = 336, // 0x150
+  Chip_DP3254 = 339, // 0x153
+  Chip_CFD955B = 342, // 0x156
+  Chip_CX5720 = 343, // 0x157
+  Chip_HX8866 = 344, // 0x158
+  Chip_TX1812 = 345, // 0x159
+  Chip_MBI5762C = 346, // 0x15A
+  Chip_LS9005 = 347, // 0x15B
+  Chip_LS9001 = 348, // 0x15C
+  Chip_C8325 = 349, // 0x15D
+  Chip_FM6373 = 350, // 0x15E
+  Chip_SM16380SW = 352, // 0x160
+  Chip_SM16169SW = 353, // 0x161
+  Chip_ICND2153S = 354, // 0x162
+  Chip_MY9758A = 355, // 0x163
+  Chip_DP3252 = 357, // 0x165
+  Chip_DP3153 = 358, // 0x166
+  Chip_RT5977 = 359, // 0x167
+  Chip_DP5125 = 360, // 0x168
+  Chip_FM6869 = 361, // 0x169
+  Chip_HX8964 = 362, // 0x16A
+  Chip_CFD8385 = 363, // 0x16B
+  Chip_QS2633 = 364, // 0x16C
+  Chip_TBS5266B = 365, // 0x16D
+  Chip_SCK3079 = 366, // 0x16E
+  Chip_CFD433 = 367, // 0x16F
+  Chip_ICND1068 = 368, // 0x170
+  Chip_SM16386S = 370, // 0x172
+  Chip_TX1816 = 371, // 0x173
+  Chip_ICND3069 = 374, // 0x176
+  Chip_DP3364S = 375, // 0x177
+  Chip_DP3365S = 376, // 0x178
+  Chip_DP3369S = 377, // 0x179
+  Chip_DP3357 = 378, // 0x17A
+  Chip_xcolor888 = 379, // 0x17B
+  Chip_xcolor999 = 380, // 0x17C
+  Chip_TBS5266A = 381, // 0x17D
+  Chip_MBS7264 = 382, // 0x17E
+  Chip_CFD655 = 383, // 0x17F
+  'Chip_ICND2270_V2.0' = 384, // 0x180
+  Chip_HG2248 = 385, // 0x181
+  Chip_ICND1065L = 386, // 0x182
+  Chip_C8365 = 387, // 0x183
+  Chip_SM16269 = 388, // 0x184
+  Chip_DP3367S = 389, // 0x185
+  Chip_HX8932 = 390, // 0x186
+  Chip_MBI5756 = 392, // 0x188
+  Chip_XM11203G = 394, // 0x18A
+  Chip_XM11206G = 395, // 0x18B
+  Chip_LS9932 = 396, // 0x18C
+  Chip_DP3265S = 397, // 0x18D
+  Chip_LYD2200 = 399, // 0x18F
+  Chip_CFD955C = 400, // 0x190
+  Chip_CFD304 = 401, // 0x191
+  Chip_ICND7001 = 404, // 0x194
+  Chip_FM6565E = 405, // 0x195
+  Chip_FM6373C = 406, // 0x196
+  Chip_SM16399 = 407, // 0x197
+  Chip_TBS3266A = 408, // 0x198
+  Chip_MBS7752 = 409, // 0x199
+  Chip_LS9952 = 410, // 0x19A
+  Chip_CFD455J = 411, // 0x19B
+  Chip_SM16269S = 412, // 0x19C
+  Chip_SM16386SH = 413, // 0x19D
+  Chip_SM16269SW = 414, // 0x19E
+  Chip_SM16189SC = 415, // 0x19F
+  Chip_SM16510SC = 416, // 0x1A0
+  Chip_LS9001H = 418, // 0x1A2
+  Chip_ICND3150S = 419, // 0x1A3
+  Chip_CFD335B = 421, // 0x1A5
+  Chip_CFD969 = 422, // 0x1A6
+  Chip_LS9937D = 423, // 0x1A7
+  Chip_C8485 = 424, // 0x1A8
+  Chip_DP3365SCBB = 425, // 0x1A9
+  Chip_DP3265CBB = 426, // 0x1AA
+  Chip_DP3368CBB = 427, // 0x1AB
+  Chip_ICND2069S = 428, // 0x1AC
+  Chip_MW16330 = 432, // 0x1B0
+  Chip_DP3370S = 433, // 0x1B1
+  Chip_MBS7253 = 435, // 0x1B3
+  Chip_ICND1065L_ND = 438, // 0x1B6
+  Chip_CFD325E = 439, // 0x1B7
+  ICND2163S = 443, // 0x1BB
+  Chip_MBS7252 = 445, // 0x1BD
+  Chip_MW1882 = 449, // 0x1C1
+  Chip_ICND2055_ND = 455, // 0x1C7
+  Chip_HX8016H = 456, // 0x1C8
+  Chip_ICND2065_ND = 459, // 0x1CB
+  Chip_ICND2165_ND = 461, // 0x1CD
+  Chip_ICND2055S_ND = 462, // 0x1CE
+  Chip_ICND3069_ND = 463, // 0x1CF
+  Chip_ICND1065S_ND = 464, // 0x1D0
+  Chip_ICND3065_ND = 465, // 0x1D1
+  Chip_ICND2153S_ND = 466, // 0x1D2
+  Chip_DP3366SCBB = 468, // 0x1D4
+  Chip_MBS7264_ND = 469, // 0x1D5
+  Chip_ICND1069_ND = 470, // 0x1D6
+  Chip_DP3367SCBB = 471, // 0x1D7
+  Chip_ICND2153U = 472, // 0x1D8
+  Chip_HX8065 = 473, // 0x1D9
+  Chip_MBI5251_ND = 474, // 0x1DA
+  Chip_MBI5253NewB_ND = 477, // 0x1DD
+  Chip_ICND2169_ND = 478, // 0x1DE
+  Chip_MBI5264_ND = 479, // 0x1DF
+  Chip_DP3269_ND = 480, // 0x1E0
+  Chip_DP3356_ND = 481, // 0x1E1
+  Chip_DP3364_ND = 482, // 0x1E2
+  Chip_CFD8385_ND = 484, // 0x1E4
+  Chip_CFD8365_ND = 485, // 0x1E5
+  Chip_CFD655_ND = 486, // 0x1E6
+  Chip_CFD455C_ND = 487, // 0x1E7
+  Chip_C8455_ND = 488, // 0x1E8
+  Chip_SM16380SH_ND = 493, // 0x1ED
+  Chip_SM16386S_ND = 494, // 0x1EE
+  Chip_SM16386SH_ND = 495, // 0x1EF
+  Chip_M16510SC_ND = 496, // 0x1F0
+  Chip_SM16380SW_ND = 497, // 0x1F1
+  Chip_SM16169SW_ND = 498, // 0x1F2
+  Chip_SM16269SW_ND = 499, // 0x1F3
+  Chip_SM16189SC_ND = 500, // 0x1F4
+  Chip_DP3375S = 501, // 0x1F5
+  Chip_FM6864_ND = 502, // 0x1F6
+  Chip_FM6869_ND = 503, // 0x1F7
+  Chip_DP3265SCBB = 504, // 0x1F8
+  Chip_SM16339 = 507, // 0x1FB
+  Chip_LS9001B = 508, // 0x1FC
+  Chip_DP3358S = 510, // 0x1FE
+  Chip_CFD335B_ND = 512, // 0x200
+  Chip_SM16519S = 513, // 0x201
+  Chip_FM6565E_ND = 514, // 0x202
+  Chip_FM6565S_ND = 515, // 0x203
+  Chip_FM6373D_ND = 516, // 0x204
+  Chip_ICND1068_ND = 517, // 0x205
+  Chip_DP3369S_ND = 521, // 0x209
+  Chip_MBI5762A_ND = 522, // 0x20A
+  Chip_MBI5253_ND = 526, // 0x20E
+  Chip_DP6369S = 527, // 0x20F
+  Chip_ICND1069L = 528, // 0x210
+  Chip_CFD455K = 529, // 0x211
+  Chip_MBI5756_ND = 530, // 0x212
+  Chip_ICND1088 = 532, // 0x214
+  Chip_ICND1066 = 533, // 0x215
+  Chip_LS6853 = 536, // 0x218
+  DP3364SA = 538, // 0x21A
+  Chip_ICND2167 = 539, // 0x21B
+  Chip_CFD635_ND = 540, // 0x21C
+  Chip_MBI5051B_ND = 541, // 0x21D
+  Chip_SM16719 = 544, // 0x220
+  Chip_DP3365SA = 545, // 0x221
+  Chip_DP3364S_ND = 547, // 0x223
+  Chip_LS9025 = 548, // 0x224
+  Chip_CFD535B = 551, // 0x227
+  Chip_CFD656A = 560, // 0x230
+  Chip_FM6565F = 561, // 0x231
+  Chip_CFD989 = 562, // 0x232
+  Chip_GS6112 = 566, // 0x236
+  Chip_CFD455J_ND = 568, // 0x238
+  Chip_CFD455K_ND = 569, // 0x239
+  Chip_CFD325S = 570, // 0x23A
+  Chip_HX8066 = 571, // 0x23B
+  Chip_LS6850 = 572, // 0x23C
+  Chip_TA8028G = 573, // 0x23D
+  Chip_KXRSL9838B = 577,
 }
 /**
  * Codec for {@link ChipTypeEnum}
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:1333
  */
-export const ChipType = EnumFromString(ChipTypeEnum, 'ChipType');
+export const ChipType = ChipTypeFromXml(ChipTypeEnum, 'ChipType');
+const cabinetToolCodes = new Set<number>([
+  382, 419, 424, 425, 426, 427, 428, 432, 433, 435, 438, 439, 443, 445, 455, 459, 461, 462, 463,
+  464, 465, 466, 468, 469, 470, 471, 472, 474, 477, 478, 479, 480, 481, 482, 484, 485, 486, 487,
+  488, 493, 494, 495, 496, 497, 498, 499, 500, 501, 502, 503, 504, 507, 510, 512, 513, 514, 515,
+  516, 517, 521, 522, 526, 527, 528, 530, 532, 533, 538, 539, 540, 541, 544, 545, 547, 551, 560,
+  561, 562, 568, 569, 570, 571,
+]);
+/** Encode a known driver ID as NovaLCT 5.9.4's XML ChipType class with its cabinet-tool flag. */
+export function encodeChipTypeXml(code: ChipTypeEnum): {
+  ChipCode: number;
+  IsCabinetToolChip: boolean;
+} {
+  if (!ChipType.is(code)) throw new TypeError('Unknown driver chip code');
+  return { ChipCode: code, IsCabinetToolChip: cabinetToolCodes.has(code) };
+}

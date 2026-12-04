@@ -80,6 +80,21 @@ Enum types end with `Enum` in their names.
 Each file contains, in addition to the type, a codec that can be used to validate
 and convert input data. See [io-ts](https://www.npmjs.com/package/io-ts) for details.
 
+`ChipType.decode` accepts a numeric driver ID, an enum name from older XML, or the
+`ChipCode` object written by NovaLCT 5.9.4. The decoded value is a numeric
+`ChipTypeEnum`. To serialize the 5.9.4 class, use `encodeChipTypeXml`. The generator
+takes extended IDs and cabinet-tool flags from the [5.9.4 driver catalog](dll/ChipUsed.config).
+Legacy IDs retain their published names. For the extended variants with colliding catalog
+names, use `ChipTypeEnum.MBI5864` (268), `ChipTypeEnum.TL3102UD` (263) and
+`ChipTypeEnum.RT5967` (260).
+
+```ts
+import { ChipTypeEnum, encodeChipTypeXml } from '@novastar/native/ChipType';
+
+const driver = encodeChipTypeXml(ChipTypeEnum.Chip_ICND3150S);
+// { ChipCode: 419, IsCabinetToolChip: true }
+```
+
 When decoding `ScanBoardProperty.ChipPropey`, the `@_xsi:type` attribute selects
 the chip codec. A missing attribute or the explicit base-class name selects the
 base codec. An unknown name produces a decoding error. After decoding, testing

@@ -207,7 +207,7 @@ namespace gen
             return dict;
         }
 
-        private static void GenEnum(string outDir, EnumDeclarationSyntax node, EnumDeclarationSyntax fallback)
+        private static void GenEnum(string outDir, EnumDeclarationSyntax node, EnumDeclarationSyntax fallback, List<CatalogChip> catalog = null)
         {
             if (!node.Members.Any()) return;
 
@@ -216,9 +216,10 @@ namespace gen
             if (name == "OldChipType") {
                 name = "ChipType";
             }
+            var codecFactory = name == "ChipType" ? "ChipTypeFromXml" : "EnumFromString";
             var lines = new List<(string line, string comment)>
             {
-                ("import EnumFromString from '../lib/common/EnumFromString';\n", null),
+                ($"import {codecFactory} from '../lib/common/{codecFactory}';\n", null),
                 ("/** @category Enums */", null),
                 ($"export enum {name}Enum {{", null)
             };
@@ -256,10 +257,27 @@ namespace gen
                 }
             }
 
+            if (catalog != null)
+            {
+                foreach (var chip in catalog)
+                {
+                    var identifier = Regex.IsMatch(chip.Name, @"^\w+$") ? chip.Name : $"'{chip.Name}'";
+                    lines.Add(($"  {identifier} = {chip.Code},", Hex(chip.Code)));
+                }
+            }
             lines.Add(("}\n", null));
             lines.AddRange(GetLocationComment(outDir, node, $"Codec for {{@link {name}Enum}}", "@category Codecs"));
-            lines.Add(($"export const {name} = EnumFromString({name}Enum, '{name}');\n", null));
-            // lines.Add(($"export type {name} = typeof {name}Enum;\n", null));
+            lines.Add(($"export const {name} = {codecFactory}({name}Enum, '{name}');\n", null));
+            if (catalog != null)
+            {
+                var codes = string.Join(", ", catalog.Where(c => c.CabinetTool).Select(c => c.Code));
+                lines.Add(($"const cabinetToolCodes = new Set<number>([{codes}]);", null));
+                lines.Add(("/** Encode a known driver ID as NovaLCT 5.9.4's XML ChipType class with its cabinet-tool flag. */", null));
+                lines.Add(("export function encodeChipTypeXml(code: ChipTypeEnum): { ChipCode: number; IsCabinetToolChip: boolean } {", null));
+                lines.Add(("  if (!ChipType.is(code)) throw new TypeError('Unknown driver chip code');", null));
+                lines.Add(("  return { ChipCode: code, IsCabinetToolChip: cabinetToolCodes.has(code) };", null));
+                lines.Add(("}\n", null));
+            }
             using StreamWriter file = new(Path.Join(outDir, $"{name}.ts"));
             // WriteLine($"GenEnum {name}");
             foreach (var line in AlignComments(lines))
@@ -1563,7 +1581,11 @@ namespace gen
 
             foreach (var node in enumNodes)
             {
-                GenEnum(outDir, node, legacyEnums.GetValueOrDefault(node.Identifier.ValueText));
+                var catalog = node.Identifier.ValueText == "OldChipType"
+                    ? ReadChipCatalog(Path.Combine(rootDir, "dll", "ChipUsed.config"), classesCollector.Classes,
+                        node.Members.Select(m => m.Identifier.ValueText))
+                    : null;
+                GenEnum(outDir, node, legacyEnums.GetValueOrDefault(node.Identifier.ValueText), catalog);
                 index.Add(node.Identifier.ValueText);
             }
 
