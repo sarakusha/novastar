@@ -5,10 +5,11 @@ import path from 'path';
 import { notEmpty } from '@novastar/codec';
 import ts, { factory } from 'typescript';
 
-import { getTSConfig, makeImport, printer, saveSourceFile } from './common';
+import { makeImport, printer } from './common';
 
-const root = path.resolve(__dirname, '../generated/api');
-const indexFile = fs.createWriteStream(path.join(root, 'index.ts'));
+const generated = path.resolve(process.argv[2]);
+const root = path.join(generated, 'api');
+const exportsList: string[] = [];
 
 const FalseToken = ts.factory.createToken(ts.SyntaxKind.FalseKeyword);
 
@@ -196,30 +197,13 @@ const extendPrototype = (
   );
 };
 
-const sessionPath = path.resolve(__dirname, '../generated/Session.ts');
-const program = ts.createProgram([sessionPath], getTSConfig());
-const source = program.getSourceFile(sessionPath);
+const sessionPath = path.join(generated, 'Session.ts');
+const source = ts.createSourceFile(sessionPath, fs.readFileSync(sessionPath, 'utf8'), ts.ScriptTarget.Latest);
 
 const isUpperCase = (ch: string) => ch[0].toUpperCase() === ch[0];
 
-// looks like a hack
-const makeValidSourceFile = (filename: string, statements: ts.Statement[]) => {
-  const text = printer.printFile(
-    ts.factory.createSourceFile(
-      statements,
-      ts.factory.createToken(ts.SyntaxKind.EndOfFileToken),
-      ts.NodeFlags.None,
-    ),
-  );
-  return ts.createSourceFile(filename, text, ts.ScriptTarget.Latest, false, ts.ScriptKind.TS);
-};
-
-const nodeText = (node: ts.Node) =>
-  printer.printNode(
-    ts.EmitHint.Unspecified,
-    node,
-    ts.createSourceFile('node', '', ts.ScriptTarget.Latest),
-  );
+// Parsed literals retain offsets in Session.ts. Print them against that source text.
+const nodeText = (node: ts.Node) => printer.printNode(ts.EmitHint.Unspecified, node, source);
 
 const unique = <T>(item: T, index: number, array: T[]) => array.indexOf(item) === index;
 
@@ -265,7 +249,7 @@ const extendSession = (node: ts.MethodDeclaration): void => {
   }
   const packetImport = isReading ? ['Packet'] : ['ErrorType'];
   const srcName = path.join(root, `${name}.ts`);
-  indexFile.write(`export { default as create${name} } from './${name}';${os.EOL}`);
+  exportsList.push(`export { default as create${name} } from './${name}';`);
   const methodSignature = makeMethodSignature(name, parameters, type);
   methods.push(methodSignature);
   const tryParams =
@@ -368,16 +352,8 @@ const extendSession = (node: ts.MethodDeclaration): void => {
     createRequest,
     ...methodPrototypeExtends,
   ];
-  // ts.addSyntheticLeadingComment(
-  //   statements[0],
-  //   ts.SyntaxKind.MultiLineCommentTrivia,
-  //   ' eslint-disable camelcase,no-bitwise,no-nested-ternary ',
-  //   true
-  // );
-  const src = makeValidSourceFile(srcName, statements);
-  saveSourceFile(src);
-  // fs.writeFileSync(srcName, prettier.format(printer.printFile(src), prettierOpts));
-  // console.log(srcName);
+  // The packing stage formats the complete generated tree once.
+  fs.writeFileSync(srcName, statements.map(nodeText).join(os.EOL) + os.EOL);
 };
 
 if (!fs.existsSync(root)) fs.mkdirSync(root);
@@ -391,4 +367,5 @@ const visit = (node: ts.Node): void => {
   }
 };
 
-if (source) ts.forEachChild(source, visit);
+ts.forEachChild(source, visit);
+fs.writeFileSync(path.join(root, 'index.ts'), exportsList.join(os.EOL) + os.EOL);

@@ -1,6 +1,6 @@
 import fs from 'fs';
 
-import prettier, { Options } from 'prettier';
+import prettier from 'prettier';
 import ts, {
   CallExpression,
   Expression,
@@ -128,20 +128,10 @@ export function getTSConfig() {
   return convertResult.options;
 }
 
-let prettierOpts: Options | undefined;
-
-export const getPrettierOptions = (): Promise<Options | undefined> => {
-  if (prettierOpts) return Promise.resolve(prettierOpts);
-  return prettier.resolveConfig(process.cwd()).then(opts => {
-    if (opts) {
-      prettierOpts = opts;
-      prettierOpts.parser = 'typescript';
-    }
-    return prettierOpts;
-  });
-};
-
-if (!prettierOpts) getPrettierOptions().then();
+const prettierOptions = prettier.resolveConfig(process.cwd()).then(options => ({
+  ...options,
+  parser: 'typescript',
+}));
 
 export const makeValidSourceFile = (filename: string, statements: Statement[]) => {
   const text = printer.printFile(
@@ -172,10 +162,7 @@ export const makeImport = (
   return ts.factory.createImportDeclaration(undefined, ic, ms);
 };
 
-export const saveSourceFile = (source: SourceFile): void => {
-  // console.info(`${source.fileName}...`);
-  const src = printer.printFile(source);
-  getPrettierOptions().then(async opts => {
-    fs.writeFileSync(source.fileName, await prettier.format(src, opts));
-  });
+export const saveSourceFile = async (source: SourceFile): Promise<void> => {
+  const text = await prettier.format(printer.printFile(source), await prettierOptions);
+  fs.writeFileSync(source.fileName, text);
 };

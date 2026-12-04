@@ -21,7 +21,7 @@ export default [
       'packages/native/bin/**',
       'packages/native/decompiled/**',
       'packages/native/dll/**',
-      'packages/native/generated/Session.ts',
+      'packages/native/{generated,generated-*}/Session.ts',
       '**/*.spec.ts',
       '**/*.test.ts',
       'packages/screen/src/ScanboardData.test.ts',
@@ -91,7 +91,7 @@ export default [
     },
   },
   {
-    files: ['packages/native/generated/**/*.ts', 'packages/native/lib/common/**/*.ts'],
+    files: ['packages/native/{generated,generated-*}/**/*.ts', 'packages/native/lib/common/**/*.ts'],
     rules: {
       camelcase: 'off',
       'no-bitwise': 'off',

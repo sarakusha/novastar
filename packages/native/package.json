@@ -59,24 +59,13 @@
     }
   },
   "scripts": {
-    "requirements": "node scripts/requirements.cjs",
-    "ilspycmd:install": "dotnet tool restore",
-    "clean": "rimraf bin build decompiled generated obj",
     "decompile": "node scripts/decompile.cjs",
-    "decompile:nix": "pnpm run decompile",
-    "decompile:win": "pnpm run decompile",
-    "gen:build": "dotnet build",
-    "gen:generate": "dotnet run -- ./decompiled ./generated ./lib/common",
-    "gen:split": "ts-node post-gen/splitter.ts",
-    "gen:pack": "ts-node post-gen/pack.ts",
-    "fix:lint": "../../node_modules/.bin/eslint --fix generated/ lib/common/",
+    "generate": "node scripts/generate.cjs",
     "build": "tsdown",
-    "rebuild": "pnpm requirements && rimraf decompiled && pnpm decompile && pnpm compile",
-    "rebuild:win": "pnpm run rebuild",
-    "generate": "node scripts/generate.cjs && pnpm gen:split && pnpm gen:pack && pnpm fix:lint",
-    "compile": "pnpm run generate && pnpm run build",
-    "yalc:push": "yalc push",
-    "yalc:update": "pnpm build && yalc publish --push"
+    "test": "pnpm run build && node --test tests/generated-api.test.cjs",
+    "rebuild": "node scripts/requirements.cjs && rimraf decompiled && pnpm run decompile && pnpm run generate && pnpm run build",
+    "clean": "rimraf bin obj build dist",
+    "yalc:push": "yalc push"
   },
   "devDependencies": {
     "prettier": "^3.10.1"

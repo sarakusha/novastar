@@ -34,14 +34,14 @@ const hasExportKeyword = (st: VariableStatement): boolean =>
 
 const isWithDefaultInitializer = makeIsWithDefaultInitializer(1);
 
-const dir = path.resolve(__dirname, '../generated');
+const dir = path.resolve(process.argv[2]);
 
 function getFiles(directory: string): string[] {
   const entries = readdirSync(directory, { withFileTypes: true });
-  return entries.reduce((acc, dirent) => {
-    const res = path.resolve(directory, dirent.name);
-    return [...acc, ...(dirent.isDirectory() ? getFiles(res) : [res])];
-  }, [] as string[]);
+  return entries.flatMap(dirent => {
+    const pathname = path.join(directory, dirent.name);
+    return dirent.isDirectory() ? getFiles(pathname) : [pathname];
+  });
 }
 
 const files = getFiles(dir);
@@ -143,8 +143,7 @@ files.forEach(sourcePath => {
       }
     });
   } catch (error) {
-    // eslint-disable-next-line no-console
-    console.error(`erorr while processing ${sourcePath}: ${error}`);
+    throw new Error(`Error processing ${sourcePath}`, { cause: error });
   }
 });
 
@@ -231,26 +230,23 @@ const updateBufferInitializer = (prop: PropertyAssignment): PropertyAssignment =
 
 const unions: UnionMap = parseUnions();
 
-files
+const writes = files
   .filter(
     filename =>
       !['AddressMapping.ts', 'unions.ts', 'SingleRefreshRateParam.ts'].includes(
         path.basename(filename)
       )
   )
-  .forEach(sourceName => {
+  .flatMap(sourceName => {
     const source = program.getSourceFile(sourceName);
-    if (source) {
-      const transformer = makeTransformer(updateWithDefault, updateBufferInitializer, unions);
-      const result = ts.transform(source, [transformer], config);
-      // eslint-disable-next-line no-console
-      if (result.diagnostics?.length) console.error(result.diagnostics);
-      else {
-        result.transformed.forEach(transformed => {
-          saveSourceFile(transformed);
-        });
-      }
+    if (!source) throw new Error(`Missing TypeScript source: ${sourceName}`);
+    const transformer = makeTransformer(updateWithDefault, updateBufferInitializer, unions);
+    const result = ts.transform(source, [transformer], config);
+    if (result.diagnostics?.length) {
+      const messages = result.diagnostics.map(d => ts.flattenDiagnosticMessageText(d.messageText, '\n'));
+      throw new Error(`Error transforming ${sourceName}: ${messages.join('\n')}`);
     }
+    return result.transformed.map(saveSourceFile);
   });
 
 // console.log(Object.keys(typesStatements));
@@ -282,6 +278,9 @@ if (stats.length) {
   );
 }
 
-const typesPath = path.resolve(__dirname, '../lib/common/types.ts');
+const typesPath = path.resolve(process.argv[3]);
 const types = makeValidSourceFile(typesPath, stats);
-saveSourceFile(types);
+Promise.all([...writes, saveSourceFile(types)]).catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});

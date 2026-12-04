@@ -22,7 +22,7 @@ try {
       stdio: 'inherit',
     });
   } catch {
-    throw new Error('Could not run the project decompiler. Run pnpm run ilspycmd:install.');
+    throw new Error('Could not run the project decompiler. Run dotnet tool restore in packages/native.');
   }
 } catch (error) {
   console.error(error.message);

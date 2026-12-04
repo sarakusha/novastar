@@ -4,5 +4,7 @@ _ReSharper.*
 /bin/
 /obj/
 /decompiled/
+/generated-*/
+/.generate-swap/
 /build/
 /dist/

@@ -152,23 +152,20 @@ pnpm --filter @novastar/codec run build
 cd packages/native
 ```
 
-Install the [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0). Restore the project's pinned ILSpy tool and check the prerequisites.
+Install the [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) and restore the pinned ILSpy tool with `dotnet tool restore` in `packages/native`.
+
+Run this command to regenerate TypeScript from the C# files in `decompiled/`.
 
 ```bash
-pnpm run ilspycmd:install
-pnpm run requirements
+pnpm run generate
 ```
 
-To go from the DLLs in `dll/` to a built package in `dist/`, run:
+This runs the C# converter, splits the API into request factories, packs shared codecs and runs ESLint before replacing `generated/` and `lib/common/types.ts`. Unsupported methods are listed by name and have a throwing stub in `generated/Session.ts`.
 
-```bash
-pnpm run rebuild
-```
-
-To keep or edit the intermediate C# files, run the stages separately:
-
-```bash
-pnpm run decompile  # dll/ -> decompiled/ (one .cs per assembly)
-pnpm run generate   # decompiled/ -> generated/ and lib/common/types.ts
-pnpm run build      # generated/ -> dist/
-```
+| Command | Result |
+| --- | --- |
+| `pnpm run decompile` | Decompile the DLLs in `dll/` to C# in `decompiled/`. |
+| `pnpm run build` | Build the checked-in TypeScript into `dist/`. |
+| `pnpm test` | Build the package and check packet bytes and addresses through its public API. |
+| `pnpm run rebuild` | Recreate `decompiled/` from the DLLs, regenerate TypeScript and build the package. |
+| `pnpm run clean` | Remove local build output from `bin/`, `obj/`, `build/` and `dist/`. |
