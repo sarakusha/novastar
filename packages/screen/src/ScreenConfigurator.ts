@@ -1,4 +1,4 @@
-// cspell:ignore ScanBoradParamAccessor
+// cspell:ignore ScanBoradParamAccessor Borad Cofig Readback
 /* eslint-disable no-bitwise */
 import { Duplex } from 'stream';
 
@@ -14,6 +14,7 @@ import {
 } from '@novastar/codec';
 import AddressMapping from '@novastar/native/AddressMapping';
 import { BaudRateTypeEnum } from '@novastar/native/BaudRateType';
+import { GraphicsDVIPortInfo } from '@novastar/native/GraphicsDVIPortInfo';
 import { LEDDisplyTypeEnum } from '@novastar/native/LEDDisplyType';
 import { PortScanBoardInfo } from '@novastar/native/PortScanBoardInfo';
 import type { ScanBoardProperty } from '@novastar/native/ScanBoardProperty';
@@ -46,6 +47,7 @@ import {
 import {
   decodeRedundancyInfo,
   encodeRedundancyInfo,
+  normalizedRedundancy,
   ReduFlag,
   RedundancyInfo,
 } from './RedundancyInfo';
@@ -71,7 +73,10 @@ import {
   LEDDisplayInfo,
   minimax,
 } from './common';
-import { decodeScreenConfig } from './screenConfigFile';
+import { decodeScreenConfig, type ScrConfig } from './screenConfigFile';
+import { firstTopologySender, readTopologyVirtualMode } from './TopologyVirtual';
+import { cloneConfigValue } from './cloneConfigValue';
+import { applyPreparedTopology, prepareLiveTopology } from './Topology';
 import convertLEDDisplayInfoToScreenDataInSoftSpace from './convertLEDDisplayInfoToScreenDataInSoftSpace';
 import convertScreenDataInSoftSpaceToLEDDisplayInfo from './convertScreenDataInSoftSpaceToLEDDisplayInfo';
 import enumerateDevices from './enumerator';
@@ -162,6 +167,57 @@ export default class ScreenConfigurator {
    * @see Nova.LCT.GigabitSystem.CommonInfoAccessor.dll — ScreenInfoAccessor.SaveDviScreenInfoToHW
    */
   save: () => Promise<void> = this.queue(this.saveImpl);
+
+  /**
+   * Discover already-addressed senders and read the complete stored screen layout using read requests.
+   * DSCI supplies the graphics input. NSSD and CABS use the NovaLCT graphics defaults (1440 × 900).
+   * @see Nova.LCT.GigabitSystem.CommonInfoAccessor.dll — ScreenInfoAccessor.LoadDviScreenInfoFromHW
+   */
+  readTopology = this.queue(this.readTopologyImpl);
+
+  private async readTopologyImpl(): Promise<ScrConfig> {
+    await this.reloadImpl(false, true);
+    const config: ScrConfig = {
+      version: 1006,
+      dviVersion: 1001,
+      dviInfo: makeStruct(GraphicsDVIPortInfo, {}),
+      ...this.#legacyTopology,
+      screens: this.#screens,
+      modulations: this.#modulations.length ? this.#modulations : this.#legacyTopology?.modulations,
+    };
+    return cloneConfigValue(config);
+  }
+
+  /**
+   * Apply SCR geometry to previously discovered senders and their receiving cards. All requests
+   * are prepared before the first write. A negative acknowledgement stops the transfer.
+   * @see Nova.LCT.GigabitSystem.LEDConfigAccessor.dll — ScreenCofigAccessorNew.SendScreenInfoToHW
+   */
+  async applyTopology(config: ScrConfig): Promise<void> {
+    return this.#applyLayout(cloneConfigValue(config));
+  }
+
+  #applyLayout = this.queue(async (config: ScrConfig) => {
+    const prepared = await prepareLiveTopology(
+      this.session,
+      config,
+      this.devices,
+      normalizedRedundancy(this.reduList),
+    );
+    await applyPreparedTopology(this.session, prepared);
+    this.#screens = config.screens;
+  });
+
+  /**
+   * Save the supplied cabinet layout to the referenced senders' software space. The other NSSD
+   * sections are preserved. Call applyTopology separately to update the active geometry.
+   * @see Nova.LCT.GigabitSystem.CommonInfoAccessor.dll — ScreenInfoAccessor.SaveDviScreenInfoToHW
+   */
+  async persistTopology(config: ScrConfig): Promise<void> {
+    return this.#persistLayout(cloneConfigValue(config.screens));
+  }
+
+  #persistLayout = this.queue((screens: LEDDisplayInfo[]) => this.writeScreenDescriptions(screens));
 
   /**
    * Apply the original RCFGX BIN to one physical card, waiting for each native write.
@@ -328,6 +384,9 @@ export default class ScreenConfigurator {
 
   #screens: LEDDisplayInfo[] = [];
 
+  // Legacy DSCI retains graphics geometry and file extensions; newer software spaces store cabinets.
+  #legacyTopology?: ScrConfig;
+
   #reduList: Required<SenderRedundancyInfo>[] = [];
 
   #modulations: Required<SenderModulationInfo>[] = [];
@@ -350,7 +409,7 @@ export default class ScreenConfigurator {
     return this.#screens;
   }
 
-  /** Primary and backup sender-port mappings discovered during reload. */
+  /** Stored REDU mappings in NovaLCT's one-based sender and port numbering. */
   get reduList(): ReadonlyArray<Readonly<Required<SenderRedundancyInfo>>> {
     return this.#reduList;
   }
@@ -363,6 +422,7 @@ export default class ScreenConfigurator {
   /** Clear cached devices, screens, redundancy and modulation without device I/O. */
   reset(): void {
     this.#devices = [];
+    this.#legacyTopology = undefined;
     this.#screens = [];
     this.#reduList = [];
     this.#modulations = [];
@@ -394,10 +454,11 @@ export default class ScreenConfigurator {
     if (toRead && this.screens.length === 0) return [];
     const scr = this.screens[screen];
     if (!scr) throw new TypeError(`Invalid screen index: ${screen}`);
+    const redundancy = normalizedRedundancy(this.reduList);
     const list = GetScreenPortAddrInfo(scr).flatMap(
       ({ SenderIndex, PortIndex, MinConnectIndex, LoadScannerCount }) => {
         const { SlaveSenderIndex, SlavePortIndex } =
-          this.reduList.find(
+          redundancy.find(
             (item) => item.MasterPortIndex === PortIndex && item.MasterSenderIndex === SenderIndex,
           ) ?? {};
         return toRead
@@ -591,22 +652,37 @@ export default class ScreenConfigurator {
    * ScreenInfoAccessor::LoadDviScreenInfoFromHW
    * NovaLCT::FormMain::OnEquipmentChangeEvent
    */
-  protected async reloadImpl(): Promise<void> {
+  protected async reloadImpl(setSortOrder = true, readVirtualModes = false): Promise<void> {
     this.reset();
     const previousLength = this.session.connection.maxLength;
     const sections = new Map<number, ScreenDataInSoftSpace[]>();
+    const nssdSenders = new Set<number>();
     try {
-      this.#devices = await enumerateDevices(this.session);
+      this.#devices = await enumerateDevices(this.session, setSortOrder);
       await series(this.devices, async ({ maxPackageSize, model }, index) => {
         if (!IsSystemController(model)) return;
         this.session.connection.maxLength = maxPackageSize;
-        await this.readBase(index, sections);
+        await this.readBase(index, sections, nssdSenders);
         await this.readRedundancy(index);
         await this.readModulation(index);
       });
       this.#screens.push(
         ...packAndSortCabinets(sections).map(convertScreenDataInSoftSpaceToLEDDisplayInfo),
       );
+      if (readVirtualModes) {
+        const modes = new Map<number, Awaited<ReturnType<typeof readTopologyVirtualMode>>>();
+        for (const screen of this.#screens) {
+          const sender = firstTopologySender(screen);
+          if (sender === undefined || !nssdSenders.has(sender)) continue;
+          let mode = modes.get(sender);
+          if (!mode) {
+            // eslint-disable-next-line no-await-in-loop
+            mode = await readTopologyVirtualMode(this.session, sender);
+            modes.set(sender, mode);
+          }
+          screen.VirtualModeParams = cloneConfigValue(mode);
+        }
+      }
     } catch (error) {
       this.reset();
       throw error;
@@ -617,9 +693,20 @@ export default class ScreenConfigurator {
 
   /** ScreenInfoAccessor.SaveDviScreenInfoToHW and NewSoftSpaceBasicAccessor. */
   protected async saveImpl(): Promise<void> {
-    const groups = splitScreensByDevice(
-      this.screens.map(convertLEDDisplayInfoToScreenDataInSoftSpace),
-    );
+    return this.writeScreenDescriptions(this.screens);
+  }
+
+  private async writeScreenDescriptions(
+    screens: readonly Readonly<LEDDisplayInfo>[],
+  ): Promise<void> {
+    const write = await this.prepareScreenDescriptions(screens);
+    return write();
+  }
+
+  private async prepareScreenDescriptions(
+    layouts: readonly Readonly<LEDDisplayInfo>[],
+  ): Promise<() => Promise<void>> {
+    const groups = splitScreensByDevice(layouts.map(convertLEDDisplayInfoToScreenDataInSoftSpace));
     const targets = Array.from(groups, ([sender, screens]) => {
       const device = this.devices[sender];
       if (
@@ -637,12 +724,19 @@ export default class ScreenConfigurator {
         this.session.connection.maxLength = maxLength;
         return prepareScreenSoftSpace(this.session, sender, screens);
       });
-      await series(targets, async ({ sender, maxLength }, index) => {
-        this.session.connection.maxLength = maxLength;
-        const image = images[index];
-        await this.session.SetSender_ScreenConfigFlagSpace(sender, false, [85, 0]);
-        await this.session.SetSender_SoftwareSpace(sender, false, image, image.length, 0);
-      });
+      return async () => {
+        const prior = this.session.connection.maxLength;
+        try {
+          await series(targets, async ({ sender, maxLength }, index) => {
+            this.session.connection.maxLength = maxLength;
+            const image = images[index];
+            await this.session.SetSender_ScreenConfigFlagSpace(sender, false, [85, 0]);
+            await this.session.SetSender_SoftwareSpace(sender, false, image, image.length, 0);
+          });
+        } finally {
+          this.session.connection.maxLength = prior;
+        }
+      };
     } finally {
       this.session.connection.maxLength = previousLength;
     }
@@ -754,7 +848,11 @@ export default class ScreenConfigurator {
     );
   }
 
-  private async readBase(index: number, sections: Map<number, ScreenDataInSoftSpace[]>) {
+  private async readBase(
+    index: number,
+    sections: Map<number, ScreenDataInSoftSpace[]>,
+    nssdSenders: Set<number>,
+  ) {
     debug(`try readBase:${index}`);
     const spaceHeader = await this.session.ReadSender_SoftwareSpace(
       index,
@@ -767,7 +865,9 @@ export default class ScreenConfigurator {
     const header = spaceHeader.slice(0, 4).toString('ascii');
     debug(`readBase: ${header}`);
     switch (header) {
-      case 'NSSD': // after sendConfig;
+      case 'NSSD':
+      case 'CABS':
+        if (header === 'NSSD') nssdSenders.add(index);
         sections.set(index, await readSoftSpaceScreens(this.session, index, spaceHeader));
         return;
       case DviScreenInfoFlag:
@@ -808,7 +908,9 @@ export default class ScreenConfigurator {
       DviScreenConfigInfo.baseSize + dviInfoLength + screenInfoLength + adjustInfoLength,
       SoftwareSpaceBaseAddress.BASE_ADDRESS,
     );
-    const { screens } = decodeScreenConfig(data);
+    const decoded = decodeScreenConfig(data);
+    this.#legacyTopology ??= decoded;
+    const { screens } = decoded;
     this.#screens = index === 0 ? screens : this.#screens.concat(screens);
   }
 

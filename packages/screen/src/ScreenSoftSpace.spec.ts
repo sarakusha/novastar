@@ -55,7 +55,7 @@ async function foreignSection() {
 
 function setup(images: Buffer[], senders: number[]) {
   const session = {
-    connection: { maxLength: 128 },
+    connection: { maxLength: 128, send: jest.fn(async () => ({ data: Buffer.from([0]) })) },
     ReadSender_SoftwareSpace: jest.fn(async (sender: number, length: number, offset: number) =>
       offset >= images[sender].length
         ? Buffer.alloc(length)
@@ -140,6 +140,51 @@ describe('sender screen software space', () => {
           ],
         },
       ]);
+    } finally {
+      discover.mockRestore();
+    }
+  });
+
+  it('retains the live NSSD UUID and sparse grid when reading and persisting a snapshot', async () => {
+    const images = [Buffer.alloc(512)];
+    const { ctrl, session, api } = setup(images, [0]);
+    const original = makeStruct(StandardLEDDisplayInfo, {
+      Type: 1,
+      UUID: 'read-persist',
+      ScanBoardCols: 2,
+      ScanBoardRows: 1,
+      ScannerRegionList: [
+        makeStruct(ScanBoardRegionInfo, {
+          SenderIndex: 0,
+          Width: 40,
+          Height: 20,
+          X: 4,
+          ColIndexInScreen: 0,
+        }),
+        makeStruct(ScanBoardRegionInfo, { Width: 0, Height: 0, ColIndexInScreen: 1 }),
+      ],
+    });
+    jest.spyOn(ctrl, 'screens', 'get').mockReturnValue([original]);
+    await ctrl.save();
+    const discover = jest.spyOn(enumeration, 'default').mockResolvedValue([...ctrl.devices]);
+    try {
+      const loaded = new ScreenConfigurator(api);
+      const snapshot = await loaded.readTopology();
+      expect(discover).toHaveBeenCalledWith(api, false);
+      expect(snapshot.screens[0]).toMatchObject({
+        UUID: 'read-persist',
+        VirtualModeParams: { IsVirtualScreen: false },
+        ScannerRegionList: [
+          { Width: 40, X: 4 },
+          { Width: 0, Height: 0 },
+        ],
+      });
+      expect(snapshot.screens[0]).not.toBe(loaded.screens[0]);
+      expect(session.connection.send).toHaveBeenCalledTimes(3);
+      await loaded.persistTopology(snapshot);
+      await expect(readSoftSpaceScreens(api, 0, images[0].subarray(0, 512))).resolves.toMatchObject(
+        [{ UUID: 'read-persist' }],
+      );
     } finally {
       discover.mockRestore();
     }

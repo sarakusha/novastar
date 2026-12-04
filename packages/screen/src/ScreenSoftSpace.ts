@@ -7,6 +7,7 @@ import * as t from 'io-ts';
 
 import { FileInfoObject, FileInfoObjectList, ScreenFileType, ScreenFileVersion } from './FileInfo';
 import type { SessionAPI } from './Session';
+import { decodeCabs } from './TopologyCabs';
 import {
   ParamSize,
   SoftwareSpaceHeader,
@@ -19,6 +20,15 @@ const headerSize = 512;
 const directoryOffset = 1024;
 const filesOffset = 8192;
 const spaceLimit = SoftwareSpaceBaseAddress.REDUNDANCY_BASE_ADDRESS;
+// Bound expanded JSON before handing its declared size to the LZMA decoder.
+const expandedLimit = 64 * 1024 * 1024;
+async function unpackJson(props: Buffer | string, length: number, data: Buffer) {
+  if (!Number.isSafeInteger(length) || length < 1 || length > expandedLimit)
+    throw new RangeError('Invalid NSSD expanded size');
+  const json = await unpack(props, length, data);
+  if (Buffer.byteLength(json) !== length) throw new RangeError('Invalid NSSD expanded data length');
+  return JSON.parse(json);
+}
 const screenList = t.type({ ScreenDataInSoftSpace: t.array(ScreenDataInSoftSpace) });
 const checksum = (data: Buffer) => crc16(data, 0x55aa);
 const isScreen = (info: FileInfoObject) =>
@@ -47,8 +57,22 @@ async function readDirectory(session: SessionAPI, sender: number, header: Buffer
   const data = await session.ReadSender_SoftwareSpace(sender, length, directoryOffset);
   if (data.length !== length || checksum(data) !== fields.fileInfoCRC)
     throw new Error('Invalid NSSD directory checksum');
-  const directory = JSON.parse(await unpack(params.subarray(2), fields.fileInfoSize, data));
+  const directory = await unpackJson(params.subarray(2), fields.fileInfoSize, data);
   if (!FileInfoObjectList.is(directory)) throw new Error('Invalid NSSD section directory');
+  const ordered = [...directory.SectionFormat].sort((a, b) => a.Addr - b.Addr);
+  let end = filesOffset;
+  for (const section of ordered) {
+    const offset = section.Addr - AddressMapping.Sender_SoftwareSpaceAddr;
+    if (
+      !Number.isSafeInteger(offset) ||
+      offset < end ||
+      !Number.isSafeInteger(section.DestLength) ||
+      section.DestLength < 0 ||
+      section.DestLength > spaceLimit - offset
+    )
+      throw new RangeError('Invalid NSSD section range');
+    end = offset + section.DestLength;
+  }
   return directory;
 }
 
@@ -73,15 +97,23 @@ async function readSection(session: SessionAPI, sender: number, info: FileInfoOb
  * @see Nova.LCT.GigabitSystem.CommonInfoAccessor.dll — ScreenInfoAccessor.NewSoftSpaceReadCompeleteCallBack
  */
 export async function readSoftSpaceScreens(session: SessionAPI, sender: number, header: Buffer) {
+  if (header.length !== headerSize) throw new Error('Invalid sender software-space header size');
+  if (header.toString('ascii', 0, 4) === 'CABS') {
+    // NewSoftSpaceBasicAccessor.IrScreen_START_ADDR is 0x05010000.
+    const offset = 0x05010000 - AddressMapping.Sender_SoftwareSpaceAddr;
+    const length = header.readUInt32LE(22);
+    if (!length || length > spaceLimit - offset) throw new Error('Invalid CABS payload length');
+    const data = await session.ReadSender_SoftwareSpace(sender, length, offset);
+    if (data.length !== length) throw new Error('Truncated CABS payload');
+    return decodeCabs(data);
+  }
   const directory = await readDirectory(session, sender, header);
   const screens: ScreenDataInSoftSpace[] = [];
   for (const info of directory.SectionFormat.filter(isScreen)) {
     // eslint-disable-next-line no-await-in-loop
     const data = await readSection(session, sender, info);
     // eslint-disable-next-line no-await-in-loop
-    const decoded = screenList.decode(
-      JSON.parse(await unpack(info.DecompressProps, info.SrcLength, data)),
-    );
+    const decoded = screenList.decode(await unpackJson(info.DecompressProps, info.SrcLength, data));
     if (isLeft(decoded)) throw new Error('Invalid NSSD screen list');
     screens.push(...decoded.right.ScreenDataInSoftSpace);
   }
@@ -102,9 +134,11 @@ export async function prepareScreenSoftSpace(
   const nssd = signature === 'NSSD';
   if (
     header.length !== headerSize ||
-    (!nssd && signature !== 'DSCI' && header.readUInt32LE() !== 0)
+    (!nssd && signature !== 'CABS' && signature !== 'DSCI' && header.readUInt32LE() !== 0)
   )
     throw new Error('Unsupported sender software space');
+  // CABS contains just the topology payload. Verify it before replacing it with NSSD.
+  if (signature === 'CABS') await readSoftSpaceScreens(session, sender, header);
   const directory = nssd ? await readDirectory(session, sender, header) : { SectionFormat: [] };
   const src = Buffer.from(
     JSON.stringify({

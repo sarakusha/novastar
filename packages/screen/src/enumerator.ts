@@ -102,11 +102,14 @@ async function readDeviceInfo(session: SessionAPI, index: number): Promise<Devic
  * ControllerProcessor::FindEquipment
  * @param session
  */
-export default async function enumerateDevices(session: SessionAPI): Promise<DeviceInfo[]> {
+export default async function enumerateDevices(
+  session: SessionAPI,
+  setSortOrder = true,
+): Promise<DeviceInfo[]> {
   const devices: DeviceInfo[] = [];
   session.pushTimeout(1500);
   try {
-    await session.SetSortOrder(SystemAddress.SENDER_BROADCAST_ADDRESS, true, 0);
+    if (setSortOrder) await session.SetSortOrder(SystemAddress.SENDER_BROADCAST_ADDRESS, true, 0);
     for (let i = 0; ; i += 1) {
       const info = await readDeviceInfo(session, i);
       if (!info) break;

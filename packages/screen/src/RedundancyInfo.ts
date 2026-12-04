@@ -47,3 +47,16 @@ export const encodeRedundancyInfo = (
   info.crc = crc16(raw.slice(dataOffset), 0);
   return raw;
 };
+
+/** Translate the stored one-based NovaLCT REDU entries to physical addresses used by native requests.
+ * @see Nova.LCT.GigabitSystem.LEDScreenConfig.dll — UC_SendCardBackupRestore.ReduInfoReduce
+ */
+export const normalizedRedundancy = (
+  rows: readonly Readonly<Required<SenderRedundancyInfo>>[],
+): Required<SenderRedundancyInfo>[] =>
+  rows.map((row) => ({
+    MasterSenderIndex: row.MasterSenderIndex - 1,
+    MasterPortIndex: row.MasterPortIndex - 1,
+    SlaveSenderIndex: row.SlaveSenderIndex - 1,
+    SlavePortIndex: row.SlavePortIndex - 1,
+  }));

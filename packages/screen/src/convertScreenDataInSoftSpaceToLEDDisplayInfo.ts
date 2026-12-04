@@ -8,6 +8,55 @@ import { makeStruct } from '@novastar/native/common';
 
 import { LEDDisplayInfo } from './common';
 
+// NewScreenDataConvertor.ConvertFromSoftSpaceToEditZone indexes the standard grid by row and column.
+function standardRegions(screen: ScreenDataInSoftSpace): ScanBoardRegionInfo[] {
+  const size = screen.CabinetCol * screen.CabinetRow;
+  if (size > 1_000_000 || size < screen.CabinetInDevice.length)
+    throw new RangeError('Invalid cabinet grid size');
+  const grid = new Array<ScanBoardRegionInfo>(size);
+  for (const [index, cab] of screen.CabinetInDevice.entries()) {
+    const row = cab.RowIndexInScreen ?? Math.floor(index / screen.CabinetCol);
+    const col = cab.ColIndexInScreen ?? index % screen.CabinetCol;
+    const pos = row * screen.CabinetCol + col;
+    if (
+      !Number.isInteger(row) ||
+      row < 0 ||
+      row >= screen.CabinetRow ||
+      !Number.isInteger(col) ||
+      col < 0 ||
+      col >= screen.CabinetCol ||
+      grid[pos]
+    )
+      throw new TypeError('Invalid or duplicate standard cabinet grid position');
+    grid[pos] = makeStruct(ScanBoardRegionInfo, {
+      SenderIndex: cab.DevID,
+      PortIndex: cab.NetPort,
+      ConnectIndex: cab.ConnectID,
+      X: cab.XPos,
+      Y: cab.YPos,
+      Width: cab.Width,
+      Height: cab.Height,
+      RowIndexInScreen: row,
+      ColIndexInScreen: col,
+      DVIIndex: cab.DviIndex,
+    });
+  }
+  return Array.from(
+    { length: size },
+    (_, i) =>
+      grid[i] ??
+      makeStruct(ScanBoardRegionInfo, {
+        SenderIndex: 0,
+        PortIndex: 0,
+        ConnectIndex: 0,
+        Width: 0,
+        Height: 0,
+        RowIndexInScreen: Math.floor(i / screen.CabinetCol),
+        ColIndexInScreen: i % screen.CabinetCol,
+      }),
+  );
+}
+
 export default function convertScreenDataInSoftSpaceToLEDDisplayInfo(
   scr: ScreenDataInSoftSpace,
 ): LEDDisplayInfo {
@@ -36,8 +85,6 @@ export default function convertScreenDataInSoftSpaceToLEDDisplayInfo(
         })),
       });
     case LEDDisplyTypeEnum.StandardType:
-      if ((scr.CabinetCol ?? 0) * (scr.CabinetRow ?? 0) !== (scr.CabinetInDevice?.length ?? 0))
-        throw new TypeError('Invalid CabinetInDevice');
       return makeStruct(StandardLEDDisplayInfo, {
         UUID: scr.UUID,
         Type: LEDDisplyTypeEnum.StandardType,
@@ -47,27 +94,14 @@ export default function convertScreenDataInSoftSpaceToLEDDisplayInfo(
         DVIOffest: scr.DVIlist,
         ScanBoardCols: scr.CabinetCol,
         ScanBoardRows: scr.CabinetRow,
-        ScannerRegionList: scr.CabinetInDevice?.map(
-          (cab) =>
-            ({
-              SenderIndex: cab.DevID,
-              PortIndex: cab.NetPort,
-              ConnectIndex: cab.ConnectID,
-              X: cab.XPos,
-              Y: cab.YPos,
-              Width: cab.Width,
-              Height: cab.Height,
-              RowIndexInScreen: cab.RowIndexInScreen,
-              ColIndexInScreen: cab.ColIndexInScreen,
-              DVIIndex: cab.DviIndex,
-            }) as ScanBoardRegionInfo,
-        ),
+        ScannerRegionList: standardRegions(scr),
       });
     case LEDDisplyTypeEnum.ComplexType:
       return makeStruct(ComplexLEDDisplayInfo, {
         UUID: scr.UUID,
         Type: LEDDisplyTypeEnum.ComplexType,
         VirtualMode: scr.VirMode,
+        DVIOffest: scr.DVIlist,
         ScanBoardRegionInfoList: scr.CabinetInDevice?.map(
           (cab) =>
             ({
@@ -78,6 +112,7 @@ export default function convertScreenDataInSoftSpaceToLEDDisplayInfo(
               Y: cab.YPos,
               Width: cab.Width,
               Height: cab.Height,
+              DVIIndex: cab.DviIndex,
             }) as ScanBoardRegionInfo,
         ),
       });

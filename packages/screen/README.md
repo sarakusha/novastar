@@ -1,6 +1,6 @@
 # @novastar/screen
 
-<!-- cspell:ignore Configurator RCCB reseiving SoftWareSpaceAnalyser GetScanBordInfo ScanBoradParamAccessor -->
+<!-- cspell:ignore readback Cofig Configurator RCCB reseiving SoftWareSpaceAnalyser GetScanBordInfo ScanBoradParamAccessor -->
 
 Go to [API](https://sarakusha.github.io/novastar/modules/_novastar_screen.html) documentation.
 
@@ -104,7 +104,8 @@ point tables, gamma and driver RAM. It requires no topology discovery. `snapshot
 contains the original register buffers. `snapshot.observed` contains the fields decoded
 into XML, including the supported driver, dimensions, brightness, and applicable tables.
 The ordinary `snapshot.property` also includes the defaults supplied by the native XML model.
-Chip-specific XML decoding has dedicated support for ICN2053 and ICN2050. Other recognized
+Chip-specific XML decoding includes ICN2053 and ICN2050. The base timing fields come from the
+parameter table. Some vendor chip plug-ins further adjust them for display in the editor. Other recognized
 drivers retain their register data in the BIN. NovaLCT edits that rely on private driver
 fields require a complete XML decoder for that driver.
 
@@ -129,7 +130,8 @@ preserved so it can be found directly in ILSpy.
 | Operation | Assembly | Class and method |
 | --- | --- | --- |
 | SCR files | [Nova.LCT.GigabitSystem.CommonInfoAccessor.dll](../native/dll/Nova.LCT.GigabitSystem.CommonInfoAccessor.dll) | `ScreenInfoAccessor.LoadDviScreenInfoFromFile` / `SaveDviScreenInfoToFile`, `SoftWareSpaceAnalyser.ArrayToDviScreenInfo` / `DviScreenInfoToArray` |
-| Sender topology | Same assembly | `ScreenInfoAccessor.LoadDviScreenInfoFromHW` / `SaveDviScreenInfoToHW`, `NewScreenDataConvertor.GetDeviceScreenData`, `NewSoftSpaceBasicAccessor.CompressFile` / `ConstructSpaceHeader` |
+| Active screen geometry | `Nova.LCT.GigabitSystem.LEDConfigAccessor.dll` | `ScreenCofigAccessorNew.SendScreenInfoToHW` and `ScannerPositionFileCreator.WriteScannerPositionFile`; see the [native XY table request](../native/generated/api/SetEthernetPortScannerXYBuffer.ts). |
+| Sender topology | [Nova.LCT.GigabitSystem.CommonInfoAccessor.dll](../native/dll/Nova.LCT.GigabitSystem.CommonInfoAccessor.dll) | `ScreenInfoAccessor.LoadDviScreenInfoFromHW` / `SaveDviScreenInfoToHW`, `NewScreenDataConvertor.GetDeviceScreenData`, `NewSoftSpaceBasicAccessor.CompressFile` / `ConstructSpaceHeader` |
 | SCFG | `NovaLCT.exe` and `Nova.LCT.GigabitSystem.LEDScreenConfig.dll` | `FrmSysConfigMode.DeserializeSysConfigFile`, `Form_LEDScreenConfig.SaveSystemConfig`, `SystemParameterConfigXmlSerializer.Get` |
 | RCFGX archive and RCCB | `Nova.LCT.GigabitSystem.LEDScreenConfig.dll` | `RcfgxOperation.GetScanBordInfo` / `SaveScanProToFile`, `BackUpFileSaver.GetScannerBinData` |
 | Read one card and construct RCCB | `ScanBoardFormatPainter.dll` | `FormatPainter.InitRegisterAddr`, `ReadFormatPainterData`, `GetScanBoardPropertyByData`, `AdditionalRegisterAddr` and `ScannerReaderOperate.SetBinData` / `GetScannerBinData`. The UI entry is `UC_ScanBoard.crystalButton_loadFromScanBoard_Click` in `Nova.LCT.GigabitSystem.LEDScreenConfig.dll`. |
@@ -145,6 +147,44 @@ For the XML-only RCFGX, the BIN contained `00 00` and
 `CustomTransform.LoadScanProFileBySuffix` read the XML as a 200-pixel-wide card with
 brightness 42 and chip properties of type `Chip2053ExtendPropety`.
 [Receiving-card model and XML reader](../native/dll/Nova.LCT.GigabitSystem.DataClass.dll)
+
+Using register replies reconstructed from the Q8 fixture, NovaLCT 5.9.4 and this reader
+produced identical 30,473-byte RCCB files with 34 records. NovaLCT opened the resulting
+RCFGX and reported ICN2053, 200 × 320 pixels and brightness 255. This comparison used the
+original Windows DLLs and fixture data.
+
+### Read, apply and save an entire screen layout
+
+```ts
+import { loadScreenConfig, saveScreenConfig, ScreenConfigurator } from '@novastar/screen';
+
+const controller = new ScreenConfigurator(session);
+const before = await controller.readTopology();
+saveScreenConfig('original.scr', before);
+
+const layout = loadScreenConfig('installation.scr');
+await controller.applyTopology(layout);   // updates active geometry
+await controller.persistTopology(layout); // updates the referenced senders' stored cabinet layout
+```
+
+`readTopology()` discovers already-addressed senders using read requests and returns an
+independent SCR model. It accepts legacy DSCI, NSSD and CABS software spaces, plus supported
+quick configurations. For NSSD and CABS, NovaLCT assembles cabinets across senders by screen
+UUID and supplies default graphics input dimensions of 1440 × 900. On NSSD controllers the
+reader also queries the virtual-mode settings. A failure to decode a required section rejects
+the read.
+
+`applyTopology(layout)` uses the senders discovered by `readTopology()` or `reload()`.
+It validates the screens, connections and supported routing modes before submitting native
+DVI, port, cabinet and recalculation requests. Each targeted write requires an acknowledgement.
+After success, the configurator's `screens` represent the applied layout. A transport failure
+can leave earlier writes active. Distributor routing and unsupported controller-specific
+modes are rejected before the first write.
+
+`persistTopology(layout)` writes cabinet descriptions to sender software space. As with
+`save()`, the library prepares every target image before writing and preserves unrelated NSSD
+sections. This stores the cabinet layout; the input geometry and receiver flash each have
+their own hardware operations.
 
 ### NCP cabinet packages
 
@@ -276,7 +316,7 @@ screen and card indices are zero-based.
 | --- | --- |
 | `await reload()` | Discovers senders and reads screen topology, redundancy and modulation settings from supported controllers. |
 | `devices`, `screens` | Read-only lists of discovered senders and configured screen layouts. A device entry includes its model, port count and maximum packet size. |
-| `reduList`, `modulations` | Read-only lists of sender redundancy mappings and modulation settings loaded by `reload()`. |
+| `reduList`, `modulations` | Read-only lists of sender redundancy mappings and modulation settings loaded by `reload()`. Stored REDU sender and port numbers are one-based. Methods which take physical targets use zero-based indices. |
 | `reset()` | Synchronously clears all four local lists. The connection stays open. |
 | `await save()` | Writes the current screen topology to the software space of the senders it references. |
 | `GetScreenAllPort(screen, toRead = false)` | Returns `SenderIndex`, `PortIndex` and `ScanIndex` targets, plus backup sender and port indices where configured. Pass `true` for individual receiving cards. The default yields a group address for every output port used by the screen. |

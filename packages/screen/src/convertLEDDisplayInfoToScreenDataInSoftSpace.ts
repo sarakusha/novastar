@@ -65,7 +65,7 @@ export default function convertLEDDisplayInfoToScreenDataInSoftSpace(
       CabinetRow: scr.ScanBoardRows,
       DVIlist: scr.DVIOffest,
       DviSelect: first?.DviSelect ?? DviSelectModeEnum.DVI,
-      CabinetInDevice: scr.ScannerRegionList?.map((region) =>
+      CabinetInDevice: scr.ScannerRegionList?.map((region, i) =>
         makeStruct(CabinetInDevice, {
           DevID: region.SenderIndex,
           NetPort: region.PortIndex,
@@ -74,8 +74,8 @@ export default function convertLEDDisplayInfoToScreenDataInSoftSpace(
           YPos: region.Y,
           Width: region.Width,
           Height: region.Height,
-          RowIndexInScreen: region.RowIndexInScreen,
-          ColIndexInScreen: region.ColIndexInScreen,
+          RowIndexInScreen: region.RowIndexInScreen ?? Math.floor(i / scr.ScanBoardCols),
+          ColIndexInScreen: region.ColIndexInScreen ?? i % scr.ScanBoardCols,
           DviIndex: region.DVIIndex,
         }),
       ),
@@ -87,6 +87,7 @@ export default function convertLEDDisplayInfoToScreenDataInSoftSpace(
       ScreenIndex: index,
       ScrType: LEDDisplyTypeEnum.ComplexType,
       VirMode: scr.VirtualMode,
+      DVIlist: scr.DVIOffest,
       CabinetInDevice: scr.ScanBoardRegionInfoList?.map((region) =>
         makeStruct(CabinetInDevice, {
           DevID: region.SenderIndex,
@@ -96,6 +97,7 @@ export default function convertLEDDisplayInfoToScreenDataInSoftSpace(
           YPos: region.Y,
           Width: region.Width,
           Height: region.Height,
+          DviIndex: region.DVIIndex,
         }),
       ),
     });
