@@ -15,6 +15,8 @@ session.ReadMGCoefData(0, 0, 0);
 
 import {
   applyReceivingCardConfig,
+  verifyReceivingCardConfig,
+  type ReceivingCardVerification,
   loadReceivingCardConfig,
   loadScreenConfig,
   encodeScreenConfig,
@@ -24,6 +26,8 @@ const target: ReceivingCardTarget = { sender: 0, port: 1, receivingCard: 2 };
 const config = loadReceivingCardConfig('receiver.rcfgx');
 const applied: Promise<void> = configurator.applyReceivingCardConfig(target, config);
 const direct: Promise<void> = applyReceivingCardConfig(session, target, config);
+const verification: ReceivingCardVerification = await verifyReceivingCardConfig(session, target, config);
+const differences = (await configurator.verifyReceivingCardConfig(target, config)).comparisons;
 const topology: Buffer = encodeScreenConfig(loadScreenConfig('screen.scr'));
 
 import { exportOscfg, saveReceivingCardConfig, type OscfgExportResult } from '@novastar/screen';

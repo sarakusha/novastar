@@ -73,7 +73,7 @@ export interface ReceivingCardReadback extends ReceivingCardConfig, ReceivingCar
 }
 
 /** Read one complete register block. Verify each transport chunk even for tables larger than 65535 bytes. */
-async function readRegister(
+export async function readRegister(
   session: SessionAPI,
   target: ReceivingCardTarget,
   address: number,
@@ -103,6 +103,18 @@ async function readRegister(
   return bytes;
 }
 
+/** Internal RCFGX capability probe shared by Format Painter capture and targeted verification. */
+export async function readRcfgxCapabilities(
+  session: SessionAPI,
+  target: ReceivingCardTarget,
+): Promise<Buffer> {
+  const capabilities = await readRegister(session, target, Address.ScanCardFunctionAddr, 512);
+  const ncpOffset = Scanner.Scanner_NCPTypeAddr - Address.ScanCardFunctionAddr;
+  if ((capabilities[ncpOffset] & 16) !== 0)
+    throw new TypeError('This receiving card only supports NCP configurations');
+  return capabilities;
+}
+
 /**
  * Capture the selected card's live Format Painter registers. Every request is addressed and read-only.
  * The irregular point table comes from the running card. Optional block failures are reported in
@@ -122,10 +134,8 @@ export async function readReceivingCardRegisters(
     registers.set(address, bytes);
     return bytes;
   };
-  const capabilities = await read(Address.ScanCardFunctionAddr, 512);
-  const functionOffset = Address.ScannerFunctionTableAddr - Address.ScanCardFunctionAddr;
-  if ((capabilities[functionOffset + 14] & 16) !== 0)
-    throw new TypeError('This receiving card only supports NCP configurations');
+  const capabilities = await readRcfgxCapabilities(session, selected);
+  registers.set(Address.ScanCardFunctionAddr, capabilities);
   if ((capabilities[49] & 16) !== 0) await read(Address.AutobyteFrequency21Addr, 1024);
   await read(Scanner.Scanner_CorrectionThresholdBaseAddr, 512);
   const main = await read(Scanner.Scanner_ParamAddr, Scanner.Scanner_ParamAddr_length);

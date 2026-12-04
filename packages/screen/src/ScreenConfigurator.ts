@@ -67,7 +67,9 @@ import {
 } from './Oscfg';
 import type { OscfgConfig } from './OscfgFile';
 import { applyReceivingCardConfig } from './RcfgxSender';
-import type { ReceivingCardTarget } from './ReceivingCardTarget';
+import { assertReceivingCardTarget, type ReceivingCardTarget } from './ReceivingCardTarget';
+import { verifyReceivingCardParameters, type ReceivingCardVerification } from './RcfgxVerifier';
+import type { SendParam } from './ScanBdRecordNoSendParams';
 import type { ReceivingCardConfig } from './ReceivingCardConfig';
 import { ScreenConfigInfo } from './ScreenConfigInfo';
 import { diagnoseScreen, type ScreenDiagnosticsOptions } from './ScreenDiagnostics';
@@ -309,6 +311,25 @@ export default class ScreenConfigurator {
 
   #applyToCard = this.queue((target: ReceivingCardTarget, config: ReceivingCardConfig) =>
     applyReceivingCardConfig(this.session, target, config),
+  );
+
+  /**
+   * Compare one addressed card's active parameters with the effective writes in a sendable RCFGX.
+   * The target and expected records are captured when called. Skipped bytes and differences are
+   * listed separately in the report. This queued operation only reads the card.
+   * @see ScanBoardFormatPainter.dll — FormatPainter.ReadFormatPainterData
+   */
+  async verifyReceivingCardConfig(
+    target: ReceivingCardTarget,
+    config: ReceivingCardConfig,
+  ): Promise<ReceivingCardVerification> {
+    const selected = { ...target };
+    assertReceivingCardTarget(selected);
+    return this.#verifyCard(selected, config.getParameters());
+  }
+
+  #verifyCard = this.queue((target: ReceivingCardTarget, records: SendParam[]) =>
+    verifyReceivingCardParameters(this.session, target, records),
   );
 
   /**

@@ -356,6 +356,7 @@ screen index in a loaded topology raises a `TypeError`.
 | Configuration method | Result |
 | --- | --- |
 | `await readReceivingCardConfig(target)` | Captures one physical card's active registers as a saveable RCFGX. The result also exposes `observed` and `registers`. |
+| `await verifyReceivingCardConfig(target, config)` | Compares the effective RCCB writes with active parameters on one card. Reports differences, failed reads and skipped ranges. [Verification guide](./VERIFY-RCFGX.md) |
 | `await applyReceivingCardConfig(target, config)` | Sends the compiled records in an RCFGX to one addressed card. Each write requires an acknowledgement. |
 | `await persistReceivingCardConfig(target)` | Requests storage of the card's current parameters in SPI flash and waits for acknowledgement. |
 

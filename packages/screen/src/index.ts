@@ -96,6 +96,12 @@ export type { NcpDataGroupBlock, NcpDataGroupMapping } from './NcpDataGroupMappi
 export { sendNcpCabinetConfig } from './NcpSender';
 export type { NcpSendOptions, NcpSendProgress, NcpTarget } from './NcpSender';
 
+export { verifyReceivingCardConfig } from './RcfgxVerifier';
+export type {
+  ReceivingCardComparison,
+  ReceivingCardSkippedRange,
+  ReceivingCardVerification,
+} from './RcfgxVerifier';
 export { applyReceivingCardConfig } from './RcfgxSender';
 export type { ReceivingCardTarget } from './ReceivingCardTarget';
 
