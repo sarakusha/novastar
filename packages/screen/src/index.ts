@@ -6,6 +6,16 @@ export type { DeviceInfo } from './DeviceInfo';
 export * from './HWStatus';
 export { readCalibrationSource } from './CalibrationSource';
 export type { CalibrationSource } from './CalibrationSource';
+export {
+  inspectReceivingCardCalibration,
+  restoreReceivingCardCalibration,
+} from './ReceivingCardCalibration';
+export type {
+  CalibrationRestoreOptions,
+  CalibrationRestoreResult,
+  ReceivingCardCalibrationInspection,
+} from './ReceivingCardCalibration';
+export type { ModuleFlashInspection, ModuleFlashSlot } from './CalibrationModules';
 export { setMapping } from './ScreenMapping';
 export { diagnoseScreen } from './ScreenDiagnostics';
 export type {

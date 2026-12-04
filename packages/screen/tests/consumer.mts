@@ -27,6 +27,8 @@ import {
 } from '@novastar/screen';
 const target: ReceivingCardTarget = { sender: 0, port: 1, receivingCard: 2 };
 const source = configurator.readCalibrationSource(target);
+const calibration: import('@novastar/screen').ReceivingCardCalibrationInspection = await configurator.inspectReceivingCardCalibration(target);
+const restored: import('@novastar/screen').CalibrationRestoreResult = await configurator.restoreReceivingCardCalibration(target, { persist: true });
 const config = loadReceivingCardConfig('receiver.rcfgx');
 config.property.Brightness = 128;
 const compiled = compileReceivingCardConfig(config);

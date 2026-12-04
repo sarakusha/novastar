@@ -75,6 +75,11 @@ import { ScreenConfigInfo } from './ScreenConfigInfo';
 import { diagnoseScreen, type ScreenDiagnosticsOptions } from './ScreenDiagnostics';
 import { setMapping } from './ScreenMapping';
 import { type CalibrationSource, readCalibrationSource } from './CalibrationSource';
+import {
+  type CalibrationRestoreOptions,
+  inspectReceivingCardCalibration,
+  restoreReceivingCardCalibration,
+} from './ReceivingCardCalibration';
 import Session, { SessionAPI } from './Session';
 import { prepareScreenSoftSpace, readSoftSpaceScreens } from './ScreenSoftSpace';
 import {
@@ -201,6 +206,37 @@ export default class ScreenConfigurator {
 
   #readCalibrationSource = this.queue((target: ReceivingCardTarget) =>
     readCalibrationSource(this.session, target),
+  );
+
+  /**
+   * Run module diagnostics and read the coefficient source on one physical card, before
+   * or after discovery. Returns the verification level and individual module results.
+   * @see Nova.LCT.GigabitSystem.CorrectionConfig.dll — FlashCheckSyncService.ExecuteLightPlankVerifyPipeline
+   */
+  inspectReceivingCardCalibration(target: ReceivingCardTarget) {
+    return this.#inspectCalibration({ ...target });
+  }
+
+  #inspectCalibration = this.queue((target: ReceivingCardTarget) =>
+    inspectReceivingCardCalibration(this.session, target),
+  );
+
+  /**
+   * Check all installed module flash slots and load their normal brightness/chroma coefficients
+   * into the selected card's RAM. Pass `{ persist: true }` to save them in the card's SPI flash.
+   * Returns the preflight report and whether the save completed. A failed transfer rejects.
+   * @see Nova.LCT.GigabitSystem.CorrectionController.dll — CoefficientOperateController.SendCoefficientReloadFromIIcFlashCmd and SendCoefficientStore2SpiFlashCmd
+   */
+  restoreReceivingCardCalibration(
+    target: ReceivingCardTarget,
+    options: CalibrationRestoreOptions = {},
+  ) {
+    return this.#restoreCalibration({ ...target }, { ...options });
+  }
+
+  #restoreCalibration = this.queue(
+    (target: ReceivingCardTarget, options: CalibrationRestoreOptions) =>
+      restoreReceivingCardCalibration(this.session, target, options),
   );
 
   /**

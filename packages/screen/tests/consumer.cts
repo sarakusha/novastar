@@ -17,6 +17,8 @@ session.ReadMGCoefData(0, 0, 0);
 
 const target: screen.ReceivingCardTarget = { sender: 0, port: 1, receivingCard: 2 };
 const source = configurator.readCalibrationSource(target);
+const calibration: Promise<screen.ReceivingCardCalibrationInspection> = screen.inspectReceivingCardCalibration(session, target);
+const restored: Promise<screen.CalibrationRestoreResult> = screen.restoreReceivingCardCalibration(session, target);
 const config = screen.loadReceivingCardConfig('receiver.rcfgx');
 const applied: Promise<void> = configurator.applyReceivingCardConfig(target, config);
 const direct: Promise<void> = screen.applyReceivingCardConfig(session, target, config);
