@@ -73,6 +73,7 @@ import type { SendParam } from './ScanBdRecordNoSendParams';
 import { getReceivingCardParameters, type ReceivingCardConfig } from './ReceivingCardConfig';
 import { ScreenConfigInfo } from './ScreenConfigInfo';
 import { diagnoseScreen, type ScreenDiagnosticsOptions } from './ScreenDiagnostics';
+import { setMapping } from './ScreenMapping';
 import Session, { SessionAPI } from './Session';
 import { prepareScreenSoftSpace, readSoftSpaceScreens } from './ScreenSoftSpace';
 import {
@@ -188,6 +189,14 @@ export default class ScreenConfigurator {
    * @see Nova.LCT.GigabitSystem.CommonInfoAccessor.dll — ScreenInfoAccessor.LoadDviScreenInfoFromHW
    */
   readTopology = this.queue(this.readTopologyImpl);
+
+  /**
+   * Show (true) or hide (false) each cabinet's Ethernet port and chain position on all
+   * supporting receivers on this connection. Works without reload. The queued command
+   * waits for acknowledgement and does not persist settings.
+   * @see Nova.LCT.GigabitSystem.LEDConfigAccessor.dll — ScreenMappingAccessor.SetMapping
+   */
+  setMapping = this.queue((enabled: boolean) => setMapping(this.session, enabled));
 
   /**
    * Probe the loaded senders and expected receiving cards, or sender 0 before discovery.

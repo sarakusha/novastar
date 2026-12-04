@@ -1,6 +1,6 @@
 # @novastar/screen
 
-<!-- cspell:ignore OSCFG Oscfg readback Cofig Configurator RCCB reseiving SoftWareSpaceAnalyser GetScanBordInfo ScanBoradParamAccessor -->
+<!-- cspell:ignore OSCFG Oscfg readback Cofig Configurator RCCB reseiving SoftWareSpaceAnalyser GetScanBordInfo ScanBoradParamAccessor Scaner -->
 
 Go to [API](https://sarakusha.github.io/novastar/modules/_novastar_screen.html) documentation.
 
@@ -327,6 +327,46 @@ const session: SessionAPI = net.open('192.168.1.40');
 const gamma = await session.ReadGamma(0, 0, 0);
 ```
 
+## Show cabinet numbers during installation
+
+NovaLCT calls this feature **Mapping** in **Screen Configuration → Screen Connection**.
+Each supporting cabinet displays its Ethernet output port and position in that port's
+daisy chain. For example, `P:05 #001` identifies the first cabinet on the fifth port.
+The displayed numbers start at one. Some controllers also show the sender number.
+[NovaLCT user manual, Screen Connection](https://oss.novastar.tech/uploads/2025/09/NovaLCT-LED-Configuration-Tool-for-Synchronous-Control-System-User-Manual-V5.8.0.pdf#page=31) ·
+[MCTRL R5 label example, figure 7-10](https://oss.novastar.tech/uploads/2019/09/MCTRL-R5-LED-Display-Controller-User-Manual-V1.0.2.pdf#page=22) ·
+[VX Pro label example, figure 5-3](https://oss.novastar.tech/uploads/2025/09/VX-Pro-Series-All-in-One-Controller-User-Manual-V1.1.1.pdf#page=18)
+
+```ts
+import { setTimeout as delay } from 'node:timers/promises';
+import { ScreenConfigurator } from '@novastar/screen';
+
+const screen = new ScreenConfigurator(session);
+try {
+  await screen.setMapping(true);
+  await delay(10_000); // Allow time to inspect the physical cabinets.
+} finally {
+  await screen.setMapping(false);
+}
+```
+
+The standalone form is `setMapping(session, enabled)`. Both forms work on an open
+connection before discovery. Each call sends one command to every sender, port and
+receiving card on that connection. One successful acknowledgement resolves the call.
+A negative acknowledgement or a timeout rejects it. Firmware support determines whether
+each cabinet displays the label. Call with `false` to return to the regular display.
+The command leaves the wiring configuration in place and performs no flash save.
+
+The NovaLCT 5.9.4 button calls `UC_LEDScreen_Multiply.crystalButton_Mapping_Click` in
+`Nova.LCT.GigabitSystem.LEDScreenConfig.dll`, then `ScreenMappingAccessor.SetMapping` in
+`Nova.LCT.GigabitSystem.LEDConfigAccessor.dll`. The accessor targets all three broadcast
+addresses and requests an acknowledgement with a 1000 ms timeout. [Native request](../native/generated/api/WriteScanerMapping.ts) ·
+[Original protocol assembly](../native/dll/Nova.Equipment.Protocol.TGProtocol.dll)
+
+On the MCTRL300 serial test bench, the controller acknowledged both commands and
+the receiver at 0/0/0 responded before and after the test. The bench had no LED
+panel connected, so the displayed label was not visually verified.
+
 ## ScreenConfigurator reference
 
 `new ScreenConfigurator(sessionOrConnection)` accepts a `SessionAPI` or a codec
@@ -343,6 +383,7 @@ screen and card indices are zero-based.
 | `reset()` | Synchronously clears all four local lists. The connection stays open. |
 | `await save()` | Writes the current screen topology to the software space of the senders it references. |
 | `await readTopology()` | Discovers already-addressed senders using reads and returns an independent `ScrConfig` for `saveScreenConfig`. |
+| `await setMapping(enabled)` | Shows or hides cabinet port and chain-position labels across the open connection. [Mapping example](#show-cabinet-numbers-during-installation) |
 | `await diagnoseScreen(options?)` | Tests communication with each expected receiver and sender. Reports exact addresses, telemetry, timeouts and device errors. Optional receiver counts can use cached data or trigger a fresh measurement. [Screen diagnostics](./DIAGNOSTICS.md) |
 | `await applyTopology(layout)` | Checks geometry against the discovered senders, then applies the layout to the active sender and receiving-card registers. |
 | `await persistTopology(layout)` | Stores the supplied cabinet descriptions on the referenced senders after preparing every target image. |

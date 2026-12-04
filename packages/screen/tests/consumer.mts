@@ -1,12 +1,14 @@
 import type { Duplex } from 'node:stream';
 
 import { Connection, Session, type Packet } from '@novastar/codec';
-import { ScreenConfigurator, type SessionAPI } from '@novastar/screen';
+import { ScreenConfigurator, setMapping, type SessionAPI } from '@novastar/screen';
 
 declare const connection: Connection<Duplex>;
 
 const session: SessionAPI = new ScreenConfigurator(connection).session;
 const configurator = new ScreenConfigurator(new Session(connection));
+const mapping: Promise<void> = configurator.setMapping(true);
+const endMapping: Promise<void> = setMapping(session, false);
 const read: Promise<number> = session.ReadIsHasDVI(0);
 const tryRead: Promise<Packet | null> = configurator.session.tryReadIsHasDVI(0);
 

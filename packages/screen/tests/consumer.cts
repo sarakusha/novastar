@@ -7,6 +7,8 @@ declare const connection: codec.Connection<Duplex>;
 
 const session: screen.SessionAPI = new screen.ScreenConfigurator(connection).session;
 const configurator = new screen.ScreenConfigurator(new codec.Session(connection));
+const mapping: Promise<void> = screen.setMapping(session, true);
+const endMapping: Promise<void> = configurator.setMapping(false);
 const read: Promise<number> = session.ReadIsHasDVI(0);
 const tryRead: Promise<codec.Packet | null> = configurator.session.tryReadIsHasDVI(0);
 
