@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetRgain(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      rgain: number
+      rgain: number,
     ): Promise<void>;
     trySetRgain(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      rgain: number
+      rgain: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetRgain<Broadcast extends boolean>(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  rgain: number
+  rgain: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(rgain, AddressMapping.RgainOccupancy);
   const req = new Request($data, bBroadcast, 'SetRgain');
@@ -40,7 +39,7 @@ Session.prototype.SetRgain = async function SetRgain(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  rgain: number
+  rgain: number,
 ): Promise<void> {
   const req = createSetRgain(addr, portAddr, scanBoardAddr, bBroadcast, rgain);
   await this.connection.send(req);
@@ -50,7 +49,7 @@ Session.prototype.trySetRgain = async function trySetRgain(
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  rgain: number
+  rgain: number,
 ): Promise<ErrorType | null> {
   const req = createSetRgain(addr, portAddr, scanBoardAddr, false, rgain);
   return (await this.connection.trySend(req))?.ack ?? null;

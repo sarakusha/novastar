@@ -4,17 +4,17 @@ import { ValueInfo } from './ValueInfo'; // import
 /**
  * Codec for interface {@link OneModuleInfo}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:76216
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:76244
  */
 export const OneModuleInfo = t.partial(
   {
-    IsConnectModule: common.Bool, // #76219
-    PowerInfo: ValueInfo, // #76221
-    TemperInfo: ValueInfo, // #76223
-    WorkTime: common.Int32, // #76225
-    ModuleStatusBytes: common.Base64, // #76227
+    IsConnectModule: common.Bool, // #76247
+    PowerInfo: ValueInfo, // #76249
+    TemperInfo: ValueInfo, // #76251
+    WorkTime: common.Int32, // #76253
+    ModuleStatusBytes: common.Base64, // #76255
   },
-  'OneModuleInfo'
+  'OneModuleInfo',
 );
 export interface OneModuleInfo extends t.TypeOf<typeof OneModuleInfo> {
   PowerInfo?: ValueInfo;

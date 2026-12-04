@@ -13,5 +13,5 @@ export enum ChipCfgCurrentRisingTimeEnum {
  */
 export const ChipCfgCurrentRisingTime = EnumFromString(
   ChipCfgCurrentRisingTimeEnum,
-  'ChipCfgCurrentRisingTime'
+  'ChipCfgCurrentRisingTime',
 );

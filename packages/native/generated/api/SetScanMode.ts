@@ -1,7 +1,6 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
 import { ScanTypeEnum } from '../ScanType';
-
 declare module '@novastar/codec' {
   interface API {
     SetScanMode(
@@ -9,13 +8,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      scanMode: ScanTypeEnum
+      scanMode: ScanTypeEnum,
     ): Promise<void>;
     trySetScanMode(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      scanMode: ScanTypeEnum
+      scanMode: ScanTypeEnum,
     ): Promise<ErrorType | null>;
   }
 }
@@ -24,7 +23,7 @@ export default function createSetScanMode<Broadcast extends boolean>(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  scanMode: ScanTypeEnum
+  scanMode: ScanTypeEnum,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(scanMode, AddressMapping.ScanModeOccupancy);
   const req = new Request($data, bBroadcast, 'SetScanMode');
@@ -41,7 +40,7 @@ Session.prototype.SetScanMode = async function SetScanMode(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  scanMode: ScanTypeEnum
+  scanMode: ScanTypeEnum,
 ): Promise<void> {
   const req = createSetScanMode(addr, portAddr, scanBoardAddr, bBroadcast, scanMode);
   await this.connection.send(req);
@@ -51,7 +50,7 @@ Session.prototype.trySetScanMode = async function trySetScanMode(
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  scanMode: ScanTypeEnum
+  scanMode: ScanTypeEnum,
 ): Promise<ErrorType | null> {
   const req = createSetScanMode(addr, portAddr, scanBoardAddr, false, scanMode);
   return (await this.connection.trySend(req))?.ack ?? null;

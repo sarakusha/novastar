@@ -1,5 +1,5 @@
 /**
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:75022
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:75052
  */
 enum MaxValue {
   MAX_MODULEDATAGROUP = 8,

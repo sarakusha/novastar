@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetBrightDarkLineCoefsErase(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      coefficientErase: number
+      coefficientErase: number,
     ): Promise<void>;
     trySetBrightDarkLineCoefsErase(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      coefficientErase: number
+      coefficientErase: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,11 +22,11 @@ export default function createSetBrightDarkLineCoefsErase<Broadcast extends bool
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  coefficientErase: number
+  coefficientErase: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(
     coefficientErase,
-    AddressMapping.BrightDarkLineCoefsInSpiFlashEraseOccupancy
+    AddressMapping.BrightDarkLineCoefsInSpiFlashEraseOccupancy,
   );
   const req = new Request($data, bBroadcast, 'SetBrightDarkLineCoefsErase');
   req.destination = addr;
@@ -43,14 +42,14 @@ Session.prototype.SetBrightDarkLineCoefsErase = async function SetBrightDarkLine
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  coefficientErase: number
+  coefficientErase: number,
 ): Promise<void> {
   const req = createSetBrightDarkLineCoefsErase(
     addr,
     portAddr,
     scanBoardAddr,
     bBroadcast,
-    coefficientErase
+    coefficientErase,
   );
   await this.connection.send(req);
 };
@@ -59,14 +58,14 @@ Session.prototype.trySetBrightDarkLineCoefsErase = async function trySetBrightDa
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  coefficientErase: number
+  coefficientErase: number,
 ): Promise<ErrorType | null> {
   const req = createSetBrightDarkLineCoefsErase(
     addr,
     portAddr,
     scanBoardAddr,
     false,
-    coefficientErase
+    coefficientErase,
   );
   return (await this.connection.trySend(req))?.ack ?? null;
 };

@@ -1,8 +1,7 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
 import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipFM6356ExtendProperty } from './ChipFM6356ExtendProperty';
- // import
+import { ChipFM6356ExtendProperty } from './ChipFM6356ExtendProperty'; // import
 export const ChipFM6356RGBVExtendPropertyBase = t.intersection(
   [
     ChipBaseExtendPropey,
@@ -31,7 +30,7 @@ export const ChipFM6356RGBVExtendPropertyBase = t.intersection(
       FifthRegisterAddr: common.Int32, // #497
     }),
   ],
-  'ChipFM6356RGBVExtendPropertyBase'
+  'ChipFM6356RGBVExtendPropertyBase',
 );
 /**
  * Codec for {@link ChipFM6356RGBVExtendProperty}
@@ -43,10 +42,11 @@ export const ChipFM6356RGBVExtendProperty = t.intersection(
     ChipFM6356RGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipFM6356RGBVExtendProperty') }),
   ],
-  'ChipFM6356RGBVExtendProperty'
+  'ChipFM6356RGBVExtendProperty',
 );
-export interface ChipFM6356RGBVExtendProperty
-  extends t.TypeOf<typeof ChipFM6356RGBVExtendProperty> {
+export interface ChipFM6356RGBVExtendProperty extends t.TypeOf<
+  typeof ChipFM6356RGBVExtendProperty
+> {
   RedProperty?: ChipFM6356ExtendProperty;
   GreenProperty?: ChipFM6356ExtendProperty;
   BlueProperty?: ChipFM6356ExtendProperty;

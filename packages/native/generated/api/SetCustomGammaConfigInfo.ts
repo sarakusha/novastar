@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetCustomGammaConfigInfo(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      customGammaConfigInfo: number
+      customGammaConfigInfo: number,
     ): Promise<void>;
     trySetCustomGammaConfigInfo(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      customGammaConfigInfo: number
+      customGammaConfigInfo: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetCustomGammaConfigInfo<Broadcast extends boolean
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  customGammaConfigInfo: number
+  customGammaConfigInfo: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(customGammaConfigInfo, AddressMapping.GammaConfigInfoOccupancy);
   const req = new Request($data, bBroadcast, 'SetCustomGammaConfigInfo');
@@ -40,14 +39,14 @@ Session.prototype.SetCustomGammaConfigInfo = async function SetCustomGammaConfig
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  customGammaConfigInfo: number
+  customGammaConfigInfo: number,
 ): Promise<void> {
   const req = createSetCustomGammaConfigInfo(
     addr,
     portAddr,
     scanBoardAddr,
     bBroadcast,
-    customGammaConfigInfo
+    customGammaConfigInfo,
   );
   await this.connection.send(req);
 };
@@ -56,14 +55,14 @@ Session.prototype.trySetCustomGammaConfigInfo = async function trySetCustomGamma
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  customGammaConfigInfo: number
+  customGammaConfigInfo: number,
 ): Promise<ErrorType | null> {
   const req = createSetCustomGammaConfigInfo(
     addr,
     portAddr,
     scanBoardAddr,
     false,
-    customGammaConfigInfo
+    customGammaConfigInfo,
   );
   return (await this.connection.trySend(req))?.ack ?? null;
 };

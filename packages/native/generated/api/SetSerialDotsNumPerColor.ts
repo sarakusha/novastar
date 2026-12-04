@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetSerialDotsNumPerColor(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      serialDotsNumPerColor: number
+      serialDotsNumPerColor: number,
     ): Promise<void>;
     trySetSerialDotsNumPerColor(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      serialDotsNumPerColor: number
+      serialDotsNumPerColor: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetSerialDotsNumPerColor<Broadcast extends boolean
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  serialDotsNumPerColor: number
+  serialDotsNumPerColor: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(serialDotsNumPerColor, AddressMapping.SerialDotsNumPerColorOccupancy);
   const req = new Request($data, bBroadcast, 'SetSerialDotsNumPerColor');
@@ -40,14 +39,14 @@ Session.prototype.SetSerialDotsNumPerColor = async function SetSerialDotsNumPerC
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  serialDotsNumPerColor: number
+  serialDotsNumPerColor: number,
 ): Promise<void> {
   const req = createSetSerialDotsNumPerColor(
     addr,
     portAddr,
     scanBoardAddr,
     bBroadcast,
-    serialDotsNumPerColor
+    serialDotsNumPerColor,
   );
   await this.connection.send(req);
 };
@@ -56,14 +55,14 @@ Session.prototype.trySetSerialDotsNumPerColor = async function trySetSerialDotsN
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  serialDotsNumPerColor: number
+  serialDotsNumPerColor: number,
 ): Promise<ErrorType | null> {
   const req = createSetSerialDotsNumPerColor(
     addr,
     portAddr,
     scanBoardAddr,
     false,
-    serialDotsNumPerColor
+    serialDotsNumPerColor,
   );
   return (await this.connection.trySend(req))?.ack ?? null;
 };

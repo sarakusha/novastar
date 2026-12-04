@@ -1,6 +1,5 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetScanner_McuProgramInfo(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      scanner_McuProgramRemarks: number[] | Buffer
+      scanner_McuProgramRemarks: number[] | Buffer,
     ): Promise<void>;
     trySetScanner_McuProgramInfo(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      scanner_McuProgramRemarks: number[] | Buffer
+      scanner_McuProgramRemarks: number[] | Buffer,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetScanner_McuProgramInfo<Broadcast extends boolea
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  scanner_McuProgramRemarks: number[] | Buffer
+  scanner_McuProgramRemarks: number[] | Buffer,
 ): Request<Broadcast> {
   if (scanner_McuProgramRemarks.length !== AddressMapping.Scanner_McuProgramInfoOccupancy)
     throw new TypeError(`Invalid buffer size: ${scanner_McuProgramRemarks.length}`);
@@ -41,14 +40,14 @@ Session.prototype.SetScanner_McuProgramInfo = async function SetScanner_McuProgr
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  scanner_McuProgramRemarks: number[] | Buffer
+  scanner_McuProgramRemarks: number[] | Buffer,
 ): Promise<void> {
   const req = createSetScanner_McuProgramInfo(
     addr,
     portAddr,
     scanBoardAddr,
     bBroadcast,
-    scanner_McuProgramRemarks
+    scanner_McuProgramRemarks,
   );
   await this.connection.send(req);
 };
@@ -57,14 +56,14 @@ Session.prototype.trySetScanner_McuProgramInfo = async function trySetScanner_Mc
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  scanner_McuProgramRemarks: number[] | Buffer
+  scanner_McuProgramRemarks: number[] | Buffer,
 ): Promise<ErrorType | null> {
   const req = createSetScanner_McuProgramInfo(
     addr,
     portAddr,
     scanBoardAddr,
     false,
-    scanner_McuProgramRemarks
+    scanner_McuProgramRemarks,
   );
   return (await this.connection.trySend(req))?.ack ?? null;
 };

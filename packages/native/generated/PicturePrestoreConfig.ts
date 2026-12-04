@@ -22,7 +22,7 @@ export const PicturePrestoreConfig = t.intersection(
     }),
     t.partial({}),
   ],
-  'PicturePrestoreConfig'
+  'PicturePrestoreConfig',
 );
 export interface PicturePrestoreConfig extends t.TypeOf<typeof PicturePrestoreConfig> {
   StoreEffect: CabinetStoreEffectEnum;

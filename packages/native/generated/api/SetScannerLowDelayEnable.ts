@@ -1,6 +1,5 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetScannerLowDelayEnable(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      lowDelayEnable: boolean
+      lowDelayEnable: boolean,
     ): Promise<void>;
     trySetScannerLowDelayEnable(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      lowDelayEnable: boolean
+      lowDelayEnable: boolean,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetScannerLowDelayEnable<Broadcast extends boolean
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  lowDelayEnable: boolean
+  lowDelayEnable: boolean,
 ): Request<Broadcast> {
   const req = new Request(lowDelayEnable ? [85] : [0], bBroadcast, 'SetScannerLowDelayEnable');
   req.destination = addr;
@@ -39,14 +38,14 @@ Session.prototype.SetScannerLowDelayEnable = async function SetScannerLowDelayEn
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  lowDelayEnable: boolean
+  lowDelayEnable: boolean,
 ): Promise<void> {
   const req = createSetScannerLowDelayEnable(
     addr,
     portAddr,
     scanBoardAddr,
     bBroadcast,
-    lowDelayEnable
+    lowDelayEnable,
   );
   await this.connection.send(req);
 };
@@ -55,7 +54,7 @@ Session.prototype.trySetScannerLowDelayEnable = async function trySetScannerLowD
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  lowDelayEnable: boolean
+  lowDelayEnable: boolean,
 ): Promise<ErrorType | null> {
   const req = createSetScannerLowDelayEnable(addr, portAddr, scanBoardAddr, false, lowDelayEnable);
   return (await this.connection.trySend(req))?.ack ?? null;

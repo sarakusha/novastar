@@ -1,18 +1,17 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     WriteScanerSdramToSlaveFlash(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      bBroadcast: boolean
+      bBroadcast: boolean,
     ): Promise<void>;
     tryWriteScanerSdramToSlaveFlash(
       addr: number,
       portAddr: number,
-      scanBoardAddr: number
+      scanBoardAddr: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -20,7 +19,7 @@ export default function createWriteScanerSdramToSlaveFlash<Broadcast extends boo
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  bBroadcast: Broadcast
+  bBroadcast: Broadcast,
 ): Request<Broadcast> {
   const req = new Request([133], bBroadcast, 'WriteScanerSdramToSlaveFlash');
   req.destination = addr;
@@ -35,7 +34,7 @@ Session.prototype.WriteScanerSdramToSlaveFlash = async function WriteScanerSdram
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  bBroadcast: boolean
+  bBroadcast: boolean,
 ): Promise<void> {
   const req = createWriteScanerSdramToSlaveFlash(addr, portAddr, scanBoardAddr, bBroadcast);
   await this.connection.send(req);
@@ -44,7 +43,7 @@ Session.prototype.tryWriteScanerSdramToSlaveFlash = async function tryWriteScane
   this: Session,
   addr: number,
   portAddr: number,
-  scanBoardAddr: number
+  scanBoardAddr: number,
 ): Promise<ErrorType | null> {
   const req = createWriteScanerSdramToSlaveFlash(addr, portAddr, scanBoardAddr, false);
   return (await this.connection.trySend(req))?.ack ?? null;

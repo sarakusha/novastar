@@ -1,8 +1,7 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
 import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipSM16259ExtendProperty } from './ChipSM16259ExtendProperty';
- // import
+import { ChipSM16259ExtendProperty } from './ChipSM16259ExtendProperty'; // import
 export const ChipSM16259RGBVExtendPropertyBase = t.intersection(
   [
     ChipBaseExtendPropey,
@@ -18,7 +17,7 @@ export const ChipSM16259RGBVExtendPropertyBase = t.intersection(
       FirstRegisterAddr: common.Int32, // #583
     }),
   ],
-  'ChipSM16259RGBVExtendPropertyBase'
+  'ChipSM16259RGBVExtendPropertyBase',
 );
 /**
  * Codec for {@link ChipSM16259RGBVExtendProperty}
@@ -30,10 +29,11 @@ export const ChipSM16259RGBVExtendProperty = t.intersection(
     ChipSM16259RGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipSM16259RGBVExtendProperty') }),
   ],
-  'ChipSM16259RGBVExtendProperty'
+  'ChipSM16259RGBVExtendProperty',
 );
-export interface ChipSM16259RGBVExtendProperty
-  extends t.TypeOf<typeof ChipSM16259RGBVExtendProperty> {
+export interface ChipSM16259RGBVExtendProperty extends t.TypeOf<
+  typeof ChipSM16259RGBVExtendProperty
+> {
   RedProperty?: ChipSM16259ExtendProperty;
   GreenProperty?: ChipSM16259ExtendProperty;
   BlueProperty?: ChipSM16259ExtendProperty;

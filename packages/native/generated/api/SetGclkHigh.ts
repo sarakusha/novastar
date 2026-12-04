@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetGclkHigh(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      gclkHigh: number
+      gclkHigh: number,
     ): Promise<void>;
     trySetGclkHigh(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      gclkHigh: number
+      gclkHigh: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetGclkHigh<Broadcast extends boolean>(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  gclkHigh: number
+  gclkHigh: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(gclkHigh, AddressMapping.GclkHighOccupancy);
   const req = new Request($data, bBroadcast, 'SetGclkHigh');
@@ -40,7 +39,7 @@ Session.prototype.SetGclkHigh = async function SetGclkHigh(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  gclkHigh: number
+  gclkHigh: number,
 ): Promise<void> {
   const req = createSetGclkHigh(addr, portAddr, scanBoardAddr, bBroadcast, gclkHigh);
   await this.connection.send(req);
@@ -50,7 +49,7 @@ Session.prototype.trySetGclkHigh = async function trySetGclkHigh(
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  gclkHigh: number
+  gclkHigh: number,
 ): Promise<ErrorType | null> {
   const req = createSetGclkHigh(addr, portAddr, scanBoardAddr, false, gclkHigh);
   return (await this.connection.trySend(req))?.ack ?? null;

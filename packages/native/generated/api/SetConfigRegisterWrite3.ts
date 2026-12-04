@@ -1,6 +1,5 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetConfigRegisterWrite3(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      data: number[] | Buffer
+      data: number[] | Buffer,
     ): Promise<void>;
     trySetConfigRegisterWrite3(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      data: number[] | Buffer
+      data: number[] | Buffer,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetConfigRegisterWrite3<Broadcast extends boolean>
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  data: number[] | Buffer
+  data: number[] | Buffer,
 ): Request<Broadcast> {
   if (data.length !== AddressMapping.ConfigRegisterWrite3Occupancy)
     throw new TypeError(`Invalid buffer size: ${data.length}`);
@@ -41,7 +40,7 @@ Session.prototype.SetConfigRegisterWrite3 = async function SetConfigRegisterWrit
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  data: number[] | Buffer
+  data: number[] | Buffer,
 ): Promise<void> {
   const req = createSetConfigRegisterWrite3(addr, portAddr, scanBoardAddr, bBroadcast, data);
   await this.connection.send(req);
@@ -51,7 +50,7 @@ Session.prototype.trySetConfigRegisterWrite3 = async function trySetConfigRegist
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  data: number[] | Buffer
+  data: number[] | Buffer,
 ): Promise<ErrorType | null> {
   const req = createSetConfigRegisterWrite3(addr, portAddr, scanBoardAddr, false, data);
   return (await this.connection.trySend(req))?.ack ?? null;

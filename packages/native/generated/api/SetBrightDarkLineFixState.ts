@@ -1,6 +1,5 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetBrightDarkLineFixState(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      stateByte: number
+      stateByte: number,
     ): Promise<void>;
     trySetBrightDarkLineFixState(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      stateByte: number
+      stateByte: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetBrightDarkLineFixState<Broadcast extends boolea
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  stateByte: number
+  stateByte: number,
 ): Request<Broadcast> {
   const req = new Request([stateByte], bBroadcast, 'SetBrightDarkLineFixState');
   req.destination = addr;
@@ -39,7 +38,7 @@ Session.prototype.SetBrightDarkLineFixState = async function SetBrightDarkLineFi
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  stateByte: number
+  stateByte: number,
 ): Promise<void> {
   const req = createSetBrightDarkLineFixState(addr, portAddr, scanBoardAddr, bBroadcast, stateByte);
   await this.connection.send(req);
@@ -49,7 +48,7 @@ Session.prototype.trySetBrightDarkLineFixState = async function trySetBrightDark
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  stateByte: number
+  stateByte: number,
 ): Promise<ErrorType | null> {
   const req = createSetBrightDarkLineFixState(addr, portAddr, scanBoardAddr, false, stateByte);
   return (await this.connection.trySend(req))?.ack ?? null;

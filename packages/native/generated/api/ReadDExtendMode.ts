@@ -1,20 +1,19 @@
 import { decodeUIntLE, Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     ReadDExtendMode(addr: number, portAddr: number, scanBoardAddr: number): Promise<number>;
     tryReadDExtendMode(
       addr: number,
       portAddr: number,
-      scanBoardAddr: number
+      scanBoardAddr: number,
     ): Promise<Packet | null>;
   }
 }
 export default function createReadDExtendMode(
   addr: number,
   portAddr: number,
-  scanBoardAddr: number
+  scanBoardAddr: number,
 ): Request {
   const req = new Request(AddressMapping.DExtendModeOccupancy, 'ReadDExtendMode');
   req.destination = addr;
@@ -28,7 +27,7 @@ Session.prototype.ReadDExtendMode = async function ReadDExtendMode(
   this: Session,
   addr: number,
   portAddr: number,
-  scanBoardAddr: number
+  scanBoardAddr: number,
 ): Promise<number> {
   const req = createReadDExtendMode(addr, portAddr, scanBoardAddr);
   return decodeUIntLE(await this.connection.send(req));
@@ -37,7 +36,7 @@ Session.prototype.tryReadDExtendMode = async function tryReadDExtendMode(
   this: Session,
   addr: number,
   portAddr: number,
-  scanBoardAddr: number
+  scanBoardAddr: number,
 ): Promise<Packet | null> {
   const req = createReadDExtendMode(addr, portAddr, scanBoardAddr);
   return this.connection.trySend(req);

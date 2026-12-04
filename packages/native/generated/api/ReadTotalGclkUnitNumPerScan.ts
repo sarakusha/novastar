@@ -1,28 +1,27 @@
 import { decodeUIntLE, Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     ReadTotalGclkUnitNumPerScan(
       addr: number,
       portAddr: number,
-      scanBoardAddr: number
+      scanBoardAddr: number,
     ): Promise<number>;
     tryReadTotalGclkUnitNumPerScan(
       addr: number,
       portAddr: number,
-      scanBoardAddr: number
+      scanBoardAddr: number,
     ): Promise<Packet | null>;
   }
 }
 export default function createReadTotalGclkUnitNumPerScan(
   addr: number,
   portAddr: number,
-  scanBoardAddr: number
+  scanBoardAddr: number,
 ): Request {
   const req = new Request(
     AddressMapping.TotalGclkUnitNumPerScanOccupancy,
-    'ReadTotalGclkUnitNumPerScan'
+    'ReadTotalGclkUnitNumPerScan',
   );
   req.destination = addr;
   req.deviceType = 1;
@@ -35,7 +34,7 @@ Session.prototype.ReadTotalGclkUnitNumPerScan = async function ReadTotalGclkUnit
   this: Session,
   addr: number,
   portAddr: number,
-  scanBoardAddr: number
+  scanBoardAddr: number,
 ): Promise<number> {
   const req = createReadTotalGclkUnitNumPerScan(addr, portAddr, scanBoardAddr);
   return decodeUIntLE(await this.connection.send(req));
@@ -44,7 +43,7 @@ Session.prototype.tryReadTotalGclkUnitNumPerScan = async function tryReadTotalGc
   this: Session,
   addr: number,
   portAddr: number,
-  scanBoardAddr: number
+  scanBoardAddr: number,
 ): Promise<Packet | null> {
   const req = createReadTotalGclkUnitNumPerScan(addr, portAddr, scanBoardAddr);
   return this.connection.trySend(req);

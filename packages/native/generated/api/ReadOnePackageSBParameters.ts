@@ -1,24 +1,23 @@
 import { Packet, Request, Session } from '@novastar/codec';
 import MaxValueInfo from '../MaxValueInfo';
-
 declare module '@novastar/codec' {
   interface API {
     ReadOnePackageSBParameters(
       addr: number,
       portAddr: number,
-      scanBoardAddr: number
+      scanBoardAddr: number,
     ): Promise<Buffer>;
     tryReadOnePackageSBParameters(
       addr: number,
       portAddr: number,
-      scanBoardAddr: number
+      scanBoardAddr: number,
     ): Promise<Packet | null>;
   }
 }
 export default function createReadOnePackageSBParameters(
   addr: number,
   portAddr: number,
-  scanBoardAddr: number
+  scanBoardAddr: number,
 ): Request {
   const req = new Request(MaxValueInfo.MAX_PARAMETER_TABLE_LEN, 'ReadOnePackageSBParameters');
   req.destination = addr;
@@ -32,7 +31,7 @@ Session.prototype.ReadOnePackageSBParameters = async function ReadOnePackageSBPa
   this: Session,
   addr: number,
   portAddr: number,
-  scanBoardAddr: number
+  scanBoardAddr: number,
 ): Promise<Buffer> {
   const req = createReadOnePackageSBParameters(addr, portAddr, scanBoardAddr);
   return (await this.connection.send(req)).data;
@@ -41,7 +40,7 @@ Session.prototype.tryReadOnePackageSBParameters = async function tryReadOnePacka
   this: Session,
   addr: number,
   portAddr: number,
-  scanBoardAddr: number
+  scanBoardAddr: number,
 ): Promise<Packet | null> {
   const req = createReadOnePackageSBParameters(addr, portAddr, scanBoardAddr);
   return this.connection.trySend(req);

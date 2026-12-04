@@ -4,18 +4,18 @@ import { AddColorRestoreInfo } from './AddColorRestoreInfo'; // import
 /**
  * Codec for interface {@link ColorRestoreInfoList}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:72542
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:72572
  */
 export const ColorRestoreInfoList = t.intersection(
   [
     t.type({
-      SelectedPortName: common.string_empty, // #72563
+      SelectedPortName: common.string_empty, // #72593
       AddColorRestoreInfo: common.XMLArray(AddColorRestoreInfo, 'AddColorRestoreInfo'),
     }),
     t.partial({
       ScreenIndex: common.Int32,
     }),
   ],
-  'ColorRestoreInfoList'
+  'ColorRestoreInfoList',
 );
 export interface ColorRestoreInfoList extends t.TypeOf<typeof ColorRestoreInfoList> {}

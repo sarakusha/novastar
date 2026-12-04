@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetShiftUnitNumPerSubField(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      shiftUnitNumPerSubField: number
+      shiftUnitNumPerSubField: number,
     ): Promise<void>;
     trySetShiftUnitNumPerSubField(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      shiftUnitNumPerSubField: number
+      shiftUnitNumPerSubField: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,11 +22,11 @@ export default function createSetShiftUnitNumPerSubField<Broadcast extends boole
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  shiftUnitNumPerSubField: number
+  shiftUnitNumPerSubField: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(
     shiftUnitNumPerSubField,
-    AddressMapping.ShiftUnitNumPerSubFieldOccupancy
+    AddressMapping.ShiftUnitNumPerSubFieldOccupancy,
   );
   const req = new Request($data, bBroadcast, 'SetShiftUnitNumPerSubField');
   req.destination = addr;
@@ -43,14 +42,14 @@ Session.prototype.SetShiftUnitNumPerSubField = async function SetShiftUnitNumPer
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  shiftUnitNumPerSubField: number
+  shiftUnitNumPerSubField: number,
 ): Promise<void> {
   const req = createSetShiftUnitNumPerSubField(
     addr,
     portAddr,
     scanBoardAddr,
     bBroadcast,
-    shiftUnitNumPerSubField
+    shiftUnitNumPerSubField,
   );
   await this.connection.send(req);
 };
@@ -59,14 +58,14 @@ Session.prototype.trySetShiftUnitNumPerSubField = async function trySetShiftUnit
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  shiftUnitNumPerSubField: number
+  shiftUnitNumPerSubField: number,
 ): Promise<ErrorType | null> {
   const req = createSetShiftUnitNumPerSubField(
     addr,
     portAddr,
     scanBoardAddr,
     false,
-    shiftUnitNumPerSubField
+    shiftUnitNumPerSubField,
   );
   return (await this.connection.trySend(req))?.ack ?? null;
 };

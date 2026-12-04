@@ -17,7 +17,7 @@ export const LightSensorData = t.intersection(
     }),
     t.partial({}),
   ],
-  'LightSensorData'
+  'LightSensorData',
 );
 export interface LightSensorData extends t.TypeOf<typeof LightSensorData> {
   LightSensorSite: EnLightSensorSiteEnum;

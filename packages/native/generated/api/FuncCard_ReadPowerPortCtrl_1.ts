@@ -1,19 +1,18 @@
 import { decodeUIntLE, Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     FuncCard_ReadPowerPortCtrl_1(
       addr: number,
       portAddr: number,
       funcCardAddr: number,
-      powerIndex: number
+      powerIndex: number,
     ): Promise<number>;
     tryFuncCard_ReadPowerPortCtrl_1(
       addr: number,
       portAddr: number,
       funcCardAddr: number,
-      powerIndex: number
+      powerIndex: number,
     ): Promise<Packet | null>;
   }
 }
@@ -21,11 +20,11 @@ export default function createFuncCard_ReadPowerPortCtrl_1(
   addr: number,
   portAddr: number,
   funcCardAddr: number,
-  powerIndex: number
+  powerIndex: number,
 ): Request {
   const req = new Request(
     AddressMapping.FuncCard_PowerPortCtrlOccupancy,
-    'FuncCard_ReadPowerPortCtrl_1'
+    'FuncCard_ReadPowerPortCtrl_1',
   );
   req.destination = addr;
   req.deviceType = 2;
@@ -41,7 +40,7 @@ Session.prototype.FuncCard_ReadPowerPortCtrl_1 = async function FuncCard_ReadPow
   addr: number,
   portAddr: number,
   funcCardAddr: number,
-  powerIndex: number
+  powerIndex: number,
 ): Promise<number> {
   const req = createFuncCard_ReadPowerPortCtrl_1(addr, portAddr, funcCardAddr, powerIndex);
   return decodeUIntLE(await this.connection.send(req));
@@ -51,7 +50,7 @@ Session.prototype.tryFuncCard_ReadPowerPortCtrl_1 = async function tryFuncCard_R
   addr: number,
   portAddr: number,
   funcCardAddr: number,
-  powerIndex: number
+  powerIndex: number,
 ): Promise<Packet | null> {
   const req = createFuncCard_ReadPowerPortCtrl_1(addr, portAddr, funcCardAddr, powerIndex);
   return this.connection.trySend(req);

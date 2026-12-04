@@ -1,7 +1,6 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
 import { ShowTypeWhenPortDisconnectedEnum } from '../ShowTypeWhenPortDisconnected';
-
 declare module '@novastar/codec' {
   interface API {
     SetShowLastFrameWhenCableNotConected(
@@ -9,13 +8,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      showMode: ShowTypeWhenPortDisconnectedEnum
+      showMode: ShowTypeWhenPortDisconnectedEnum,
     ): Promise<void>;
     trySetShowLastFrameWhenCableNotConected(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      showMode: ShowTypeWhenPortDisconnectedEnum
+      showMode: ShowTypeWhenPortDisconnectedEnum,
     ): Promise<ErrorType | null>;
   }
 }
@@ -24,7 +23,7 @@ export default function createSetShowLastFrameWhenCableNotConected<Broadcast ext
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  showMode: ShowTypeWhenPortDisconnectedEnum
+  showMode: ShowTypeWhenPortDisconnectedEnum,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(showMode, AddressMapping.ShowLastFrameWhenCableNotConectedOccupancy);
   const req = new Request($data, bBroadcast, 'SetShowLastFrameWhenCableNotConected');
@@ -42,14 +41,14 @@ Session.prototype.SetShowLastFrameWhenCableNotConected =
     portAddr: number,
     scanBoardAddr: number,
     bBroadcast: boolean,
-    showMode: ShowTypeWhenPortDisconnectedEnum
+    showMode: ShowTypeWhenPortDisconnectedEnum,
   ): Promise<void> {
     const req = createSetShowLastFrameWhenCableNotConected(
       addr,
       portAddr,
       scanBoardAddr,
       bBroadcast,
-      showMode
+      showMode,
     );
     await this.connection.send(req);
   };
@@ -59,14 +58,14 @@ Session.prototype.trySetShowLastFrameWhenCableNotConected =
     addr: number,
     portAddr: number,
     scanBoardAddr: number,
-    showMode: ShowTypeWhenPortDisconnectedEnum
+    showMode: ShowTypeWhenPortDisconnectedEnum,
   ): Promise<ErrorType | null> {
     const req = createSetShowLastFrameWhenCableNotConected(
       addr,
       portAddr,
       scanBoardAddr,
       false,
-      showMode
+      showMode,
     );
     return (await this.connection.trySend(req))?.ack ?? null;
   };

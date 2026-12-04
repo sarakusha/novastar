@@ -13,6 +13,6 @@ export enum DownGhostClearTypeEnum {
 /**
  * Codec for {@link DownGhostClearTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:66672
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:66702
  */
 export const DownGhostClearType = EnumFromString(DownGhostClearTypeEnum, 'DownGhostClearType');

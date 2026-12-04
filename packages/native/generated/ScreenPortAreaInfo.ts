@@ -3,7 +3,7 @@ import * as common from '../lib/common';
 /**
  * Codec for interface {@link ScreenPortAreaInfo}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:70805
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:70835
  */
 export const ScreenPortAreaInfo = t.intersection(
   [
@@ -11,16 +11,16 @@ export const ScreenPortAreaInfo = t.intersection(
       DviIndex: common.UInt8_1,
     }),
     t.partial({
-      SenderIndex: common.UInt8, // #70810
-      PortIndex: common.UInt8, // #70812
-      LoadMinX: common.Int32, // #70814
-      LoadMinY: common.Int32, // #70816
-      LoadMaxX: common.Int32, // #70818
-      LoadMaxY: common.Int32, // #70820
-      DeviationX: common.Int32, // #70822
+      SenderIndex: common.UInt8, // #70840
+      PortIndex: common.UInt8, // #70842
+      LoadMinX: common.Int32, // #70844
+      LoadMinY: common.Int32, // #70846
+      LoadMaxX: common.Int32, // #70848
+      LoadMaxY: common.Int32, // #70850
+      DeviationX: common.Int32, // #70852
       DeviationY: common.Int32,
     }),
   ],
-  'ScreenPortAreaInfo'
+  'ScreenPortAreaInfo',
 );
 export interface ScreenPortAreaInfo extends t.TypeOf<typeof ScreenPortAreaInfo> {}

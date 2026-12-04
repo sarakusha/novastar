@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetScanner_McuProgramLength(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      scanner_McuProgramLength: number
+      scanner_McuProgramLength: number,
     ): Promise<void>;
     trySetScanner_McuProgramLength(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      scanner_McuProgramLength: number
+      scanner_McuProgramLength: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,11 +22,11 @@ export default function createSetScanner_McuProgramLength<Broadcast extends bool
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  scanner_McuProgramLength: number
+  scanner_McuProgramLength: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(
     scanner_McuProgramLength,
-    AddressMapping.Scanner_McuProgramLengthOccupancy
+    AddressMapping.Scanner_McuProgramLengthOccupancy,
   );
   const req = new Request($data, bBroadcast, 'SetScanner_McuProgramLength');
   req.destination = addr;
@@ -43,14 +42,14 @@ Session.prototype.SetScanner_McuProgramLength = async function SetScanner_McuPro
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  scanner_McuProgramLength: number
+  scanner_McuProgramLength: number,
 ): Promise<void> {
   const req = createSetScanner_McuProgramLength(
     addr,
     portAddr,
     scanBoardAddr,
     bBroadcast,
-    scanner_McuProgramLength
+    scanner_McuProgramLength,
   );
   await this.connection.send(req);
 };
@@ -59,14 +58,14 @@ Session.prototype.trySetScanner_McuProgramLength = async function trySetScanner_
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  scanner_McuProgramLength: number
+  scanner_McuProgramLength: number,
 ): Promise<ErrorType | null> {
   const req = createSetScanner_McuProgramLength(
     addr,
     portAddr,
     scanBoardAddr,
     false,
-    scanner_McuProgramLength
+    scanner_McuProgramLength,
   );
   return (await this.connection.trySend(req))?.ack ?? null;
 };

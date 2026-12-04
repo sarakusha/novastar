@@ -1,8 +1,7 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
 import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipLD1074ExtendProperty } from './ChipLD1074ExtendProperty';
- // import
+import { ChipLD1074ExtendProperty } from './ChipLD1074ExtendProperty'; // import
 export const ChipLD1074RGBVExtendPropertyBase = t.intersection(
   [
     ChipBaseExtendPropey,
@@ -19,7 +18,7 @@ export const ChipLD1074RGBVExtendPropertyBase = t.intersection(
       FirstRegisterAddr: common.Int32, // #206
     }),
   ],
-  'ChipLD1074RGBVExtendPropertyBase'
+  'ChipLD1074RGBVExtendPropertyBase',
 );
 /**
  * Codec for {@link ChipLD1074RGBVExtendProperty}
@@ -31,10 +30,11 @@ export const ChipLD1074RGBVExtendProperty = t.intersection(
     ChipLD1074RGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipLD1074RGBVExtendProperty') }),
   ],
-  'ChipLD1074RGBVExtendProperty'
+  'ChipLD1074RGBVExtendProperty',
 );
-export interface ChipLD1074RGBVExtendProperty
-  extends t.TypeOf<typeof ChipLD1074RGBVExtendProperty> {
+export interface ChipLD1074RGBVExtendProperty extends t.TypeOf<
+  typeof ChipLD1074RGBVExtendProperty
+> {
   RedProperty?: ChipLD1074ExtendProperty;
   GreenProperty?: ChipLD1074ExtendProperty;
   BlueProperty?: ChipLD1074ExtendProperty;

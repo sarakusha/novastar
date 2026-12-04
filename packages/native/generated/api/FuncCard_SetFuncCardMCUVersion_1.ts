@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     FuncCard_SetFuncCardMCUVersion_1(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       funcCardAddr: number,
       bBroadcast: boolean,
-      mcuVersion: number
+      mcuVersion: number,
     ): Promise<void>;
     tryFuncCard_SetFuncCardMCUVersion_1(
       addr: number,
       portAddr: number,
       funcCardAddr: number,
-      mcuVersion: number
+      mcuVersion: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createFuncCard_SetFuncCardMCUVersion_1<Broadcast extends
   portAddr: number,
   funcCardAddr: number,
   bBroadcast: Broadcast,
-  mcuVersion: number
+  mcuVersion: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(mcuVersion, AddressMapping.FuncCard_MCUVersionOccupancy);
   const req = new Request($data, bBroadcast, 'FuncCard_SetFuncCardMCUVersion_1');
@@ -41,14 +40,14 @@ Session.prototype.FuncCard_SetFuncCardMCUVersion_1 =
     portAddr: number,
     funcCardAddr: number,
     bBroadcast: boolean,
-    mcuVersion: number
+    mcuVersion: number,
   ): Promise<void> {
     const req = createFuncCard_SetFuncCardMCUVersion_1(
       addr,
       portAddr,
       funcCardAddr,
       bBroadcast,
-      mcuVersion
+      mcuVersion,
     );
     await this.connection.send(req);
   };
@@ -58,14 +57,14 @@ Session.prototype.tryFuncCard_SetFuncCardMCUVersion_1 =
     addr: number,
     portAddr: number,
     funcCardAddr: number,
-    mcuVersion: number
+    mcuVersion: number,
   ): Promise<ErrorType | null> {
     const req = createFuncCard_SetFuncCardMCUVersion_1(
       addr,
       portAddr,
       funcCardAddr,
       false,
-      mcuVersion
+      mcuVersion,
     );
     return (await this.connection.trySend(req))?.ack ?? null;
   };

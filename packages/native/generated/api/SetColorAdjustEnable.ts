@@ -1,6 +1,5 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetColorAdjustEnable(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      isEnable: boolean
+      isEnable: boolean,
     ): Promise<void>;
     trySetColorAdjustEnable(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      isEnable: boolean
+      isEnable: boolean,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetColorAdjustEnable<Broadcast extends boolean>(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  isEnable: boolean
+  isEnable: boolean,
 ): Request<Broadcast> {
   const req = new Request(isEnable ? [2] : [255], bBroadcast, 'SetColorAdjustEnable');
   req.destination = addr;
@@ -39,7 +38,7 @@ Session.prototype.SetColorAdjustEnable = async function SetColorAdjustEnable(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  isEnable: boolean
+  isEnable: boolean,
 ): Promise<void> {
   const req = createSetColorAdjustEnable(addr, portAddr, scanBoardAddr, bBroadcast, isEnable);
   await this.connection.send(req);
@@ -49,7 +48,7 @@ Session.prototype.trySetColorAdjustEnable = async function trySetColorAdjustEnab
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  isEnable: boolean
+  isEnable: boolean,
 ): Promise<ErrorType | null> {
   const req = createSetColorAdjustEnable(addr, portAddr, scanBoardAddr, false, isEnable);
   return (await this.connection.trySend(req))?.ack ?? null;

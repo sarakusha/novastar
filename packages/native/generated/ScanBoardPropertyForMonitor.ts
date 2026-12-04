@@ -10,42 +10,42 @@ import { ModuleCascadeDiretion, ModuleCascadeDiretionEnum } from './ModuleCascad
 /**
  * Codec for interface {@link ScanBoardPropertyForMonitor}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:26626
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:26647
  */
 export const ScanBoardPropertyForMonitor = t.intersection(
   [
     t.type({
-      Width: common.Int32_32, // #26637
-      Height: common.Int32_16, // #26639
-      ModuleCols: common.Int32_1, // #26641
-      ModuleRows: common.Int32_1, // #26643
-      PhysicalDataGroupNum: common.Int32_2, // #26645
-      LogicalDataGroupNum: common.Int32_8, // #26647
-      IsConnectSmartModule: common.Bool_true, // #26655
+      Width: common.Int32_32, // #26658
+      Height: common.Int32_16, // #26660
+      ModuleCols: common.Int32_1, // #26662
+      ModuleRows: common.Int32_1, // #26664
+      PhysicalDataGroupNum: common.Int32_2, // #26666
+      LogicalDataGroupNum: common.Int32_8, // #26668
+      IsConnectSmartModule: common.Bool_true, // #26676
       DclkHighRatio: common.UInt8_50,
     }),
     t.partial({
-      Exceed256DataIsValid: common.Bool, // #26629
-      IsKillMode: common.Bool, // #26631
-      IsIrRegular: common.Bool, // #26633
-      StandardLedModuleProp: LEDModuleProperty, // #26649
-      IsConnectHubMonitor: common.Bool, // #26651
-      IsSymmetricalOutputMode: common.Bool, // #26653
-      CorrectionMode: CorrectType, // #26657
-      TinyAfterglowMoment: common.Int32, // #26659
-      CommonIrCabinetMode: CommonIrCabinetType, // #26661
-      DataGroupOutPutType: DataGroupOutPutMode, // #26663
-      ModCascadeType: ModuleCascadeDiretion, // #26665
-      IrCabinetProp: IrRegularCabinetProperty, // #26667
-      TwentyDataGroupEnable: common.Bool, // #26669
-      GroupSwapEnable: common.Bool, // #26671
-      GroupSwapInfo: common.buffer_MAX_SCANNER_DATAGROUP, // #26673
-      IsEnableMonitorRGB: common.Bool, // #26675
-      MonitorRGBCode: common.buffer_COLOR_COUNT, // #26677
+      Exceed256DataIsValid: common.Bool, // #26650
+      IsKillMode: common.Bool, // #26652
+      IsIrRegular: common.Bool, // #26654
+      StandardLedModuleProp: LEDModuleProperty, // #26670
+      IsConnectHubMonitor: common.Bool, // #26672
+      IsSymmetricalOutputMode: common.Bool, // #26674
+      CorrectionMode: CorrectType, // #26678
+      TinyAfterglowMoment: common.Int32, // #26680
+      CommonIrCabinetMode: CommonIrCabinetType, // #26682
+      DataGroupOutPutType: DataGroupOutPutMode, // #26684
+      ModCascadeType: ModuleCascadeDiretion, // #26686
+      IrCabinetProp: IrRegularCabinetProperty, // #26688
+      TwentyDataGroupEnable: common.Bool, // #26690
+      GroupSwapEnable: common.Bool, // #26692
+      GroupSwapInfo: common.buffer_MAX_SCANNER_DATAGROUP, // #26694
+      IsEnableMonitorRGB: common.Bool, // #26696
+      MonitorRGBCode: common.buffer_COLOR_COUNT, // #26698
       FlashPTopology: FlashTopology,
     }),
   ],
-  'ScanBoardPropertyForMonitor'
+  'ScanBoardPropertyForMonitor',
 );
 export interface ScanBoardPropertyForMonitor extends t.TypeOf<typeof ScanBoardPropertyForMonitor> {
   StandardLedModuleProp?: LEDModuleProperty;

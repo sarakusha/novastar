@@ -1,6 +1,5 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetIsSerdes(addr: number, bBroadcast: boolean, IsSerdes: boolean): Promise<void>;
@@ -10,7 +9,7 @@ declare module '@novastar/codec' {
 export default function createSetIsSerdes<Broadcast extends boolean>(
   addr: number,
   bBroadcast: Broadcast,
-  IsSerdes: boolean
+  IsSerdes: boolean,
 ): Request<Broadcast> {
   const req = new Request(IsSerdes ? [1] : [0], bBroadcast, 'SetIsSerdes');
   req.destination = addr;
@@ -21,7 +20,7 @@ Session.prototype.SetIsSerdes = async function SetIsSerdes(
   this: Session,
   addr: number,
   bBroadcast: boolean,
-  IsSerdes: boolean
+  IsSerdes: boolean,
 ): Promise<void> {
   const req = createSetIsSerdes(addr, bBroadcast, IsSerdes);
   await this.connection.send(req);
@@ -29,7 +28,7 @@ Session.prototype.SetIsSerdes = async function SetIsSerdes(
 Session.prototype.trySetIsSerdes = async function trySetIsSerdes(
   this: Session,
   addr: number,
-  IsSerdes: boolean
+  IsSerdes: boolean,
 ): Promise<ErrorType | null> {
   const req = createSetIsSerdes(addr, false, IsSerdes);
   return (await this.connection.trySend(req))?.ack ?? null;

@@ -1,7 +1,6 @@
 import { decodeUIntLE, Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
 import { CardTypeEnum } from '../CardType';
-
 declare module '@novastar/codec' {
   interface API {
     ReadDistributeNumberOfCardOrScanBoardInPort(
@@ -9,14 +8,14 @@ declare module '@novastar/codec' {
       portAddr: number,
       distributeAddr: number,
       portIndex: number,
-      cardType: CardTypeEnum
+      cardType: CardTypeEnum,
     ): Promise<number>;
     tryReadDistributeNumberOfCardOrScanBoardInPort(
       addr: number,
       portAddr: number,
       distributeAddr: number,
       portIndex: number,
-      cardType: CardTypeEnum
+      cardType: CardTypeEnum,
     ): Promise<Packet | null>;
   }
 }
@@ -25,11 +24,11 @@ export default function createReadDistributeNumberOfCardOrScanBoardInPort(
   portAddr: number,
   distributeAddr: number,
   portIndex: number,
-  cardType: CardTypeEnum
+  cardType: CardTypeEnum,
 ): Request {
   const req = new Request(
     AddressMapping.DistributeNumberOfCardOrBoardInPortOccupancy,
-    'ReadDistributeNumberOfCardOrScanBoardInPort'
+    'ReadDistributeNumberOfCardOrScanBoardInPort',
   );
   req.destination = addr;
   req.deviceType = 3;
@@ -57,14 +56,14 @@ Session.prototype.ReadDistributeNumberOfCardOrScanBoardInPort =
     portAddr: number,
     distributeAddr: number,
     portIndex: number,
-    cardType: CardTypeEnum
+    cardType: CardTypeEnum,
   ): Promise<number> {
     const req = createReadDistributeNumberOfCardOrScanBoardInPort(
       addr,
       portAddr,
       distributeAddr,
       portIndex,
-      cardType
+      cardType,
     );
     return decodeUIntLE(await this.connection.send(req));
   };
@@ -75,14 +74,14 @@ Session.prototype.tryReadDistributeNumberOfCardOrScanBoardInPort =
     portAddr: number,
     distributeAddr: number,
     portIndex: number,
-    cardType: CardTypeEnum
+    cardType: CardTypeEnum,
   ): Promise<Packet | null> {
     const req = createReadDistributeNumberOfCardOrScanBoardInPort(
       addr,
       portAddr,
       distributeAddr,
       portIndex,
-      cardType
+      cardType,
     );
     return this.connection.trySend(req);
   };

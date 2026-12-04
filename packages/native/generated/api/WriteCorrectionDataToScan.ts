@@ -1,5 +1,4 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
-
 declare module '@novastar/codec' {
   interface API {
     WriteCorrectionDataToScan(
@@ -9,7 +8,7 @@ declare module '@novastar/codec' {
       bBroadcast: boolean,
       data: number[] | Buffer,
       length: number,
-      registerAddr: number
+      registerAddr: number,
     ): Promise<void>;
     tryWriteCorrectionDataToScan(
       addr: number,
@@ -17,7 +16,7 @@ declare module '@novastar/codec' {
       scanBoardAddr: number,
       data: number[] | Buffer,
       length: number,
-      registerAddr: number
+      registerAddr: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -28,7 +27,7 @@ export default function createWriteCorrectionDataToScan<Broadcast extends boolea
   bBroadcast: Broadcast,
   data: number[] | Buffer,
   length: number,
-  registerAddr: number
+  registerAddr: number,
 ): Request<Broadcast> {
   if (data.length !== length) throw new TypeError(`Invalid buffer size: ${data.length}`);
   const req = new Request(data, bBroadcast, 'WriteCorrectionDataToScan');
@@ -47,7 +46,7 @@ Session.prototype.WriteCorrectionDataToScan = async function WriteCorrectionData
   bBroadcast: boolean,
   data: number[] | Buffer,
   length: number,
-  registerAddr: number
+  registerAddr: number,
 ): Promise<void> {
   const req = createWriteCorrectionDataToScan(
     addr,
@@ -56,7 +55,7 @@ Session.prototype.WriteCorrectionDataToScan = async function WriteCorrectionData
     bBroadcast,
     data,
     length,
-    registerAddr
+    registerAddr,
   );
   await this.connection.send(req);
 };
@@ -67,7 +66,7 @@ Session.prototype.tryWriteCorrectionDataToScan = async function tryWriteCorrecti
   scanBoardAddr: number,
   data: number[] | Buffer,
   length: number,
-  registerAddr: number
+  registerAddr: number,
 ): Promise<ErrorType | null> {
   const req = createWriteCorrectionDataToScan(
     addr,
@@ -76,7 +75,7 @@ Session.prototype.tryWriteCorrectionDataToScan = async function tryWriteCorrecti
     false,
     data,
     length,
-    registerAddr
+    registerAddr,
   );
   return (await this.connection.trySend(req))?.ack ?? null;
 };

@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetTotalLightCdfResault(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      TotalLightCdfResault: number
+      TotalLightCdfResault: number,
     ): Promise<void>;
     trySetTotalLightCdfResault(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      TotalLightCdfResault: number
+      TotalLightCdfResault: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,11 +22,11 @@ export default function createSetTotalLightCdfResault<Broadcast extends boolean>
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  TotalLightCdfResault: number
+  TotalLightCdfResault: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(
     TotalLightCdfResault,
-    AddressMapping.ScannerTotalLightCdfResaultOccupancy
+    AddressMapping.ScannerTotalLightCdfResaultOccupancy,
   );
   const req = new Request($data, bBroadcast, 'SetTotalLightCdfResault');
   req.destination = addr;
@@ -43,14 +42,14 @@ Session.prototype.SetTotalLightCdfResault = async function SetTotalLightCdfResau
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  TotalLightCdfResault: number
+  TotalLightCdfResault: number,
 ): Promise<void> {
   const req = createSetTotalLightCdfResault(
     addr,
     portAddr,
     scanBoardAddr,
     bBroadcast,
-    TotalLightCdfResault
+    TotalLightCdfResault,
   );
   await this.connection.send(req);
 };
@@ -59,14 +58,14 @@ Session.prototype.trySetTotalLightCdfResault = async function trySetTotalLightCd
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  TotalLightCdfResault: number
+  TotalLightCdfResault: number,
 ): Promise<ErrorType | null> {
   const req = createSetTotalLightCdfResault(
     addr,
     portAddr,
     scanBoardAddr,
     false,
-    TotalLightCdfResault
+    TotalLightCdfResault,
   );
   return (await this.connection.trySend(req))?.ack ?? null;
 };

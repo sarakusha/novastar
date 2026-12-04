@@ -1,13 +1,12 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetPortWidth(
       addr: number,
       bBroadcast: boolean,
       portWidth: number,
-      index: number
+      index: number,
     ): Promise<void>;
     trySetPortWidth(addr: number, portWidth: number, index: number): Promise<ErrorType | null>;
   }
@@ -16,7 +15,7 @@ export default function createSetPortWidth<Broadcast extends boolean>(
   addr: number,
   bBroadcast: Broadcast,
   portWidth: number,
-  index: number
+  index: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(portWidth, AddressMapping.PortWidthOccupancy);
   const req = new Request($data, bBroadcast, 'SetPortWidth');
@@ -44,7 +43,7 @@ Session.prototype.SetPortWidth = async function SetPortWidth(
   addr: number,
   bBroadcast: boolean,
   portWidth: number,
-  index: number
+  index: number,
 ): Promise<void> {
   const req = createSetPortWidth(addr, bBroadcast, portWidth, index);
   await this.connection.send(req);
@@ -53,7 +52,7 @@ Session.prototype.trySetPortWidth = async function trySetPortWidth(
   this: Session,
   addr: number,
   portWidth: number,
-  index: number
+  index: number,
 ): Promise<ErrorType | null> {
   const req = createSetPortWidth(addr, false, portWidth, index);
   return (await this.connection.trySend(req))?.ack ?? null;

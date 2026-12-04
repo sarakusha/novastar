@@ -1,7 +1,6 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
 import { CardTypeEnum } from '../CardType';
-
 declare module '@novastar/codec' {
   interface API {
     SetDistributeNumberOfCardOrScanBoardInPort(
@@ -11,7 +10,7 @@ declare module '@novastar/codec' {
       bBroadcast: boolean,
       number: number,
       portIndex: number,
-      cardType: CardTypeEnum
+      cardType: CardTypeEnum,
     ): Promise<void>;
     trySetDistributeNumberOfCardOrScanBoardInPort(
       addr: number,
@@ -19,7 +18,7 @@ declare module '@novastar/codec' {
       distributeAddr: number,
       number: number,
       portIndex: number,
-      cardType: CardTypeEnum
+      cardType: CardTypeEnum,
     ): Promise<ErrorType | null>;
   }
 }
@@ -30,7 +29,7 @@ export default function createSetDistributeNumberOfCardOrScanBoardInPort<Broadca
   bBroadcast: Broadcast,
   number: number,
   portIndex: number,
-  cardType: CardTypeEnum
+  cardType: CardTypeEnum,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(number, AddressMapping.DistributeNumberOfCardOrBoardInPortOccupancy);
   const req = new Request($data, bBroadcast, 'SetDistributeNumberOfCardOrScanBoardInPort');
@@ -62,7 +61,7 @@ Session.prototype.SetDistributeNumberOfCardOrScanBoardInPort =
     bBroadcast: boolean,
     number: number,
     portIndex: number,
-    cardType: CardTypeEnum
+    cardType: CardTypeEnum,
   ): Promise<void> {
     const req = createSetDistributeNumberOfCardOrScanBoardInPort(
       addr,
@@ -71,7 +70,7 @@ Session.prototype.SetDistributeNumberOfCardOrScanBoardInPort =
       bBroadcast,
       number,
       portIndex,
-      cardType
+      cardType,
     );
     await this.connection.send(req);
   };
@@ -83,7 +82,7 @@ Session.prototype.trySetDistributeNumberOfCardOrScanBoardInPort =
     distributeAddr: number,
     number: number,
     portIndex: number,
-    cardType: CardTypeEnum
+    cardType: CardTypeEnum,
   ): Promise<ErrorType | null> {
     const req = createSetDistributeNumberOfCardOrScanBoardInPort(
       addr,
@@ -92,7 +91,7 @@ Session.prototype.trySetDistributeNumberOfCardOrScanBoardInPort =
       false,
       number,
       portIndex,
-      cardType
+      cardType,
     );
     return (await this.connection.trySend(req))?.ack ?? null;
   };

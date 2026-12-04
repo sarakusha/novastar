@@ -1,6 +1,5 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetSaveDistributeParameters(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       distributeAddr: number,
       bBroadcast: boolean,
-      saveSendCardsParameters: number
+      saveSendCardsParameters: number,
     ): Promise<void>;
     trySetSaveDistributeParameters(
       addr: number,
       portAddr: number,
       distributeAddr: number,
-      saveSendCardsParameters: number
+      saveSendCardsParameters: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetSaveDistributeParameters<Broadcast extends bool
   portAddr: number,
   distributeAddr: number,
   bBroadcast: Broadcast,
-  saveSendCardsParameters: number
+  saveSendCardsParameters: number,
 ): Request<Broadcast> {
   const req = new Request([saveSendCardsParameters], bBroadcast, 'SetSaveDistributeParameters');
   req.destination = addr;
@@ -39,14 +38,14 @@ Session.prototype.SetSaveDistributeParameters = async function SetSaveDistribute
   portAddr: number,
   distributeAddr: number,
   bBroadcast: boolean,
-  saveSendCardsParameters: number
+  saveSendCardsParameters: number,
 ): Promise<void> {
   const req = createSetSaveDistributeParameters(
     addr,
     portAddr,
     distributeAddr,
     bBroadcast,
-    saveSendCardsParameters
+    saveSendCardsParameters,
   );
   await this.connection.send(req);
 };
@@ -55,14 +54,14 @@ Session.prototype.trySetSaveDistributeParameters = async function trySetSaveDist
   addr: number,
   portAddr: number,
   distributeAddr: number,
-  saveSendCardsParameters: number
+  saveSendCardsParameters: number,
 ): Promise<ErrorType | null> {
   const req = createSetSaveDistributeParameters(
     addr,
     portAddr,
     distributeAddr,
     false,
-    saveSendCardsParameters
+    saveSendCardsParameters,
   );
   return (await this.connection.trySend(req))?.ack ?? null;
 };

@@ -1,6 +1,5 @@
 import { decodeUIntLE, Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     ReadSender_DistributeEnable(addr: number): Promise<number>;
@@ -15,14 +14,14 @@ export default function createReadSender_DistributeEnable(addr: number): Request
 }
 Session.prototype.ReadSender_DistributeEnable = async function ReadSender_DistributeEnable(
   this: Session,
-  addr: number
+  addr: number,
 ): Promise<number> {
   const req = createReadSender_DistributeEnable(addr);
   return decodeUIntLE(await this.connection.send(req));
 };
 Session.prototype.tryReadSender_DistributeEnable = async function tryReadSender_DistributeEnable(
   this: Session,
-  addr: number
+  addr: number,
 ): Promise<Packet | null> {
   const req = createReadSender_DistributeEnable(addr);
   return this.connection.trySend(req);

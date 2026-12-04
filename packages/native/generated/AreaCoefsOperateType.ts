@@ -12,5 +12,5 @@ export enum AreaCoefsOperateTypeEnum {
  */
 export const AreaCoefsOperateType = EnumFromString(
   AreaCoefsOperateTypeEnum,
-  'AreaCoefsOperateType'
+  'AreaCoefsOperateType',
 );

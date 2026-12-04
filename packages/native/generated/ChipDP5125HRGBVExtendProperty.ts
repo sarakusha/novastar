@@ -1,8 +1,7 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
 import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipDP5125HExtendProperty } from './ChipDP5125HExtendProperty';
- // import
+import { ChipDP5125HExtendProperty } from './ChipDP5125HExtendProperty'; // import
 export const ChipDP5125HRGBVExtendPropertyBase = t.intersection(
   [
     ChipBaseExtendPropey,
@@ -22,7 +21,7 @@ export const ChipDP5125HRGBVExtendPropertyBase = t.intersection(
       SpecialRegisterAddr: common.UInt32,
     }),
   ],
-  'ChipDP5125HRGBVExtendPropertyBase'
+  'ChipDP5125HRGBVExtendPropertyBase',
 );
 /**
  * Codec for {@link ChipDP5125HRGBVExtendProperty}
@@ -34,10 +33,11 @@ export const ChipDP5125HRGBVExtendProperty = t.intersection(
     ChipDP5125HRGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipDP5125HRGBVExtendProperty') }),
   ],
-  'ChipDP5125HRGBVExtendProperty'
+  'ChipDP5125HRGBVExtendProperty',
 );
-export interface ChipDP5125HRGBVExtendProperty
-  extends t.TypeOf<typeof ChipDP5125HRGBVExtendProperty> {
+export interface ChipDP5125HRGBVExtendProperty extends t.TypeOf<
+  typeof ChipDP5125HRGBVExtendProperty
+> {
   RedProperty?: ChipDP5125HExtendProperty;
   GreenProperty?: ChipDP5125HExtendProperty;
   BlueProperty?: ChipDP5125HExtendProperty;

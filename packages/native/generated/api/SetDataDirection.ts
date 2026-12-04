@@ -1,7 +1,6 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
 import { DataDirectionTypeEnum } from '../DataDirectionType';
-
 declare module '@novastar/codec' {
   interface API {
     SetDataDirection(
@@ -9,13 +8,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      dataDriection: DataDirectionTypeEnum
+      dataDriection: DataDirectionTypeEnum,
     ): Promise<void>;
     trySetDataDirection(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      dataDriection: DataDirectionTypeEnum
+      dataDriection: DataDirectionTypeEnum,
     ): Promise<ErrorType | null>;
   }
 }
@@ -24,7 +23,7 @@ export default function createSetDataDirection<Broadcast extends boolean>(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  dataDriection: DataDirectionTypeEnum
+  dataDriection: DataDirectionTypeEnum,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(dataDriection, AddressMapping.DataDirectionOccupancy);
   const req = new Request($data, bBroadcast, 'SetDataDirection');
@@ -41,7 +40,7 @@ Session.prototype.SetDataDirection = async function SetDataDirection(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  dataDriection: DataDirectionTypeEnum
+  dataDriection: DataDirectionTypeEnum,
 ): Promise<void> {
   const req = createSetDataDirection(addr, portAddr, scanBoardAddr, bBroadcast, dataDriection);
   await this.connection.send(req);
@@ -51,7 +50,7 @@ Session.prototype.trySetDataDirection = async function trySetDataDirection(
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  dataDriection: DataDirectionTypeEnum
+  dataDriection: DataDirectionTypeEnum,
 ): Promise<ErrorType | null> {
   const req = createSetDataDirection(addr, portAddr, scanBoardAddr, false, dataDriection);
   return (await this.connection.trySend(req))?.ack ?? null;

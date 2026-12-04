@@ -13,5 +13,5 @@ export enum ResetAndSwitchCommandTypeEnum {
  */
 export const ResetAndSwitchCommandType = EnumFromString(
   ResetAndSwitchCommandTypeEnum,
-  'ResetAndSwitchCommandType'
+  'ResetAndSwitchCommandType',
 );

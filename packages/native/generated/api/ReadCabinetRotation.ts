@@ -1,6 +1,5 @@
 import { decodeUIntLE, Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     ReadCabinetRotation(addr: number): Promise<number>;
@@ -15,14 +14,14 @@ export default function createReadCabinetRotation(addr: number): Request {
 }
 Session.prototype.ReadCabinetRotation = async function ReadCabinetRotation(
   this: Session,
-  addr: number
+  addr: number,
 ): Promise<number> {
   const req = createReadCabinetRotation(addr);
   return decodeUIntLE(await this.connection.send(req));
 };
 Session.prototype.tryReadCabinetRotation = async function tryReadCabinetRotation(
   this: Session,
-  addr: number
+  addr: number,
 ): Promise<Packet | null> {
   const req = createReadCabinetRotation(addr);
   return this.connection.trySend(req);

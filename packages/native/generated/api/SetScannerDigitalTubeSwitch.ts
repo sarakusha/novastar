@@ -1,6 +1,5 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetScannerDigitalTubeSwitch(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      isOpen: boolean
+      isOpen: boolean,
     ): Promise<void>;
     trySetScannerDigitalTubeSwitch(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      isOpen: boolean
+      isOpen: boolean,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetScannerDigitalTubeSwitch<Broadcast extends bool
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  isOpen: boolean
+  isOpen: boolean,
 ): Request<Broadcast> {
   const req = new Request(isOpen ? [22] : [0], bBroadcast, 'SetScannerDigitalTubeSwitch');
   req.destination = addr;
@@ -39,7 +38,7 @@ Session.prototype.SetScannerDigitalTubeSwitch = async function SetScannerDigital
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  isOpen: boolean
+  isOpen: boolean,
 ): Promise<void> {
   const req = createSetScannerDigitalTubeSwitch(addr, portAddr, scanBoardAddr, bBroadcast, isOpen);
   await this.connection.send(req);
@@ -49,7 +48,7 @@ Session.prototype.trySetScannerDigitalTubeSwitch = async function trySetScannerD
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  isOpen: boolean
+  isOpen: boolean,
 ): Promise<ErrorType | null> {
   const req = createSetScannerDigitalTubeSwitch(addr, portAddr, scanBoardAddr, false, isOpen);
   return (await this.connection.trySend(req))?.ack ?? null;

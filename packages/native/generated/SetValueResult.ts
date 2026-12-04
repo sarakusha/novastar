@@ -9,6 +9,6 @@ export enum SetValueResultEnum {
 /**
  * Codec for {@link SetValueResultEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMBI5850B.decompiled.cs:4667
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMBI5850B.decompiled.cs:4665
  */
 export const SetValueResult = EnumFromString(SetValueResultEnum, 'SetValueResult');

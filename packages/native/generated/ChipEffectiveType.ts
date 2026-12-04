@@ -7,6 +7,6 @@ export enum ChipEffectiveTypeEnum {
 /**
  * Codec for {@link ChipEffectiveTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:74967
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:74997
  */
 export const ChipEffectiveType = EnumFromString(ChipEffectiveTypeEnum, 'ChipEffectiveType');

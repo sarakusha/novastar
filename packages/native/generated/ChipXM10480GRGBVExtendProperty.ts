@@ -1,7 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
- // import
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
 export const ChipXM10480GRGBVExtendPropertyBase = t.intersection(
   [
     ChipBaseExtendPropey,
@@ -18,7 +17,7 @@ export const ChipXM10480GRGBVExtendPropertyBase = t.intersection(
       SpecialRegisterAddr: common.UInt32,
     }),
   ],
-  'ChipXM10480GRGBVExtendPropertyBase'
+  'ChipXM10480GRGBVExtendPropertyBase',
 );
 /**
  * Codec for {@link ChipXM10480GRGBVExtendProperty}
@@ -30,7 +29,8 @@ export const ChipXM10480GRGBVExtendProperty = t.intersection(
     ChipXM10480GRGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipXM10480GRGBVExtendProperty') }),
   ],
-  'ChipXM10480GRGBVExtendProperty'
+  'ChipXM10480GRGBVExtendProperty',
 );
-export interface ChipXM10480GRGBVExtendProperty
-  extends t.TypeOf<typeof ChipXM10480GRGBVExtendProperty> {}
+export interface ChipXM10480GRGBVExtendProperty extends t.TypeOf<
+  typeof ChipXM10480GRGBVExtendProperty
+> {}

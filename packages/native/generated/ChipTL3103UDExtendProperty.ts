@@ -1,7 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
- // import
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
 export const ChipTL3103UDExtendPropertyBase = t.intersection(
   [
     ChipBaseExtendPropey,
@@ -11,7 +10,7 @@ export const ChipTL3103UDExtendPropertyBase = t.intersection(
     }),
     t.partial({}),
   ],
-  'ChipTL3103UDExtendPropertyBase'
+  'ChipTL3103UDExtendPropertyBase',
 );
 /**
  * Codec for {@link ChipTL3103UDExtendProperty}
@@ -23,6 +22,6 @@ export const ChipTL3103UDExtendProperty = t.intersection(
     ChipTL3103UDExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipTL3103UDExtendProperty') }),
   ],
-  'ChipTL3103UDExtendProperty'
+  'ChipTL3103UDExtendProperty',
 );
 export interface ChipTL3103UDExtendProperty extends t.TypeOf<typeof ChipTL3103UDExtendProperty> {}

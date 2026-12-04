@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     FuncCard_SetRebootAppFpgaProgram_1(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       funcCardAddr: number,
       bBroadcast: boolean,
-      funcCardModle: number
+      funcCardModle: number,
     ): Promise<void>;
     tryFuncCard_SetRebootAppFpgaProgram_1(
       addr: number,
       portAddr: number,
       funcCardAddr: number,
-      funcCardModle: number
+      funcCardModle: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createFuncCard_SetRebootAppFpgaProgram_1<Broadcast exten
   portAddr: number,
   funcCardAddr: number,
   bBroadcast: Broadcast,
-  funcCardModle: number
+  funcCardModle: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(funcCardModle, AddressMapping.FuncCard_RebootAppFpgaProgramOccupancy);
   const req = new Request($data, bBroadcast, 'FuncCard_SetRebootAppFpgaProgram_1');
@@ -41,14 +40,14 @@ Session.prototype.FuncCard_SetRebootAppFpgaProgram_1 =
     portAddr: number,
     funcCardAddr: number,
     bBroadcast: boolean,
-    funcCardModle: number
+    funcCardModle: number,
   ): Promise<void> {
     const req = createFuncCard_SetRebootAppFpgaProgram_1(
       addr,
       portAddr,
       funcCardAddr,
       bBroadcast,
-      funcCardModle
+      funcCardModle,
     );
     await this.connection.send(req);
   };
@@ -58,14 +57,14 @@ Session.prototype.tryFuncCard_SetRebootAppFpgaProgram_1 =
     addr: number,
     portAddr: number,
     funcCardAddr: number,
-    funcCardModle: number
+    funcCardModle: number,
   ): Promise<ErrorType | null> {
     const req = createFuncCard_SetRebootAppFpgaProgram_1(
       addr,
       portAddr,
       funcCardAddr,
       false,
-      funcCardModle
+      funcCardModle,
     );
     return (await this.connection.trySend(req))?.ack ?? null;
   };

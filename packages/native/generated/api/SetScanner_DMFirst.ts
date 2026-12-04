@@ -1,6 +1,5 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetScanner_DMFirst(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      DMFirst: number[] | Buffer
+      DMFirst: number[] | Buffer,
     ): Promise<void>;
     trySetScanner_DMFirst(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      DMFirst: number[] | Buffer
+      DMFirst: number[] | Buffer,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetScanner_DMFirst<Broadcast extends boolean>(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  DMFirst: number[] | Buffer
+  DMFirst: number[] | Buffer,
 ): Request<Broadcast> {
   if (DMFirst.length !== 0) throw new TypeError(`Invalid buffer size: ${DMFirst.length}`);
   const req = new Request(DMFirst, bBroadcast, 'SetScanner_DMFirst');
@@ -40,7 +39,7 @@ Session.prototype.SetScanner_DMFirst = async function SetScanner_DMFirst(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  DMFirst: number[] | Buffer
+  DMFirst: number[] | Buffer,
 ): Promise<void> {
   const req = createSetScanner_DMFirst(addr, portAddr, scanBoardAddr, bBroadcast, DMFirst);
   await this.connection.send(req);
@@ -50,7 +49,7 @@ Session.prototype.trySetScanner_DMFirst = async function trySetScanner_DMFirst(
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  DMFirst: number[] | Buffer
+  DMFirst: number[] | Buffer,
 ): Promise<ErrorType | null> {
   const req = createSetScanner_DMFirst(addr, portAddr, scanBoardAddr, false, DMFirst);
   return (await this.connection.trySend(req))?.ack ?? null;

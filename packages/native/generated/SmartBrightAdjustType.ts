@@ -8,9 +8,9 @@ export enum SmartBrightAdjustTypeEnum {
 /**
  * Codec for {@link SmartBrightAdjustTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:73020
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:73050
  */
 export const SmartBrightAdjustType = EnumFromString(
   SmartBrightAdjustTypeEnum,
-  'SmartBrightAdjustType'
+  'SmartBrightAdjustType',
 );

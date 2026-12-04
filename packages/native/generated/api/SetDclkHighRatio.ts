@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetDclkHighRatio(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      dclkHighRatio: number
+      dclkHighRatio: number,
     ): Promise<void>;
     trySetDclkHighRatio(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      dclkHighRatio: number
+      dclkHighRatio: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetDclkHighRatio<Broadcast extends boolean>(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  dclkHighRatio: number
+  dclkHighRatio: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(dclkHighRatio, AddressMapping.DclkHighRatioOccupancy);
   const req = new Request($data, bBroadcast, 'SetDclkHighRatio');
@@ -40,7 +39,7 @@ Session.prototype.SetDclkHighRatio = async function SetDclkHighRatio(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  dclkHighRatio: number
+  dclkHighRatio: number,
 ): Promise<void> {
   const req = createSetDclkHighRatio(addr, portAddr, scanBoardAddr, bBroadcast, dclkHighRatio);
   await this.connection.send(req);
@@ -50,7 +49,7 @@ Session.prototype.trySetDclkHighRatio = async function trySetDclkHighRatio(
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  dclkHighRatio: number
+  dclkHighRatio: number,
 ): Promise<ErrorType | null> {
   const req = createSetDclkHighRatio(addr, portAddr, scanBoardAddr, false, dclkHighRatio);
   return (await this.connection.trySend(req))?.ack ?? null;

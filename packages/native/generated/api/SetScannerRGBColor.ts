@@ -1,6 +1,5 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetScannerRGBColor(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      data: number[] | Buffer
+      data: number[] | Buffer,
     ): Promise<void>;
     trySetScannerRGBColor(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      data: number[] | Buffer
+      data: number[] | Buffer,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetScannerRGBColor<Broadcast extends boolean>(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  data: number[] | Buffer
+  data: number[] | Buffer,
 ): Request<Broadcast> {
   const req = new Request(data, bBroadcast, 'SetScannerRGBColor');
   req.destination = addr;
@@ -39,7 +38,7 @@ Session.prototype.SetScannerRGBColor = async function SetScannerRGBColor(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  data: number[] | Buffer
+  data: number[] | Buffer,
 ): Promise<void> {
   const req = createSetScannerRGBColor(addr, portAddr, scanBoardAddr, bBroadcast, data);
   await this.connection.send(req);
@@ -49,7 +48,7 @@ Session.prototype.trySetScannerRGBColor = async function trySetScannerRGBColor(
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  data: number[] | Buffer
+  data: number[] | Buffer,
 ): Promise<ErrorType | null> {
   const req = createSetScannerRGBColor(addr, portAddr, scanBoardAddr, false, data);
   return (await this.connection.trySend(req))?.ack ?? null;

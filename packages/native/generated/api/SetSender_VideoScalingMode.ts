@@ -1,12 +1,11 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetSender_VideoScalingMode(
       addr: number,
       bBoradcast: boolean,
-      scalingMode: number
+      scalingMode: number,
     ): Promise<void>;
     trySetSender_VideoScalingMode(addr: number, scalingMode: number): Promise<ErrorType | null>;
   }
@@ -14,7 +13,7 @@ declare module '@novastar/codec' {
 export default function createSetSender_VideoScalingMode<Broadcast extends boolean>(
   addr: number,
   bBoradcast: Broadcast,
-  scalingMode: number
+  scalingMode: number,
 ): Request<Broadcast> {
   const req = new Request([scalingMode], bBoradcast, 'SetSender_VideoScalingMode');
   req.destination = addr;
@@ -25,7 +24,7 @@ Session.prototype.SetSender_VideoScalingMode = async function SetSender_VideoSca
   this: Session,
   addr: number,
   bBoradcast: boolean,
-  scalingMode: number
+  scalingMode: number,
 ): Promise<void> {
   const req = createSetSender_VideoScalingMode(addr, bBoradcast, scalingMode);
   await this.connection.send(req);
@@ -33,7 +32,7 @@ Session.prototype.SetSender_VideoScalingMode = async function SetSender_VideoSca
 Session.prototype.trySetSender_VideoScalingMode = async function trySetSender_VideoScalingMode(
   this: Session,
   addr: number,
-  scalingMode: number
+  scalingMode: number,
 ): Promise<ErrorType | null> {
   const req = createSetSender_VideoScalingMode(addr, false, scalingMode);
   return (await this.connection.trySend(req))?.ack ?? null;

@@ -1,6 +1,5 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetColorAdjustMatrixAndDataNew(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      byteData: number
+      byteData: number,
     ): Promise<void>;
     trySetColorAdjustMatrixAndDataNew(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      byteData: number
+      byteData: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetColorAdjustMatrixAndDataNew<Broadcast extends b
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  byteData: number
+  byteData: number,
 ): Request<Broadcast> {
   const req = new Request([byteData], bBroadcast, 'SetColorAdjustMatrixAndDataNew');
   req.destination = addr;
@@ -39,14 +38,14 @@ Session.prototype.SetColorAdjustMatrixAndDataNew = async function SetColorAdjust
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  byteData: number
+  byteData: number,
 ): Promise<void> {
   const req = createSetColorAdjustMatrixAndDataNew(
     addr,
     portAddr,
     scanBoardAddr,
     bBroadcast,
-    byteData
+    byteData,
   );
   await this.connection.send(req);
 };
@@ -56,14 +55,14 @@ Session.prototype.trySetColorAdjustMatrixAndDataNew =
     addr: number,
     portAddr: number,
     scanBoardAddr: number,
-    byteData: number
+    byteData: number,
   ): Promise<ErrorType | null> {
     const req = createSetColorAdjustMatrixAndDataNew(
       addr,
       portAddr,
       scanBoardAddr,
       false,
-      byteData
+      byteData,
     );
     return (await this.connection.trySend(req))?.ack ?? null;
   };

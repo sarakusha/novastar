@@ -1,8 +1,7 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
 import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipDM413ExtendProperty } from './ChipDM413ExtendProperty';
- // import
+import { ChipDM413ExtendProperty } from './ChipDM413ExtendProperty'; // import
 export const ChipDM413RGBVExtendPropertyBase = t.intersection(
   [
     ChipBaseExtendPropey,
@@ -17,7 +16,7 @@ export const ChipDM413RGBVExtendPropertyBase = t.intersection(
       FirstRegisterAddr: common.Int32, // #98
     }),
   ],
-  'ChipDM413RGBVExtendPropertyBase'
+  'ChipDM413RGBVExtendPropertyBase',
 );
 /**
  * Codec for {@link ChipDM413RGBVExtendProperty}
@@ -29,7 +28,7 @@ export const ChipDM413RGBVExtendProperty = t.intersection(
     ChipDM413RGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipDM413RGBVExtendProperty') }),
   ],
-  'ChipDM413RGBVExtendProperty'
+  'ChipDM413RGBVExtendProperty',
 );
 export interface ChipDM413RGBVExtendProperty extends t.TypeOf<typeof ChipDM413RGBVExtendProperty> {
   RedProperty?: ChipDM413ExtendProperty;

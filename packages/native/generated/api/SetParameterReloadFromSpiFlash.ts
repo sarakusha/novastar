@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetParameterReloadFromSpiFlash(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      parameterReloadFromSpiFlash: number
+      parameterReloadFromSpiFlash: number,
     ): Promise<void>;
     trySetParameterReloadFromSpiFlash(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      parameterReloadFromSpiFlash: number
+      parameterReloadFromSpiFlash: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,11 +22,11 @@ export default function createSetParameterReloadFromSpiFlash<Broadcast extends b
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  parameterReloadFromSpiFlash: number
+  parameterReloadFromSpiFlash: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(
     parameterReloadFromSpiFlash,
-    AddressMapping.ParameterReloadFromSpiFlashOccupancy
+    AddressMapping.ParameterReloadFromSpiFlashOccupancy,
   );
   const req = new Request($data, bBroadcast, 'SetParameterReloadFromSpiFlash');
   req.destination = addr;
@@ -43,14 +42,14 @@ Session.prototype.SetParameterReloadFromSpiFlash = async function SetParameterRe
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  parameterReloadFromSpiFlash: number
+  parameterReloadFromSpiFlash: number,
 ): Promise<void> {
   const req = createSetParameterReloadFromSpiFlash(
     addr,
     portAddr,
     scanBoardAddr,
     bBroadcast,
-    parameterReloadFromSpiFlash
+    parameterReloadFromSpiFlash,
   );
   await this.connection.send(req);
 };
@@ -60,14 +59,14 @@ Session.prototype.trySetParameterReloadFromSpiFlash =
     addr: number,
     portAddr: number,
     scanBoardAddr: number,
-    parameterReloadFromSpiFlash: number
+    parameterReloadFromSpiFlash: number,
   ): Promise<ErrorType | null> {
     const req = createSetParameterReloadFromSpiFlash(
       addr,
       portAddr,
       scanBoardAddr,
       false,
-      parameterReloadFromSpiFlash
+      parameterReloadFromSpiFlash,
     );
     return (await this.connection.trySend(req))?.ack ?? null;
   };

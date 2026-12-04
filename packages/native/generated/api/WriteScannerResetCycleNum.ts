@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     WriteScannerResetCycleNum(
@@ -9,14 +8,14 @@ declare module '@novastar/codec' {
       scanBoardAddr: number,
       bBroadcast: boolean,
       cycleNum: number,
-      length: number
+      length: number,
     ): Promise<void>;
     tryWriteScannerResetCycleNum(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
       cycleNum: number,
-      length: number
+      length: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -26,7 +25,7 @@ export default function createWriteScannerResetCycleNum<Broadcast extends boolea
   scanBoardAddr: number,
   bBroadcast: Broadcast,
   cycleNum: number,
-  length: number
+  length: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(cycleNum, AddressMapping.ResetCycleNumPointOccupancy);
   const req = new Request($data, bBroadcast, 'WriteScannerResetCycleNum');
@@ -44,7 +43,7 @@ Session.prototype.WriteScannerResetCycleNum = async function WriteScannerResetCy
   scanBoardAddr: number,
   bBroadcast: boolean,
   cycleNum: number,
-  length: number
+  length: number,
 ): Promise<void> {
   const req = createWriteScannerResetCycleNum(
     addr,
@@ -52,7 +51,7 @@ Session.prototype.WriteScannerResetCycleNum = async function WriteScannerResetCy
     scanBoardAddr,
     bBroadcast,
     cycleNum,
-    length
+    length,
   );
   await this.connection.send(req);
 };
@@ -62,7 +61,7 @@ Session.prototype.tryWriteScannerResetCycleNum = async function tryWriteScannerR
   portAddr: number,
   scanBoardAddr: number,
   cycleNum: number,
-  length: number
+  length: number,
 ): Promise<ErrorType | null> {
   const req = createWriteScannerResetCycleNum(
     addr,
@@ -70,7 +69,7 @@ Session.prototype.tryWriteScannerResetCycleNum = async function tryWriteScannerR
     scanBoardAddr,
     false,
     cycleNum,
-    length
+    length,
   );
   return (await this.connection.trySend(req))?.ack ?? null;
 };

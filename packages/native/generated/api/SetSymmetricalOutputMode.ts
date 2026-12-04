@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetSymmetricalOutputMode(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      outPutMode: number
+      outPutMode: number,
     ): Promise<void>;
     trySetSymmetricalOutputMode(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      outPutMode: number
+      outPutMode: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetSymmetricalOutputMode<Broadcast extends boolean
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  outPutMode: number
+  outPutMode: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(outPutMode, AddressMapping.SymmetricalOutputModeOccupancy);
   const req = new Request($data, bBroadcast, 'SetSymmetricalOutputMode');
@@ -40,7 +39,7 @@ Session.prototype.SetSymmetricalOutputMode = async function SetSymmetricalOutput
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  outPutMode: number
+  outPutMode: number,
 ): Promise<void> {
   const req = createSetSymmetricalOutputMode(addr, portAddr, scanBoardAddr, bBroadcast, outPutMode);
   await this.connection.send(req);
@@ -50,7 +49,7 @@ Session.prototype.trySetSymmetricalOutputMode = async function trySetSymmetrical
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  outPutMode: number
+  outPutMode: number,
 ): Promise<ErrorType | null> {
   const req = createSetSymmetricalOutputMode(addr, portAddr, scanBoardAddr, false, outPutMode);
   return (await this.connection.trySend(req))?.ack ?? null;

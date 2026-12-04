@@ -1,28 +1,27 @@
 import { Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     Distribute_ReadDistributeFPGADescription(
       addr: number,
       portAddr: number,
-      distributeAddr: number
+      distributeAddr: number,
     ): Promise<Buffer>;
     tryDistribute_ReadDistributeFPGADescription(
       addr: number,
       portAddr: number,
-      distributeAddr: number
+      distributeAddr: number,
     ): Promise<Packet | null>;
   }
 }
 export default function createDistribute_ReadDistributeFPGADescription(
   addr: number,
   portAddr: number,
-  distributeAddr: number
+  distributeAddr: number,
 ): Request {
   const req = new Request(
     AddressMapping.Distribute_FPGADescriptionnOccupancy,
-    'Distribute_ReadDistributeFPGADescription'
+    'Distribute_ReadDistributeFPGADescription',
   );
   req.destination = addr;
   req.deviceType = 3;
@@ -36,7 +35,7 @@ Session.prototype.Distribute_ReadDistributeFPGADescription =
     this: Session,
     addr: number,
     portAddr: number,
-    distributeAddr: number
+    distributeAddr: number,
   ): Promise<Buffer> {
     const req = createDistribute_ReadDistributeFPGADescription(addr, portAddr, distributeAddr);
     return (await this.connection.send(req)).data;
@@ -46,7 +45,7 @@ Session.prototype.tryDistribute_ReadDistributeFPGADescription =
     this: Session,
     addr: number,
     portAddr: number,
-    distributeAddr: number
+    distributeAddr: number,
   ): Promise<Packet | null> {
     const req = createDistribute_ReadDistributeFPGADescription(addr, portAddr, distributeAddr);
     return this.connection.trySend(req);

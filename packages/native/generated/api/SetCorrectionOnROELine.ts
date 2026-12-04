@@ -1,6 +1,5 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetCorrectionOnROELine(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      correctionInfo: number[] | Buffer
+      correctionInfo: number[] | Buffer,
     ): Promise<void>;
     trySetCorrectionOnROELine(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      correctionInfo: number[] | Buffer
+      correctionInfo: number[] | Buffer,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetCorrectionOnROELine<Broadcast extends boolean>(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  correctionInfo: number[] | Buffer
+  correctionInfo: number[] | Buffer,
 ): Request<Broadcast> {
   if (correctionInfo.length !== AddressMapping.CorrectionOnOccupancy)
     throw new TypeError(`Invalid buffer size: ${correctionInfo.length}`);
@@ -41,14 +40,14 @@ Session.prototype.SetCorrectionOnROELine = async function SetCorrectionOnROELine
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  correctionInfo: number[] | Buffer
+  correctionInfo: number[] | Buffer,
 ): Promise<void> {
   const req = createSetCorrectionOnROELine(
     addr,
     portAddr,
     scanBoardAddr,
     bBroadcast,
-    correctionInfo
+    correctionInfo,
   );
   await this.connection.send(req);
 };
@@ -57,7 +56,7 @@ Session.prototype.trySetCorrectionOnROELine = async function trySetCorrectionOnR
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  correctionInfo: number[] | Buffer
+  correctionInfo: number[] | Buffer,
 ): Promise<ErrorType | null> {
   const req = createSetCorrectionOnROELine(addr, portAddr, scanBoardAddr, false, correctionInfo);
   return (await this.connection.trySend(req))?.ack ?? null;

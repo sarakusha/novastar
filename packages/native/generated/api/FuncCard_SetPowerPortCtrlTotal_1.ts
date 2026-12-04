@@ -1,7 +1,6 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
 import { PowerOperateTypeEnum } from '../PowerOperateType';
-
 declare module '@novastar/codec' {
   interface API {
     FuncCard_SetPowerPortCtrlTotal_1(
@@ -9,13 +8,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       funcCardAddr: number,
       bBroadcast: boolean,
-      operType: PowerOperateTypeEnum
+      operType: PowerOperateTypeEnum,
     ): Promise<void>;
     tryFuncCard_SetPowerPortCtrlTotal_1(
       addr: number,
       portAddr: number,
       funcCardAddr: number,
-      operType: PowerOperateTypeEnum
+      operType: PowerOperateTypeEnum,
     ): Promise<ErrorType | null>;
   }
 }
@@ -24,7 +23,7 @@ export default function createFuncCard_SetPowerPortCtrlTotal_1<Broadcast extends
   portAddr: number,
   funcCardAddr: number,
   bBroadcast: Broadcast,
-  operType: PowerOperateTypeEnum
+  operType: PowerOperateTypeEnum,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(operType, AddressMapping.FuncCard_PowerPortCtrlTotalOccupancy);
   const req = new Request($data, bBroadcast, 'FuncCard_SetPowerPortCtrlTotal_1');
@@ -42,14 +41,14 @@ Session.prototype.FuncCard_SetPowerPortCtrlTotal_1 =
     portAddr: number,
     funcCardAddr: number,
     bBroadcast: boolean,
-    operType: PowerOperateTypeEnum
+    operType: PowerOperateTypeEnum,
   ): Promise<void> {
     const req = createFuncCard_SetPowerPortCtrlTotal_1(
       addr,
       portAddr,
       funcCardAddr,
       bBroadcast,
-      operType
+      operType,
     );
     await this.connection.send(req);
   };
@@ -59,14 +58,14 @@ Session.prototype.tryFuncCard_SetPowerPortCtrlTotal_1 =
     addr: number,
     portAddr: number,
     funcCardAddr: number,
-    operType: PowerOperateTypeEnum
+    operType: PowerOperateTypeEnum,
   ): Promise<ErrorType | null> {
     const req = createFuncCard_SetPowerPortCtrlTotal_1(
       addr,
       portAddr,
       funcCardAddr,
       false,
-      operType
+      operType,
     );
     return (await this.connection.trySend(req))?.ack ?? null;
   };

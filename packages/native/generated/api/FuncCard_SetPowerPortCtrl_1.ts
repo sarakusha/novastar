@@ -1,7 +1,6 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
 import { PowerOperateTypeEnum } from '../PowerOperateType';
-
 declare module '@novastar/codec' {
   interface API {
     FuncCard_SetPowerPortCtrl_1(
@@ -10,14 +9,14 @@ declare module '@novastar/codec' {
       funcCardAddr: number,
       bBroadcast: boolean,
       powerCtrlMode: PowerOperateTypeEnum,
-      powerIndex: number
+      powerIndex: number,
     ): Promise<void>;
     tryFuncCard_SetPowerPortCtrl_1(
       addr: number,
       portAddr: number,
       funcCardAddr: number,
       powerCtrlMode: PowerOperateTypeEnum,
-      powerIndex: number
+      powerIndex: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -27,7 +26,7 @@ export default function createFuncCard_SetPowerPortCtrl_1<Broadcast extends bool
   funcCardAddr: number,
   bBroadcast: Broadcast,
   powerCtrlMode: PowerOperateTypeEnum,
-  powerIndex: number
+  powerIndex: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(powerCtrlMode, AddressMapping.FuncCard_PowerPortCtrlOccupancy);
   const req = new Request($data, bBroadcast, 'FuncCard_SetPowerPortCtrl_1');
@@ -47,7 +46,7 @@ Session.prototype.FuncCard_SetPowerPortCtrl_1 = async function FuncCard_SetPower
   funcCardAddr: number,
   bBroadcast: boolean,
   powerCtrlMode: PowerOperateTypeEnum,
-  powerIndex: number
+  powerIndex: number,
 ): Promise<void> {
   const req = createFuncCard_SetPowerPortCtrl_1(
     addr,
@@ -55,7 +54,7 @@ Session.prototype.FuncCard_SetPowerPortCtrl_1 = async function FuncCard_SetPower
     funcCardAddr,
     bBroadcast,
     powerCtrlMode,
-    powerIndex
+    powerIndex,
   );
   await this.connection.send(req);
 };
@@ -65,7 +64,7 @@ Session.prototype.tryFuncCard_SetPowerPortCtrl_1 = async function tryFuncCard_Se
   portAddr: number,
   funcCardAddr: number,
   powerCtrlMode: PowerOperateTypeEnum,
-  powerIndex: number
+  powerIndex: number,
 ): Promise<ErrorType | null> {
   const req = createFuncCard_SetPowerPortCtrl_1(
     addr,
@@ -73,7 +72,7 @@ Session.prototype.tryFuncCard_SetPowerPortCtrl_1 = async function tryFuncCard_Se
     funcCardAddr,
     false,
     powerCtrlMode,
-    powerIndex
+    powerIndex,
   );
   return (await this.connection.trySend(req))?.ack ?? null;
 };

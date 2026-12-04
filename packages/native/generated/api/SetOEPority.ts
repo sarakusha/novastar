@@ -1,7 +1,6 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
 import { OEPolarityTypeEnum } from '../OEPolarityType';
-
 declare module '@novastar/codec' {
   interface API {
     SetOEPority(
@@ -9,13 +8,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      oEPority: OEPolarityTypeEnum
+      oEPority: OEPolarityTypeEnum,
     ): Promise<void>;
     trySetOEPority(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      oEPority: OEPolarityTypeEnum
+      oEPority: OEPolarityTypeEnum,
     ): Promise<ErrorType | null>;
   }
 }
@@ -24,7 +23,7 @@ export default function createSetOEPority<Broadcast extends boolean>(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  oEPority: OEPolarityTypeEnum
+  oEPority: OEPolarityTypeEnum,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(oEPority, AddressMapping.OEPorityOccupancy);
   const req = new Request($data, bBroadcast, 'SetOEPority');
@@ -41,7 +40,7 @@ Session.prototype.SetOEPority = async function SetOEPority(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  oEPority: OEPolarityTypeEnum
+  oEPority: OEPolarityTypeEnum,
 ): Promise<void> {
   const req = createSetOEPority(addr, portAddr, scanBoardAddr, bBroadcast, oEPority);
   await this.connection.send(req);
@@ -51,7 +50,7 @@ Session.prototype.trySetOEPority = async function trySetOEPority(
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  oEPority: OEPolarityTypeEnum
+  oEPority: OEPolarityTypeEnum,
 ): Promise<ErrorType | null> {
   const req = createSetOEPority(addr, portAddr, scanBoardAddr, false, oEPority);
   return (await this.connection.trySend(req))?.ack ?? null;

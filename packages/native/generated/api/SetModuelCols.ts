@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetModuelCols(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      moduleCols: number
+      moduleCols: number,
     ): Promise<void>;
     trySetModuelCols(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      moduleCols: number
+      moduleCols: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetModuelCols<Broadcast extends boolean>(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  moduleCols: number
+  moduleCols: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(moduleCols, AddressMapping.ModuleColsOccupancy);
   const req = new Request($data, bBroadcast, 'SetModuelCols');
@@ -40,7 +39,7 @@ Session.prototype.SetModuelCols = async function SetModuelCols(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  moduleCols: number
+  moduleCols: number,
 ): Promise<void> {
   const req = createSetModuelCols(addr, portAddr, scanBoardAddr, bBroadcast, moduleCols);
   await this.connection.send(req);
@@ -50,7 +49,7 @@ Session.prototype.trySetModuelCols = async function trySetModuelCols(
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  moduleCols: number
+  moduleCols: number,
 ): Promise<ErrorType | null> {
   const req = createSetModuelCols(addr, portAddr, scanBoardAddr, false, moduleCols);
   return (await this.connection.trySend(req))?.ack ?? null;

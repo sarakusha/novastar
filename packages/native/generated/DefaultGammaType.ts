@@ -10,6 +10,6 @@ export enum DefaultGammaTypeEnum {
 /**
  * Codec for {@link DefaultGammaTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.ChipCommonUI.decompiled.cs:7123
+ * @see Automatically generated from ../decompiled/Nova.LCT.ChipCommonUI.decompiled.cs:7177
  */
 export const DefaultGammaType = EnumFromString(DefaultGammaTypeEnum, 'DefaultGammaType');

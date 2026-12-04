@@ -1,13 +1,12 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetPortOfDVI(
       addr: number,
       bBroadcast: boolean,
       dviIndex: number,
-      portIndex: number
+      portIndex: number,
     ): Promise<void>;
     trySetPortOfDVI(addr: number, dviIndex: number, portIndex: number): Promise<ErrorType | null>;
   }
@@ -16,7 +15,7 @@ export default function createSetPortOfDVI<Broadcast extends boolean>(
   addr: number,
   bBroadcast: Broadcast,
   dviIndex: number,
-  portIndex: number
+  portIndex: number,
 ): Request<Broadcast> {
   const req = new Request([dviIndex], bBroadcast, 'SetPortOfDVI');
   req.destination = addr;
@@ -35,7 +34,7 @@ Session.prototype.SetPortOfDVI = async function SetPortOfDVI(
   addr: number,
   bBroadcast: boolean,
   dviIndex: number,
-  portIndex: number
+  portIndex: number,
 ): Promise<void> {
   const req = createSetPortOfDVI(addr, bBroadcast, dviIndex, portIndex);
   await this.connection.send(req);
@@ -44,7 +43,7 @@ Session.prototype.trySetPortOfDVI = async function trySetPortOfDVI(
   this: Session,
   addr: number,
   dviIndex: number,
-  portIndex: number
+  portIndex: number,
 ): Promise<ErrorType | null> {
   const req = createSetPortOfDVI(addr, false, dviIndex, portIndex);
   return (await this.connection.trySend(req))?.ack ?? null;

@@ -11,5 +11,5 @@ export enum CustomImageQualityModeEnum {
  */
 export const CustomImageQualityMode = EnumFromString(
   CustomImageQualityModeEnum,
-  'CustomImageQualityMode'
+  'CustomImageQualityMode',
 );

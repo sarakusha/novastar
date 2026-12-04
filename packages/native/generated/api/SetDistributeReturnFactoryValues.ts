@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetDistributeReturnFactoryValues(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       distributeAddr: number,
       bBroadcast: boolean,
-      returnFactoryValues: number
+      returnFactoryValues: number,
     ): Promise<void>;
     trySetDistributeReturnFactoryValues(
       addr: number,
       portAddr: number,
       distributeAddr: number,
-      returnFactoryValues: number
+      returnFactoryValues: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetDistributeReturnFactoryValues<Broadcast extends
   portAddr: number,
   distributeAddr: number,
   bBroadcast: Broadcast,
-  returnFactoryValues: number
+  returnFactoryValues: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(returnFactoryValues, AddressMapping.DistributeReturnFactoryOccupancy);
   const req = new Request($data, bBroadcast, 'SetDistributeReturnFactoryValues');
@@ -41,14 +40,14 @@ Session.prototype.SetDistributeReturnFactoryValues =
     portAddr: number,
     distributeAddr: number,
     bBroadcast: boolean,
-    returnFactoryValues: number
+    returnFactoryValues: number,
   ): Promise<void> {
     const req = createSetDistributeReturnFactoryValues(
       addr,
       portAddr,
       distributeAddr,
       bBroadcast,
-      returnFactoryValues
+      returnFactoryValues,
     );
     await this.connection.send(req);
   };
@@ -58,14 +57,14 @@ Session.prototype.trySetDistributeReturnFactoryValues =
     addr: number,
     portAddr: number,
     distributeAddr: number,
-    returnFactoryValues: number
+    returnFactoryValues: number,
   ): Promise<ErrorType | null> {
     const req = createSetDistributeReturnFactoryValues(
       addr,
       portAddr,
       distributeAddr,
       false,
-      returnFactoryValues
+      returnFactoryValues,
     );
     return (await this.connection.trySend(req))?.ack ?? null;
   };

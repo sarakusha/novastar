@@ -1,6 +1,5 @@
 import { decodeUIntLE, Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     ReadFan(addr: number): Promise<number>;
@@ -19,7 +18,7 @@ Session.prototype.ReadFan = async function ReadFan(this: Session, addr: number):
 };
 Session.prototype.tryReadFan = async function tryReadFan(
   this: Session,
-  addr: number
+  addr: number,
 ): Promise<Packet | null> {
   const req = createReadFan(addr);
   return this.connection.trySend(req);

@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetControlHeight(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      controlHeight: number
+      controlHeight: number,
     ): Promise<void>;
     trySetControlHeight(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      controlHeight: number
+      controlHeight: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetControlHeight<Broadcast extends boolean>(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  controlHeight: number
+  controlHeight: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(controlHeight, AddressMapping.ControlHeightOccupancy);
   const req = new Request($data, bBroadcast, 'SetControlHeight');
@@ -40,7 +39,7 @@ Session.prototype.SetControlHeight = async function SetControlHeight(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  controlHeight: number
+  controlHeight: number,
 ): Promise<void> {
   const req = createSetControlHeight(addr, portAddr, scanBoardAddr, bBroadcast, controlHeight);
   await this.connection.send(req);
@@ -50,7 +49,7 @@ Session.prototype.trySetControlHeight = async function trySetControlHeight(
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  controlHeight: number
+  controlHeight: number,
 ): Promise<ErrorType | null> {
   const req = createSetControlHeight(addr, portAddr, scanBoardAddr, false, controlHeight);
   return (await this.connection.trySend(req))?.ack ?? null;

@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetThreshold(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      threshold: number
+      threshold: number,
     ): Promise<void>;
     trySetThreshold(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      threshold: number
+      threshold: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetThreshold<Broadcast extends boolean>(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  threshold: number
+  threshold: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(threshold, AddressMapping.ThresholdOccupancy);
   const req = new Request($data, bBroadcast, 'SetThreshold');
@@ -40,7 +39,7 @@ Session.prototype.SetThreshold = async function SetThreshold(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  threshold: number
+  threshold: number,
 ): Promise<void> {
   const req = createSetThreshold(addr, portAddr, scanBoardAddr, bBroadcast, threshold);
   await this.connection.send(req);
@@ -50,7 +49,7 @@ Session.prototype.trySetThreshold = async function trySetThreshold(
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  threshold: number
+  threshold: number,
 ): Promise<ErrorType | null> {
   const req = createSetThreshold(addr, portAddr, scanBoardAddr, false, threshold);
   return (await this.connection.trySend(req))?.ack ?? null;

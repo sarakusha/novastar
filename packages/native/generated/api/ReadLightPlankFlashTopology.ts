@@ -1,28 +1,27 @@
 import { Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     ReadLightPlankFlashTopology(
       addr: number,
       portAddr: number,
-      scanBoardAddr: number
+      scanBoardAddr: number,
     ): Promise<Buffer>;
     tryReadLightPlankFlashTopology(
       addr: number,
       portAddr: number,
-      scanBoardAddr: number
+      scanBoardAddr: number,
     ): Promise<Packet | null>;
   }
 }
 export default function createReadLightPlankFlashTopology(
   addr: number,
   portAddr: number,
-  scanBoardAddr: number
+  scanBoardAddr: number,
 ): Request {
   const req = new Request(
     AddressMapping.LightPlankFlashTopologyOccupancy,
-    'ReadLightPlankFlashTopology'
+    'ReadLightPlankFlashTopology',
   );
   req.destination = addr;
   req.deviceType = 1;
@@ -35,7 +34,7 @@ Session.prototype.ReadLightPlankFlashTopology = async function ReadLightPlankFla
   this: Session,
   addr: number,
   portAddr: number,
-  scanBoardAddr: number
+  scanBoardAddr: number,
 ): Promise<Buffer> {
   const req = createReadLightPlankFlashTopology(addr, portAddr, scanBoardAddr);
   return (await this.connection.send(req)).data;
@@ -44,7 +43,7 @@ Session.prototype.tryReadLightPlankFlashTopology = async function tryReadLightPl
   this: Session,
   addr: number,
   portAddr: number,
-  scanBoardAddr: number
+  scanBoardAddr: number,
 ): Promise<Packet | null> {
   const req = createReadLightPlankFlashTopology(addr, portAddr, scanBoardAddr);
   return this.connection.trySend(req);

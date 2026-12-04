@@ -1,8 +1,7 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
 import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipICND2263ExtendProperty } from './ChipICND2263ExtendProperty';
- // import
+import { ChipICND2263ExtendProperty } from './ChipICND2263ExtendProperty'; // import
 export const ChipICND2263RGBVExtendPropertyBase = t.intersection(
   [
     ChipBaseExtendPropey,
@@ -26,7 +25,7 @@ export const ChipICND2263RGBVExtendPropertyBase = t.intersection(
       LEDRefreshRate: common.UInt8,
     }),
   ],
-  'ChipICND2263RGBVExtendPropertyBase'
+  'ChipICND2263RGBVExtendPropertyBase',
 );
 /**
  * Codec for {@link ChipICND2263RGBVExtendProperty}
@@ -38,10 +37,11 @@ export const ChipICND2263RGBVExtendProperty = t.intersection(
     ChipICND2263RGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipICND2263RGBVExtendProperty') }),
   ],
-  'ChipICND2263RGBVExtendProperty'
+  'ChipICND2263RGBVExtendProperty',
 );
-export interface ChipICND2263RGBVExtendProperty
-  extends t.TypeOf<typeof ChipICND2263RGBVExtendProperty> {
+export interface ChipICND2263RGBVExtendProperty extends t.TypeOf<
+  typeof ChipICND2263RGBVExtendProperty
+> {
   RedProperty?: ChipICND2263ExtendProperty;
   GreenProperty?: ChipICND2263ExtendProperty;
   BlueProperty?: ChipICND2263ExtendProperty;

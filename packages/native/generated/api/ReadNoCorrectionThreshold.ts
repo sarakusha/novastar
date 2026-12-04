@@ -1,28 +1,27 @@
 import { Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     ReadNoCorrectionThreshold(
       addr: number,
       portAddr: number,
-      scanBoardAddr: number
+      scanBoardAddr: number,
     ): Promise<Buffer>;
     tryReadNoCorrectionThreshold(
       addr: number,
       portAddr: number,
-      scanBoardAddr: number
+      scanBoardAddr: number,
     ): Promise<Packet | null>;
   }
 }
 export default function createReadNoCorrectionThreshold(
   addr: number,
   portAddr: number,
-  scanBoardAddr: number
+  scanBoardAddr: number,
 ): Request {
   const req = new Request(
     AddressMapping.NoCorrectionThresholdOccupancy,
-    'ReadNoCorrectionThreshold'
+    'ReadNoCorrectionThreshold',
   );
   req.destination = addr;
   req.deviceType = 1;
@@ -35,7 +34,7 @@ Session.prototype.ReadNoCorrectionThreshold = async function ReadNoCorrectionThr
   this: Session,
   addr: number,
   portAddr: number,
-  scanBoardAddr: number
+  scanBoardAddr: number,
 ): Promise<Buffer> {
   const req = createReadNoCorrectionThreshold(addr, portAddr, scanBoardAddr);
   return (await this.connection.send(req)).data;
@@ -44,7 +43,7 @@ Session.prototype.tryReadNoCorrectionThreshold = async function tryReadNoCorrect
   this: Session,
   addr: number,
   portAddr: number,
-  scanBoardAddr: number
+  scanBoardAddr: number,
 ): Promise<Packet | null> {
   const req = createReadNoCorrectionThreshold(addr, portAddr, scanBoardAddr);
   return this.connection.trySend(req);

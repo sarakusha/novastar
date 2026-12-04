@@ -1,7 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
- // import
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
 export const ChipDP3230RGBVExtendPropertyBase = t.intersection(
   [
     ChipBaseExtendPropey,
@@ -36,7 +35,7 @@ export const ChipDP3230RGBVExtendPropertyBase = t.intersection(
       RZ_DCLK: common.UInt16,
     }),
   ],
-  'ChipDP3230RGBVExtendPropertyBase'
+  'ChipDP3230RGBVExtendPropertyBase',
 );
 /**
  * Codec for {@link ChipDP3230RGBVExtendProperty}
@@ -48,7 +47,8 @@ export const ChipDP3230RGBVExtendProperty = t.intersection(
     ChipDP3230RGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipDP3230RGBVExtendProperty') }),
   ],
-  'ChipDP3230RGBVExtendProperty'
+  'ChipDP3230RGBVExtendProperty',
 );
-export interface ChipDP3230RGBVExtendProperty
-  extends t.TypeOf<typeof ChipDP3230RGBVExtendProperty> {}
+export interface ChipDP3230RGBVExtendProperty extends t.TypeOf<
+  typeof ChipDP3230RGBVExtendProperty
+> {}

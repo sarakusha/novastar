@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetEthernetPortScannerXY(
@@ -9,14 +8,14 @@ declare module '@novastar/codec' {
       ethernetPortScannerX: number,
       ethernetPortScannerY: number,
       portIndex: number,
-      scannerIndex: number
+      scannerIndex: number,
     ): Promise<void>;
     trySetEthernetPortScannerXY(
       addr: number,
       ethernetPortScannerX: number,
       ethernetPortScannerY: number,
       portIndex: number,
-      scannerIndex: number
+      scannerIndex: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -26,11 +25,11 @@ export default function createSetEthernetPortScannerXY<Broadcast extends boolean
   ethernetPortScannerX: number,
   ethernetPortScannerY: number,
   portIndex: number,
-  scannerIndex: number
+  scannerIndex: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(
     (ethernetPortScannerX << 16) + ethernetPortScannerY,
-    AddressMapping.EthernetPortScannerXOccupancy + AddressMapping.EthernetPortScannerYOccupancy
+    AddressMapping.EthernetPortScannerXOccupancy + AddressMapping.EthernetPortScannerYOccupancy,
   );
   const req = new Request($data, bBroadcast, 'SetEthernetPortScannerXY');
   req.destination = addr;
@@ -48,7 +47,7 @@ Session.prototype.SetEthernetPortScannerXY = async function SetEthernetPortScann
   ethernetPortScannerX: number,
   ethernetPortScannerY: number,
   portIndex: number,
-  scannerIndex: number
+  scannerIndex: number,
 ): Promise<void> {
   const req = createSetEthernetPortScannerXY(
     addr,
@@ -56,7 +55,7 @@ Session.prototype.SetEthernetPortScannerXY = async function SetEthernetPortScann
     ethernetPortScannerX,
     ethernetPortScannerY,
     portIndex,
-    scannerIndex
+    scannerIndex,
   );
   await this.connection.send(req);
 };
@@ -66,7 +65,7 @@ Session.prototype.trySetEthernetPortScannerXY = async function trySetEthernetPor
   ethernetPortScannerX: number,
   ethernetPortScannerY: number,
   portIndex: number,
-  scannerIndex: number
+  scannerIndex: number,
 ): Promise<ErrorType | null> {
   const req = createSetEthernetPortScannerXY(
     addr,
@@ -74,7 +73,7 @@ Session.prototype.trySetEthernetPortScannerXY = async function trySetEthernetPor
     ethernetPortScannerX,
     ethernetPortScannerY,
     portIndex,
-    scannerIndex
+    scannerIndex,
   );
   return (await this.connection.trySend(req))?.ack ?? null;
 };

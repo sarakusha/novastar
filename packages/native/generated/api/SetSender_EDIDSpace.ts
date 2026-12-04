@@ -1,6 +1,5 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetSender_EDIDSpace(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      Passward: number[] | Buffer
+      Passward: number[] | Buffer,
     ): Promise<void>;
     trySetSender_EDIDSpace(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      Passward: number[] | Buffer
+      Passward: number[] | Buffer,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetSender_EDIDSpace<Broadcast extends boolean>(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  Passward: number[] | Buffer
+  Passward: number[] | Buffer,
 ): Request<Broadcast> {
   if (Passward.length !== AddressMapping.Sender_EDIDSpaceOccupancy)
     throw new TypeError(`Invalid buffer size: ${Passward.length}`);
@@ -40,7 +39,7 @@ Session.prototype.SetSender_EDIDSpace = async function SetSender_EDIDSpace(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  Passward: number[] | Buffer
+  Passward: number[] | Buffer,
 ): Promise<void> {
   const req = createSetSender_EDIDSpace(addr, portAddr, scanBoardAddr, bBroadcast, Passward);
   await this.connection.send(req);
@@ -50,7 +49,7 @@ Session.prototype.trySetSender_EDIDSpace = async function trySetSender_EDIDSpace
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  Passward: number[] | Buffer
+  Passward: number[] | Buffer,
 ): Promise<ErrorType | null> {
   const req = createSetSender_EDIDSpace(addr, portAddr, scanBoardAddr, false, Passward);
   return (await this.connection.trySend(req))?.ack ?? null;

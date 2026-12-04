@@ -1,6 +1,5 @@
 import { decodeUIntLE, Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     ReadSender_EnableReadHWAutoBright(addr: number): Promise<number>;
@@ -10,7 +9,7 @@ declare module '@novastar/codec' {
 export default function createReadSender_EnableReadHWAutoBright(addr: number): Request {
   const req = new Request(
     AddressMapping.Sender_EnableHWAutoBrightOccupancy,
-    'ReadSender_EnableReadHWAutoBright'
+    'ReadSender_EnableReadHWAutoBright',
   );
   req.destination = addr;
   req.address = AddressMapping.Sender_EnableHWAutoBrightAddr;
@@ -24,7 +23,7 @@ Session.prototype.ReadSender_EnableReadHWAutoBright =
 Session.prototype.tryReadSender_EnableReadHWAutoBright =
   async function tryReadSender_EnableReadHWAutoBright(
     this: Session,
-    addr: number
+    addr: number,
   ): Promise<Packet | null> {
     const req = createReadSender_EnableReadHWAutoBright(addr);
     return this.connection.trySend(req);

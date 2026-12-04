@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     Distribute_SetDistributeMCULength(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       distributeAddr: number,
       bBroadcast: boolean,
-      mcuLength: number
+      mcuLength: number,
     ): Promise<void>;
     tryDistribute_SetDistributeMCULength(
       addr: number,
       portAddr: number,
       distributeAddr: number,
-      mcuLength: number
+      mcuLength: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createDistribute_SetDistributeMCULength<Broadcast extend
   portAddr: number,
   distributeAddr: number,
   bBroadcast: Broadcast,
-  mcuLength: number
+  mcuLength: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(mcuLength, AddressMapping.Distribute_MCUProgramLengthOccupancy);
   const req = new Request($data, bBroadcast, 'Distribute_SetDistributeMCULength');
@@ -41,14 +40,14 @@ Session.prototype.Distribute_SetDistributeMCULength =
     portAddr: number,
     distributeAddr: number,
     bBroadcast: boolean,
-    mcuLength: number
+    mcuLength: number,
   ): Promise<void> {
     const req = createDistribute_SetDistributeMCULength(
       addr,
       portAddr,
       distributeAddr,
       bBroadcast,
-      mcuLength
+      mcuLength,
     );
     await this.connection.send(req);
   };
@@ -58,14 +57,14 @@ Session.prototype.tryDistribute_SetDistributeMCULength =
     addr: number,
     portAddr: number,
     distributeAddr: number,
-    mcuLength: number
+    mcuLength: number,
   ): Promise<ErrorType | null> {
     const req = createDistribute_SetDistributeMCULength(
       addr,
       portAddr,
       distributeAddr,
       false,
-      mcuLength
+      mcuLength,
     );
     return (await this.connection.trySend(req))?.ack ?? null;
   };

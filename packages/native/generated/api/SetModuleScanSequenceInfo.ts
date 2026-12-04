@@ -1,6 +1,5 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetModuleScanSequenceInfo(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      scanSequenceInfo: number[] | Buffer
+      scanSequenceInfo: number[] | Buffer,
     ): Promise<void>;
     trySetModuleScanSequenceInfo(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      scanSequenceInfo: number[] | Buffer
+      scanSequenceInfo: number[] | Buffer,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetModuleScanSequenceInfo<Broadcast extends boolea
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  scanSequenceInfo: number[] | Buffer
+  scanSequenceInfo: number[] | Buffer,
 ): Request<Broadcast> {
   const req = new Request(scanSequenceInfo, bBroadcast, 'SetModuleScanSequenceInfo');
   req.destination = addr;
@@ -39,14 +38,14 @@ Session.prototype.SetModuleScanSequenceInfo = async function SetModuleScanSequen
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  scanSequenceInfo: number[] | Buffer
+  scanSequenceInfo: number[] | Buffer,
 ): Promise<void> {
   const req = createSetModuleScanSequenceInfo(
     addr,
     portAddr,
     scanBoardAddr,
     bBroadcast,
-    scanSequenceInfo
+    scanSequenceInfo,
   );
   await this.connection.send(req);
 };
@@ -55,14 +54,14 @@ Session.prototype.trySetModuleScanSequenceInfo = async function trySetModuleScan
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  scanSequenceInfo: number[] | Buffer
+  scanSequenceInfo: number[] | Buffer,
 ): Promise<ErrorType | null> {
   const req = createSetModuleScanSequenceInfo(
     addr,
     portAddr,
     scanBoardAddr,
     false,
-    scanSequenceInfo
+    scanSequenceInfo,
   );
   return (await this.connection.trySend(req))?.ack ?? null;
 };

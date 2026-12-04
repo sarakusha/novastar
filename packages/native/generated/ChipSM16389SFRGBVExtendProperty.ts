@@ -2,8 +2,7 @@ import * as t from 'io-ts';
 import * as common from '../lib/common';
 import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
 import { ChipSM16389SFExtendProperty } from './ChipSM16389SFExtendProperty'; // import
-import { PointDetectParameter } from './PointDetectParameter';
- // import
+import { PointDetectParameter } from './PointDetectParameter'; // import
 export const ChipSM16389SFRGBVExtendPropertyBase = t.intersection(
   [
     ChipBaseExtendPropey,
@@ -35,7 +34,7 @@ export const ChipSM16389SFRGBVExtendPropertyBase = t.intersection(
       PointDetectParameter,
     }),
   ],
-  'ChipSM16389SFRGBVExtendPropertyBase'
+  'ChipSM16389SFRGBVExtendPropertyBase',
 );
 /**
  * Codec for {@link ChipSM16389SFRGBVExtendProperty}
@@ -47,10 +46,11 @@ export const ChipSM16389SFRGBVExtendProperty = t.intersection(
     ChipSM16389SFRGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipSM16389SFRGBVExtendProperty') }),
   ],
-  'ChipSM16389SFRGBVExtendProperty'
+  'ChipSM16389SFRGBVExtendProperty',
 );
-export interface ChipSM16389SFRGBVExtendProperty
-  extends t.TypeOf<typeof ChipSM16389SFRGBVExtendProperty> {
+export interface ChipSM16389SFRGBVExtendProperty extends t.TypeOf<
+  typeof ChipSM16389SFRGBVExtendProperty
+> {
   RedProperty?: ChipSM16389SFExtendProperty;
   GreenProperty?: ChipSM16389SFExtendProperty;
   BlueProperty?: ChipSM16389SFExtendProperty;

@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetTotalGclkUnitNumPerScan(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      totalGclk: number
+      totalGclk: number,
     ): Promise<void>;
     trySetTotalGclkUnitNumPerScan(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      totalGclk: number
+      totalGclk: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetTotalGclkUnitNumPerScan<Broadcast extends boole
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  totalGclk: number
+  totalGclk: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(totalGclk, AddressMapping.TotalGclkUnitNumPerScanOccupancy);
   const req = new Request($data, bBroadcast, 'SetTotalGclkUnitNumPerScan');
@@ -40,14 +39,14 @@ Session.prototype.SetTotalGclkUnitNumPerScan = async function SetTotalGclkUnitNu
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  totalGclk: number
+  totalGclk: number,
 ): Promise<void> {
   const req = createSetTotalGclkUnitNumPerScan(
     addr,
     portAddr,
     scanBoardAddr,
     bBroadcast,
-    totalGclk
+    totalGclk,
   );
   await this.connection.send(req);
 };
@@ -56,7 +55,7 @@ Session.prototype.trySetTotalGclkUnitNumPerScan = async function trySetTotalGclk
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  totalGclk: number
+  totalGclk: number,
 ): Promise<ErrorType | null> {
   const req = createSetTotalGclkUnitNumPerScan(addr, portAddr, scanBoardAddr, false, totalGclk);
   return (await this.connection.trySend(req))?.ack ?? null;

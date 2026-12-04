@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetScanSwitchMode(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      switchMode: number
+      switchMode: number,
     ): Promise<void>;
     trySetScanSwitchMode(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      switchMode: number
+      switchMode: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetScanSwitchMode<Broadcast extends boolean>(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  switchMode: number
+  switchMode: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(switchMode, AddressMapping.SwitchModeOccupancy);
   const req = new Request($data, bBroadcast, 'SetScanSwitchMode');
@@ -40,7 +39,7 @@ Session.prototype.SetScanSwitchMode = async function SetScanSwitchMode(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  switchMode: number
+  switchMode: number,
 ): Promise<void> {
   const req = createSetScanSwitchMode(addr, portAddr, scanBoardAddr, bBroadcast, switchMode);
   await this.connection.send(req);
@@ -50,7 +49,7 @@ Session.prototype.trySetScanSwitchMode = async function trySetScanSwitchMode(
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  switchMode: number
+  switchMode: number,
 ): Promise<ErrorType | null> {
   const req = createSetScanSwitchMode(addr, portAddr, scanBoardAddr, false, switchMode);
   return (await this.connection.trySend(req))?.ack ?? null;

@@ -1,7 +1,6 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
 import { CoefTypeEnum } from '../CoefType';
-
 declare module '@novastar/codec' {
   interface API {
     MoveCorrectionFromSdramToMasterFlash(
@@ -9,13 +8,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      coef: CoefTypeEnum
+      coef: CoefTypeEnum,
     ): Promise<void>;
     tryMoveCorrectionFromSdramToMasterFlash(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      coef: CoefTypeEnum
+      coef: CoefTypeEnum,
     ): Promise<ErrorType | null>;
   }
 }
@@ -24,7 +23,7 @@ export default function createMoveCorrectionFromSdramToMasterFlash<Broadcast ext
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  coef: CoefTypeEnum
+  coef: CoefTypeEnum,
 ): Request<Broadcast> {
   const req = new Request(Buffer.alloc(1), bBroadcast, 'MoveCorrectionFromSdramToMasterFlash');
   req.destination = addr;
@@ -44,14 +43,14 @@ Session.prototype.MoveCorrectionFromSdramToMasterFlash =
     portAddr: number,
     scanBoardAddr: number,
     bBroadcast: boolean,
-    coef: CoefTypeEnum
+    coef: CoefTypeEnum,
   ): Promise<void> {
     const req = createMoveCorrectionFromSdramToMasterFlash(
       addr,
       portAddr,
       scanBoardAddr,
       bBroadcast,
-      coef
+      coef,
     );
     await this.connection.send(req);
   };
@@ -61,14 +60,14 @@ Session.prototype.tryMoveCorrectionFromSdramToMasterFlash =
     addr: number,
     portAddr: number,
     scanBoardAddr: number,
-    coef: CoefTypeEnum
+    coef: CoefTypeEnum,
   ): Promise<ErrorType | null> {
     const req = createMoveCorrectionFromSdramToMasterFlash(
       addr,
       portAddr,
       scanBoardAddr,
       false,
-      coef
+      coef,
     );
     return (await this.connection.trySend(req))?.ack ?? null;
   };

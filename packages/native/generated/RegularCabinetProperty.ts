@@ -6,26 +6,26 @@ import { ModuleCascadeDiretion, ModuleCascadeDiretionEnum } from './ModuleCascad
 /**
  * Codec for interface {@link RegularCabinetProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:38417
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:38441
  */
 export const RegularCabinetProperty = t.intersection(
   [
     t.type({
-      Name: common.string_empty, // #38434
+      Name: common.string_empty, // #38458
       CabinetVersion: common.string_20,
     }),
     t.partial({
-      ModCascadeType: ModuleCascadeDiretion, // #38446
-      CabinetType, // #38458
-      Width: common.Int32, // #38460
-      Height: common.Int32, // #38462
-      PointTableData: common.Base64, // #38464
-      ModColsInCabinet: common.UInt8, // #38466
-      ModRowsInCabinet: common.UInt8, // #38468
+      ModCascadeType: ModuleCascadeDiretion, // #38470
+      CabinetType, // #38482
+      Width: common.Int32, // #38484
+      Height: common.Int32, // #38486
+      PointTableData: common.Base64, // #38488
+      ModColsInCabinet: common.UInt8, // #38490
+      ModRowsInCabinet: common.UInt8, // #38492
       ModuleProperty: LEDModuleProperty,
     }),
   ],
-  'RegularCabinetProperty'
+  'RegularCabinetProperty',
 );
 export interface RegularCabinetProperty extends t.TypeOf<typeof RegularCabinetProperty> {
   ModCascadeType?: ModuleCascadeDiretionEnum;

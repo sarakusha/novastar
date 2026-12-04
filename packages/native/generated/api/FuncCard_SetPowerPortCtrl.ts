@@ -1,19 +1,18 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
 import { PowerOperateTypeEnum } from '../PowerOperateType';
-
 declare module '@novastar/codec' {
   interface API {
     FuncCard_SetPowerPortCtrl(
       addr: number,
       bBroadcast: boolean,
       powerCtrlMode: PowerOperateTypeEnum,
-      powerIndex: number
+      powerIndex: number,
     ): Promise<void>;
     tryFuncCard_SetPowerPortCtrl(
       addr: number,
       powerCtrlMode: PowerOperateTypeEnum,
-      powerIndex: number
+      powerIndex: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -21,7 +20,7 @@ export default function createFuncCard_SetPowerPortCtrl<Broadcast extends boolea
   addr: number,
   bBroadcast: Broadcast,
   powerCtrlMode: PowerOperateTypeEnum,
-  powerIndex: number
+  powerIndex: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(powerCtrlMode, AddressMapping.FuncCard_PowerPortCtrlOccupancy);
   const req = new Request($data, bBroadcast, 'FuncCard_SetPowerPortCtrl');
@@ -36,7 +35,7 @@ Session.prototype.FuncCard_SetPowerPortCtrl = async function FuncCard_SetPowerPo
   addr: number,
   bBroadcast: boolean,
   powerCtrlMode: PowerOperateTypeEnum,
-  powerIndex: number
+  powerIndex: number,
 ): Promise<void> {
   const req = createFuncCard_SetPowerPortCtrl(addr, bBroadcast, powerCtrlMode, powerIndex);
   await this.connection.send(req);
@@ -45,7 +44,7 @@ Session.prototype.tryFuncCard_SetPowerPortCtrl = async function tryFuncCard_SetP
   this: Session,
   addr: number,
   powerCtrlMode: PowerOperateTypeEnum,
-  powerIndex: number
+  powerIndex: number,
 ): Promise<ErrorType | null> {
   const req = createFuncCard_SetPowerPortCtrl(addr, false, powerCtrlMode, powerIndex);
   return (await this.connection.trySend(req))?.ack ?? null;

@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetPointNumPerDrive(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      pointNumPerDrive: number
+      pointNumPerDrive: number,
     ): Promise<void>;
     trySetPointNumPerDrive(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      pointNumPerDrive: number
+      pointNumPerDrive: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetPointNumPerDrive<Broadcast extends boolean>(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  pointNumPerDrive: number
+  pointNumPerDrive: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(pointNumPerDrive, AddressMapping.PointNumPerDriveOccupancy);
   const req = new Request($data, bBroadcast, 'SetPointNumPerDrive');
@@ -40,14 +39,14 @@ Session.prototype.SetPointNumPerDrive = async function SetPointNumPerDrive(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  pointNumPerDrive: number
+  pointNumPerDrive: number,
 ): Promise<void> {
   const req = createSetPointNumPerDrive(
     addr,
     portAddr,
     scanBoardAddr,
     bBroadcast,
-    pointNumPerDrive
+    pointNumPerDrive,
   );
   await this.connection.send(req);
 };
@@ -56,7 +55,7 @@ Session.prototype.trySetPointNumPerDrive = async function trySetPointNumPerDrive
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  pointNumPerDrive: number
+  pointNumPerDrive: number,
 ): Promise<ErrorType | null> {
   const req = createSetPointNumPerDrive(addr, portAddr, scanBoardAddr, false, pointNumPerDrive);
   return (await this.connection.trySend(req))?.ack ?? null;

@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetRebootGoldenFPGAProgram(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      rebootGoldenFPGAProgram: number
+      rebootGoldenFPGAProgram: number,
     ): Promise<void>;
     trySetRebootGoldenFPGAProgram(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      rebootGoldenFPGAProgram: number
+      rebootGoldenFPGAProgram: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,11 +22,11 @@ export default function createSetRebootGoldenFPGAProgram<Broadcast extends boole
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  rebootGoldenFPGAProgram: number
+  rebootGoldenFPGAProgram: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(
     rebootGoldenFPGAProgram,
-    AddressMapping.RebootGoldenFPGAProgramOccupancy
+    AddressMapping.RebootGoldenFPGAProgramOccupancy,
   );
   const req = new Request($data, bBroadcast, 'SetRebootGoldenFPGAProgram');
   req.destination = addr;
@@ -43,14 +42,14 @@ Session.prototype.SetRebootGoldenFPGAProgram = async function SetRebootGoldenFPG
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  rebootGoldenFPGAProgram: number
+  rebootGoldenFPGAProgram: number,
 ): Promise<void> {
   const req = createSetRebootGoldenFPGAProgram(
     addr,
     portAddr,
     scanBoardAddr,
     bBroadcast,
-    rebootGoldenFPGAProgram
+    rebootGoldenFPGAProgram,
   );
   await this.connection.send(req);
 };
@@ -59,14 +58,14 @@ Session.prototype.trySetRebootGoldenFPGAProgram = async function trySetRebootGol
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  rebootGoldenFPGAProgram: number
+  rebootGoldenFPGAProgram: number,
 ): Promise<ErrorType | null> {
   const req = createSetRebootGoldenFPGAProgram(
     addr,
     portAddr,
     scanBoardAddr,
     false,
-    rebootGoldenFPGAProgram
+    rebootGoldenFPGAProgram,
   );
   return (await this.connection.trySend(req))?.ack ?? null;
 };

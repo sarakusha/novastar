@@ -1,28 +1,27 @@
 import { Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     FuncCard_ReadOutTAndHumValue_1(
       addr: number,
       portAddr: number,
-      funcCardAddr: number
+      funcCardAddr: number,
     ): Promise<Buffer>;
     tryFuncCard_ReadOutTAndHumValue_1(
       addr: number,
       portAddr: number,
-      funcCardAddr: number
+      funcCardAddr: number,
     ): Promise<Packet | null>;
   }
 }
 export default function createFuncCard_ReadOutTAndHumValue_1(
   addr: number,
   portAddr: number,
-  funcCardAddr: number
+  funcCardAddr: number,
 ): Request {
   const req = new Request(
     AddressMapping.FuncCard_ReadTemAndHumOccupancy,
-    'FuncCard_ReadOutTAndHumValue_1'
+    'FuncCard_ReadOutTAndHumValue_1',
   );
   req.destination = addr;
   req.deviceType = 2;
@@ -35,7 +34,7 @@ Session.prototype.FuncCard_ReadOutTAndHumValue_1 = async function FuncCard_ReadO
   this: Session,
   addr: number,
   portAddr: number,
-  funcCardAddr: number
+  funcCardAddr: number,
 ): Promise<Buffer> {
   const req = createFuncCard_ReadOutTAndHumValue_1(addr, portAddr, funcCardAddr);
   return (await this.connection.send(req)).data;
@@ -45,7 +44,7 @@ Session.prototype.tryFuncCard_ReadOutTAndHumValue_1 =
     this: Session,
     addr: number,
     portAddr: number,
-    funcCardAddr: number
+    funcCardAddr: number,
   ): Promise<Packet | null> {
     const req = createFuncCard_ReadOutTAndHumValue_1(addr, portAddr, funcCardAddr);
     return this.connection.trySend(req);

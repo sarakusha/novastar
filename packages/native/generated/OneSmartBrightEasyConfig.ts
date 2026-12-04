@@ -5,26 +5,26 @@ import { SmartBrightAdjustType, SmartBrightAdjustTypeEnum } from './SmartBrightA
 /**
  * Codec for interface {@link OneSmartBrightEasyConfig}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:73196
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:73226
  */
 export const OneSmartBrightEasyConfig = t.intersection(
   [
     t.type({
-      IsConfigEnable: common.Bool_true, // #73310
+      IsConfigEnable: common.Bool_true, // #73340
       CustomDayCollection: common.XMLArray(t.string, 'DayOfWeek'),
     }),
     t.partial({
-      StartTime: DateFromISOString, // #73232
-      ScheduleType: SmartBrightAdjustType, // #73245
-      IsColorTemp: common.Bool, // #73258
-      ColorTempValue: t.string, // #73271
-      BrightPercent: common.Numeric, // #73284
-      IsEnableGamma: common.Bool, // #73297
-      GammaValue: common.Numeric, // #73323
+      StartTime: DateFromISOString, // #73262
+      ScheduleType: SmartBrightAdjustType, // #73275
+      IsColorTemp: common.Bool, // #73288
+      ColorTempValue: t.string, // #73301
+      BrightPercent: common.Numeric, // #73314
+      IsEnableGamma: common.Bool, // #73327
+      GammaValue: common.Numeric, // #73353
       IsHasAdjusted: common.Bool,
     }),
   ],
-  'OneSmartBrightEasyConfig'
+  'OneSmartBrightEasyConfig',
 );
 export interface OneSmartBrightEasyConfig extends t.TypeOf<typeof OneSmartBrightEasyConfig> {
   ScheduleType?: SmartBrightAdjustTypeEnum;

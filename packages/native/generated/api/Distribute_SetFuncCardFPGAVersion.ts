@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     Distribute_SetFuncCardFPGAVersion(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       distributeAddr: number,
       bBroadcast: boolean,
-      fpgaVersion: number
+      fpgaVersion: number,
     ): Promise<void>;
     tryDistribute_SetFuncCardFPGAVersion(
       addr: number,
       portAddr: number,
       distributeAddr: number,
-      fpgaVersion: number
+      fpgaVersion: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createDistribute_SetFuncCardFPGAVersion<Broadcast extend
   portAddr: number,
   distributeAddr: number,
   bBroadcast: Broadcast,
-  fpgaVersion: number
+  fpgaVersion: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(fpgaVersion, AddressMapping.Distribute_FPGAVersionOccupancy);
   const req = new Request($data, bBroadcast, 'Distribute_SetFuncCardFPGAVersion');
@@ -41,14 +40,14 @@ Session.prototype.Distribute_SetFuncCardFPGAVersion =
     portAddr: number,
     distributeAddr: number,
     bBroadcast: boolean,
-    fpgaVersion: number
+    fpgaVersion: number,
   ): Promise<void> {
     const req = createDistribute_SetFuncCardFPGAVersion(
       addr,
       portAddr,
       distributeAddr,
       bBroadcast,
-      fpgaVersion
+      fpgaVersion,
     );
     await this.connection.send(req);
   };
@@ -58,14 +57,14 @@ Session.prototype.tryDistribute_SetFuncCardFPGAVersion =
     addr: number,
     portAddr: number,
     distributeAddr: number,
-    fpgaVersion: number
+    fpgaVersion: number,
   ): Promise<ErrorType | null> {
     const req = createDistribute_SetFuncCardFPGAVersion(
       addr,
       portAddr,
       distributeAddr,
       false,
-      fpgaVersion
+      fpgaVersion,
     );
     return (await this.connection.trySend(req))?.ack ?? null;
   };

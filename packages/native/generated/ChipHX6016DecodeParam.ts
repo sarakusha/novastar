@@ -1,8 +1,7 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
 import { DecodeChipParamBase } from './DecodeChipParamBase'; // import
-import { DecodeType, DecodeTypeEnum } from './DecodeType';
- // import
+import { DecodeType, DecodeTypeEnum } from './DecodeType'; // import
 export const ChipHX6016DecodeParamBase = t.intersection(
   [
     DecodeChipParamBase,
@@ -11,11 +10,11 @@ export const ChipHX6016DecodeParamBase = t.intersection(
     }),
     t.partial({
       DecodeChipType: DecodeType, // #38
-      IsNewDecodeType: common.Bool, // #42
+      IsNewDecodeType: common.Bool, // #50
       BlankVoltageLevel: common.UInt8,
     }),
   ],
-  'ChipHX6016DecodeParamBase'
+  'ChipHX6016DecodeParamBase',
 );
 /**
  * Codec for {@link ChipHX6016DecodeParam}
@@ -24,7 +23,7 @@ export const ChipHX6016DecodeParamBase = t.intersection(
  */
 export const ChipHX6016DecodeParam = t.intersection(
   [ChipHX6016DecodeParamBase, t.partial({ '@_xsi:type': t.literal('ChipHX6016DecodeParam') })],
-  'ChipHX6016DecodeParam'
+  'ChipHX6016DecodeParam',
 );
 export interface ChipHX6016DecodeParam extends t.TypeOf<typeof ChipHX6016DecodeParam> {
   DecodeChipType?: DecodeTypeEnum;

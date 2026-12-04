@@ -1,7 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
- // import
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
 export const ChipDP3246CommonExtendPropertyBase = t.intersection(
   [
     ChipBaseExtendPropey,
@@ -20,7 +19,7 @@ export const ChipDP3246CommonExtendPropertyBase = t.intersection(
       ErrorCurrentGain: common.UInt16, // #4259
     }),
   ],
-  'ChipDP3246CommonExtendPropertyBase'
+  'ChipDP3246CommonExtendPropertyBase',
 );
 /**
  * Codec for {@link ChipDP3246CommonExtendProperty}
@@ -32,7 +31,8 @@ export const ChipDP3246CommonExtendProperty = t.intersection(
     ChipDP3246CommonExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipDP3246CommonExtendProperty') }),
   ],
-  'ChipDP3246CommonExtendProperty'
+  'ChipDP3246CommonExtendProperty',
 );
-export interface ChipDP3246CommonExtendProperty
-  extends t.TypeOf<typeof ChipDP3246CommonExtendProperty> {}
+export interface ChipDP3246CommonExtendProperty extends t.TypeOf<
+  typeof ChipDP3246CommonExtendProperty
+> {}

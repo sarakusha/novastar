@@ -1,28 +1,27 @@
 import { Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     ReadStartPositionOfDataGroup(
       addr: number,
       portAddr: number,
-      scanBoardAddr: number
+      scanBoardAddr: number,
     ): Promise<Buffer>;
     tryReadStartPositionOfDataGroup(
       addr: number,
       portAddr: number,
-      scanBoardAddr: number
+      scanBoardAddr: number,
     ): Promise<Packet | null>;
   }
 }
 export default function createReadStartPositionOfDataGroup(
   addr: number,
   portAddr: number,
-  scanBoardAddr: number
+  scanBoardAddr: number,
 ): Request {
   const req = new Request(
     AddressMapping.StartPositionOfDataGroupOccupancy * AddressMapping.StartPositionOfDataGroupNum,
-    'ReadStartPositionOfDataGroup'
+    'ReadStartPositionOfDataGroup',
   );
   req.destination = addr;
   req.deviceType = 1;
@@ -35,7 +34,7 @@ Session.prototype.ReadStartPositionOfDataGroup = async function ReadStartPositio
   this: Session,
   addr: number,
   portAddr: number,
-  scanBoardAddr: number
+  scanBoardAddr: number,
 ): Promise<Buffer> {
   const req = createReadStartPositionOfDataGroup(addr, portAddr, scanBoardAddr);
   return (await this.connection.send(req)).data;
@@ -44,7 +43,7 @@ Session.prototype.tryReadStartPositionOfDataGroup = async function tryReadStartP
   this: Session,
   addr: number,
   portAddr: number,
-  scanBoardAddr: number
+  scanBoardAddr: number,
 ): Promise<Packet | null> {
   const req = createReadStartPositionOfDataGroup(addr, portAddr, scanBoardAddr);
   return this.connection.trySend(req);

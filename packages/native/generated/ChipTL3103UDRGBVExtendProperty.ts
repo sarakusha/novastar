@@ -1,8 +1,7 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
 import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipTL3103UDExtendProperty } from './ChipTL3103UDExtendProperty';
- // import
+import { ChipTL3103UDExtendProperty } from './ChipTL3103UDExtendProperty'; // import
 export const ChipTL3103UDRGBVExtendPropertyBase = t.intersection(
   [
     ChipBaseExtendPropey,
@@ -33,7 +32,7 @@ export const ChipTL3103UDRGBVExtendPropertyBase = t.intersection(
       FourthRegisterAddr: common.Int32,
     }),
   ],
-  'ChipTL3103UDRGBVExtendPropertyBase'
+  'ChipTL3103UDRGBVExtendPropertyBase',
 );
 /**
  * Codec for {@link ChipTL3103UDRGBVExtendProperty}
@@ -45,10 +44,11 @@ export const ChipTL3103UDRGBVExtendProperty = t.intersection(
     ChipTL3103UDRGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipTL3103UDRGBVExtendProperty') }),
   ],
-  'ChipTL3103UDRGBVExtendProperty'
+  'ChipTL3103UDRGBVExtendProperty',
 );
-export interface ChipTL3103UDRGBVExtendProperty
-  extends t.TypeOf<typeof ChipTL3103UDRGBVExtendProperty> {
+export interface ChipTL3103UDRGBVExtendProperty extends t.TypeOf<
+  typeof ChipTL3103UDRGBVExtendProperty
+> {
   RedProperty?: ChipTL3103UDExtendProperty;
   GreenProperty?: ChipTL3103UDExtendProperty;
   BlueProperty?: ChipTL3103UDExtendProperty;

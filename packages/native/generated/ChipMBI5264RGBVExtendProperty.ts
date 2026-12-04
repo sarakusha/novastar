@@ -2,8 +2,7 @@ import * as t from 'io-ts';
 import * as common from '../lib/common';
 import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
 import { ChipMBI5264ExtendProperty } from './ChipMBI5264ExtendProperty'; // import
-import { PointDetectParameter } from './PointDetectParameter';
- // import
+import { PointDetectParameter } from './PointDetectParameter'; // import
 export const ChipMBI5264RGBVExtendPropertyBase = t.intersection(
   [
     ChipBaseExtendPropey,
@@ -11,50 +10,51 @@ export const ChipMBI5264RGBVExtendPropertyBase = t.intersection(
       REG_LENGTH: common.Int32_16,
     }),
     t.partial({
-      RedProperty: ChipMBI5264ExtendProperty, // #5854
-      GreenProperty: ChipMBI5264ExtendProperty, // #5857
-      BlueProperty: ChipMBI5264ExtendProperty, // #5860
-      VRedProperty: ChipMBI5264ExtendProperty, // #5863
-      PointDetectParameter, // #5880
-      IsUseNewModule: common.Bool, // #5883
-      ChipLibVersion: common.UInt8, // #5885
-      FailureLEDElimination: common.Bool, // #5887
-      GclkAddedNumer: common.UInt8, // #5901
-      SubField: common.UInt8, // #5915
-      GrayDepth: common.UInt8, // #5929
-      ScanCount: common.UInt8, // #5956
-      CompsentionTime: common.UInt16, // #5973
-      GradientTransitionOptimizationTime: common.UInt16, // #5996
-      M: common.UInt8, // #6019
-      N: common.UInt8, // #6042
-      Div: common.UInt8, // #6065
-      IsAdvancedMode: common.Bool, // #6080
-      IsGrayEnhncedMode: common.Bool, // #6092
-      DefaultRegisterType: common.UInt8, // #6107
-      SpecialDataLen: common.Int32, // #6119
-      SpecialRegisterAddr: common.UInt32, // #6121
-      FirstDataLen: common.Int32, // #6123
-      FirstStartIndex: common.Int32, // #6125
-      FirstRegisterAddr: common.Int32, // #6127
+      RedProperty: ChipMBI5264ExtendProperty, // #5828
+      GreenProperty: ChipMBI5264ExtendProperty, // #5830
+      BlueProperty: ChipMBI5264ExtendProperty, // #5832
+      VRedProperty: ChipMBI5264ExtendProperty, // #5834
+      PointDetectParameter: PointDetectParameter, // #5850
+      IsUseNewModule: common.Bool, // #5852
+      ChipLibVersion: common.UInt8, // #5854
+      FailureLEDElimination: common.Bool, // #5856
+      GclkAddedNumer: common.UInt8, // #5870
+      SubField: common.UInt8, // #5884
+      GrayDepth: common.UInt8, // #5898
+      ScanCount: common.UInt8, // #5925
+      CompsentionTime: common.UInt16, // #5942
+      GradientTransitionOptimizationTime: common.UInt16, // #5965
+      M: common.UInt8, // #5988
+      N: common.UInt8, // #6011
+      Div: common.UInt8, // #6034
+      IsAdvancedMode: common.Bool, // #6049
+      IsGrayEnhncedMode: common.Bool, // #6061
+      DefaultRegisterType: common.UInt8, // #6076
+      SpecialDataLen: common.Int32, // #6088
+      SpecialRegisterAddr: common.UInt32, // #6090
+      FirstDataLen: common.Int32, // #6092
+      FirstStartIndex: common.Int32, // #6094
+      FirstRegisterAddr: common.Int32, // #6096
       ThirdDataLen: common.Int32,
     }),
   ],
-  'ChipMBI5264RGBVExtendPropertyBase'
+  'ChipMBI5264RGBVExtendPropertyBase',
 );
 /**
  * Codec for {@link ChipMBI5264RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMBI5264.decompiled.cs:5843
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMBI5264.decompiled.cs:5817
  */
 export const ChipMBI5264RGBVExtendProperty = t.intersection(
   [
     ChipMBI5264RGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipMBI5264RGBVExtendProperty') }),
   ],
-  'ChipMBI5264RGBVExtendProperty'
+  'ChipMBI5264RGBVExtendProperty',
 );
-export interface ChipMBI5264RGBVExtendProperty
-  extends t.TypeOf<typeof ChipMBI5264RGBVExtendProperty> {
+export interface ChipMBI5264RGBVExtendProperty extends t.TypeOf<
+  typeof ChipMBI5264RGBVExtendProperty
+> {
   RedProperty?: ChipMBI5264ExtendProperty;
   GreenProperty?: ChipMBI5264ExtendProperty;
   BlueProperty?: ChipMBI5264ExtendProperty;

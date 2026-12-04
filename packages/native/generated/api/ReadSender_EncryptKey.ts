@@ -1,6 +1,5 @@
 import { Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     ReadSender_EncryptKey(addr: number): Promise<Buffer>;
@@ -15,14 +14,14 @@ export default function createReadSender_EncryptKey(addr: number): Request {
 }
 Session.prototype.ReadSender_EncryptKey = async function ReadSender_EncryptKey(
   this: Session,
-  addr: number
+  addr: number,
 ): Promise<Buffer> {
   const req = createReadSender_EncryptKey(addr);
   return (await this.connection.send(req)).data;
 };
 Session.prototype.tryReadSender_EncryptKey = async function tryReadSender_EncryptKey(
   this: Session,
-  addr: number
+  addr: number,
 ): Promise<Packet | null> {
   const req = createReadSender_EncryptKey(addr);
   return this.connection.trySend(req);

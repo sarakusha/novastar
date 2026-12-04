@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetPhysicalTotalDataGroupNum(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      totalDataGroupNum: number
+      totalDataGroupNum: number,
     ): Promise<void>;
     trySetPhysicalTotalDataGroupNum(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      totalDataGroupNum: number
+      totalDataGroupNum: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetPhysicalTotalDataGroupNum<Broadcast extends boo
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  totalDataGroupNum: number
+  totalDataGroupNum: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(totalDataGroupNum, AddressMapping.PhysicalTotalDataGroupNumOccupancy);
   const req = new Request($data, bBroadcast, 'SetPhysicalTotalDataGroupNum');
@@ -40,14 +39,14 @@ Session.prototype.SetPhysicalTotalDataGroupNum = async function SetPhysicalTotal
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  totalDataGroupNum: number
+  totalDataGroupNum: number,
 ): Promise<void> {
   const req = createSetPhysicalTotalDataGroupNum(
     addr,
     portAddr,
     scanBoardAddr,
     bBroadcast,
-    totalDataGroupNum
+    totalDataGroupNum,
   );
   await this.connection.send(req);
 };
@@ -56,14 +55,14 @@ Session.prototype.trySetPhysicalTotalDataGroupNum = async function trySetPhysica
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  totalDataGroupNum: number
+  totalDataGroupNum: number,
 ): Promise<ErrorType | null> {
   const req = createSetPhysicalTotalDataGroupNum(
     addr,
     portAddr,
     scanBoardAddr,
     false,
-    totalDataGroupNum
+    totalDataGroupNum,
   );
   return (await this.connection.trySend(req))?.ack ?? null;
 };

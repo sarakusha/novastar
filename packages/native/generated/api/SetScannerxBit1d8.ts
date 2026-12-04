@@ -1,6 +1,5 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetScannerxBit1d8(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      da: number[] | Buffer
+      da: number[] | Buffer,
     ): Promise<void>;
     trySetScannerxBit1d8(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      da: number[] | Buffer
+      da: number[] | Buffer,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetScannerxBit1d8<Broadcast extends boolean>(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  da: number[] | Buffer
+  da: number[] | Buffer,
 ): Request<Broadcast> {
   const req = new Request(da, bBroadcast, 'SetScannerxBit1d8');
   req.destination = addr;
@@ -39,7 +38,7 @@ Session.prototype.SetScannerxBit1d8 = async function SetScannerxBit1d8(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  da: number[] | Buffer
+  da: number[] | Buffer,
 ): Promise<void> {
   const req = createSetScannerxBit1d8(addr, portAddr, scanBoardAddr, bBroadcast, da);
   await this.connection.send(req);
@@ -49,7 +48,7 @@ Session.prototype.trySetScannerxBit1d8 = async function trySetScannerxBit1d8(
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  da: number[] | Buffer
+  da: number[] | Buffer,
 ): Promise<ErrorType | null> {
   const req = createSetScannerxBit1d8(addr, portAddr, scanBoardAddr, false, da);
   return (await this.connection.trySend(req))?.ack ?? null;

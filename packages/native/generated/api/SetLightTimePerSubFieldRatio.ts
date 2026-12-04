@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetLightTimePerSubFieldRatio(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      lightTimePerSubFieldRatio: number
+      lightTimePerSubFieldRatio: number,
     ): Promise<void>;
     trySetLightTimePerSubFieldRatio(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      lightTimePerSubFieldRatio: number
+      lightTimePerSubFieldRatio: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,11 +22,11 @@ export default function createSetLightTimePerSubFieldRatio<Broadcast extends boo
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  lightTimePerSubFieldRatio: number
+  lightTimePerSubFieldRatio: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(
     lightTimePerSubFieldRatio,
-    AddressMapping.LightTimePerSubFieldRatioOccupancy
+    AddressMapping.LightTimePerSubFieldRatioOccupancy,
   );
   const req = new Request($data, bBroadcast, 'SetLightTimePerSubFieldRatio');
   req.destination = addr;
@@ -43,14 +42,14 @@ Session.prototype.SetLightTimePerSubFieldRatio = async function SetLightTimePerS
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  lightTimePerSubFieldRatio: number
+  lightTimePerSubFieldRatio: number,
 ): Promise<void> {
   const req = createSetLightTimePerSubFieldRatio(
     addr,
     portAddr,
     scanBoardAddr,
     bBroadcast,
-    lightTimePerSubFieldRatio
+    lightTimePerSubFieldRatio,
   );
   await this.connection.send(req);
 };
@@ -59,14 +58,14 @@ Session.prototype.trySetLightTimePerSubFieldRatio = async function trySetLightTi
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  lightTimePerSubFieldRatio: number
+  lightTimePerSubFieldRatio: number,
 ): Promise<ErrorType | null> {
   const req = createSetLightTimePerSubFieldRatio(
     addr,
     portAddr,
     scanBoardAddr,
     false,
-    lightTimePerSubFieldRatio
+    lightTimePerSubFieldRatio,
   );
   return (await this.connection.trySend(req))?.ack ?? null;
 };

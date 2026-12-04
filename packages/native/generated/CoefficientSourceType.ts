@@ -12,5 +12,5 @@ export enum CoefficientSourceTypeEnum {
  */
 export const CoefficientSourceType = EnumFromString(
   CoefficientSourceTypeEnum,
-  'CoefficientSourceType'
+  'CoefficientSourceType',
 );

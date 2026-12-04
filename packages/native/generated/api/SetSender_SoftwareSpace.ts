@@ -1,6 +1,5 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetSender_SoftwareSpace(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       bBroadcast: boolean,
       sender_SoftwareSpace: number[] | Buffer,
       dataLength: number,
-      addrOffset: number
+      addrOffset: number,
     ): Promise<void>;
     trySetSender_SoftwareSpace(
       addr: number,
       sender_SoftwareSpace: number[] | Buffer,
       dataLength: number,
-      addrOffset: number
+      addrOffset: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetSender_SoftwareSpace<Broadcast extends boolean>
   bBroadcast: Broadcast,
   sender_SoftwareSpace: number[] | Buffer,
   dataLength: number,
-  addrOffset: number
+  addrOffset: number,
 ): Request<Broadcast> {
   if (sender_SoftwareSpace.length !== dataLength)
     throw new TypeError(`Invalid buffer size: ${sender_SoftwareSpace.length}`);
@@ -38,14 +37,14 @@ Session.prototype.SetSender_SoftwareSpace = async function SetSender_SoftwareSpa
   bBroadcast: boolean,
   sender_SoftwareSpace: number[] | Buffer,
   dataLength: number,
-  addrOffset: number
+  addrOffset: number,
 ): Promise<void> {
   const req = createSetSender_SoftwareSpace(
     addr,
     bBroadcast,
     sender_SoftwareSpace,
     dataLength,
-    addrOffset
+    addrOffset,
   );
   await this.connection.send(req);
 };
@@ -54,14 +53,14 @@ Session.prototype.trySetSender_SoftwareSpace = async function trySetSender_Softw
   addr: number,
   sender_SoftwareSpace: number[] | Buffer,
   dataLength: number,
-  addrOffset: number
+  addrOffset: number,
 ): Promise<ErrorType | null> {
   const req = createSetSender_SoftwareSpace(
     addr,
     false,
     sender_SoftwareSpace,
     dataLength,
-    addrOffset
+    addrOffset,
   );
   return (await this.connection.trySend(req))?.ack ?? null;
 };

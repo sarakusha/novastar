@@ -1,8 +1,7 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
 import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipDP5125HCommonExtendProperty } from './ChipDP5125HCommonExtendProperty';
- // import
+import { ChipDP5125HCommonExtendProperty } from './ChipDP5125HCommonExtendProperty'; // import
 export const ChipDP5125HCommonRGBVExtendPropertyBase = t.intersection(
   [
     ChipBaseExtendPropey,
@@ -22,7 +21,7 @@ export const ChipDP5125HCommonRGBVExtendPropertyBase = t.intersection(
       SpecialRegisterAddr: common.UInt32,
     }),
   ],
-  'ChipDP5125HCommonRGBVExtendPropertyBase'
+  'ChipDP5125HCommonRGBVExtendPropertyBase',
 );
 /**
  * Codec for {@link ChipDP5125HCommonRGBVExtendProperty}
@@ -34,10 +33,11 @@ export const ChipDP5125HCommonRGBVExtendProperty = t.intersection(
     ChipDP5125HCommonRGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipDP5125HCommonRGBVExtendProperty') }),
   ],
-  'ChipDP5125HCommonRGBVExtendProperty'
+  'ChipDP5125HCommonRGBVExtendProperty',
 );
-export interface ChipDP5125HCommonRGBVExtendProperty
-  extends t.TypeOf<typeof ChipDP5125HCommonRGBVExtendProperty> {
+export interface ChipDP5125HCommonRGBVExtendProperty extends t.TypeOf<
+  typeof ChipDP5125HCommonRGBVExtendProperty
+> {
   RedProperty?: ChipDP5125HCommonExtendProperty;
   GreenProperty?: ChipDP5125HCommonExtendProperty;
   BlueProperty?: ChipDP5125HCommonExtendProperty;

@@ -1,6 +1,5 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     WriteFourthGroupRegistorGain(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      data: number[] | Buffer
+      data: number[] | Buffer,
     ): Promise<void>;
     tryWriteFourthGroupRegistorGain(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      data: number[] | Buffer
+      data: number[] | Buffer,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createWriteFourthGroupRegistorGain<Broadcast extends boo
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  data: number[] | Buffer
+  data: number[] | Buffer,
 ): Request<Broadcast> {
   if (data.length !== AddressMapping.FourthGroupRegistorGainOccupancy)
     throw new TypeError(`Invalid buffer size: ${data.length}`);
@@ -41,7 +40,7 @@ Session.prototype.WriteFourthGroupRegistorGain = async function WriteFourthGroup
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  data: number[] | Buffer
+  data: number[] | Buffer,
 ): Promise<void> {
   const req = createWriteFourthGroupRegistorGain(addr, portAddr, scanBoardAddr, bBroadcast, data);
   await this.connection.send(req);
@@ -51,7 +50,7 @@ Session.prototype.tryWriteFourthGroupRegistorGain = async function tryWriteFourt
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  data: number[] | Buffer
+  data: number[] | Buffer,
 ): Promise<ErrorType | null> {
   const req = createWriteFourthGroupRegistorGain(addr, portAddr, scanBoardAddr, false, data);
   return (await this.connection.trySend(req))?.ack ?? null;

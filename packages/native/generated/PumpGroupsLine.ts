@@ -3,14 +3,14 @@ import * as common from '../lib/common';
 /**
  * Codec for interface {@link PumpGroupsLine}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:29095
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:29120
  */
 export const PumpGroupsLine = t.partial(
   {
-    Group: common.Int32, // #29098
-    Connect: common.Int32, // #29100
-    Line: common.Int32, // #29102
+    Group: common.Int32, // #29123
+    Connect: common.Int32, // #29125
+    Line: common.Int32, // #29127
   },
-  'PumpGroupsLine'
+  'PumpGroupsLine',
 );
 export interface PumpGroupsLine extends t.TypeOf<typeof PumpGroupsLine> {}

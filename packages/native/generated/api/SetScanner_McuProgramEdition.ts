@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetScanner_McuProgramEdition(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      scanner_McuProgramEdition: number
+      scanner_McuProgramEdition: number,
     ): Promise<void>;
     trySetScanner_McuProgramEdition(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      scanner_McuProgramEdition: number
+      scanner_McuProgramEdition: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,11 +22,11 @@ export default function createSetScanner_McuProgramEdition<Broadcast extends boo
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  scanner_McuProgramEdition: number
+  scanner_McuProgramEdition: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(
     scanner_McuProgramEdition,
-    AddressMapping.Scanner_McuProgramEditionOccupancy
+    AddressMapping.Scanner_McuProgramEditionOccupancy,
   );
   const req = new Request($data, bBroadcast, 'SetScanner_McuProgramEdition');
   req.destination = addr;
@@ -43,14 +42,14 @@ Session.prototype.SetScanner_McuProgramEdition = async function SetScanner_McuPr
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  scanner_McuProgramEdition: number
+  scanner_McuProgramEdition: number,
 ): Promise<void> {
   const req = createSetScanner_McuProgramEdition(
     addr,
     portAddr,
     scanBoardAddr,
     bBroadcast,
-    scanner_McuProgramEdition
+    scanner_McuProgramEdition,
   );
   await this.connection.send(req);
 };
@@ -59,14 +58,14 @@ Session.prototype.trySetScanner_McuProgramEdition = async function trySetScanner
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  scanner_McuProgramEdition: number
+  scanner_McuProgramEdition: number,
 ): Promise<ErrorType | null> {
   const req = createSetScanner_McuProgramEdition(
     addr,
     portAddr,
     scanBoardAddr,
     false,
-    scanner_McuProgramEdition
+    scanner_McuProgramEdition,
   );
   return (await this.connection.trySend(req))?.ack ?? null;
 };

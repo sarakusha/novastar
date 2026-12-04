@@ -1,8 +1,7 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
 import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ScanType, ScanTypeEnum } from './ScanType';
- // import
+import { ScanType, ScanTypeEnum } from './ScanType'; // import
 export const ChipFM6565CEExtendPropertyBase = t.intersection(
   [
     ChipBaseExtendPropey,
@@ -37,7 +36,7 @@ export const ChipFM6565CEExtendPropertyBase = t.intersection(
       GclkFreqN: common.UInt8,
     }),
   ],
-  'ChipFM6565CEExtendPropertyBase'
+  'ChipFM6565CEExtendPropertyBase',
 );
 /**
  * Codec for {@link ChipFM6565CEExtendProperty}
@@ -49,7 +48,7 @@ export const ChipFM6565CEExtendProperty = t.intersection(
     ChipFM6565CEExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipFM6565CEExtendProperty') }),
   ],
-  'ChipFM6565CEExtendProperty'
+  'ChipFM6565CEExtendProperty',
 );
 export interface ChipFM6565CEExtendProperty extends t.TypeOf<typeof ChipFM6565CEExtendProperty> {
   ScanType?: ScanTypeEnum;

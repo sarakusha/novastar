@@ -7,6 +7,6 @@ export enum CustomGammaTypeEnum {
 /**
  * Codec for {@link CustomGammaTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:71466
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:71496
  */
 export const CustomGammaType = EnumFromString(CustomGammaTypeEnum, 'CustomGammaType');

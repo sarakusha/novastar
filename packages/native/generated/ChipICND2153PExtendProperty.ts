@@ -1,7 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
- // import
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
 export const ChipICND2153PExtendPropertyBase = t.intersection(
   [
     ChipBaseExtendPropey,
@@ -23,7 +22,7 @@ export const ChipICND2153PExtendPropertyBase = t.intersection(
       CurrentGain: common.UInt16, // #2487
     }),
   ],
-  'ChipICND2153PExtendPropertyBase'
+  'ChipICND2153PExtendPropertyBase',
 );
 /**
  * Codec for {@link ChipICND2153PExtendProperty}
@@ -35,6 +34,6 @@ export const ChipICND2153PExtendProperty = t.intersection(
     ChipICND2153PExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipICND2153PExtendProperty') }),
   ],
-  'ChipICND2153PExtendProperty'
+  'ChipICND2153PExtendProperty',
 );
 export interface ChipICND2153PExtendProperty extends t.TypeOf<typeof ChipICND2153PExtendProperty> {}

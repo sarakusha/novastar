@@ -1,5 +1,4 @@
 import { Packet, Request, Session } from '@novastar/codec';
-
 declare module '@novastar/codec' {
   interface API {
     ReadCorrectionDataToScan(
@@ -7,14 +6,14 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       readLength: number,
-      registerAddr: number
+      registerAddr: number,
     ): Promise<Buffer>;
     tryReadCorrectionDataToScan(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
       readLength: number,
-      registerAddr: number
+      registerAddr: number,
     ): Promise<Packet | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createReadCorrectionDataToScan(
   portAddr: number,
   scanBoardAddr: number,
   readLength: number,
-  registerAddr: number
+  registerAddr: number,
 ): Request {
   const req = new Request(readLength, 'ReadCorrectionDataToScan');
   req.destination = addr;
@@ -39,14 +38,14 @@ Session.prototype.ReadCorrectionDataToScan = async function ReadCorrectionDataTo
   portAddr: number,
   scanBoardAddr: number,
   readLength: number,
-  registerAddr: number
+  registerAddr: number,
 ): Promise<Buffer> {
   const req = createReadCorrectionDataToScan(
     addr,
     portAddr,
     scanBoardAddr,
     readLength,
-    registerAddr
+    registerAddr,
   );
   return (await this.connection.send(req)).data;
 };
@@ -56,14 +55,14 @@ Session.prototype.tryReadCorrectionDataToScan = async function tryReadCorrection
   portAddr: number,
   scanBoardAddr: number,
   readLength: number,
-  registerAddr: number
+  registerAddr: number,
 ): Promise<Packet | null> {
   const req = createReadCorrectionDataToScan(
     addr,
     portAddr,
     scanBoardAddr,
     readLength,
-    registerAddr
+    registerAddr,
   );
   return this.connection.trySend(req);
 };

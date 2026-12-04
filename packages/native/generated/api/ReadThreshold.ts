@@ -1,6 +1,5 @@
 import { decodeUIntLE, Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     ReadThreshold(addr: number, portAddr: number, scanBoardAddr: number): Promise<number>;
@@ -10,7 +9,7 @@ declare module '@novastar/codec' {
 export default function createReadThreshold(
   addr: number,
   portAddr: number,
-  scanBoardAddr: number
+  scanBoardAddr: number,
 ): Request {
   const req = new Request(AddressMapping.ThresholdOccupancy, 'ReadThreshold');
   req.destination = addr;
@@ -24,7 +23,7 @@ Session.prototype.ReadThreshold = async function ReadThreshold(
   this: Session,
   addr: number,
   portAddr: number,
-  scanBoardAddr: number
+  scanBoardAddr: number,
 ): Promise<number> {
   const req = createReadThreshold(addr, portAddr, scanBoardAddr);
   return decodeUIntLE(await this.connection.send(req));
@@ -33,7 +32,7 @@ Session.prototype.tryReadThreshold = async function tryReadThreshold(
   this: Session,
   addr: number,
   portAddr: number,
-  scanBoardAddr: number
+  scanBoardAddr: number,
 ): Promise<Packet | null> {
   const req = createReadThreshold(addr, portAddr, scanBoardAddr);
   return this.connection.trySend(req);

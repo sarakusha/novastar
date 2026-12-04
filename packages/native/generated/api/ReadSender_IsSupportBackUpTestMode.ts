@@ -1,6 +1,5 @@
 import { decodeUIntLE, Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     ReadSender_IsSupportBackUpTestMode(addr: number): Promise<number>;
@@ -10,7 +9,7 @@ declare module '@novastar/codec' {
 export default function createReadSender_IsSupportBackUpTestMode(addr: number): Request {
   const req = new Request(
     AddressMapping.IsSupportBackUpTestModeOccupancy,
-    'ReadSender_IsSupportBackUpTestMode'
+    'ReadSender_IsSupportBackUpTestMode',
   );
   req.destination = addr;
   req.address = AddressMapping.IsSupportBackUpTestModeAddr;
@@ -24,7 +23,7 @@ Session.prototype.ReadSender_IsSupportBackUpTestMode =
 Session.prototype.tryReadSender_IsSupportBackUpTestMode =
   async function tryReadSender_IsSupportBackUpTestMode(
     this: Session,
-    addr: number
+    addr: number,
   ): Promise<Packet | null> {
     const req = createReadSender_IsSupportBackUpTestMode(addr);
     return this.connection.trySend(req);

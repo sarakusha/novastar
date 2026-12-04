@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetRecaculateParameter(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      recaculateParameter: number
+      recaculateParameter: number,
     ): Promise<void>;
     trySetRecaculateParameter(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      recaculateParameter: number
+      recaculateParameter: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetRecaculateParameter<Broadcast extends boolean>(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  recaculateParameter: number
+  recaculateParameter: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(recaculateParameter, AddressMapping.RecaculateParameterOccupancy);
   const req = new Request($data, bBroadcast, 'SetRecaculateParameter');
@@ -40,14 +39,14 @@ Session.prototype.SetRecaculateParameter = async function SetRecaculateParameter
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  recaculateParameter: number
+  recaculateParameter: number,
 ): Promise<void> {
   const req = createSetRecaculateParameter(
     addr,
     portAddr,
     scanBoardAddr,
     bBroadcast,
-    recaculateParameter
+    recaculateParameter,
   );
   await this.connection.send(req);
 };
@@ -56,14 +55,14 @@ Session.prototype.trySetRecaculateParameter = async function trySetRecaculatePar
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  recaculateParameter: number
+  recaculateParameter: number,
 ): Promise<ErrorType | null> {
   const req = createSetRecaculateParameter(
     addr,
     portAddr,
     scanBoardAddr,
     false,
-    recaculateParameter
+    recaculateParameter,
   );
   return (await this.connection.trySend(req))?.ack ?? null;
 };

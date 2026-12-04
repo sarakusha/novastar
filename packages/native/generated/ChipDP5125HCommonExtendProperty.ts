@@ -1,7 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
- // import
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
 export const ChipDP5125HCommonExtendPropertyBase = t.intersection(
   [
     ChipBaseExtendPropey,
@@ -10,7 +9,7 @@ export const ChipDP5125HCommonExtendPropertyBase = t.intersection(
       CurrentGain: common.UInt16, // #51
     }),
   ],
-  'ChipDP5125HCommonExtendPropertyBase'
+  'ChipDP5125HCommonExtendPropertyBase',
 );
 /**
  * Codec for {@link ChipDP5125HCommonExtendProperty}
@@ -22,7 +21,8 @@ export const ChipDP5125HCommonExtendProperty = t.intersection(
     ChipDP5125HCommonExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipDP5125HCommonExtendProperty') }),
   ],
-  'ChipDP5125HCommonExtendProperty'
+  'ChipDP5125HCommonExtendProperty',
 );
-export interface ChipDP5125HCommonExtendProperty
-  extends t.TypeOf<typeof ChipDP5125HCommonExtendProperty> {}
+export interface ChipDP5125HCommonExtendProperty extends t.TypeOf<
+  typeof ChipDP5125HCommonExtendProperty
+> {}

@@ -1,6 +1,5 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetDHTValue(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      dht: number
+      dht: number,
     ): Promise<void>;
     trySetDHTValue(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      dht: number
+      dht: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetDHTValue<Broadcast extends boolean>(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  dht: number
+  dht: number,
 ): Request<Broadcast> {
   const req = new Request([dht], bBroadcast, 'SetDHTValue');
   req.destination = addr;
@@ -39,7 +38,7 @@ Session.prototype.SetDHTValue = async function SetDHTValue(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  dht: number
+  dht: number,
 ): Promise<void> {
   const req = createSetDHTValue(addr, portAddr, scanBoardAddr, bBroadcast, dht);
   await this.connection.send(req);
@@ -49,7 +48,7 @@ Session.prototype.trySetDHTValue = async function trySetDHTValue(
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  dht: number
+  dht: number,
 ): Promise<ErrorType | null> {
   const req = createSetDHTValue(addr, portAddr, scanBoardAddr, false, dht);
   return (await this.connection.trySend(req))?.ack ?? null;

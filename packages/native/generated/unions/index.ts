@@ -417,7 +417,6 @@ import { ChipICND2168AutoRefreshRataParam } from '../ChipICND2168AutoRefreshRata
 import { ChipICND2169AutoRefreshRataParam } from '../ChipICND2169AutoRefreshRataParam';
 import { ChipMBI5850AutoRefreshRataParam } from '../ChipMBI5850AutoRefreshRataParam';
 import { ChipSCL8080AutoRefreshRataParam } from '../ChipSCL8080AutoRefreshRataParam';
-
 export type {
   Chip16159ExtendProperty,
   Chip16159RGBExtendProperty,
@@ -1619,7 +1618,7 @@ export const ChipBaseExtendPropey = t.union(
     ChipYY6018RGBVExtendProperty,
     CustomRegExtendPropertyBase,
   ],
-  'ChipBaseExtendPropey'
+  'ChipBaseExtendPropey',
 ) as t.Type<ChipBaseExtendPropey, ChipBaseExtendPropey, unknown>;
 export type DecodeChipParamBase =
   | ChipCFD2138SDecodeParam
@@ -1665,7 +1664,7 @@ export const DecodeChipParamBase = t.union(
     ChipVB5628DecodeParam,
     ChipVB5658DecodeParam,
   ],
-  'DecodeChipParamBase'
+  'DecodeChipParamBase',
 ) as t.Type<DecodeChipParamBase, DecodeChipParamBase, unknown>;
 export type ChipAutoAdjustRefreshRateParamBase =
   | ChipFM6565CEAutoRefreshRataParam
@@ -1687,5 +1686,5 @@ export const ChipAutoAdjustRefreshRateParamBase = t.union(
     ChipMBI5850AutoRefreshRataParam,
     ChipSCL8080AutoRefreshRataParam,
   ],
-  'ChipAutoAdjustRefreshRateParamBase'
+  'ChipAutoAdjustRefreshRateParamBase',
 ) as t.Type<ChipAutoAdjustRefreshRateParamBase, ChipAutoAdjustRefreshRateParamBase, unknown>;

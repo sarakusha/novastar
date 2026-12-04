@@ -6,40 +6,40 @@ import { ScanBoardProperty } from './ScanBoardProperty'; // import
 /**
  * Codec for interface {@link ScanBoardRegionInfo}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:68197
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:68227
  */
 export const ScanBoardRegionInfo = t.intersection(
   [
     t.type({
-      CoordinateForCabinetJsonStr: common.string_empty, // #68242
-      ScreenPointList: common.XMLArray(common.PointFromString, 'Point'), // #68248
-      DviSelect: common.withDefault(DviSelectMode, 'DVI'), // #68272
-      DVIIndex: common.UInt8_255, // #68320
-      Width: common.UInt16_32, // #68332
-      Height: common.UInt16_32, // #68420
+      CoordinateForCabinetJsonStr: common.string_empty, // #68272
+      ScreenPointList: common.XMLArray(common.PointFromString, 'Point'), // #68278
+      DviSelect: common.withDefault(DviSelectMode, 'DVI'), // #68302
+      DVIIndex: common.UInt8_255, // #68350
+      Width: common.UInt16_32, // #68362
+      Height: common.UInt16_32, // #68450
       TagInfoColor: common.withDefault(t.string, 'Red'),
     }),
     t.partial({
-      XInPort: common.UInt16, // #68206
-      YInPort: common.UInt16, // #68208
-      ScanBoardProperty, // #68244
-      RcfgxName: t.string, // #68246
-      SenderIndex: common.UInt8, // #68260
-      PortIndex: common.UInt8, // #68284
-      ConnectIndex: common.UInt16, // #68296
-      X: common.UInt16, // #68308
-      Y: common.UInt16, // #68344
-      IsHasMrvID: common.Bool, // #68356
-      MrvID: t.string, // #68368
-      FreeRoutConnect: common.UInt16, // #68380
-      MrvIDObject: t.UnknownRecord, // #68392
-      CabinetCorrectLocationSize, // #68404
-      RowIndexInScreen: common.Int32, // #68416
-      ColIndexInScreen: common.Int32, // #68418
+      XInPort: common.UInt16, // #68236
+      YInPort: common.UInt16, // #68238
+      ScanBoardProperty, // #68274
+      RcfgxName: t.string, // #68276
+      SenderIndex: common.UInt8, // #68290
+      PortIndex: common.UInt8, // #68314
+      ConnectIndex: common.UInt16, // #68326
+      X: common.UInt16, // #68338
+      Y: common.UInt16, // #68374
+      IsHasMrvID: common.Bool, // #68386
+      MrvID: t.string, // #68398
+      FreeRoutConnect: common.UInt16, // #68410
+      MrvIDObject: t.UnknownRecord, // #68422
+      CabinetCorrectLocationSize, // #68434
+      RowIndexInScreen: common.Int32, // #68446
+      ColIndexInScreen: common.Int32, // #68448
       TagInfo: common.Bool,
     }),
   ],
-  'ScanBoardRegionInfo'
+  'ScanBoardRegionInfo',
 );
 export interface ScanBoardRegionInfo extends t.TypeOf<typeof ScanBoardRegionInfo> {
   ScanBoardProperty?: ScanBoardProperty;

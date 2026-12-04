@@ -1,8 +1,7 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
 import { DecodeChipParamBase } from './DecodeChipParamBase'; // import
-import { DecodeType, DecodeTypeEnum } from './DecodeType';
- // import
+import { DecodeType, DecodeTypeEnum } from './DecodeType'; // import
 export const ChipFM7239DecodeParamBase = t.intersection(
   [
     DecodeChipParamBase,
@@ -17,24 +16,24 @@ export const ChipFM7239DecodeParamBase = t.intersection(
       Registor_D6: common.UInt16, // #63
       Registor_D7: common.UInt16, // #65
       DecodeChipType: DecodeType, // #67
-      IsNewDecodeType: common.Bool, // #69
-      LineBlankPattern: common.UInt8, // #71
-      LinePullDownVoltage: common.UInt8, // #83
-      LinePullUpVoltage: common.UInt8, // #95
-      LinePullDownPattern: common.UInt8, // #107
-      LineChannelOutputPattern: common.UInt8, // #145
-      LineRisingEdgeSlower: common.UInt8, // #157
-      OpenOCP: common.Bool, // #195
-      BlankTime: common.UInt8, // #207
-      StartScan4: common.UInt8, // #219
-      StartScan3: common.UInt8, // #251
-      StartScan2: common.UInt8, // #279
-      StartScan1: common.UInt8, // #307
-      SpecialDataLen: common.Int32, // #320
-      SpecialRegisterAddr: common.UInt32, // #322
+      IsNewDecodeType: common.Bool, // #77
+      LineBlankPattern: common.UInt8, // #79
+      LinePullDownVoltage: common.UInt8, // #91
+      LinePullUpVoltage: common.UInt8, // #103
+      LinePullDownPattern: common.UInt8, // #115
+      LineChannelOutputPattern: common.UInt8, // #153
+      LineRisingEdgeSlower: common.UInt8, // #165
+      OpenOCP: common.Bool, // #203
+      BlankTime: common.UInt8, // #215
+      StartScan4: common.UInt8, // #227
+      StartScan3: common.UInt8, // #259
+      StartScan2: common.UInt8, // #287
+      StartScan1: common.UInt8, // #315
+      SpecialDataLen: common.Int32, // #328
+      SpecialRegisterAddr: common.UInt32, // #330
     }),
   ],
-  'ChipFM7239DecodeParamBase'
+  'ChipFM7239DecodeParamBase',
 );
 /**
  * Codec for {@link ChipFM7239DecodeParam}
@@ -43,7 +42,7 @@ export const ChipFM7239DecodeParamBase = t.intersection(
  */
 export const ChipFM7239DecodeParam = t.intersection(
   [ChipFM7239DecodeParamBase, t.partial({ '@_xsi:type': t.literal('ChipFM7239DecodeParam') })],
-  'ChipFM7239DecodeParam'
+  'ChipFM7239DecodeParam',
 );
 export interface ChipFM7239DecodeParam extends t.TypeOf<typeof ChipFM7239DecodeParam> {
   DecodeChipType?: DecodeTypeEnum;

@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetDclkUnitCycle(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      dclkUnitCycle: number
+      dclkUnitCycle: number,
     ): Promise<void>;
     trySetDclkUnitCycle(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      dclkUnitCycle: number
+      dclkUnitCycle: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetDclkUnitCycle<Broadcast extends boolean>(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  dclkUnitCycle: number
+  dclkUnitCycle: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(dclkUnitCycle, AddressMapping.DclkUnitCycleOccupancy);
   const req = new Request($data, bBroadcast, 'SetDclkUnitCycle');
@@ -40,7 +39,7 @@ Session.prototype.SetDclkUnitCycle = async function SetDclkUnitCycle(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  dclkUnitCycle: number
+  dclkUnitCycle: number,
 ): Promise<void> {
   const req = createSetDclkUnitCycle(addr, portAddr, scanBoardAddr, bBroadcast, dclkUnitCycle);
   await this.connection.send(req);
@@ -50,7 +49,7 @@ Session.prototype.trySetDclkUnitCycle = async function trySetDclkUnitCycle(
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  dclkUnitCycle: number
+  dclkUnitCycle: number,
 ): Promise<ErrorType | null> {
   const req = createSetDclkUnitCycle(addr, portAddr, scanBoardAddr, false, dclkUnitCycle);
   return (await this.connection.trySend(req))?.ack ?? null;

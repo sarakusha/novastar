@@ -1,19 +1,18 @@
 import { Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     ReadSUM2033GammaSwitchState(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      readLength: number
+      readLength: number,
     ): Promise<Buffer>;
     tryReadSUM2033GammaSwitchState(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      readLength: number
+      readLength: number,
     ): Promise<Packet | null>;
   }
 }
@@ -21,7 +20,7 @@ export default function createReadSUM2033GammaSwitchState(
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  readLength: number
+  readLength: number,
 ): Request {
   const req = new Request(readLength, 'ReadSUM2033GammaSwitchState');
   req.destination = addr;
@@ -36,7 +35,7 @@ Session.prototype.ReadSUM2033GammaSwitchState = async function ReadSUM2033GammaS
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  readLength: number
+  readLength: number,
 ): Promise<Buffer> {
   const req = createReadSUM2033GammaSwitchState(addr, portAddr, scanBoardAddr, readLength);
   return (await this.connection.send(req)).data;
@@ -46,7 +45,7 @@ Session.prototype.tryReadSUM2033GammaSwitchState = async function tryReadSUM2033
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  readLength: number
+  readLength: number,
 ): Promise<Packet | null> {
   const req = createReadSUM2033GammaSwitchState(addr, portAddr, scanBoardAddr, readLength);
   return this.connection.trySend(req);

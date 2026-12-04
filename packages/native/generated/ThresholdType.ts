@@ -14,6 +14,6 @@ export enum ThresholdTypeEnum {
 /**
  * Codec for {@link ThresholdTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:76653
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:76681
  */
 export const ThresholdType = EnumFromString(ThresholdTypeEnum, 'ThresholdType');

@@ -4,21 +4,21 @@ import { Chip5051BExtendPropey } from './Chip5051BExtendPropey'; // import
 /**
  * Codec for interface {@link Chip5051BRGBVExtendPropey}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:43068
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:43098
  */
 export const Chip5051BRGBVExtendPropey = t.partial(
   {
-    RedProperty: Chip5051BExtendPropey, // #43070
-    GreenProperty: Chip5051BExtendPropey, // #43072
-    BlueProperty: Chip5051BExtendPropey, // #43074
-    VRedProperty: Chip5051BExtendPropey, // #43076
-    RedRegValueConfigThird: common.UInt16, // #43088
-    GreenRegValueConfigThird: common.UInt16, // #43101
-    BlueRegValueConfigThird: common.UInt16, // #43114
-    VRedRegValueConfigThird: common.UInt16, // #43127
-    FailureLEDElimination: common.Bool, // #43140
+    RedProperty: Chip5051BExtendPropey, // #43100
+    GreenProperty: Chip5051BExtendPropey, // #43102
+    BlueProperty: Chip5051BExtendPropey, // #43104
+    VRedProperty: Chip5051BExtendPropey, // #43106
+    RedRegValueConfigThird: common.UInt16, // #43118
+    GreenRegValueConfigThird: common.UInt16, // #43131
+    BlueRegValueConfigThird: common.UInt16, // #43144
+    VRedRegValueConfigThird: common.UInt16, // #43157
+    FailureLEDElimination: common.Bool, // #43170
   },
-  'Chip5051BRGBVExtendPropey'
+  'Chip5051BRGBVExtendPropey',
 );
 export interface Chip5051BRGBVExtendPropey extends t.TypeOf<typeof Chip5051BRGBVExtendPropey> {
   RedProperty?: Chip5051BExtendPropey;

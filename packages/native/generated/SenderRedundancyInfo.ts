@@ -3,15 +3,15 @@ import * as common from '../lib/common';
 /**
  * Codec for interface {@link SenderRedundancyInfo}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:70909
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:70939
  */
 export const SenderRedundancyInfo = t.partial(
   {
-    MasterSenderIndex: common.UInt8, // #70920
-    MasterPortIndex: common.UInt8, // #70932
-    SlaveSenderIndex: common.UInt8, // #70944
-    SlavePortIndex: common.UInt8, // #70956
+    MasterSenderIndex: common.UInt8, // #70950
+    MasterPortIndex: common.UInt8, // #70962
+    SlaveSenderIndex: common.UInt8, // #70974
+    SlavePortIndex: common.UInt8, // #70986
   },
-  'SenderRedundancyInfo'
+  'SenderRedundancyInfo',
 );
 export interface SenderRedundancyInfo extends t.TypeOf<typeof SenderRedundancyInfo> {}

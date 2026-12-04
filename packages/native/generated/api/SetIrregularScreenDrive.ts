@@ -1,6 +1,5 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetIrregularScreenDrive(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      isIrregularScreenDrive: boolean
+      isIrregularScreenDrive: boolean,
     ): Promise<void>;
     trySetIrregularScreenDrive(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      isIrregularScreenDrive: boolean
+      isIrregularScreenDrive: boolean,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,12 +22,12 @@ export default function createSetIrregularScreenDrive<Broadcast extends boolean>
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  isIrregularScreenDrive: boolean
+  isIrregularScreenDrive: boolean,
 ): Request<Broadcast> {
   const req = new Request(
     isIrregularScreenDrive ? [1] : [0],
     bBroadcast,
-    'SetIrregularScreenDrive'
+    'SetIrregularScreenDrive',
   );
   req.destination = addr;
   req.deviceType = 1;
@@ -43,14 +42,14 @@ Session.prototype.SetIrregularScreenDrive = async function SetIrregularScreenDri
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  isIrregularScreenDrive: boolean
+  isIrregularScreenDrive: boolean,
 ): Promise<void> {
   const req = createSetIrregularScreenDrive(
     addr,
     portAddr,
     scanBoardAddr,
     bBroadcast,
-    isIrregularScreenDrive
+    isIrregularScreenDrive,
   );
   await this.connection.send(req);
 };
@@ -59,14 +58,14 @@ Session.prototype.trySetIrregularScreenDrive = async function trySetIrregularScr
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  isIrregularScreenDrive: boolean
+  isIrregularScreenDrive: boolean,
 ): Promise<ErrorType | null> {
   const req = createSetIrregularScreenDrive(
     addr,
     portAddr,
     scanBoardAddr,
     false,
-    isIrregularScreenDrive
+    isIrregularScreenDrive,
   );
   return (await this.connection.trySend(req))?.ack ?? null;
 };

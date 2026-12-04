@@ -1,7 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
- // import
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
 export const ChipDP3264ExtendPropertyBase = t.intersection(
   [
     ChipBaseExtendPropey,
@@ -9,34 +8,34 @@ export const ChipDP3264ExtendPropertyBase = t.intersection(
       RegisterArray: common.XMLArray(common.UInt16, 'ushort'),
     }),
     t.partial({
-      IsUseNewModule: common.Bool, // #3380
-      ChipLibVersion: common.UInt8, // #3382
-      ConstantCurrentOutputInflectionPointGrade: common.UInt8, // #3384
-      LowGreyPittingOptimization: common.UInt8, // #3396
-      GammaSmoothingLevel: common.UInt8, // #3408
-      ShadowEliminationLevelEnable: common.Bool, // #3420
-      ShadowEliminationLevel: common.UInt8, // #3432
-      ShadowEliminationTime: common.UInt8, // #3444
-      ShadowEliminationMoment: common.UInt8, // #3456
-      CouplingOptimizationEnable: common.Bool, // #3468
-      CouplingOptimizationEnhance: common.Bool, // #3480
-      CouplingOptimizationGrade: common.UInt8, // #3492
-      CouplingCoefficient: common.UInt8, // #3504
+      IsUseNewModule: common.Bool, // #3382
+      ChipLibVersion: common.UInt8, // #3384
+      ConstantCurrentOutputInflectionPointGrade: common.UInt8, // #3386
+      LowGreyPittingOptimization: common.UInt8, // #3398
+      GammaSmoothingLevel: common.UInt8, // #3410
+      ShadowEliminationLevelEnable: common.Bool, // #3422
+      ShadowEliminationLevel: common.UInt8, // #3434
+      ShadowEliminationTime: common.UInt8, // #3446
+      ShadowEliminationMoment: common.UInt8, // #3458
+      CouplingOptimizationEnable: common.Bool, // #3470
+      CouplingOptimizationEnhance: common.Bool, // #3482
+      CouplingOptimizationGrade: common.UInt8, // #3494
+      CouplingCoefficient: common.UInt8, // #3506
       CurrentGain: common.UInt16,
     }),
   ],
-  'ChipDP3264ExtendPropertyBase'
+  'ChipDP3264ExtendPropertyBase',
 );
 /**
  * Codec for {@link ChipDP3264ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipDP3264.decompiled.cs:3374
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipDP3264.decompiled.cs:3377
  */
 export const ChipDP3264ExtendProperty = t.intersection(
   [
     ChipDP3264ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipDP3264ExtendProperty') }),
   ],
-  'ChipDP3264ExtendProperty'
+  'ChipDP3264ExtendProperty',
 );
 export interface ChipDP3264ExtendProperty extends t.TypeOf<typeof ChipDP3264ExtendProperty> {}

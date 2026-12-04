@@ -8,6 +8,6 @@ export enum ScanSequenceTypeEnum {
 /**
  * Codec for {@link ScanSequenceTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:71928
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:71958
  */
 export const ScanSequenceType = EnumFromString(ScanSequenceTypeEnum, 'ScanSequenceType');

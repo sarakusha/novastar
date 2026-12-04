@@ -1,24 +1,23 @@
 import { decodeUIntLE, Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     ReadIrregularScreenDrive(
       addr: number,
       portAddr: number,
-      scanBoardAddr: number
+      scanBoardAddr: number,
     ): Promise<number>;
     tryReadIrregularScreenDrive(
       addr: number,
       portAddr: number,
-      scanBoardAddr: number
+      scanBoardAddr: number,
     ): Promise<Packet | null>;
   }
 }
 export default function createReadIrregularScreenDrive(
   addr: number,
   portAddr: number,
-  scanBoardAddr: number
+  scanBoardAddr: number,
 ): Request {
   const req = new Request(AddressMapping.IrregularScreenDriveOccupancy, 'ReadIrregularScreenDrive');
   req.destination = addr;
@@ -32,7 +31,7 @@ Session.prototype.ReadIrregularScreenDrive = async function ReadIrregularScreenD
   this: Session,
   addr: number,
   portAddr: number,
-  scanBoardAddr: number
+  scanBoardAddr: number,
 ): Promise<number> {
   const req = createReadIrregularScreenDrive(addr, portAddr, scanBoardAddr);
   return decodeUIntLE(await this.connection.send(req));
@@ -41,7 +40,7 @@ Session.prototype.tryReadIrregularScreenDrive = async function tryReadIrregularS
   this: Session,
   addr: number,
   portAddr: number,
-  scanBoardAddr: number
+  scanBoardAddr: number,
 ): Promise<Packet | null> {
   const req = createReadIrregularScreenDrive(addr, portAddr, scanBoardAddr);
   return this.connection.trySend(req);

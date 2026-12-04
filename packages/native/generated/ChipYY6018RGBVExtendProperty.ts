@@ -1,7 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
- // import
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
 export const ChipYY6018RGBVExtendPropertyBase = t.intersection(
   [
     ChipBaseExtendPropey,
@@ -13,7 +12,7 @@ export const ChipYY6018RGBVExtendPropertyBase = t.intersection(
       SixthRegData: new common.BufferFromBase64('SixthRegData', 6 /* NumericLiteralExpression */), // #257
       SeventhRegData: new common.BufferFromBase64(
         'SeventhRegData',
-        6 /* NumericLiteralExpression */
+        6 /* NumericLiteralExpression */,
       ), // #259
       IsUseNewModule: common.Bool, // #267
       LowGrayCompsention: common.UInt8, // #269
@@ -59,7 +58,7 @@ export const ChipYY6018RGBVExtendPropertyBase = t.intersection(
       SeventhRegisterAddr: common.Int32, // #601
     }),
   ],
-  'ChipYY6018RGBVExtendPropertyBase'
+  'ChipYY6018RGBVExtendPropertyBase',
 );
 /**
  * Codec for {@link ChipYY6018RGBVExtendProperty}
@@ -71,7 +70,8 @@ export const ChipYY6018RGBVExtendProperty = t.intersection(
     ChipYY6018RGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipYY6018RGBVExtendProperty') }),
   ],
-  'ChipYY6018RGBVExtendProperty'
+  'ChipYY6018RGBVExtendProperty',
 );
-export interface ChipYY6018RGBVExtendProperty
-  extends t.TypeOf<typeof ChipYY6018RGBVExtendProperty> {}
+export interface ChipYY6018RGBVExtendProperty extends t.TypeOf<
+  typeof ChipYY6018RGBVExtendProperty
+> {}

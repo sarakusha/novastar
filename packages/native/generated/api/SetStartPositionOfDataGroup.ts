@@ -1,6 +1,5 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetStartPositionOfDataGroup(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      startPositionOfDataGroup: number[] | Buffer
+      startPositionOfDataGroup: number[] | Buffer,
     ): Promise<void>;
     trySetStartPositionOfDataGroup(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      startPositionOfDataGroup: number[] | Buffer
+      startPositionOfDataGroup: number[] | Buffer,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetStartPositionOfDataGroup<Broadcast extends bool
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  startPositionOfDataGroup: number[] | Buffer
+  startPositionOfDataGroup: number[] | Buffer,
 ): Request<Broadcast> {
   if (
     startPositionOfDataGroup.length !==
@@ -44,14 +43,14 @@ Session.prototype.SetStartPositionOfDataGroup = async function SetStartPositionO
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  startPositionOfDataGroup: number[] | Buffer
+  startPositionOfDataGroup: number[] | Buffer,
 ): Promise<void> {
   const req = createSetStartPositionOfDataGroup(
     addr,
     portAddr,
     scanBoardAddr,
     bBroadcast,
-    startPositionOfDataGroup
+    startPositionOfDataGroup,
   );
   await this.connection.send(req);
 };
@@ -60,14 +59,14 @@ Session.prototype.trySetStartPositionOfDataGroup = async function trySetStartPos
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  startPositionOfDataGroup: number[] | Buffer
+  startPositionOfDataGroup: number[] | Buffer,
 ): Promise<ErrorType | null> {
   const req = createSetStartPositionOfDataGroup(
     addr,
     portAddr,
     scanBoardAddr,
     false,
-    startPositionOfDataGroup
+    startPositionOfDataGroup,
   );
   return (await this.connection.trySend(req))?.ack ?? null;
 };

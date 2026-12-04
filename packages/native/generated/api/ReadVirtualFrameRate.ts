@@ -1,6 +1,5 @@
 import { decodeUIntLE, Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     ReadVirtualFrameRate(addr: number): Promise<number>;
@@ -15,14 +14,14 @@ export default function createReadVirtualFrameRate(addr: number): Request {
 }
 Session.prototype.ReadVirtualFrameRate = async function ReadVirtualFrameRate(
   this: Session,
-  addr: number
+  addr: number,
 ): Promise<number> {
   const req = createReadVirtualFrameRate(addr);
   return decodeUIntLE(await this.connection.send(req));
 };
 Session.prototype.tryReadVirtualFrameRate = async function tryReadVirtualFrameRate(
   this: Session,
-  addr: number
+  addr: number,
 ): Promise<Packet | null> {
   const req = createReadVirtualFrameRate(addr);
   return this.connection.trySend(req);

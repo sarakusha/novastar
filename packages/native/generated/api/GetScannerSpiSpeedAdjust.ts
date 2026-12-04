@@ -1,24 +1,23 @@
 import { decodeUIntLE, Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     GetScannerSpiSpeedAdjust(Sender: number, portAddr: number, Scan: number): Promise<number>;
     tryGetScannerSpiSpeedAdjust(
       Sender: number,
       portAddr: number,
-      Scan: number
+      Scan: number,
     ): Promise<Packet | null>;
   }
 }
 export default function createGetScannerSpiSpeedAdjust(
   Sender: number,
   portAddr: number,
-  Scan: number
+  Scan: number,
 ): Request {
   const req = new Request(
     AddressMapping.ScannerSpiSpeedAdjustOccupancy,
-    'GetScannerSpiSpeedAdjust'
+    'GetScannerSpiSpeedAdjust',
   );
   req.destination = Sender;
   req.deviceType = 1;
@@ -31,7 +30,7 @@ Session.prototype.GetScannerSpiSpeedAdjust = async function GetScannerSpiSpeedAd
   this: Session,
   Sender: number,
   portAddr: number,
-  Scan: number
+  Scan: number,
 ): Promise<number> {
   const req = createGetScannerSpiSpeedAdjust(Sender, portAddr, Scan);
   return decodeUIntLE(await this.connection.send(req));
@@ -40,7 +39,7 @@ Session.prototype.tryGetScannerSpiSpeedAdjust = async function tryGetScannerSpiS
   this: Session,
   Sender: number,
   portAddr: number,
-  Scan: number
+  Scan: number,
 ): Promise<Packet | null> {
   const req = createGetScannerSpiSpeedAdjust(Sender, portAddr, Scan);
   return this.connection.trySend(req);

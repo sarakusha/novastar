@@ -1,6 +1,5 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetHDEnableEx(addr: number, bBroadcast: boolean, hdEnable: number): Promise<void>;
@@ -10,7 +9,7 @@ declare module '@novastar/codec' {
 export default function createSetHDEnableEx<Broadcast extends boolean>(
   addr: number,
   bBroadcast: Broadcast,
-  hdEnable: number
+  hdEnable: number,
 ): Request<Broadcast> {
   const req = new Request([hdEnable], bBroadcast, 'SetHDEnableEx');
   req.destination = addr;
@@ -21,7 +20,7 @@ Session.prototype.SetHDEnableEx = async function SetHDEnableEx(
   this: Session,
   addr: number,
   bBroadcast: boolean,
-  hdEnable: number
+  hdEnable: number,
 ): Promise<void> {
   const req = createSetHDEnableEx(addr, bBroadcast, hdEnable);
   await this.connection.send(req);
@@ -29,7 +28,7 @@ Session.prototype.SetHDEnableEx = async function SetHDEnableEx(
 Session.prototype.trySetHDEnableEx = async function trySetHDEnableEx(
   this: Session,
   addr: number,
-  hdEnable: number
+  hdEnable: number,
 ): Promise<ErrorType | null> {
   const req = createSetHDEnableEx(addr, false, hdEnable);
   return (await this.connection.trySend(req))?.ack ?? null;

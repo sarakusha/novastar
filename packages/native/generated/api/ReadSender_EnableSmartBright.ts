@@ -1,6 +1,5 @@
 import { Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     ReadSender_EnableSmartBright(addr: number, dataLength: number): Promise<Buffer>;
@@ -9,7 +8,7 @@ declare module '@novastar/codec' {
 }
 export default function createReadSender_EnableSmartBright(
   addr: number,
-  dataLength: number
+  dataLength: number,
 ): Request {
   const req = new Request(dataLength, 'ReadSender_EnableSmartBright');
   req.destination = addr;
@@ -19,7 +18,7 @@ export default function createReadSender_EnableSmartBright(
 Session.prototype.ReadSender_EnableSmartBright = async function ReadSender_EnableSmartBright(
   this: Session,
   addr: number,
-  dataLength: number
+  dataLength: number,
 ): Promise<Buffer> {
   const req = createReadSender_EnableSmartBright(addr, dataLength);
   return (await this.connection.send(req)).data;
@@ -27,7 +26,7 @@ Session.prototype.ReadSender_EnableSmartBright = async function ReadSender_Enabl
 Session.prototype.tryReadSender_EnableSmartBright = async function tryReadSender_EnableSmartBright(
   this: Session,
   addr: number,
-  dataLength: number
+  dataLength: number,
 ): Promise<Packet | null> {
   const req = createReadSender_EnableSmartBright(addr, dataLength);
   return this.connection.trySend(req);

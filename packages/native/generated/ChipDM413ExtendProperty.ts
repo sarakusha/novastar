@@ -1,7 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
- // import
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
 export const ChipDM413ExtendPropertyBase = t.intersection(
   [
     ChipBaseExtendPropey,
@@ -11,7 +10,7 @@ export const ChipDM413ExtendPropertyBase = t.intersection(
       ChipLibVersion: common.UInt8, // #45
     }),
   ],
-  'ChipDM413ExtendPropertyBase'
+  'ChipDM413ExtendPropertyBase',
 );
 /**
  * Codec for {@link ChipDM413ExtendProperty}
@@ -20,6 +19,6 @@ export const ChipDM413ExtendPropertyBase = t.intersection(
  */
 export const ChipDM413ExtendProperty = t.intersection(
   [ChipDM413ExtendPropertyBase, t.partial({ '@_xsi:type': t.literal('ChipDM413ExtendProperty') })],
-  'ChipDM413ExtendProperty'
+  'ChipDM413ExtendProperty',
 );
 export interface ChipDM413ExtendProperty extends t.TypeOf<typeof ChipDM413ExtendProperty> {}

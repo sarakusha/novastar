@@ -1,6 +1,5 @@
 import { decodeUIntLE, Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     FuncCard_ReadAudioFrequency(addr: number): Promise<number>;
@@ -10,7 +9,7 @@ declare module '@novastar/codec' {
 export default function createFuncCard_ReadAudioFrequency(addr: number): Request {
   const req = new Request(
     AddressMapping.FuncCard_AudioFrequencyOccupancy,
-    'FuncCard_ReadAudioFrequency'
+    'FuncCard_ReadAudioFrequency',
   );
   req.destination = addr;
   req.address = AddressMapping.FuncCard_AudioFrequencyAddr;
@@ -18,14 +17,14 @@ export default function createFuncCard_ReadAudioFrequency(addr: number): Request
 }
 Session.prototype.FuncCard_ReadAudioFrequency = async function FuncCard_ReadAudioFrequency(
   this: Session,
-  addr: number
+  addr: number,
 ): Promise<number> {
   const req = createFuncCard_ReadAudioFrequency(addr);
   return decodeUIntLE(await this.connection.send(req));
 };
 Session.prototype.tryFuncCard_ReadAudioFrequency = async function tryFuncCard_ReadAudioFrequency(
   this: Session,
-  addr: number
+  addr: number,
 ): Promise<Packet | null> {
   const req = createFuncCard_ReadAudioFrequency(addr);
   return this.connection.trySend(req);

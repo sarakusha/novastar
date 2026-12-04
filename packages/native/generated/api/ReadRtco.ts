@@ -1,6 +1,5 @@
 import { Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     ReadRtco(addr: number): Promise<Buffer>;
@@ -19,7 +18,7 @@ Session.prototype.ReadRtco = async function ReadRtco(this: Session, addr: number
 };
 Session.prototype.tryReadRtco = async function tryReadRtco(
   this: Session,
-  addr: number
+  addr: number,
 ): Promise<Packet | null> {
   const req = createReadRtco(addr);
   return this.connection.trySend(req);

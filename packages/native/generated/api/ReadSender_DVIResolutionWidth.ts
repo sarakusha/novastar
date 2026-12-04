@@ -1,6 +1,5 @@
 import { decodeUIntLE, Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     ReadSender_DVIResolutionWidth(addr: number): Promise<number>;
@@ -15,7 +14,7 @@ export default function createReadSender_DVIResolutionWidth(addr: number): Reque
 }
 Session.prototype.ReadSender_DVIResolutionWidth = async function ReadSender_DVIResolutionWidth(
   this: Session,
-  addr: number
+  addr: number,
 ): Promise<number> {
   const req = createReadSender_DVIResolutionWidth(addr);
   return decodeUIntLE(await this.connection.send(req));
@@ -23,7 +22,7 @@ Session.prototype.ReadSender_DVIResolutionWidth = async function ReadSender_DVIR
 Session.prototype.tryReadSender_DVIResolutionWidth =
   async function tryReadSender_DVIResolutionWidth(
     this: Session,
-    addr: number
+    addr: number,
   ): Promise<Packet | null> {
     const req = createReadSender_DVIResolutionWidth(addr);
     return this.connection.trySend(req);

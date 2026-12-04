@@ -1,6 +1,5 @@
 import { Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     ReadAllPortOffsetX(addr: number, index: number): Promise<Buffer>;
@@ -16,7 +15,7 @@ export default function createReadAllPortOffsetX(addr: number, index: number): R
 Session.prototype.ReadAllPortOffsetX = async function ReadAllPortOffsetX(
   this: Session,
   addr: number,
-  index: number
+  index: number,
 ): Promise<Buffer> {
   const req = createReadAllPortOffsetX(addr, index);
   return (await this.connection.send(req)).data;
@@ -24,7 +23,7 @@ Session.prototype.ReadAllPortOffsetX = async function ReadAllPortOffsetX(
 Session.prototype.tryReadAllPortOffsetX = async function tryReadAllPortOffsetX(
   this: Session,
   addr: number,
-  index: number
+  index: number,
 ): Promise<Packet | null> {
   const req = createReadAllPortOffsetX(addr, index);
   return this.connection.trySend(req);

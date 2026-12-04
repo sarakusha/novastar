@@ -5,21 +5,21 @@ import { RGBCIEType, RGBCIETypeEnum } from './RGBCIEType'; // import
 /**
  * Codec for interface {@link AddColorRestoreInfo}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:72411
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:72441
  */
 export const AddColorRestoreInfo = t.intersection(
   [
     t.type({
-      TagetCIEType: common.withDefault(RGBCIEType, 'PAL'), // #72460
+      TagetCIEType: common.withDefault(RGBCIEType, 'PAL'), // #72490
       ColorRestoreName: common.string_empty,
     }),
     t.partial({
-      ColorTempertureValue: common.Int32, // #72436
-      OriganalCIE: RGBCIE, // #72448
+      ColorTempertureValue: common.Int32, // #72466
+      OriganalCIE: RGBCIE, // #72478
       TagetCIE: RGBCIE,
     }),
   ],
-  'AddColorRestoreInfo'
+  'AddColorRestoreInfo',
 );
 export interface AddColorRestoreInfo extends t.TypeOf<typeof AddColorRestoreInfo> {
   TagetCIEType: RGBCIETypeEnum;

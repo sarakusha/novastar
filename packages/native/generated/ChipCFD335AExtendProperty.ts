@@ -1,7 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
- // import
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
 export const ChipCFD335AExtendPropertyBase = t.intersection(
   [
     ChipBaseExtendPropey,
@@ -37,7 +36,7 @@ export const ChipCFD335AExtendPropertyBase = t.intersection(
       CurrentCompsentionGear: common.UInt8, // #3235
     }),
   ],
-  'ChipCFD335AExtendPropertyBase'
+  'ChipCFD335AExtendPropertyBase',
 );
 /**
  * Codec for {@link ChipCFD335AExtendProperty}
@@ -49,6 +48,6 @@ export const ChipCFD335AExtendProperty = t.intersection(
     ChipCFD335AExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipCFD335AExtendProperty') }),
   ],
-  'ChipCFD335AExtendProperty'
+  'ChipCFD335AExtendProperty',
 );
 export interface ChipCFD335AExtendProperty extends t.TypeOf<typeof ChipCFD335AExtendProperty> {}

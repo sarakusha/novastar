@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetHoldTime(addr: number, bBroadcast: boolean, holdTimeSec: number): Promise<void>;
@@ -10,7 +9,7 @@ declare module '@novastar/codec' {
 export default function createSetHoldTime<Broadcast extends boolean>(
   addr: number,
   bBroadcast: Broadcast,
-  holdTimeSec: number
+  holdTimeSec: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(holdTimeSec, AddressMapping.HoldTimeOccupancy);
   const req = new Request($data, bBroadcast, 'SetHoldTime');
@@ -22,7 +21,7 @@ Session.prototype.SetHoldTime = async function SetHoldTime(
   this: Session,
   addr: number,
   bBroadcast: boolean,
-  holdTimeSec: number
+  holdTimeSec: number,
 ): Promise<void> {
   const req = createSetHoldTime(addr, bBroadcast, holdTimeSec);
   await this.connection.send(req);
@@ -30,7 +29,7 @@ Session.prototype.SetHoldTime = async function SetHoldTime(
 Session.prototype.trySetHoldTime = async function trySetHoldTime(
   this: Session,
   addr: number,
-  holdTimeSec: number
+  holdTimeSec: number,
 ): Promise<ErrorType | null> {
   const req = createSetHoldTime(addr, false, holdTimeSec);
   return (await this.connection.trySend(req))?.ack ?? null;

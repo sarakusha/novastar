@@ -12,5 +12,5 @@ export enum ShowTypeWhenPortDisconnectedEnum {
  */
 export const ShowTypeWhenPortDisconnected = EnumFromString(
   ShowTypeWhenPortDisconnectedEnum,
-  'ShowTypeWhenPortDisconnected'
+  'ShowTypeWhenPortDisconnected',
 );

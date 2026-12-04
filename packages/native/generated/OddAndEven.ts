@@ -7,6 +7,6 @@ export enum OddAndEvenEnum {
 /**
  * Codec for {@link OddAndEvenEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.CorrectionProtocol.decompiled.cs:2009
+ * @see Automatically generated from ../decompiled/Nova.LCT.CorrectionProtocol.decompiled.cs:2013
  */
 export const OddAndEven = EnumFromString(OddAndEvenEnum, 'OddAndEven');

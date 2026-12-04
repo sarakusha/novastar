@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetCoefficientInSpiFlashErase(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      coefficientInSpiFlashErase: number
+      coefficientInSpiFlashErase: number,
     ): Promise<void>;
     trySetCoefficientInSpiFlashErase(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      coefficientInSpiFlashErase: number
+      coefficientInSpiFlashErase: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,11 +22,11 @@ export default function createSetCoefficientInSpiFlashErase<Broadcast extends bo
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  coefficientInSpiFlashErase: number
+  coefficientInSpiFlashErase: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(
     coefficientInSpiFlashErase,
-    AddressMapping.CoefficientInSpiFlashEraseOccupancy
+    AddressMapping.CoefficientInSpiFlashEraseOccupancy,
   );
   const req = new Request($data, bBroadcast, 'SetCoefficientInSpiFlashErase');
   req.destination = addr;
@@ -43,14 +42,14 @@ Session.prototype.SetCoefficientInSpiFlashErase = async function SetCoefficientI
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  coefficientInSpiFlashErase: number
+  coefficientInSpiFlashErase: number,
 ): Promise<void> {
   const req = createSetCoefficientInSpiFlashErase(
     addr,
     portAddr,
     scanBoardAddr,
     bBroadcast,
-    coefficientInSpiFlashErase
+    coefficientInSpiFlashErase,
   );
   await this.connection.send(req);
 };
@@ -60,14 +59,14 @@ Session.prototype.trySetCoefficientInSpiFlashErase =
     addr: number,
     portAddr: number,
     scanBoardAddr: number,
-    coefficientInSpiFlashErase: number
+    coefficientInSpiFlashErase: number,
   ): Promise<ErrorType | null> {
     const req = createSetCoefficientInSpiFlashErase(
       addr,
       portAddr,
       scanBoardAddr,
       false,
-      coefficientInSpiFlashErase
+      coefficientInSpiFlashErase,
     );
     return (await this.connection.trySend(req))?.ack ?? null;
   };

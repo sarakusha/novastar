@@ -1,6 +1,5 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetScanner_ColorManageCoefData(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      colorRestore: number[] | Buffer
+      colorRestore: number[] | Buffer,
     ): Promise<void>;
     trySetScanner_ColorManageCoefData(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      colorRestore: number[] | Buffer
+      colorRestore: number[] | Buffer,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetScanner_ColorManageCoefData<Broadcast extends b
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  colorRestore: number[] | Buffer
+  colorRestore: number[] | Buffer,
 ): Request<Broadcast> {
   const req = new Request(colorRestore, bBroadcast, 'SetScanner_ColorManageCoefData');
   req.destination = addr;
@@ -39,14 +38,14 @@ Session.prototype.SetScanner_ColorManageCoefData = async function SetScanner_Col
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  colorRestore: number[] | Buffer
+  colorRestore: number[] | Buffer,
 ): Promise<void> {
   const req = createSetScanner_ColorManageCoefData(
     addr,
     portAddr,
     scanBoardAddr,
     bBroadcast,
-    colorRestore
+    colorRestore,
   );
   await this.connection.send(req);
 };
@@ -56,14 +55,14 @@ Session.prototype.trySetScanner_ColorManageCoefData =
     addr: number,
     portAddr: number,
     scanBoardAddr: number,
-    colorRestore: number[] | Buffer
+    colorRestore: number[] | Buffer,
   ): Promise<ErrorType | null> {
     const req = createSetScanner_ColorManageCoefData(
       addr,
       portAddr,
       scanBoardAddr,
       false,
-      colorRestore
+      colorRestore,
     );
     return (await this.connection.trySend(req))?.ack ?? null;
   };

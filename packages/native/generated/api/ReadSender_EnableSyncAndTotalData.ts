@@ -1,6 +1,5 @@
 import { Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     ReadSender_EnableSyncAndTotalData(addr: number): Promise<Buffer>;
@@ -10,7 +9,7 @@ declare module '@novastar/codec' {
 export default function createReadSender_EnableSyncAndTotalData(addr: number): Request {
   const req = new Request(
     AddressMapping.Sender_EnableSyncAndTotalDataOccupancy,
-    'ReadSender_EnableSyncAndTotalData'
+    'ReadSender_EnableSyncAndTotalData',
   );
   req.destination = addr;
   req.address = AddressMapping.Sender_EnableSyncAndTotalDataAddr;
@@ -24,7 +23,7 @@ Session.prototype.ReadSender_EnableSyncAndTotalData =
 Session.prototype.tryReadSender_EnableSyncAndTotalData =
   async function tryReadSender_EnableSyncAndTotalData(
     this: Session,
-    addr: number
+    addr: number,
   ): Promise<Packet | null> {
     const req = createReadSender_EnableSyncAndTotalData(addr);
     return this.connection.trySend(req);

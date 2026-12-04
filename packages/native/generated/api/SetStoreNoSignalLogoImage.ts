@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetStoreNoSignalLogoImage(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      storeNoSignalLogoImage: number
+      storeNoSignalLogoImage: number,
     ): Promise<void>;
     trySetStoreNoSignalLogoImage(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      storeNoSignalLogoImage: number
+      storeNoSignalLogoImage: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,11 +22,11 @@ export default function createSetStoreNoSignalLogoImage<Broadcast extends boolea
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  storeNoSignalLogoImage: number
+  storeNoSignalLogoImage: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(
     storeNoSignalLogoImage,
-    AddressMapping.StoreNoSignalLogoImageOccupancy
+    AddressMapping.StoreNoSignalLogoImageOccupancy,
   );
   const req = new Request($data, bBroadcast, 'SetStoreNoSignalLogoImage');
   req.destination = addr;
@@ -43,14 +42,14 @@ Session.prototype.SetStoreNoSignalLogoImage = async function SetStoreNoSignalLog
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  storeNoSignalLogoImage: number
+  storeNoSignalLogoImage: number,
 ): Promise<void> {
   const req = createSetStoreNoSignalLogoImage(
     addr,
     portAddr,
     scanBoardAddr,
     bBroadcast,
-    storeNoSignalLogoImage
+    storeNoSignalLogoImage,
   );
   await this.connection.send(req);
 };
@@ -59,14 +58,14 @@ Session.prototype.trySetStoreNoSignalLogoImage = async function trySetStoreNoSig
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  storeNoSignalLogoImage: number
+  storeNoSignalLogoImage: number,
 ): Promise<ErrorType | null> {
   const req = createSetStoreNoSignalLogoImage(
     addr,
     portAddr,
     scanBoardAddr,
     false,
-    storeNoSignalLogoImage
+    storeNoSignalLogoImage,
   );
   return (await this.connection.trySend(req))?.ack ?? null;
 };

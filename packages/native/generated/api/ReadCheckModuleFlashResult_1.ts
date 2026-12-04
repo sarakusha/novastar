@@ -1,19 +1,18 @@
 import { Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     ReadCheckModuleFlashResult_1(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      readDataLength: number
+      readDataLength: number,
     ): Promise<Buffer>;
     tryReadCheckModuleFlashResult_1(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      readDataLength: number
+      readDataLength: number,
     ): Promise<Packet | null>;
   }
 }
@@ -21,7 +20,7 @@ export default function createReadCheckModuleFlashResult_1(
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  readDataLength: number
+  readDataLength: number,
 ): Request {
   const req = new Request(readDataLength, 'ReadCheckModuleFlashResult_1');
   req.destination = addr;
@@ -36,7 +35,7 @@ Session.prototype.ReadCheckModuleFlashResult_1 = async function ReadCheckModuleF
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  readDataLength: number
+  readDataLength: number,
 ): Promise<Buffer> {
   const req = createReadCheckModuleFlashResult_1(addr, portAddr, scanBoardAddr, readDataLength);
   return (await this.connection.send(req)).data;
@@ -46,7 +45,7 @@ Session.prototype.tryReadCheckModuleFlashResult_1 = async function tryReadCheckM
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  readDataLength: number
+  readDataLength: number,
 ): Promise<Packet | null> {
   const req = createReadCheckModuleFlashResult_1(addr, portAddr, scanBoardAddr, readDataLength);
   return this.connection.trySend(req);

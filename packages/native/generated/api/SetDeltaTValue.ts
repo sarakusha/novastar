@@ -1,6 +1,5 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetDeltaTValue(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      deltaT: number
+      deltaT: number,
     ): Promise<void>;
     trySetDeltaTValue(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      deltaT: number
+      deltaT: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetDeltaTValue<Broadcast extends boolean>(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  deltaT: number
+  deltaT: number,
 ): Request<Broadcast> {
   const req = new Request([deltaT], bBroadcast, 'SetDeltaTValue');
   req.destination = addr;
@@ -39,7 +38,7 @@ Session.prototype.SetDeltaTValue = async function SetDeltaTValue(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  deltaT: number
+  deltaT: number,
 ): Promise<void> {
   const req = createSetDeltaTValue(addr, portAddr, scanBoardAddr, bBroadcast, deltaT);
   await this.connection.send(req);
@@ -49,7 +48,7 @@ Session.prototype.trySetDeltaTValue = async function trySetDeltaTValue(
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  deltaT: number
+  deltaT: number,
 ): Promise<ErrorType | null> {
   const req = createSetDeltaTValue(addr, portAddr, scanBoardAddr, false, deltaT);
   return (await this.connection.trySend(req))?.ack ?? null;

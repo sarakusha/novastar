@@ -1,6 +1,5 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetScanner_AutoRefreshRate(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      autoRefreshRateData: number[] | Buffer
+      autoRefreshRateData: number[] | Buffer,
     ): Promise<void>;
     trySetScanner_AutoRefreshRate(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      autoRefreshRateData: number[] | Buffer
+      autoRefreshRateData: number[] | Buffer,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetScanner_AutoRefreshRate<Broadcast extends boole
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  autoRefreshRateData: number[] | Buffer
+  autoRefreshRateData: number[] | Buffer,
 ): Request<Broadcast> {
   const req = new Request(autoRefreshRateData, bBroadcast, 'SetScanner_AutoRefreshRate');
   req.destination = addr;
@@ -39,14 +38,14 @@ Session.prototype.SetScanner_AutoRefreshRate = async function SetScanner_AutoRef
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  autoRefreshRateData: number[] | Buffer
+  autoRefreshRateData: number[] | Buffer,
 ): Promise<void> {
   const req = createSetScanner_AutoRefreshRate(
     addr,
     portAddr,
     scanBoardAddr,
     bBroadcast,
-    autoRefreshRateData
+    autoRefreshRateData,
   );
   await this.connection.send(req);
 };
@@ -55,14 +54,14 @@ Session.prototype.trySetScanner_AutoRefreshRate = async function trySetScanner_A
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  autoRefreshRateData: number[] | Buffer
+  autoRefreshRateData: number[] | Buffer,
 ): Promise<ErrorType | null> {
   const req = createSetScanner_AutoRefreshRate(
     addr,
     portAddr,
     scanBoardAddr,
     false,
-    autoRefreshRateData
+    autoRefreshRateData,
   );
   return (await this.connection.trySend(req))?.ack ?? null;
 };

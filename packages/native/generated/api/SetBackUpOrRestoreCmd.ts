@@ -1,6 +1,5 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetBackUpOrRestoreCmd(addr: number, bBroadcast: boolean, writeData: number): Promise<void>;
@@ -10,7 +9,7 @@ declare module '@novastar/codec' {
 export default function createSetBackUpOrRestoreCmd<Broadcast extends boolean>(
   addr: number,
   bBroadcast: Broadcast,
-  writeData: number
+  writeData: number,
 ): Request<Broadcast> {
   const req = new Request([writeData], bBroadcast, 'SetBackUpOrRestoreCmd');
   req.destination = addr;
@@ -21,7 +20,7 @@ Session.prototype.SetBackUpOrRestoreCmd = async function SetBackUpOrRestoreCmd(
   this: Session,
   addr: number,
   bBroadcast: boolean,
-  writeData: number
+  writeData: number,
 ): Promise<void> {
   const req = createSetBackUpOrRestoreCmd(addr, bBroadcast, writeData);
   await this.connection.send(req);
@@ -29,7 +28,7 @@ Session.prototype.SetBackUpOrRestoreCmd = async function SetBackUpOrRestoreCmd(
 Session.prototype.trySetBackUpOrRestoreCmd = async function trySetBackUpOrRestoreCmd(
   this: Session,
   addr: number,
-  writeData: number
+  writeData: number,
 ): Promise<ErrorType | null> {
   const req = createSetBackUpOrRestoreCmd(addr, false, writeData);
   return (await this.connection.trySend(req))?.ack ?? null;

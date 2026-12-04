@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetLockMode(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      lockMode: number
+      lockMode: number,
     ): Promise<void>;
     trySetLockMode(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      lockMode: number
+      lockMode: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetLockMode<Broadcast extends boolean>(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  lockMode: number
+  lockMode: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(lockMode, AddressMapping.LockModeOccupancy);
   const req = new Request($data, bBroadcast, 'SetLockMode');
@@ -40,7 +39,7 @@ Session.prototype.SetLockMode = async function SetLockMode(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  lockMode: number
+  lockMode: number,
 ): Promise<void> {
   const req = createSetLockMode(addr, portAddr, scanBoardAddr, bBroadcast, lockMode);
   await this.connection.send(req);
@@ -50,7 +49,7 @@ Session.prototype.trySetLockMode = async function trySetLockMode(
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  lockMode: number
+  lockMode: number,
 ): Promise<ErrorType | null> {
   const req = createSetLockMode(addr, portAddr, scanBoardAddr, false, lockMode);
   return (await this.connection.trySend(req))?.ack ?? null;

@@ -12,6 +12,6 @@ export enum CoefType2Enum {
 /**
  * Codec for {@link CoefType2Enum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.CorrectionProtocol.decompiled.cs:1965
+ * @see Automatically generated from ../decompiled/Nova.LCT.CorrectionProtocol.decompiled.cs:1969
  */
 export const CoefType2 = EnumFromString(CoefType2Enum, 'CoefType2');

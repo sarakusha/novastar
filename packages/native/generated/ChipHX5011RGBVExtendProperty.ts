@@ -1,7 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
- // import
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
 export const ChipHX5011RGBVExtendPropertyBase = t.intersection(
   [
     ChipBaseExtendPropey,
@@ -29,7 +28,7 @@ export const ChipHX5011RGBVExtendPropertyBase = t.intersection(
       WorkPattern: common.Bool,
     }),
   ],
-  'ChipHX5011RGBVExtendPropertyBase'
+  'ChipHX5011RGBVExtendPropertyBase',
 );
 /**
  * Codec for {@link ChipHX5011RGBVExtendProperty}
@@ -41,7 +40,8 @@ export const ChipHX5011RGBVExtendProperty = t.intersection(
     ChipHX5011RGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipHX5011RGBVExtendProperty') }),
   ],
-  'ChipHX5011RGBVExtendProperty'
+  'ChipHX5011RGBVExtendProperty',
 );
-export interface ChipHX5011RGBVExtendProperty
-  extends t.TypeOf<typeof ChipHX5011RGBVExtendProperty> {}
+export interface ChipHX5011RGBVExtendProperty extends t.TypeOf<
+  typeof ChipHX5011RGBVExtendProperty
+> {}

@@ -1,6 +1,5 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetHWSmartBrightIsEnable(addr: number, bBoradcast: boolean, isEnable: boolean): Promise<void>;
@@ -10,7 +9,7 @@ declare module '@novastar/codec' {
 export default function createSetHWSmartBrightIsEnable<Broadcast extends boolean>(
   addr: number,
   bBoradcast: Broadcast,
-  isEnable: boolean
+  isEnable: boolean,
 ): Request<Broadcast> {
   const req = new Request(isEnable ? [1] : [0], bBoradcast, 'SetHWSmartBrightIsEnable');
   req.destination = addr;
@@ -21,7 +20,7 @@ Session.prototype.SetHWSmartBrightIsEnable = async function SetHWSmartBrightIsEn
   this: Session,
   addr: number,
   bBoradcast: boolean,
-  isEnable: boolean
+  isEnable: boolean,
 ): Promise<void> {
   const req = createSetHWSmartBrightIsEnable(addr, bBoradcast, isEnable);
   await this.connection.send(req);
@@ -29,7 +28,7 @@ Session.prototype.SetHWSmartBrightIsEnable = async function SetHWSmartBrightIsEn
 Session.prototype.trySetHWSmartBrightIsEnable = async function trySetHWSmartBrightIsEnable(
   this: Session,
   addr: number,
-  isEnable: boolean
+  isEnable: boolean,
 ): Promise<ErrorType | null> {
   const req = createSetHWSmartBrightIsEnable(addr, false, isEnable);
   return (await this.connection.trySend(req))?.ack ?? null;

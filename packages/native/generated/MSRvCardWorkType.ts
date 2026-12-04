@@ -7,6 +7,6 @@ export enum MSRvCardWorkTypeEnum {
 /**
  * Codec for {@link MSRvCardWorkTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:76009
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:76038
  */
 export const MSRvCardWorkType = EnumFromString(MSRvCardWorkTypeEnum, 'MSRvCardWorkType');

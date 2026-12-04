@@ -13,5 +13,5 @@ export enum AutoAdjustFreqConfigModeEnum {
  */
 export const AutoAdjustFreqConfigMode = EnumFromString(
   AutoAdjustFreqConfigModeEnum,
-  'AutoAdjustFreqConfigMode'
+  'AutoAdjustFreqConfigMode',
 );

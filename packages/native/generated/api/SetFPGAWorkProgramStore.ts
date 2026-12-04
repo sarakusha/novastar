@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetFPGAWorkProgramStore(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      FPGAWorkProgramStore: number
+      FPGAWorkProgramStore: number,
     ): Promise<void>;
     trySetFPGAWorkProgramStore(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      FPGAWorkProgramStore: number
+      FPGAWorkProgramStore: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetFPGAWorkProgramStore<Broadcast extends boolean>
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  FPGAWorkProgramStore: number
+  FPGAWorkProgramStore: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(FPGAWorkProgramStore, AddressMapping.FPGAWorkProgramStoreOccupancy);
   const req = new Request($data, bBroadcast, 'SetFPGAWorkProgramStore');
@@ -40,14 +39,14 @@ Session.prototype.SetFPGAWorkProgramStore = async function SetFPGAWorkProgramSto
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  FPGAWorkProgramStore: number
+  FPGAWorkProgramStore: number,
 ): Promise<void> {
   const req = createSetFPGAWorkProgramStore(
     addr,
     portAddr,
     scanBoardAddr,
     bBroadcast,
-    FPGAWorkProgramStore
+    FPGAWorkProgramStore,
   );
   await this.connection.send(req);
 };
@@ -56,14 +55,14 @@ Session.prototype.trySetFPGAWorkProgramStore = async function trySetFPGAWorkProg
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  FPGAWorkProgramStore: number
+  FPGAWorkProgramStore: number,
 ): Promise<ErrorType | null> {
   const req = createSetFPGAWorkProgramStore(
     addr,
     portAddr,
     scanBoardAddr,
     false,
-    FPGAWorkProgramStore
+    FPGAWorkProgramStore,
   );
   return (await this.connection.trySend(req))?.ack ?? null;
 };

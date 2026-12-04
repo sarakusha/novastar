@@ -14,6 +14,6 @@ export const DviResolutionInfo = t.intersection(
     }),
     t.partial({}),
   ],
-  'DviResolutionInfo'
+  'DviResolutionInfo',
 );
 export interface DviResolutionInfo extends t.TypeOf<typeof DviResolutionInfo> {}

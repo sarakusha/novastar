@@ -1,7 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
- // import
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
 export const ChipSM16389SFExtendPropertyBase = t.intersection(
   [
     ChipBaseExtendPropey,
@@ -37,7 +36,7 @@ export const ChipSM16389SFExtendPropertyBase = t.intersection(
       CouplingOptimize1: common.UInt8,
     }),
   ],
-  'ChipSM16389SFExtendPropertyBase'
+  'ChipSM16389SFExtendPropertyBase',
 );
 /**
  * Codec for {@link ChipSM16389SFExtendProperty}
@@ -49,6 +48,6 @@ export const ChipSM16389SFExtendProperty = t.intersection(
     ChipSM16389SFExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipSM16389SFExtendProperty') }),
   ],
-  'ChipSM16389SFExtendProperty'
+  'ChipSM16389SFExtendProperty',
 );
 export interface ChipSM16389SFExtendProperty extends t.TypeOf<typeof ChipSM16389SFExtendProperty> {}

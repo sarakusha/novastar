@@ -12,6 +12,6 @@ export const ChipLS9737DecodeRegistor = t.partial(
     Registor_D2: common.UInt16, // #771
     Registor_D3: common.UInt16, // #773
   },
-  'ChipLS9737DecodeRegistor'
+  'ChipLS9737DecodeRegistor',
 );
 export interface ChipLS9737DecodeRegistor extends t.TypeOf<typeof ChipLS9737DecodeRegistor> {}

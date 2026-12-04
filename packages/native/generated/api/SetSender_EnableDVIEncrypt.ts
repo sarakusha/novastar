@@ -1,24 +1,23 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
 import { DVIEncryptTypeEnum } from '../DVIEncryptType';
-
 declare module '@novastar/codec' {
   interface API {
     SetSender_EnableDVIEncrypt(
       addr: number,
       bBroadcast: boolean,
-      encryptType: DVIEncryptTypeEnum
+      encryptType: DVIEncryptTypeEnum,
     ): Promise<void>;
     trySetSender_EnableDVIEncrypt(
       addr: number,
-      encryptType: DVIEncryptTypeEnum
+      encryptType: DVIEncryptTypeEnum,
     ): Promise<ErrorType | null>;
   }
 }
 export default function createSetSender_EnableDVIEncrypt<Broadcast extends boolean>(
   addr: number,
   bBroadcast: Broadcast,
-  encryptType: DVIEncryptTypeEnum
+  encryptType: DVIEncryptTypeEnum,
 ): Request<Broadcast> {
   const req = new Request(
     encryptType === DVIEncryptTypeEnum.EnableEncrypt
@@ -29,7 +28,7 @@ export default function createSetSender_EnableDVIEncrypt<Broadcast extends boole
           ? [255]
           : [0],
     bBroadcast,
-    'SetSender_EnableDVIEncrypt'
+    'SetSender_EnableDVIEncrypt',
   );
   req.destination = addr;
   req.address = AddressMapping.Sender_EnableDVIEncryptAddr;
@@ -39,7 +38,7 @@ Session.prototype.SetSender_EnableDVIEncrypt = async function SetSender_EnableDV
   this: Session,
   addr: number,
   bBroadcast: boolean,
-  encryptType: DVIEncryptTypeEnum
+  encryptType: DVIEncryptTypeEnum,
 ): Promise<void> {
   const req = createSetSender_EnableDVIEncrypt(addr, bBroadcast, encryptType);
   await this.connection.send(req);
@@ -47,7 +46,7 @@ Session.prototype.SetSender_EnableDVIEncrypt = async function SetSender_EnableDV
 Session.prototype.trySetSender_EnableDVIEncrypt = async function trySetSender_EnableDVIEncrypt(
   this: Session,
   addr: number,
-  encryptType: DVIEncryptTypeEnum
+  encryptType: DVIEncryptTypeEnum,
 ): Promise<ErrorType | null> {
   const req = createSetSender_EnableDVIEncrypt(addr, false, encryptType);
   return (await this.connection.trySend(req))?.ack ?? null;

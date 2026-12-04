@@ -1,6 +1,5 @@
 import { decodeUIntLE, Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     ReadDviSelect(addr: number): Promise<number>;
@@ -15,14 +14,14 @@ export default function createReadDviSelect(addr: number): Request {
 }
 Session.prototype.ReadDviSelect = async function ReadDviSelect(
   this: Session,
-  addr: number
+  addr: number,
 ): Promise<number> {
   const req = createReadDviSelect(addr);
   return decodeUIntLE(await this.connection.send(req));
 };
 Session.prototype.tryReadDviSelect = async function tryReadDviSelect(
   this: Session,
-  addr: number
+  addr: number,
 ): Promise<Packet | null> {
   const req = createReadDviSelect(addr);
   return this.connection.trySend(req);

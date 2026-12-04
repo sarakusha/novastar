@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetICNumber(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      iCNumber: number
+      iCNumber: number,
     ): Promise<void>;
     trySetICNumber(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      iCNumber: number
+      iCNumber: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetICNumber<Broadcast extends boolean>(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  iCNumber: number
+  iCNumber: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(iCNumber, AddressMapping.ICNumberOccupancy);
   const req = new Request($data, bBroadcast, 'SetICNumber');
@@ -40,7 +39,7 @@ Session.prototype.SetICNumber = async function SetICNumber(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  iCNumber: number
+  iCNumber: number,
 ): Promise<void> {
   const req = createSetICNumber(addr, portAddr, scanBoardAddr, bBroadcast, iCNumber);
   await this.connection.send(req);
@@ -50,7 +49,7 @@ Session.prototype.trySetICNumber = async function trySetICNumber(
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  iCNumber: number
+  iCNumber: number,
 ): Promise<ErrorType | null> {
   const req = createSetICNumber(addr, portAddr, scanBoardAddr, false, iCNumber);
   return (await this.connection.trySend(req))?.ack ?? null;

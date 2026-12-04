@@ -1,28 +1,27 @@
 import { Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     ReadScannerGrayScaleCoef(
       addr: number,
       portAddr: number,
-      scanBoardAddr: number
+      scanBoardAddr: number,
     ): Promise<Buffer>;
     tryReadScannerGrayScaleCoef(
       addr: number,
       portAddr: number,
-      scanBoardAddr: number
+      scanBoardAddr: number,
     ): Promise<Packet | null>;
   }
 }
 export default function createReadScannerGrayScaleCoef(
   addr: number,
   portAddr: number,
-  scanBoardAddr: number
+  scanBoardAddr: number,
 ): Request {
   const req = new Request(
     AddressMapping.ScannerGrayScaleBlueCoefOccupancy,
-    'ReadScannerGrayScaleCoef'
+    'ReadScannerGrayScaleCoef',
   );
   req.destination = addr;
   req.deviceType = 1;
@@ -35,7 +34,7 @@ Session.prototype.ReadScannerGrayScaleCoef = async function ReadScannerGrayScale
   this: Session,
   addr: number,
   portAddr: number,
-  scanBoardAddr: number
+  scanBoardAddr: number,
 ): Promise<Buffer> {
   const req = createReadScannerGrayScaleCoef(addr, portAddr, scanBoardAddr);
   return (await this.connection.send(req)).data;
@@ -44,7 +43,7 @@ Session.prototype.tryReadScannerGrayScaleCoef = async function tryReadScannerGra
   this: Session,
   addr: number,
   portAddr: number,
-  scanBoardAddr: number
+  scanBoardAddr: number,
 ): Promise<Packet | null> {
   const req = createReadScannerGrayScaleCoef(addr, portAddr, scanBoardAddr);
   return this.connection.trySend(req);

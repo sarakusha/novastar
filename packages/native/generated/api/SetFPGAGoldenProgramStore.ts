@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetFPGAGoldenProgramStore(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      FPGAGoldenProgramStore: number
+      FPGAGoldenProgramStore: number,
     ): Promise<void>;
     trySetFPGAGoldenProgramStore(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      FPGAGoldenProgramStore: number
+      FPGAGoldenProgramStore: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,11 +22,11 @@ export default function createSetFPGAGoldenProgramStore<Broadcast extends boolea
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  FPGAGoldenProgramStore: number
+  FPGAGoldenProgramStore: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(
     FPGAGoldenProgramStore,
-    AddressMapping.FPGAGoldenProgramStoreOccupancy
+    AddressMapping.FPGAGoldenProgramStoreOccupancy,
   );
   const req = new Request($data, bBroadcast, 'SetFPGAGoldenProgramStore');
   req.destination = addr;
@@ -43,14 +42,14 @@ Session.prototype.SetFPGAGoldenProgramStore = async function SetFPGAGoldenProgra
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  FPGAGoldenProgramStore: number
+  FPGAGoldenProgramStore: number,
 ): Promise<void> {
   const req = createSetFPGAGoldenProgramStore(
     addr,
     portAddr,
     scanBoardAddr,
     bBroadcast,
-    FPGAGoldenProgramStore
+    FPGAGoldenProgramStore,
   );
   await this.connection.send(req);
 };
@@ -59,14 +58,14 @@ Session.prototype.trySetFPGAGoldenProgramStore = async function trySetFPGAGolden
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  FPGAGoldenProgramStore: number
+  FPGAGoldenProgramStore: number,
 ): Promise<ErrorType | null> {
   const req = createSetFPGAGoldenProgramStore(
     addr,
     portAddr,
     scanBoardAddr,
     false,
-    FPGAGoldenProgramStore
+    FPGAGoldenProgramStore,
   );
   return (await this.connection.trySend(req))?.ack ?? null;
 };

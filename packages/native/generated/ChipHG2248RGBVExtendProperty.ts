@@ -1,7 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
- // import
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
 export const ChipHG2248RGBVExtendPropertyBase = t.intersection(
   [
     ChipBaseExtendPropey,
@@ -53,7 +52,7 @@ export const ChipHG2248RGBVExtendPropertyBase = t.intersection(
       SpecialRegisterAddr: common.UInt32,
     }),
   ],
-  'ChipHG2248RGBVExtendPropertyBase'
+  'ChipHG2248RGBVExtendPropertyBase',
 );
 /**
  * Codec for {@link ChipHG2248RGBVExtendProperty}
@@ -65,7 +64,8 @@ export const ChipHG2248RGBVExtendProperty = t.intersection(
     ChipHG2248RGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipHG2248RGBVExtendProperty') }),
   ],
-  'ChipHG2248RGBVExtendProperty'
+  'ChipHG2248RGBVExtendProperty',
 );
-export interface ChipHG2248RGBVExtendProperty
-  extends t.TypeOf<typeof ChipHG2248RGBVExtendProperty> {}
+export interface ChipHG2248RGBVExtendProperty extends t.TypeOf<
+  typeof ChipHG2248RGBVExtendProperty
+> {}

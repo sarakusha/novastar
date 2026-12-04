@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetHalfFreqSetMode(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      totalDataGroupNum: number
+      totalDataGroupNum: number,
     ): Promise<void>;
     trySetHalfFreqSetMode(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      totalDataGroupNum: number
+      totalDataGroupNum: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetHalfFreqSetMode<Broadcast extends boolean>(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  totalDataGroupNum: number
+  totalDataGroupNum: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(totalDataGroupNum, AddressMapping.PhysicalTotalDataGroupNumOccupancy);
   const req = new Request($data, bBroadcast, 'SetHalfFreqSetMode');
@@ -40,14 +39,14 @@ Session.prototype.SetHalfFreqSetMode = async function SetHalfFreqSetMode(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  totalDataGroupNum: number
+  totalDataGroupNum: number,
 ): Promise<void> {
   const req = createSetHalfFreqSetMode(
     addr,
     portAddr,
     scanBoardAddr,
     bBroadcast,
-    totalDataGroupNum
+    totalDataGroupNum,
   );
   await this.connection.send(req);
 };
@@ -56,7 +55,7 @@ Session.prototype.trySetHalfFreqSetMode = async function trySetHalfFreqSetMode(
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  totalDataGroupNum: number
+  totalDataGroupNum: number,
 ): Promise<ErrorType | null> {
   const req = createSetHalfFreqSetMode(addr, portAddr, scanBoardAddr, false, totalDataGroupNum);
   return (await this.connection.trySend(req))?.ack ?? null;

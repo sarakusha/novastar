@@ -1,6 +1,5 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetTwentyDataGroup(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      isEanbleTwentyDataGroup: boolean
+      isEanbleTwentyDataGroup: boolean,
     ): Promise<void>;
     trySetTwentyDataGroup(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      isEanbleTwentyDataGroup: boolean
+      isEanbleTwentyDataGroup: boolean,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetTwentyDataGroup<Broadcast extends boolean>(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  isEanbleTwentyDataGroup: boolean
+  isEanbleTwentyDataGroup: boolean,
 ): Request<Broadcast> {
   const req = new Request(isEanbleTwentyDataGroup ? [5] : [0], bBroadcast, 'SetTwentyDataGroup');
   req.destination = addr;
@@ -39,14 +38,14 @@ Session.prototype.SetTwentyDataGroup = async function SetTwentyDataGroup(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  isEanbleTwentyDataGroup: boolean
+  isEanbleTwentyDataGroup: boolean,
 ): Promise<void> {
   const req = createSetTwentyDataGroup(
     addr,
     portAddr,
     scanBoardAddr,
     bBroadcast,
-    isEanbleTwentyDataGroup
+    isEanbleTwentyDataGroup,
   );
   await this.connection.send(req);
 };
@@ -55,14 +54,14 @@ Session.prototype.trySetTwentyDataGroup = async function trySetTwentyDataGroup(
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  isEanbleTwentyDataGroup: boolean
+  isEanbleTwentyDataGroup: boolean,
 ): Promise<ErrorType | null> {
   const req = createSetTwentyDataGroup(
     addr,
     portAddr,
     scanBoardAddr,
     false,
-    isEanbleTwentyDataGroup
+    isEanbleTwentyDataGroup,
   );
   return (await this.connection.trySend(req))?.ack ?? null;
 };

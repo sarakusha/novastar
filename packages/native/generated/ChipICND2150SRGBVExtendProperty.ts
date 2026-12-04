@@ -1,8 +1,7 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
 import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipICND2150SExtendProperty } from './ChipICND2150SExtendProperty';
- // import
+import { ChipICND2150SExtendProperty } from './ChipICND2150SExtendProperty'; // import
 export const ChipICND2150SRGBVExtendPropertyBase = t.intersection(
   [
     ChipBaseExtendPropey,
@@ -31,7 +30,7 @@ export const ChipICND2150SRGBVExtendPropertyBase = t.intersection(
       FourthRegisterAddr: common.Int32, // #2707
     }),
   ],
-  'ChipICND2150SRGBVExtendPropertyBase'
+  'ChipICND2150SRGBVExtendPropertyBase',
 );
 /**
  * Codec for {@link ChipICND2150SRGBVExtendProperty}
@@ -43,10 +42,11 @@ export const ChipICND2150SRGBVExtendProperty = t.intersection(
     ChipICND2150SRGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipICND2150SRGBVExtendProperty') }),
   ],
-  'ChipICND2150SRGBVExtendProperty'
+  'ChipICND2150SRGBVExtendProperty',
 );
-export interface ChipICND2150SRGBVExtendProperty
-  extends t.TypeOf<typeof ChipICND2150SRGBVExtendProperty> {
+export interface ChipICND2150SRGBVExtendProperty extends t.TypeOf<
+  typeof ChipICND2150SRGBVExtendProperty
+> {
   RedProperty?: ChipICND2150SExtendProperty;
   GreenProperty?: ChipICND2150SExtendProperty;
   BlueProperty?: ChipICND2150SExtendProperty;

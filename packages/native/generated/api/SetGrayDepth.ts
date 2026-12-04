@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetGrayDepth(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      grayDepth: number
+      grayDepth: number,
     ): Promise<void>;
     trySetGrayDepth(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      grayDepth: number
+      grayDepth: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetGrayDepth<Broadcast extends boolean>(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  grayDepth: number
+  grayDepth: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(grayDepth, AddressMapping.GrayDepthOccupancy);
   const req = new Request($data, bBroadcast, 'SetGrayDepth');
@@ -40,7 +39,7 @@ Session.prototype.SetGrayDepth = async function SetGrayDepth(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  grayDepth: number
+  grayDepth: number,
 ): Promise<void> {
   const req = createSetGrayDepth(addr, portAddr, scanBoardAddr, bBroadcast, grayDepth);
   await this.connection.send(req);
@@ -50,7 +49,7 @@ Session.prototype.trySetGrayDepth = async function trySetGrayDepth(
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  grayDepth: number
+  grayDepth: number,
 ): Promise<ErrorType | null> {
   const req = createSetGrayDepth(addr, portAddr, scanBoardAddr, false, grayDepth);
   return (await this.connection.trySend(req))?.ack ?? null;

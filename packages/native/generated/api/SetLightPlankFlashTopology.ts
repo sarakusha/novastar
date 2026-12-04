@@ -1,6 +1,5 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetLightPlankFlashTopology(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      LightPlankFlashTopologyBytes: number[] | Buffer
+      LightPlankFlashTopologyBytes: number[] | Buffer,
     ): Promise<void>;
     trySetLightPlankFlashTopology(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      LightPlankFlashTopologyBytes: number[] | Buffer
+      LightPlankFlashTopologyBytes: number[] | Buffer,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetLightPlankFlashTopology<Broadcast extends boole
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  LightPlankFlashTopologyBytes: number[] | Buffer
+  LightPlankFlashTopologyBytes: number[] | Buffer,
 ): Request<Broadcast> {
   const req = new Request(LightPlankFlashTopologyBytes, bBroadcast, 'SetLightPlankFlashTopology');
   req.destination = addr;
@@ -39,14 +38,14 @@ Session.prototype.SetLightPlankFlashTopology = async function SetLightPlankFlash
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  LightPlankFlashTopologyBytes: number[] | Buffer
+  LightPlankFlashTopologyBytes: number[] | Buffer,
 ): Promise<void> {
   const req = createSetLightPlankFlashTopology(
     addr,
     portAddr,
     scanBoardAddr,
     bBroadcast,
-    LightPlankFlashTopologyBytes
+    LightPlankFlashTopologyBytes,
   );
   await this.connection.send(req);
 };
@@ -55,14 +54,14 @@ Session.prototype.trySetLightPlankFlashTopology = async function trySetLightPlan
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  LightPlankFlashTopologyBytes: number[] | Buffer
+  LightPlankFlashTopologyBytes: number[] | Buffer,
 ): Promise<ErrorType | null> {
   const req = createSetLightPlankFlashTopology(
     addr,
     portAddr,
     scanBoardAddr,
     false,
-    LightPlankFlashTopologyBytes
+    LightPlankFlashTopologyBytes,
   );
   return (await this.connection.trySend(req))?.ack ?? null;
 };

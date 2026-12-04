@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetRgbCode(
@@ -11,7 +10,7 @@ declare module '@novastar/codec' {
       red: number,
       green: number,
       blue: number,
-      virtualRed: number
+      virtualRed: number,
     ): Promise<void>;
     trySetRgbCode(
       addr: number,
@@ -20,7 +19,7 @@ declare module '@novastar/codec' {
       red: number,
       green: number,
       blue: number,
-      virtualRed: number
+      virtualRed: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -32,11 +31,11 @@ export default function createSetRgbCode<Broadcast extends boolean>(
   red: number,
   green: number,
   blue: number,
-  virtualRed: number
+  virtualRed: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(
     red | (green << 2) | (blue << 4) | (virtualRed << 6),
-    AddressMapping.RgbCodeOccupancy
+    AddressMapping.RgbCodeOccupancy,
   );
   const req = new Request($data, bBroadcast, 'SetRgbCode');
   req.destination = addr;
@@ -55,7 +54,7 @@ Session.prototype.SetRgbCode = async function SetRgbCode(
   red: number,
   green: number,
   blue: number,
-  virtualRed: number
+  virtualRed: number,
 ): Promise<void> {
   const req = createSetRgbCode(
     addr,
@@ -65,7 +64,7 @@ Session.prototype.SetRgbCode = async function SetRgbCode(
     red,
     green,
     blue,
-    virtualRed
+    virtualRed,
   );
   await this.connection.send(req);
 };
@@ -77,7 +76,7 @@ Session.prototype.trySetRgbCode = async function trySetRgbCode(
   red: number,
   green: number,
   blue: number,
-  virtualRed: number
+  virtualRed: number,
 ): Promise<ErrorType | null> {
   const req = createSetRgbCode(addr, portAddr, scanBoardAddr, false, red, green, blue, virtualRed);
   return (await this.connection.trySend(req))?.ack ?? null;

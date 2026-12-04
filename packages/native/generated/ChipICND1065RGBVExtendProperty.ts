@@ -2,8 +2,7 @@ import * as t from 'io-ts';
 import * as common from '../lib/common';
 import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
 import { ChipICND1065ExtendProperty } from './ChipICND1065ExtendProperty'; // import
-import { ScanType, ScanTypeEnum } from './ScanType';
- // import
+import { ScanType, ScanTypeEnum } from './ScanType'; // import
 export const ChipICND1065RGBVExtendPropertyBase = t.intersection(
   [
     ChipBaseExtendPropey,
@@ -30,7 +29,7 @@ export const ChipICND1065RGBVExtendPropertyBase = t.intersection(
       ChipLibVersion: common.UInt8,
     }),
   ],
-  'ChipICND1065RGBVExtendPropertyBase'
+  'ChipICND1065RGBVExtendPropertyBase',
 );
 /**
  * Codec for {@link ChipICND1065RGBVExtendProperty}
@@ -42,10 +41,11 @@ export const ChipICND1065RGBVExtendProperty = t.intersection(
     ChipICND1065RGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipICND1065RGBVExtendProperty') }),
   ],
-  'ChipICND1065RGBVExtendProperty'
+  'ChipICND1065RGBVExtendProperty',
 );
-export interface ChipICND1065RGBVExtendProperty
-  extends t.TypeOf<typeof ChipICND1065RGBVExtendProperty> {
+export interface ChipICND1065RGBVExtendProperty extends t.TypeOf<
+  typeof ChipICND1065RGBVExtendProperty
+> {
   RedProperty?: ChipICND1065ExtendProperty;
   GreenProperty?: ChipICND1065ExtendProperty;
   BlueProperty?: ChipICND1065ExtendProperty;

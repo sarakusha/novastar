@@ -1,5 +1,4 @@
 import { decodeUIntLE, Packet, Request, Session } from '@novastar/codec';
-
 declare module '@novastar/codec' {
   interface API {
     ReadSenderDVIStatus(addr: number): Promise<number>;
@@ -14,14 +13,14 @@ export default function createReadSenderDVIStatus(addr: number): Request {
 }
 Session.prototype.ReadSenderDVIStatus = async function ReadSenderDVIStatus(
   this: Session,
-  addr: number
+  addr: number,
 ): Promise<number> {
   const req = createReadSenderDVIStatus(addr);
   return decodeUIntLE(await this.connection.send(req));
 };
 Session.prototype.tryReadSenderDVIStatus = async function tryReadSenderDVIStatus(
   this: Session,
-  addr: number
+  addr: number,
 ): Promise<Packet | null> {
   const req = createReadSenderDVIStatus(addr);
   return this.connection.trySend(req);

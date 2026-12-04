@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetUCS512CDisplayMode(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      displayMode: number
+      displayMode: number,
     ): Promise<void>;
     trySetUCS512CDisplayMode(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      displayMode: number
+      displayMode: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetUCS512CDisplayMode<Broadcast extends boolean>(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  displayMode: number
+  displayMode: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(displayMode, AddressMapping.GrayBitOccupancy);
   const req = new Request($data, bBroadcast, 'SetUCS512CDisplayMode');
@@ -40,7 +39,7 @@ Session.prototype.SetUCS512CDisplayMode = async function SetUCS512CDisplayMode(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  displayMode: number
+  displayMode: number,
 ): Promise<void> {
   const req = createSetUCS512CDisplayMode(addr, portAddr, scanBoardAddr, bBroadcast, displayMode);
   await this.connection.send(req);
@@ -50,7 +49,7 @@ Session.prototype.trySetUCS512CDisplayMode = async function trySetUCS512CDisplay
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  displayMode: number
+  displayMode: number,
 ): Promise<ErrorType | null> {
   const req = createSetUCS512CDisplayMode(addr, portAddr, scanBoardAddr, false, displayMode);
   return (await this.connection.trySend(req))?.ack ?? null;

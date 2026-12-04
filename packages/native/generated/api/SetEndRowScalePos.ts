@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetEndRowScalePos(addr: number, bBroadcast: boolean, endRowScalePos: number): Promise<void>;
@@ -10,7 +9,7 @@ declare module '@novastar/codec' {
 export default function createSetEndRowScalePos<Broadcast extends boolean>(
   addr: number,
   bBroadcast: Broadcast,
-  endRowScalePos: number
+  endRowScalePos: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(endRowScalePos, AddressMapping.EndRowScalePosOccupancy);
   const req = new Request($data, bBroadcast, 'SetEndRowScalePos');
@@ -22,7 +21,7 @@ Session.prototype.SetEndRowScalePos = async function SetEndRowScalePos(
   this: Session,
   addr: number,
   bBroadcast: boolean,
-  endRowScalePos: number
+  endRowScalePos: number,
 ): Promise<void> {
   const req = createSetEndRowScalePos(addr, bBroadcast, endRowScalePos);
   await this.connection.send(req);
@@ -30,7 +29,7 @@ Session.prototype.SetEndRowScalePos = async function SetEndRowScalePos(
 Session.prototype.trySetEndRowScalePos = async function trySetEndRowScalePos(
   this: Session,
   addr: number,
-  endRowScalePos: number
+  endRowScalePos: number,
 ): Promise<ErrorType | null> {
   const req = createSetEndRowScalePos(addr, false, endRowScalePos);
   return (await this.connection.trySend(req))?.ack ?? null;

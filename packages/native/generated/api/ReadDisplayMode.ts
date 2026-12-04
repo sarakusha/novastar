@@ -1,6 +1,5 @@
 import { decodeUIntLE, Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     ReadDisplayMode(addr: number): Promise<number>;
@@ -15,14 +14,14 @@ export default function createReadDisplayMode(addr: number): Request {
 }
 Session.prototype.ReadDisplayMode = async function ReadDisplayMode(
   this: Session,
-  addr: number
+  addr: number,
 ): Promise<number> {
   const req = createReadDisplayMode(addr);
   return decodeUIntLE(await this.connection.send(req));
 };
 Session.prototype.tryReadDisplayMode = async function tryReadDisplayMode(
   this: Session,
-  addr: number
+  addr: number,
 ): Promise<Packet | null> {
   const req = createReadDisplayMode(addr);
   return this.connection.trySend(req);

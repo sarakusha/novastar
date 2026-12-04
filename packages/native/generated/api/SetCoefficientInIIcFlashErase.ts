@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetCoefficientInIIcFlashErase(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      coefficientInIIcFlashErase: number
+      coefficientInIIcFlashErase: number,
     ): Promise<void>;
     trySetCoefficientInIIcFlashErase(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      coefficientInIIcFlashErase: number
+      coefficientInIIcFlashErase: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,11 +22,11 @@ export default function createSetCoefficientInIIcFlashErase<Broadcast extends bo
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  coefficientInIIcFlashErase: number
+  coefficientInIIcFlashErase: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(
     coefficientInIIcFlashErase,
-    AddressMapping.CoefficientInIIcFlashEraseOccupancy
+    AddressMapping.CoefficientInIIcFlashEraseOccupancy,
   );
   const req = new Request($data, bBroadcast, 'SetCoefficientInIIcFlashErase');
   req.destination = addr;
@@ -43,14 +42,14 @@ Session.prototype.SetCoefficientInIIcFlashErase = async function SetCoefficientI
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  coefficientInIIcFlashErase: number
+  coefficientInIIcFlashErase: number,
 ): Promise<void> {
   const req = createSetCoefficientInIIcFlashErase(
     addr,
     portAddr,
     scanBoardAddr,
     bBroadcast,
-    coefficientInIIcFlashErase
+    coefficientInIIcFlashErase,
   );
   await this.connection.send(req);
 };
@@ -60,14 +59,14 @@ Session.prototype.trySetCoefficientInIIcFlashErase =
     addr: number,
     portAddr: number,
     scanBoardAddr: number,
-    coefficientInIIcFlashErase: number
+    coefficientInIIcFlashErase: number,
   ): Promise<ErrorType | null> {
     const req = createSetCoefficientInIIcFlashErase(
       addr,
       portAddr,
       scanBoardAddr,
       false,
-      coefficientInIIcFlashErase
+      coefficientInIIcFlashErase,
     );
     return (await this.connection.trySend(req))?.ack ?? null;
   };

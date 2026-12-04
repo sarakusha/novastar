@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     Distribute_SetDistributeFPGALength(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       distributAddr: number,
       bBroadcast: boolean,
-      fpgaLength: number
+      fpgaLength: number,
     ): Promise<void>;
     tryDistribute_SetDistributeFPGALength(
       addr: number,
       portAddr: number,
       distributAddr: number,
-      fpgaLength: number
+      fpgaLength: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createDistribute_SetDistributeFPGALength<Broadcast exten
   portAddr: number,
   distributAddr: number,
   bBroadcast: Broadcast,
-  fpgaLength: number
+  fpgaLength: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(fpgaLength, AddressMapping.Distribute_FPGALengthOccupancy);
   const req = new Request($data, bBroadcast, 'Distribute_SetDistributeFPGALength');
@@ -41,14 +40,14 @@ Session.prototype.Distribute_SetDistributeFPGALength =
     portAddr: number,
     distributAddr: number,
     bBroadcast: boolean,
-    fpgaLength: number
+    fpgaLength: number,
   ): Promise<void> {
     const req = createDistribute_SetDistributeFPGALength(
       addr,
       portAddr,
       distributAddr,
       bBroadcast,
-      fpgaLength
+      fpgaLength,
     );
     await this.connection.send(req);
   };
@@ -58,14 +57,14 @@ Session.prototype.tryDistribute_SetDistributeFPGALength =
     addr: number,
     portAddr: number,
     distributAddr: number,
-    fpgaLength: number
+    fpgaLength: number,
   ): Promise<ErrorType | null> {
     const req = createDistribute_SetDistributeFPGALength(
       addr,
       portAddr,
       distributAddr,
       false,
-      fpgaLength
+      fpgaLength,
     );
     return (await this.connection.trySend(req))?.ack ?? null;
   };

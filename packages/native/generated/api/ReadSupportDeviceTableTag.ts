@@ -1,6 +1,5 @@
 import { decodeUIntLE, Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     ReadSupportDeviceTableTag(addr: number): Promise<number>;
@@ -15,14 +14,14 @@ export default function createReadSupportDeviceTableTag(addr: number): Request {
 }
 Session.prototype.ReadSupportDeviceTableTag = async function ReadSupportDeviceTableTag(
   this: Session,
-  addr: number
+  addr: number,
 ): Promise<number> {
   const req = createReadSupportDeviceTableTag(addr);
   return decodeUIntLE(await this.connection.send(req));
 };
 Session.prototype.tryReadSupportDeviceTableTag = async function tryReadSupportDeviceTableTag(
   this: Session,
-  addr: number
+  addr: number,
 ): Promise<Packet | null> {
   const req = createReadSupportDeviceTableTag(addr);
   return this.connection.trySend(req);

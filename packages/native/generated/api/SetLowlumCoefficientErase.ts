@@ -1,6 +1,5 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetLowlumCoefficientErase(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      coefficientErase: number[] | Buffer
+      coefficientErase: number[] | Buffer,
     ): Promise<void>;
     trySetLowlumCoefficientErase(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      coefficientErase: number[] | Buffer
+      coefficientErase: number[] | Buffer,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetLowlumCoefficientErase<Broadcast extends boolea
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  coefficientErase: number[] | Buffer
+  coefficientErase: number[] | Buffer,
 ): Request<Broadcast> {
   const req = new Request(coefficientErase, bBroadcast, 'SetLowlumCoefficientErase');
   req.destination = addr;
@@ -39,14 +38,14 @@ Session.prototype.SetLowlumCoefficientErase = async function SetLowlumCoefficien
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  coefficientErase: number[] | Buffer
+  coefficientErase: number[] | Buffer,
 ): Promise<void> {
   const req = createSetLowlumCoefficientErase(
     addr,
     portAddr,
     scanBoardAddr,
     bBroadcast,
-    coefficientErase
+    coefficientErase,
   );
   await this.connection.send(req);
 };
@@ -55,14 +54,14 @@ Session.prototype.trySetLowlumCoefficientErase = async function trySetLowlumCoef
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  coefficientErase: number[] | Buffer
+  coefficientErase: number[] | Buffer,
 ): Promise<ErrorType | null> {
   const req = createSetLowlumCoefficientErase(
     addr,
     portAddr,
     scanBoardAddr,
     false,
-    coefficientErase
+    coefficientErase,
   );
   return (await this.connection.trySend(req))?.ack ?? null;
 };

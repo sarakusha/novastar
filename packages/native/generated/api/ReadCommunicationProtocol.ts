@@ -1,6 +1,5 @@
 import { decodeUIntLE, Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     ReadCommunicationProtocol(addr: number): Promise<number>;
@@ -10,7 +9,7 @@ declare module '@novastar/codec' {
 export default function createReadCommunicationProtocol(addr: number): Request {
   const req = new Request(
     AddressMapping.CommunicationProtocolOccupancy,
-    'ReadCommunicationProtocol'
+    'ReadCommunicationProtocol',
   );
   req.destination = addr;
   req.address = AddressMapping.CommunicationProtocolAddr;
@@ -18,14 +17,14 @@ export default function createReadCommunicationProtocol(addr: number): Request {
 }
 Session.prototype.ReadCommunicationProtocol = async function ReadCommunicationProtocol(
   this: Session,
-  addr: number
+  addr: number,
 ): Promise<number> {
   const req = createReadCommunicationProtocol(addr);
   return decodeUIntLE(await this.connection.send(req));
 };
 Session.prototype.tryReadCommunicationProtocol = async function tryReadCommunicationProtocol(
   this: Session,
-  addr: number
+  addr: number,
 ): Promise<Packet | null> {
   const req = createReadCommunicationProtocol(addr);
   return this.connection.trySend(req);

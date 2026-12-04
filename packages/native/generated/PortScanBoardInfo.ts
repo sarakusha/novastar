@@ -4,18 +4,18 @@ import { ScanBoardConnectType, ScanBoardConnectTypeEnum } from './ScanBoardConne
 /**
  * Codec for interface {@link PortScanBoardInfo}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:68642
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:68672
  */
 export const PortScanBoardInfo = t.partial(
   {
-    ConnectType: ScanBoardConnectType, // #68645
-    PortIndex: common.UInt8, // #68647
-    ScanBdBegColNo: common.UInt16, // #68649
-    ScanBdBegRowNo: common.UInt16, // #68651
-    ScanBdEndColNo: common.UInt16, // #68653
-    ScanBdEndRowNo: common.UInt16, // #68655
+    ConnectType: ScanBoardConnectType, // #68675
+    PortIndex: common.UInt8, // #68677
+    ScanBdBegColNo: common.UInt16, // #68679
+    ScanBdBegRowNo: common.UInt16, // #68681
+    ScanBdEndColNo: common.UInt16, // #68683
+    ScanBdEndRowNo: common.UInt16, // #68685
   },
-  'PortScanBoardInfo'
+  'PortScanBoardInfo',
 );
 export interface PortScanBoardInfo extends t.TypeOf<typeof PortScanBoardInfo> {
   ConnectType?: ScanBoardConnectTypeEnum;

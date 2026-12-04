@@ -1,20 +1,19 @@
 import { Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     ReadConfigRegiste3rRead(addr: number, portAddr: number, scanBoardAddr: number): Promise<Buffer>;
     tryReadConfigRegiste3rRead(
       addr: number,
       portAddr: number,
-      scanBoardAddr: number
+      scanBoardAddr: number,
     ): Promise<Packet | null>;
   }
 }
 export default function createReadConfigRegiste3rRead(
   addr: number,
   portAddr: number,
-  scanBoardAddr: number
+  scanBoardAddr: number,
 ): Request {
   const req = new Request(AddressMapping.Config3RegisterOccupancy, 'ReadConfigRegiste3rRead');
   req.destination = addr;
@@ -28,7 +27,7 @@ Session.prototype.ReadConfigRegiste3rRead = async function ReadConfigRegiste3rRe
   this: Session,
   addr: number,
   portAddr: number,
-  scanBoardAddr: number
+  scanBoardAddr: number,
 ): Promise<Buffer> {
   const req = createReadConfigRegiste3rRead(addr, portAddr, scanBoardAddr);
   return (await this.connection.send(req)).data;
@@ -37,7 +36,7 @@ Session.prototype.tryReadConfigRegiste3rRead = async function tryReadConfigRegis
   this: Session,
   addr: number,
   portAddr: number,
-  scanBoardAddr: number
+  scanBoardAddr: number,
 ): Promise<Packet | null> {
   const req = createReadConfigRegiste3rRead(addr, portAddr, scanBoardAddr);
   return this.connection.trySend(req);

@@ -29,7 +29,7 @@ export const PointDetectConfig = t.intersection(
     }),
     t.partial({}),
   ],
-  'PointDetectConfig'
+  'PointDetectConfig',
 );
 export interface PointDetectConfig extends t.TypeOf<typeof PointDetectConfig> {
   ScreenChipType: ChipTypeEnum;

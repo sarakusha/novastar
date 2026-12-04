@@ -1,28 +1,27 @@
 import { decodeUIntLE, Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     Distribute_ReadDistributeModle(
       addr: number,
       portAddr: number,
-      distributeAddr: number
+      distributeAddr: number,
     ): Promise<number>;
     tryDistribute_ReadDistributeModle(
       addr: number,
       portAddr: number,
-      distributeAddr: number
+      distributeAddr: number,
     ): Promise<Packet | null>;
   }
 }
 export default function createDistribute_ReadDistributeModle(
   addr: number,
   portAddr: number,
-  distributeAddr: number
+  distributeAddr: number,
 ): Request {
   const req = new Request(
     AddressMapping.Distribute_ModleOccupancy,
-    'Distribute_ReadDistributeModle'
+    'Distribute_ReadDistributeModle',
   );
   req.destination = addr;
   req.deviceType = 3;
@@ -35,7 +34,7 @@ Session.prototype.Distribute_ReadDistributeModle = async function Distribute_Rea
   this: Session,
   addr: number,
   portAddr: number,
-  distributeAddr: number
+  distributeAddr: number,
 ): Promise<number> {
   const req = createDistribute_ReadDistributeModle(addr, portAddr, distributeAddr);
   return decodeUIntLE(await this.connection.send(req));
@@ -45,7 +44,7 @@ Session.prototype.tryDistribute_ReadDistributeModle =
     this: Session,
     addr: number,
     portAddr: number,
-    distributeAddr: number
+    distributeAddr: number,
   ): Promise<Packet | null> {
     const req = createDistribute_ReadDistributeModle(addr, portAddr, distributeAddr);
     return this.connection.trySend(req);

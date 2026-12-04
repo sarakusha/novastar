@@ -1,6 +1,5 @@
 import { decodeUIntLE, Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     ReadRgain(addr: number, portAddr: number, scanBoardAddr: number): Promise<number>;
@@ -10,7 +9,7 @@ declare module '@novastar/codec' {
 export default function createReadRgain(
   addr: number,
   portAddr: number,
-  scanBoardAddr: number
+  scanBoardAddr: number,
 ): Request {
   const req = new Request(AddressMapping.RgainOccupancy, 'ReadRgain');
   req.destination = addr;
@@ -24,7 +23,7 @@ Session.prototype.ReadRgain = async function ReadRgain(
   this: Session,
   addr: number,
   portAddr: number,
-  scanBoardAddr: number
+  scanBoardAddr: number,
 ): Promise<number> {
   const req = createReadRgain(addr, portAddr, scanBoardAddr);
   return decodeUIntLE(await this.connection.send(req));
@@ -33,7 +32,7 @@ Session.prototype.tryReadRgain = async function tryReadRgain(
   this: Session,
   addr: number,
   portAddr: number,
-  scanBoardAddr: number
+  scanBoardAddr: number,
 ): Promise<Packet | null> {
   const req = createReadRgain(addr, portAddr, scanBoardAddr);
   return this.connection.trySend(req);

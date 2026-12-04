@@ -1,6 +1,5 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetRGBBrightness(
@@ -11,7 +10,7 @@ declare module '@novastar/codec' {
       redBrightness: number,
       greenBrightness: number,
       blueBrightness: number,
-      vRedBrightness: number
+      vRedBrightness: number,
     ): Promise<void>;
     trySetRGBBrightness(
       addr: number,
@@ -20,7 +19,7 @@ declare module '@novastar/codec' {
       redBrightness: number,
       greenBrightness: number,
       blueBrightness: number,
-      vRedBrightness: number
+      vRedBrightness: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -32,12 +31,12 @@ export default function createSetRGBBrightness<Broadcast extends boolean>(
   redBrightness: number,
   greenBrightness: number,
   blueBrightness: number,
-  vRedBrightness: number
+  vRedBrightness: number,
 ): Request<Broadcast> {
   const req = new Request(
     [redBrightness, greenBrightness, blueBrightness, vRedBrightness],
     bBroadcast,
-    'SetRGBBrightness'
+    'SetRGBBrightness',
   );
   req.destination = addr;
   req.deviceType = 1;
@@ -55,7 +54,7 @@ Session.prototype.SetRGBBrightness = async function SetRGBBrightness(
   redBrightness: number,
   greenBrightness: number,
   blueBrightness: number,
-  vRedBrightness: number
+  vRedBrightness: number,
 ): Promise<void> {
   const req = createSetRGBBrightness(
     addr,
@@ -65,7 +64,7 @@ Session.prototype.SetRGBBrightness = async function SetRGBBrightness(
     redBrightness,
     greenBrightness,
     blueBrightness,
-    vRedBrightness
+    vRedBrightness,
   );
   await this.connection.send(req);
 };
@@ -77,7 +76,7 @@ Session.prototype.trySetRGBBrightness = async function trySetRGBBrightness(
   redBrightness: number,
   greenBrightness: number,
   blueBrightness: number,
-  vRedBrightness: number
+  vRedBrightness: number,
 ): Promise<ErrorType | null> {
   const req = createSetRGBBrightness(
     addr,
@@ -87,7 +86,7 @@ Session.prototype.trySetRGBBrightness = async function trySetRGBBrightness(
     redBrightness,
     greenBrightness,
     blueBrightness,
-    vRedBrightness
+    vRedBrightness,
   );
   return (await this.connection.trySend(req))?.ack ?? null;
 };

@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetAddrExtend(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      addrExtend: number
+      addrExtend: number,
     ): Promise<void>;
     trySetAddrExtend(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      addrExtend: number
+      addrExtend: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetAddrExtend<Broadcast extends boolean>(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  addrExtend: number
+  addrExtend: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(addrExtend, AddressMapping.AddrExtendOccupancy);
   const req = new Request($data, bBroadcast, 'SetAddrExtend');
@@ -40,7 +39,7 @@ Session.prototype.SetAddrExtend = async function SetAddrExtend(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  addrExtend: number
+  addrExtend: number,
 ): Promise<void> {
   const req = createSetAddrExtend(addr, portAddr, scanBoardAddr, bBroadcast, addrExtend);
   await this.connection.send(req);
@@ -50,7 +49,7 @@ Session.prototype.trySetAddrExtend = async function trySetAddrExtend(
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  addrExtend: number
+  addrExtend: number,
 ): Promise<ErrorType | null> {
   const req = createSetAddrExtend(addr, portAddr, scanBoardAddr, false, addrExtend);
   return (await this.connection.trySend(req))?.ack ?? null;

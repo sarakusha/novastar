@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetKillMode(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      killMode: number
+      killMode: number,
     ): Promise<void>;
     trySetKillMode(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      killMode: number
+      killMode: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetKillMode<Broadcast extends boolean>(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  killMode: number
+  killMode: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(killMode, AddressMapping.KillModeOccupancy);
   const req = new Request($data, bBroadcast, 'SetKillMode');
@@ -40,7 +39,7 @@ Session.prototype.SetKillMode = async function SetKillMode(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  killMode: number
+  killMode: number,
 ): Promise<void> {
   const req = createSetKillMode(addr, portAddr, scanBoardAddr, bBroadcast, killMode);
   await this.connection.send(req);
@@ -50,7 +49,7 @@ Session.prototype.trySetKillMode = async function trySetKillMode(
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  killMode: number
+  killMode: number,
 ): Promise<ErrorType | null> {
   const req = createSetKillMode(addr, portAddr, scanBoardAddr, false, killMode);
   return (await this.connection.trySend(req))?.ack ?? null;

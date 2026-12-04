@@ -1,19 +1,18 @@
 import { Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     ReadRemoveChipChannelData(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      dataLength: number
+      dataLength: number,
     ): Promise<Buffer>;
     tryReadRemoveChipChannelData(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      dataLength: number
+      dataLength: number,
     ): Promise<Packet | null>;
   }
 }
@@ -21,7 +20,7 @@ export default function createReadRemoveChipChannelData(
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  dataLength: number
+  dataLength: number,
 ): Request {
   const req = new Request(dataLength, 'ReadRemoveChipChannelData');
   req.destination = addr;
@@ -36,7 +35,7 @@ Session.prototype.ReadRemoveChipChannelData = async function ReadRemoveChipChann
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  dataLength: number
+  dataLength: number,
 ): Promise<Buffer> {
   const req = createReadRemoveChipChannelData(addr, portAddr, scanBoardAddr, dataLength);
   return (await this.connection.send(req)).data;
@@ -46,7 +45,7 @@ Session.prototype.tryReadRemoveChipChannelData = async function tryReadRemoveChi
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  dataLength: number
+  dataLength: number,
 ): Promise<Packet | null> {
   const req = createReadRemoveChipChannelData(addr, portAddr, scanBoardAddr, dataLength);
   return this.connection.trySend(req);

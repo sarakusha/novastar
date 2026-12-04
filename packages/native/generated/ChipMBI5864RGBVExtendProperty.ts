@@ -1,8 +1,7 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
 import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipMBI5864ExtendProperty } from './ChipMBI5864ExtendProperty';
- // import
+import { ChipMBI5864ExtendProperty } from './ChipMBI5864ExtendProperty'; // import
 export const ChipMBI5864RGBVExtendPropertyBase = t.intersection(
   [
     ChipBaseExtendPropey,
@@ -55,7 +54,7 @@ export const ChipMBI5864RGBVExtendPropertyBase = t.intersection(
       FourthRegisterAddr: common.Int32,
     }),
   ],
-  'ChipMBI5864RGBVExtendPropertyBase'
+  'ChipMBI5864RGBVExtendPropertyBase',
 );
 /**
  * Codec for {@link ChipMBI5864RGBVExtendProperty}
@@ -67,10 +66,11 @@ export const ChipMBI5864RGBVExtendProperty = t.intersection(
     ChipMBI5864RGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipMBI5864RGBVExtendProperty') }),
   ],
-  'ChipMBI5864RGBVExtendProperty'
+  'ChipMBI5864RGBVExtendProperty',
 );
-export interface ChipMBI5864RGBVExtendProperty
-  extends t.TypeOf<typeof ChipMBI5864RGBVExtendProperty> {
+export interface ChipMBI5864RGBVExtendProperty extends t.TypeOf<
+  typeof ChipMBI5864RGBVExtendProperty
+> {
   RedProperty?: ChipMBI5864ExtendProperty;
   GreenProperty?: ChipMBI5864ExtendProperty;
   BlueProperty?: ChipMBI5864ExtendProperty;

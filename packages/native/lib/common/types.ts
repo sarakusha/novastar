@@ -11,7 +11,6 @@ import {
   UInt8,
   withDefault,
 } from './integers';
-
 export const string_empty = withDefault(t.string, '');
 export const Int32_0 = withDefault(Int32, 0);
 export const UInt16_0 = withDefault(UInt16, 0);
@@ -174,16 +173,16 @@ export const UInt16_768 = withDefault(UInt16, 768);
 export const string_20 = withDefault(t.string, '2.0');
 export const buffer_MAX_MODULEDATAGROUP = new BufferFromBase64(
   'buffer_MAX_MODULEDATAGROUP',
-  MaxValue.MAX_MODULEDATAGROUP
+  MaxValue.MAX_MODULEDATAGROUP,
 );
 export const buffer_MAX_SCAN = new BufferFromBase64('buffer_MAX_SCAN', MaxValue.MAX_SCAN);
 export const buffer_MAX_SCAN_NEW = new BufferFromBase64(
   'buffer_MAX_SCAN_NEW',
-  MaxValue.MAX_SCAN_NEW
+  MaxValue.MAX_SCAN_NEW,
 );
 export const buffer_MAX_SCANSPECIAL = new BufferFromBase64(
   'buffer_MAX_SCANSPECIAL',
-  MaxValue.MAX_SCANSPECIAL
+  MaxValue.MAX_SCANSPECIAL,
 );
 export const buffer_COLOR_COUNT = new BufferFromBase64('buffer_COLOR_COUNT', MaxValue.COLOR_COUNT);
 export const buffer_256 = new BufferFromBase64('buffer_256', 256);
@@ -192,15 +191,13 @@ export const Int32_100 = withDefault(Int32, 100);
 export const Int32_300 = withDefault(Int32, 300);
 export const buffer_GAMMAVALUE_COUNT = new BufferFromBase64(
   'buffer_GAMMAVALUE_COUNT',
-  MaxValue.GAMMAVALUE_COUNT
+  MaxValue.GAMMAVALUE_COUNT,
 );
 export const buffer_MAX_MULTIPLE_CHIP_TABLELEN = new BufferFromBase64(
   'buffer_MAX_MULTIPLE_CHIP_TABLELEN',
-  MaxValue.MAX_MULTIPLE_CHIP_TABLELEN
+  MaxValue.MAX_MULTIPLE_CHIP_TABLELEN,
 );
-export const buffer_MAX_SCANNER_DATAGROUP = new BufferFromBase64(
-  'buffer_MAX_SCANNER_DATAGROUP'
-);
+export const buffer_MAX_SCANNER_DATAGROUP = new BufferFromBase64('buffer_MAX_SCANNER_DATAGROUP');
 export const Int32_255 = withDefault(Int32, 255);
 export const UInt8_50 = withDefault(UInt8, 50);
 export const UInt16_2048 = withDefault(UInt16, 2048);

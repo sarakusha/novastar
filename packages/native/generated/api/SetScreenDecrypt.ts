@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetScreenDecrypt(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      screenDecrypt: number
+      screenDecrypt: number,
     ): Promise<void>;
     trySetScreenDecrypt(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      screenDecrypt: number
+      screenDecrypt: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetScreenDecrypt<Broadcast extends boolean>(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  screenDecrypt: number
+  screenDecrypt: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(screenDecrypt, AddressMapping.ScreenDecryptOccupancy);
   const req = new Request($data, bBroadcast, 'SetScreenDecrypt');
@@ -40,7 +39,7 @@ Session.prototype.SetScreenDecrypt = async function SetScreenDecrypt(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  screenDecrypt: number
+  screenDecrypt: number,
 ): Promise<void> {
   const req = createSetScreenDecrypt(addr, portAddr, scanBoardAddr, bBroadcast, screenDecrypt);
   await this.connection.send(req);
@@ -50,7 +49,7 @@ Session.prototype.trySetScreenDecrypt = async function trySetScreenDecrypt(
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  screenDecrypt: number
+  screenDecrypt: number,
 ): Promise<ErrorType | null> {
   const req = createSetScreenDecrypt(addr, portAddr, scanBoardAddr, false, screenDecrypt);
   return (await this.connection.trySend(req))?.ack ?? null;

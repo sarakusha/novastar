@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetTotalPointInTable(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      totalPointInTable: number
+      totalPointInTable: number,
     ): Promise<void>;
     trySetTotalPointInTable(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      totalPointInTable: number
+      totalPointInTable: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetTotalPointInTable<Broadcast extends boolean>(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  totalPointInTable: number
+  totalPointInTable: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(totalPointInTable, AddressMapping.TotalPointInTableOccupancy);
   const req = new Request($data, bBroadcast, 'SetTotalPointInTable');
@@ -40,14 +39,14 @@ Session.prototype.SetTotalPointInTable = async function SetTotalPointInTable(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  totalPointInTable: number
+  totalPointInTable: number,
 ): Promise<void> {
   const req = createSetTotalPointInTable(
     addr,
     portAddr,
     scanBoardAddr,
     bBroadcast,
-    totalPointInTable
+    totalPointInTable,
   );
   await this.connection.send(req);
 };
@@ -56,7 +55,7 @@ Session.prototype.trySetTotalPointInTable = async function trySetTotalPointInTab
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  totalPointInTable: number
+  totalPointInTable: number,
 ): Promise<ErrorType | null> {
   const req = createSetTotalPointInTable(addr, portAddr, scanBoardAddr, false, totalPointInTable);
   return (await this.connection.trySend(req))?.ack ?? null;

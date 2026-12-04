@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetStartLedCheck(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      startLedCheck: number
+      startLedCheck: number,
     ): Promise<void>;
     trySetStartLedCheck(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      startLedCheck: number
+      startLedCheck: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetStartLedCheck<Broadcast extends boolean>(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  startLedCheck: number
+  startLedCheck: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(startLedCheck, AddressMapping.StartLedCheckOccupancy);
   const req = new Request($data, bBroadcast, 'SetStartLedCheck');
@@ -40,7 +39,7 @@ Session.prototype.SetStartLedCheck = async function SetStartLedCheck(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  startLedCheck: number
+  startLedCheck: number,
 ): Promise<void> {
   const req = createSetStartLedCheck(addr, portAddr, scanBoardAddr, bBroadcast, startLedCheck);
   await this.connection.send(req);
@@ -50,7 +49,7 @@ Session.prototype.trySetStartLedCheck = async function trySetStartLedCheck(
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  startLedCheck: number
+  startLedCheck: number,
 ): Promise<ErrorType | null> {
   const req = createSetStartLedCheck(addr, portAddr, scanBoardAddr, false, startLedCheck);
   return (await this.connection.trySend(req))?.ack ?? null;

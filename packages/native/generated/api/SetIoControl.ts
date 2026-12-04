@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetIoControl(addr: number, bBroadcast: boolean, ioControl: number): Promise<void>;
@@ -10,7 +9,7 @@ declare module '@novastar/codec' {
 export default function createSetIoControl<Broadcast extends boolean>(
   addr: number,
   bBroadcast: Broadcast,
-  ioControl: number
+  ioControl: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(ioControl, AddressMapping.IoControlOccupancy);
   const req = new Request($data, bBroadcast, 'SetIoControl');
@@ -22,7 +21,7 @@ Session.prototype.SetIoControl = async function SetIoControl(
   this: Session,
   addr: number,
   bBroadcast: boolean,
-  ioControl: number
+  ioControl: number,
 ): Promise<void> {
   const req = createSetIoControl(addr, bBroadcast, ioControl);
   await this.connection.send(req);
@@ -30,7 +29,7 @@ Session.prototype.SetIoControl = async function SetIoControl(
 Session.prototype.trySetIoControl = async function trySetIoControl(
   this: Session,
   addr: number,
-  ioControl: number
+  ioControl: number,
 ): Promise<ErrorType | null> {
   const req = createSetIoControl(addr, false, ioControl);
   return (await this.connection.trySend(req))?.ack ?? null;

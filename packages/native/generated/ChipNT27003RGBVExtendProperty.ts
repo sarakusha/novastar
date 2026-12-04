@@ -1,8 +1,7 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
 import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipNT27003ExtendProperty } from './ChipNT27003ExtendProperty';
- // import
+import { ChipNT27003ExtendProperty } from './ChipNT27003ExtendProperty'; // import
 export const ChipNT27003RGBVExtendPropertyBase = t.intersection(
   [
     ChipBaseExtendPropey,
@@ -73,7 +72,7 @@ export const ChipNT27003RGBVExtendPropertyBase = t.intersection(
       SpecialRegisterAddr: common.UInt32,
     }),
   ],
-  'ChipNT27003RGBVExtendPropertyBase'
+  'ChipNT27003RGBVExtendPropertyBase',
 );
 /**
  * Codec for {@link ChipNT27003RGBVExtendProperty}
@@ -85,10 +84,11 @@ export const ChipNT27003RGBVExtendProperty = t.intersection(
     ChipNT27003RGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipNT27003RGBVExtendProperty') }),
   ],
-  'ChipNT27003RGBVExtendProperty'
+  'ChipNT27003RGBVExtendProperty',
 );
-export interface ChipNT27003RGBVExtendProperty
-  extends t.TypeOf<typeof ChipNT27003RGBVExtendProperty> {
+export interface ChipNT27003RGBVExtendProperty extends t.TypeOf<
+  typeof ChipNT27003RGBVExtendProperty
+> {
   RedProperty?: ChipNT27003ExtendProperty;
   GreenProperty?: ChipNT27003ExtendProperty;
   BlueProperty?: ChipNT27003ExtendProperty;

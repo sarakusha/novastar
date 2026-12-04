@@ -15,7 +15,7 @@ export const OnePortLoadInfo = t.partial(
     EndCabCol: common.UInt16, // #1360
     EndCabRow: common.UInt16, // #1372
   },
-  'OnePortLoadInfo'
+  'OnePortLoadInfo',
 );
 export interface OnePortLoadInfo extends t.TypeOf<typeof OnePortLoadInfo> {
   LineType?: ScanBoardConnectTypeEnum;

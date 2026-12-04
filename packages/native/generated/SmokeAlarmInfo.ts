@@ -10,6 +10,6 @@ export const SmokeAlarmInfo = t.partial(
     IsValid: common.Bool, // #2120
     IsSmokeAlarm: common.Bool, // #2122
   },
-  'SmokeAlarmInfo'
+  'SmokeAlarmInfo',
 );
 export interface SmokeAlarmInfo extends t.TypeOf<typeof SmokeAlarmInfo> {}

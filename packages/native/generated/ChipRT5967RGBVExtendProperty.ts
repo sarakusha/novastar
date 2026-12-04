@@ -1,8 +1,7 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
 import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipRT5967ExtendProperty } from './ChipRT5967ExtendProperty';
- // import
+import { ChipRT5967ExtendProperty } from './ChipRT5967ExtendProperty'; // import
 export const ChipRT5967RGBVExtendPropertyBase = t.intersection(
   [
     ChipBaseExtendPropey,
@@ -24,7 +23,7 @@ export const ChipRT5967RGBVExtendPropertyBase = t.intersection(
       IsAdvancedMode: common.Bool,
     }),
   ],
-  'ChipRT5967RGBVExtendPropertyBase'
+  'ChipRT5967RGBVExtendPropertyBase',
 );
 /**
  * Codec for {@link ChipRT5967RGBVExtendProperty}
@@ -36,10 +35,11 @@ export const ChipRT5967RGBVExtendProperty = t.intersection(
     ChipRT5967RGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipRT5967RGBVExtendProperty') }),
   ],
-  'ChipRT5967RGBVExtendProperty'
+  'ChipRT5967RGBVExtendProperty',
 );
-export interface ChipRT5967RGBVExtendProperty
-  extends t.TypeOf<typeof ChipRT5967RGBVExtendProperty> {
+export interface ChipRT5967RGBVExtendProperty extends t.TypeOf<
+  typeof ChipRT5967RGBVExtendProperty
+> {
   RedProperty?: ChipRT5967ExtendProperty;
   GreenProperty?: ChipRT5967ExtendProperty;
   BlueProperty?: ChipRT5967ExtendProperty;

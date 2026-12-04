@@ -1,6 +1,5 @@
 import { decodeUIntLE, Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     ReadIoControl(addr: number): Promise<number>;
@@ -15,14 +14,14 @@ export default function createReadIoControl(addr: number): Request {
 }
 Session.prototype.ReadIoControl = async function ReadIoControl(
   this: Session,
-  addr: number
+  addr: number,
 ): Promise<number> {
   const req = createReadIoControl(addr);
   return decodeUIntLE(await this.connection.send(req));
 };
 Session.prototype.tryReadIoControl = async function tryReadIoControl(
   this: Session,
-  addr: number
+  addr: number,
 ): Promise<Packet | null> {
   const req = createReadIoControl(addr);
   return this.connection.trySend(req);

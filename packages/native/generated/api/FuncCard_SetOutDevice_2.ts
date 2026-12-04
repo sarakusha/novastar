@@ -2,7 +2,6 @@ import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
 import { BaudRateTypeEnum } from '../BaudRateType';
 import makeOutDeviceBytes from '../../lib/common/makeOutDeviceBytes';
-
 declare module '@novastar/codec' {
   interface API {
     FuncCard_SetOutDevice_2(
@@ -10,13 +9,13 @@ declare module '@novastar/codec' {
       bBroadcast: boolean,
       outDeviceAddr: number,
       baudType: BaudRateTypeEnum,
-      otherDeviceProtocol: number[] | Buffer
+      otherDeviceProtocol: number[] | Buffer,
     ): Promise<void>;
     tryFuncCard_SetOutDevice_2(
       addr: number,
       outDeviceAddr: number,
       baudType: BaudRateTypeEnum,
-      otherDeviceProtocol: number[] | Buffer
+      otherDeviceProtocol: number[] | Buffer,
     ): Promise<ErrorType | null>;
   }
 }
@@ -25,7 +24,7 @@ export default function createFuncCard_SetOutDevice_2<Broadcast extends boolean>
   bBroadcast: Broadcast,
   outDeviceAddr: number,
   baudType: BaudRateTypeEnum,
-  otherDeviceProtocol: number[] | Buffer
+  otherDeviceProtocol: number[] | Buffer,
 ): Request<Broadcast> {
   const $data = makeOutDeviceBytes(outDeviceAddr, baudType, otherDeviceProtocol);
   const req = new Request($data, bBroadcast, 'FuncCard_SetOutDevice_2');
@@ -39,14 +38,14 @@ Session.prototype.FuncCard_SetOutDevice_2 = async function FuncCard_SetOutDevice
   bBroadcast: boolean,
   outDeviceAddr: number,
   baudType: BaudRateTypeEnum,
-  otherDeviceProtocol: number[] | Buffer
+  otherDeviceProtocol: number[] | Buffer,
 ): Promise<void> {
   const req = createFuncCard_SetOutDevice_2(
     addr,
     bBroadcast,
     outDeviceAddr,
     baudType,
-    otherDeviceProtocol
+    otherDeviceProtocol,
   );
   await this.connection.send(req);
 };
@@ -55,14 +54,14 @@ Session.prototype.tryFuncCard_SetOutDevice_2 = async function tryFuncCard_SetOut
   addr: number,
   outDeviceAddr: number,
   baudType: BaudRateTypeEnum,
-  otherDeviceProtocol: number[] | Buffer
+  otherDeviceProtocol: number[] | Buffer,
 ): Promise<ErrorType | null> {
   const req = createFuncCard_SetOutDevice_2(
     addr,
     false,
     outDeviceAddr,
     baudType,
-    otherDeviceProtocol
+    otherDeviceProtocol,
   );
   return (await this.connection.trySend(req))?.ack ?? null;
 };

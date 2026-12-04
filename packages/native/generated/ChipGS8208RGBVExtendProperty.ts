@@ -1,7 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
- // import
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
 export const ChipGS8208RGBVExtendPropertyBase = t.intersection(
   [
     ChipBaseExtendPropey,
@@ -42,7 +41,7 @@ export const ChipGS8208RGBVExtendPropertyBase = t.intersection(
       CommonGain: common.Int32, // #221
     }),
   ],
-  'ChipGS8208RGBVExtendPropertyBase'
+  'ChipGS8208RGBVExtendPropertyBase',
 );
 /**
  * Codec for {@link ChipGS8208RGBVExtendProperty}
@@ -54,7 +53,8 @@ export const ChipGS8208RGBVExtendProperty = t.intersection(
     ChipGS8208RGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipGS8208RGBVExtendProperty') }),
   ],
-  'ChipGS8208RGBVExtendProperty'
+  'ChipGS8208RGBVExtendProperty',
 );
-export interface ChipGS8208RGBVExtendProperty
-  extends t.TypeOf<typeof ChipGS8208RGBVExtendProperty> {}
+export interface ChipGS8208RGBVExtendProperty extends t.TypeOf<
+  typeof ChipGS8208RGBVExtendProperty
+> {}

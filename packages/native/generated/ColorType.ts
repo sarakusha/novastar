@@ -9,6 +9,6 @@ export enum ColorTypeEnum {
 /**
  * Codec for {@link ColorTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipSCL8080.decompiled.cs:286
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipSCL8080.decompiled.cs:299
  */
 export const ColorType = EnumFromString(ColorTypeEnum, 'ColorType');

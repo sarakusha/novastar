@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetUpdateCorrectionCoefficientCmd(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      valueFlag: number
+      valueFlag: number,
     ): Promise<void>;
     trySetUpdateCorrectionCoefficientCmd(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      valueFlag: number
+      valueFlag: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetUpdateCorrectionCoefficientCmd<Broadcast extend
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  valueFlag: number
+  valueFlag: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(valueFlag, AddressMapping.UpdateCorrectionCoefficientCmdOccupancy);
   const req = new Request($data, bBroadcast, 'SetUpdateCorrectionCoefficientCmd');
@@ -41,14 +40,14 @@ Session.prototype.SetUpdateCorrectionCoefficientCmd =
     portAddr: number,
     scanBoardAddr: number,
     bBroadcast: boolean,
-    valueFlag: number
+    valueFlag: number,
   ): Promise<void> {
     const req = createSetUpdateCorrectionCoefficientCmd(
       addr,
       portAddr,
       scanBoardAddr,
       bBroadcast,
-      valueFlag
+      valueFlag,
     );
     await this.connection.send(req);
   };
@@ -58,14 +57,14 @@ Session.prototype.trySetUpdateCorrectionCoefficientCmd =
     addr: number,
     portAddr: number,
     scanBoardAddr: number,
-    valueFlag: number
+    valueFlag: number,
   ): Promise<ErrorType | null> {
     const req = createSetUpdateCorrectionCoefficientCmd(
       addr,
       portAddr,
       scanBoardAddr,
       false,
-      valueFlag
+      valueFlag,
     );
     return (await this.connection.trySend(req))?.ack ?? null;
   };

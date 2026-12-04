@@ -1,6 +1,5 @@
 import { decodeUIntLE, Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     ReadColScalePara(addr: number): Promise<number>;
@@ -15,14 +14,14 @@ export default function createReadColScalePara(addr: number): Request {
 }
 Session.prototype.ReadColScalePara = async function ReadColScalePara(
   this: Session,
-  addr: number
+  addr: number,
 ): Promise<number> {
   const req = createReadColScalePara(addr);
   return decodeUIntLE(await this.connection.send(req));
 };
 Session.prototype.tryReadColScalePara = async function tryReadColScalePara(
   this: Session,
-  addr: number
+  addr: number,
 ): Promise<Packet | null> {
   const req = createReadColScalePara(addr);
   return this.connection.trySend(req);

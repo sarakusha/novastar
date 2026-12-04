@@ -1,6 +1,5 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetABCDESignalDelay(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      ABCDESignalDelay: number
+      ABCDESignalDelay: number,
     ): Promise<void>;
     trySetABCDESignalDelay(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      ABCDESignalDelay: number
+      ABCDESignalDelay: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetABCDESignalDelay<Broadcast extends boolean>(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  ABCDESignalDelay: number
+  ABCDESignalDelay: number,
 ): Request<Broadcast> {
   const req = new Request([ABCDESignalDelay], bBroadcast, 'SetABCDESignalDelay');
   req.destination = addr;
@@ -39,14 +38,14 @@ Session.prototype.SetABCDESignalDelay = async function SetABCDESignalDelay(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  ABCDESignalDelay: number
+  ABCDESignalDelay: number,
 ): Promise<void> {
   const req = createSetABCDESignalDelay(
     addr,
     portAddr,
     scanBoardAddr,
     bBroadcast,
-    ABCDESignalDelay
+    ABCDESignalDelay,
   );
   await this.connection.send(req);
 };
@@ -55,7 +54,7 @@ Session.prototype.trySetABCDESignalDelay = async function trySetABCDESignalDelay
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  ABCDESignalDelay: number
+  ABCDESignalDelay: number,
 ): Promise<ErrorType | null> {
   const req = createSetABCDESignalDelay(addr, portAddr, scanBoardAddr, false, ABCDESignalDelay);
   return (await this.connection.trySend(req))?.ack ?? null;

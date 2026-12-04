@@ -1,13 +1,12 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetPortHeight(
       addr: number,
       bBroadcast: boolean,
       portHeight: number,
-      index: number
+      index: number,
     ): Promise<void>;
     trySetPortHeight(addr: number, portHeight: number, index: number): Promise<ErrorType | null>;
   }
@@ -16,7 +15,7 @@ export default function createSetPortHeight<Broadcast extends boolean>(
   addr: number,
   bBroadcast: Broadcast,
   portHeight: number,
-  index: number
+  index: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(portHeight, AddressMapping.PortHeightOccupancy);
   const req = new Request($data, bBroadcast, 'SetPortHeight');
@@ -44,7 +43,7 @@ Session.prototype.SetPortHeight = async function SetPortHeight(
   addr: number,
   bBroadcast: boolean,
   portHeight: number,
-  index: number
+  index: number,
 ): Promise<void> {
   const req = createSetPortHeight(addr, bBroadcast, portHeight, index);
   await this.connection.send(req);
@@ -53,7 +52,7 @@ Session.prototype.trySetPortHeight = async function trySetPortHeight(
   this: Session,
   addr: number,
   portHeight: number,
-  index: number
+  index: number,
 ): Promise<ErrorType | null> {
   const req = createSetPortHeight(addr, false, portHeight, index);
   return (await this.connection.trySend(req))?.ack ?? null;

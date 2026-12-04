@@ -1,6 +1,5 @@
 import { Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     FuncCard_ReadFanSpeedOfMonitorCard_1(
@@ -8,14 +7,14 @@ declare module '@novastar/codec' {
       portAddr: number,
       funcCardAddr: number,
       readCountOfFan: number,
-      beginIdnexOfFan: number
+      beginIdnexOfFan: number,
     ): Promise<Buffer>;
     tryFuncCard_ReadFanSpeedOfMonitorCard_1(
       addr: number,
       portAddr: number,
       funcCardAddr: number,
       readCountOfFan: number,
-      beginIdnexOfFan: number
+      beginIdnexOfFan: number,
     ): Promise<Packet | null>;
   }
 }
@@ -24,11 +23,11 @@ export default function createFuncCard_ReadFanSpeedOfMonitorCard_1(
   portAddr: number,
   funcCardAddr: number,
   readCountOfFan: number,
-  beginIdnexOfFan: number
+  beginIdnexOfFan: number,
 ): Request {
   const req = new Request(
     AddressMapping.FuncCard_FanSpeedOfMonitorCardOccupancy * readCountOfFan,
-    'FuncCard_ReadFanSpeedOfMonitorCard_1'
+    'FuncCard_ReadFanSpeedOfMonitorCard_1',
   );
   req.destination = addr;
   req.deviceType = 2;
@@ -46,14 +45,14 @@ Session.prototype.FuncCard_ReadFanSpeedOfMonitorCard_1 =
     portAddr: number,
     funcCardAddr: number,
     readCountOfFan: number,
-    beginIdnexOfFan: number
+    beginIdnexOfFan: number,
   ): Promise<Buffer> {
     const req = createFuncCard_ReadFanSpeedOfMonitorCard_1(
       addr,
       portAddr,
       funcCardAddr,
       readCountOfFan,
-      beginIdnexOfFan
+      beginIdnexOfFan,
     );
     return (await this.connection.send(req)).data;
   };
@@ -64,14 +63,14 @@ Session.prototype.tryFuncCard_ReadFanSpeedOfMonitorCard_1 =
     portAddr: number,
     funcCardAddr: number,
     readCountOfFan: number,
-    beginIdnexOfFan: number
+    beginIdnexOfFan: number,
   ): Promise<Packet | null> {
     const req = createFuncCard_ReadFanSpeedOfMonitorCard_1(
       addr,
       portAddr,
       funcCardAddr,
       readCountOfFan,
-      beginIdnexOfFan
+      beginIdnexOfFan,
     );
     return this.connection.trySend(req);
   };

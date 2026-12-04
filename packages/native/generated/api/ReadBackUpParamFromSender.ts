@@ -1,6 +1,5 @@
 import { Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     ReadBackUpParamFromSender(addr: number, length: number): Promise<Buffer>;
@@ -16,7 +15,7 @@ export default function createReadBackUpParamFromSender(addr: number, length: nu
 Session.prototype.ReadBackUpParamFromSender = async function ReadBackUpParamFromSender(
   this: Session,
   addr: number,
-  length: number
+  length: number,
 ): Promise<Buffer> {
   const req = createReadBackUpParamFromSender(addr, length);
   return (await this.connection.send(req)).data;
@@ -24,7 +23,7 @@ Session.prototype.ReadBackUpParamFromSender = async function ReadBackUpParamFrom
 Session.prototype.tryReadBackUpParamFromSender = async function tryReadBackUpParamFromSender(
   this: Session,
   addr: number,
-  length: number
+  length: number,
 ): Promise<Packet | null> {
   const req = createReadBackUpParamFromSender(addr, length);
   return this.connection.trySend(req);

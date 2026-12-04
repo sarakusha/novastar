@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetLogicShiftUnitNumPerSubField(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      ShiftUnitNum: number
+      ShiftUnitNum: number,
     ): Promise<void>;
     trySetLogicShiftUnitNumPerSubField(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      ShiftUnitNum: number
+      ShiftUnitNum: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetLogicShiftUnitNumPerSubField<Broadcast extends 
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  ShiftUnitNum: number
+  ShiftUnitNum: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(ShiftUnitNum, AddressMapping.LogicShiftUnitNumPerSubFieldOccupancy);
   const req = new Request($data, bBroadcast, 'SetLogicShiftUnitNumPerSubField');
@@ -40,14 +39,14 @@ Session.prototype.SetLogicShiftUnitNumPerSubField = async function SetLogicShift
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  ShiftUnitNum: number
+  ShiftUnitNum: number,
 ): Promise<void> {
   const req = createSetLogicShiftUnitNumPerSubField(
     addr,
     portAddr,
     scanBoardAddr,
     bBroadcast,
-    ShiftUnitNum
+    ShiftUnitNum,
   );
   await this.connection.send(req);
 };
@@ -57,14 +56,14 @@ Session.prototype.trySetLogicShiftUnitNumPerSubField =
     addr: number,
     portAddr: number,
     scanBoardAddr: number,
-    ShiftUnitNum: number
+    ShiftUnitNum: number,
   ): Promise<ErrorType | null> {
     const req = createSetLogicShiftUnitNumPerSubField(
       addr,
       portAddr,
       scanBoardAddr,
       false,
-      ShiftUnitNum
+      ShiftUnitNum,
     );
     return (await this.connection.trySend(req))?.ack ?? null;
   };

@@ -11,46 +11,46 @@ import { WorkStatusType, WorkStatusTypeEnum } from './WorkStatusType'; // import
 /**
  * Codec for interface {@link ScannerMonitorData}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:76037
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:76065
  */
 export const ScannerMonitorData = t.intersection(
   [
     t.type({
-      WorkStatus: common.withDefault(WorkStatusType, 'Unknown'), // #76056
-      IsMasterCard: common.Bool_true, // #76070
-      FanSpeedOfMonitorCardCollection: common.XMLArray(ValueInfo, 'ValueInfo'), // #76072
-      VoltageOfMonitorCardCollection: common.XMLArray(ValueInfo, 'ValueInfo'), // #76074
+      WorkStatus: common.withDefault(WorkStatusType, 'Unknown'), // #76084
+      IsMasterCard: common.Bool_true, // #76098
+      FanSpeedOfMonitorCardCollection: common.XMLArray(ValueInfo, 'ValueInfo'), // #76100
+      VoltageOfMonitorCardCollection: common.XMLArray(ValueInfo, 'ValueInfo'), // #76102
       ModuleInfoList: common.XMLArray(OneModuleInfo, 'OneModuleInfo'),
     }),
     t.partial({
-      SenderModuleID: common.UInt16, // #76040
-      ScreenIndex: common.UInt8, // #76042
-      IsConnectMC: common.Bool, // #76044
-      IsConnectHubMC: common.Bool, // #76046
-      ScanBdPorpertyInfo: ScanBoardPropertyForMonitor, // #76048
-      SBRegionInfo: ScanBoardRegionInfo, // #76052
-      MSRvCardStatus: MSRvCardStatusType, // #76054
-      MSRvCardWork: MSRvCardWorkType, // #76058
-      TemperatureOfScanCard: ValueInfo, // #76060
-      HumidityOfScanCard: ValueInfo, // #76062
-      VoltageOfScanCard: ValueInfo, // #76064
-      TemperatureOfMonitorCard: ValueInfo, // #76066
-      HumidityOfMonitorCard: ValueInfo, // #76068
-      SmokeWarn: SmokeAlarmInfo, // #76076
-      GeneralStatusData: common.UInt8, // #76078
-      AnalogInputBytes: common.Base64, // #76080
-      ModuleStatusBytes: common.Base64, // #76082
-      MonitorDataBytes: common.Base64, // #76084
-      MonitorGroupSwapEnable: common.Bool, // #76086
-      MonitorGroupData: common.Base64, // #76088
-      ScanBordMCUVersionName: t.string, // #76090
-      ScanBordFPGAVersionName: t.string, // #76092
-      ScanBordMoudId: t.string, // #76094
-      MonitorScanBdBackPowerDataBytes: common.Base64, // #76096
+      SenderModuleID: common.UInt16, // #76068
+      ScreenIndex: common.UInt8, // #76070
+      IsConnectMC: common.Bool, // #76072
+      IsConnectHubMC: common.Bool, // #76074
+      ScanBdPorpertyInfo: ScanBoardPropertyForMonitor, // #76076
+      SBRegionInfo: ScanBoardRegionInfo, // #76080
+      MSRvCardStatus: MSRvCardStatusType, // #76082
+      MSRvCardWork: MSRvCardWorkType, // #76086
+      TemperatureOfScanCard: ValueInfo, // #76088
+      HumidityOfScanCard: ValueInfo, // #76090
+      VoltageOfScanCard: ValueInfo, // #76092
+      TemperatureOfMonitorCard: ValueInfo, // #76094
+      HumidityOfMonitorCard: ValueInfo, // #76096
+      SmokeWarn: SmokeAlarmInfo, // #76104
+      GeneralStatusData: common.UInt8, // #76106
+      AnalogInputBytes: common.Base64, // #76108
+      ModuleStatusBytes: common.Base64, // #76110
+      MonitorDataBytes: common.Base64, // #76112
+      MonitorGroupSwapEnable: common.Bool, // #76114
+      MonitorGroupData: common.Base64, // #76116
+      ScanBordMCUVersionName: t.string, // #76118
+      ScanBordFPGAVersionName: t.string, // #76120
+      ScanBordMoudId: t.string, // #76122
+      MonitorScanBdBackPowerDataBytes: common.Base64, // #76124
       IsRedu: common.Bool,
     }),
   ],
-  'ScannerMonitorData'
+  'ScannerMonitorData',
 );
 export interface ScannerMonitorData extends t.TypeOf<typeof ScannerMonitorData> {
   ScanBdPorpertyInfo?: ScanBoardPropertyForMonitor;

@@ -1,6 +1,5 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     WriteScannerDoubleLock(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      data: number[] | Buffer
+      data: number[] | Buffer,
     ): Promise<void>;
     tryWriteScannerDoubleLock(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      data: number[] | Buffer
+      data: number[] | Buffer,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createWriteScannerDoubleLock<Broadcast extends boolean>(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  data: number[] | Buffer
+  data: number[] | Buffer,
 ): Request<Broadcast> {
   if (data.length !== 1) throw new TypeError(`Invalid buffer size: ${data.length}`);
   const req = new Request(data, bBroadcast, 'WriteScannerDoubleLock');
@@ -40,7 +39,7 @@ Session.prototype.WriteScannerDoubleLock = async function WriteScannerDoubleLock
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  data: number[] | Buffer
+  data: number[] | Buffer,
 ): Promise<void> {
   const req = createWriteScannerDoubleLock(addr, portAddr, scanBoardAddr, bBroadcast, data);
   await this.connection.send(req);
@@ -50,7 +49,7 @@ Session.prototype.tryWriteScannerDoubleLock = async function tryWriteScannerDoub
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  data: number[] | Buffer
+  data: number[] | Buffer,
 ): Promise<ErrorType | null> {
   const req = createWriteScannerDoubleLock(addr, portAddr, scanBoardAddr, false, data);
   return (await this.connection.trySend(req))?.ack ?? null;

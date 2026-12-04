@@ -1,6 +1,5 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetScanBoardDataTo2000(
@@ -8,14 +7,14 @@ declare module '@novastar/codec' {
       portIndex: number,
       scanIndex: number,
       data: number[] | Buffer,
-      length: number
+      length: number,
     ): Promise<void>;
     trySetScanBoardDataTo2000(
       addr: number,
       portIndex: number,
       scanIndex: number,
       data: number[] | Buffer,
-      length: number
+      length: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -24,7 +23,7 @@ export default function createSetScanBoardDataTo2000(
   portIndex: number,
   scanIndex: number,
   data: number[] | Buffer,
-  length: number
+  length: number,
 ): Request {
   if (data.length !== length) throw new TypeError(`Invalid buffer size: ${data.length}`);
   const req = new Request(data, false, 'SetScanBoardDataTo2000');
@@ -41,7 +40,7 @@ Session.prototype.SetScanBoardDataTo2000 = async function SetScanBoardDataTo2000
   portIndex: number,
   scanIndex: number,
   data: number[] | Buffer,
-  length: number
+  length: number,
 ): Promise<void> {
   const req = createSetScanBoardDataTo2000(addr, portIndex, scanIndex, data, length);
   await this.connection.send(req);
@@ -52,7 +51,7 @@ Session.prototype.trySetScanBoardDataTo2000 = async function trySetScanBoardData
   portIndex: number,
   scanIndex: number,
   data: number[] | Buffer,
-  length: number
+  length: number,
 ): Promise<ErrorType | null> {
   const req = createSetScanBoardDataTo2000(addr, portIndex, scanIndex, data, length);
   return (await this.connection.trySend(req))?.ack ?? null;

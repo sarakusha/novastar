@@ -1,6 +1,5 @@
 import { decodeUIntLE, Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     ReadSender_ScreenConfigFlagSpace(addr: number): Promise<number>;
@@ -10,7 +9,7 @@ declare module '@novastar/codec' {
 export default function createReadSender_ScreenConfigFlagSpace(addr: number): Request {
   const req = new Request(
     AddressMapping.Sender_ScreenConfigFlagOccupancy,
-    'ReadSender_ScreenConfigFlagSpace'
+    'ReadSender_ScreenConfigFlagSpace',
   );
   req.destination = addr;
   req.address = AddressMapping.Sender_ScreenConfigFlagAddr;
@@ -24,7 +23,7 @@ Session.prototype.ReadSender_ScreenConfigFlagSpace =
 Session.prototype.tryReadSender_ScreenConfigFlagSpace =
   async function tryReadSender_ScreenConfigFlagSpace(
     this: Session,
-    addr: number
+    addr: number,
   ): Promise<Packet | null> {
     const req = createReadSender_ScreenConfigFlagSpace(addr);
     return this.connection.trySend(req);

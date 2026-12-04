@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetReduceHighContrast(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      reduceHighData: number
+      reduceHighData: number,
     ): Promise<void>;
     trySetReduceHighContrast(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      reduceHighData: number
+      reduceHighData: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetReduceHighContrast<Broadcast extends boolean>(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  reduceHighData: number
+  reduceHighData: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(reduceHighData, AddressMapping.ReduceHighContrastOccupancy);
   const req = new Request($data, bBroadcast, 'SetReduceHighContrast');
@@ -40,14 +39,14 @@ Session.prototype.SetReduceHighContrast = async function SetReduceHighContrast(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  reduceHighData: number
+  reduceHighData: number,
 ): Promise<void> {
   const req = createSetReduceHighContrast(
     addr,
     portAddr,
     scanBoardAddr,
     bBroadcast,
-    reduceHighData
+    reduceHighData,
   );
   await this.connection.send(req);
 };
@@ -56,7 +55,7 @@ Session.prototype.trySetReduceHighContrast = async function trySetReduceHighCont
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  reduceHighData: number
+  reduceHighData: number,
 ): Promise<ErrorType | null> {
   const req = createSetReduceHighContrast(addr, portAddr, scanBoardAddr, false, reduceHighData);
   return (await this.connection.trySend(req))?.ack ?? null;

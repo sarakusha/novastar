@@ -14,9 +14,9 @@ export enum CommonInfoCompeleteResultEnum {
 /**
  * Codec for {@link CommonInfoCompeleteResultEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:71253
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:71283
  */
 export const CommonInfoCompeleteResult = EnumFromString(
   CommonInfoCompeleteResultEnum,
-  'CommonInfoCompeleteResult'
+  'CommonInfoCompeleteResult',
 );

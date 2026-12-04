@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     Distribute_SetStoreFpgaAppProgram(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       distributeAddr: number,
       bBroadcast: boolean,
-      distributeModle: number
+      distributeModle: number,
     ): Promise<void>;
     tryDistribute_SetStoreFpgaAppProgram(
       addr: number,
       portAddr: number,
       distributeAddr: number,
-      distributeModle: number
+      distributeModle: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,11 +22,11 @@ export default function createDistribute_SetStoreFpgaAppProgram<Broadcast extend
   portAddr: number,
   distributeAddr: number,
   bBroadcast: Broadcast,
-  distributeModle: number
+  distributeModle: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(
     distributeModle,
-    AddressMapping.Distribute_StoreFpgaAppProgramOccupancy
+    AddressMapping.Distribute_StoreFpgaAppProgramOccupancy,
   );
   const req = new Request($data, bBroadcast, 'Distribute_SetStoreFpgaAppProgram');
   req.destination = addr;
@@ -44,14 +43,14 @@ Session.prototype.Distribute_SetStoreFpgaAppProgram =
     portAddr: number,
     distributeAddr: number,
     bBroadcast: boolean,
-    distributeModle: number
+    distributeModle: number,
   ): Promise<void> {
     const req = createDistribute_SetStoreFpgaAppProgram(
       addr,
       portAddr,
       distributeAddr,
       bBroadcast,
-      distributeModle
+      distributeModle,
     );
     await this.connection.send(req);
   };
@@ -61,14 +60,14 @@ Session.prototype.tryDistribute_SetStoreFpgaAppProgram =
     addr: number,
     portAddr: number,
     distributeAddr: number,
-    distributeModle: number
+    distributeModle: number,
   ): Promise<ErrorType | null> {
     const req = createDistribute_SetStoreFpgaAppProgram(
       addr,
       portAddr,
       distributeAddr,
       false,
-      distributeModle
+      distributeModle,
     );
     return (await this.connection.trySend(req))?.ack ?? null;
   };

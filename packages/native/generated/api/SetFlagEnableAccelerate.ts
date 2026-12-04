@@ -1,6 +1,5 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetFlagEnableAccelerate(addr: number, bBroadcast: boolean, isOpen: boolean): Promise<void>;
@@ -10,7 +9,7 @@ declare module '@novastar/codec' {
 export default function createSetFlagEnableAccelerate<Broadcast extends boolean>(
   addr: number,
   bBroadcast: Broadcast,
-  isOpen: boolean
+  isOpen: boolean,
 ): Request<Broadcast> {
   const req = new Request(isOpen ? [1] : [0], bBroadcast, 'SetFlagEnableAccelerate');
   req.destination = addr;
@@ -21,7 +20,7 @@ Session.prototype.SetFlagEnableAccelerate = async function SetFlagEnableAccelera
   this: Session,
   addr: number,
   bBroadcast: boolean,
-  isOpen: boolean
+  isOpen: boolean,
 ): Promise<void> {
   const req = createSetFlagEnableAccelerate(addr, bBroadcast, isOpen);
   await this.connection.send(req);
@@ -29,7 +28,7 @@ Session.prototype.SetFlagEnableAccelerate = async function SetFlagEnableAccelera
 Session.prototype.trySetFlagEnableAccelerate = async function trySetFlagEnableAccelerate(
   this: Session,
   addr: number,
-  isOpen: boolean
+  isOpen: boolean,
 ): Promise<ErrorType | null> {
   const req = createSetFlagEnableAccelerate(addr, false, isOpen);
   return (await this.connection.trySend(req))?.ack ?? null;

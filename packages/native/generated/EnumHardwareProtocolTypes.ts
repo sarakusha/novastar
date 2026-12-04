@@ -7,9 +7,9 @@ export enum EnumHardwareProtocolTypesEnum {
 /**
  * Codec for {@link EnumHardwareProtocolTypesEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.ChipGroupManager.decompiled.cs:505
+ * @see Automatically generated from ../decompiled/Nova.LCT.ChipGroupManager.decompiled.cs:527
  */
 export const EnumHardwareProtocolTypes = EnumFromString(
   EnumHardwareProtocolTypesEnum,
-  'EnumHardwareProtocolTypes'
+  'EnumHardwareProtocolTypes',
 );

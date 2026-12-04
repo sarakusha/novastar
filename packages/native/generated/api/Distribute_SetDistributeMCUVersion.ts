@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     Distribute_SetDistributeMCUVersion(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       distributeAddr: number,
       bBroadcast: boolean,
-      mcuVersion: number
+      mcuVersion: number,
     ): Promise<void>;
     tryDistribute_SetDistributeMCUVersion(
       addr: number,
       portAddr: number,
       distributeAddr: number,
-      mcuVersion: number
+      mcuVersion: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createDistribute_SetDistributeMCUVersion<Broadcast exten
   portAddr: number,
   distributeAddr: number,
   bBroadcast: Broadcast,
-  mcuVersion: number
+  mcuVersion: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(mcuVersion, AddressMapping.Distribute_MCUVersionOccupancy);
   const req = new Request($data, bBroadcast, 'Distribute_SetDistributeMCUVersion');
@@ -41,14 +40,14 @@ Session.prototype.Distribute_SetDistributeMCUVersion =
     portAddr: number,
     distributeAddr: number,
     bBroadcast: boolean,
-    mcuVersion: number
+    mcuVersion: number,
   ): Promise<void> {
     const req = createDistribute_SetDistributeMCUVersion(
       addr,
       portAddr,
       distributeAddr,
       bBroadcast,
-      mcuVersion
+      mcuVersion,
     );
     await this.connection.send(req);
   };
@@ -58,14 +57,14 @@ Session.prototype.tryDistribute_SetDistributeMCUVersion =
     addr: number,
     portAddr: number,
     distributeAddr: number,
-    mcuVersion: number
+    mcuVersion: number,
   ): Promise<ErrorType | null> {
     const req = createDistribute_SetDistributeMCUVersion(
       addr,
       portAddr,
       distributeAddr,
       false,
-      mcuVersion
+      mcuVersion,
     );
     return (await this.connection.trySend(req))?.ack ?? null;
   };

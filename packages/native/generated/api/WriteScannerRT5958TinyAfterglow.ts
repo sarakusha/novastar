@@ -1,6 +1,5 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     WriteScannerRT5958TinyAfterglow(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      mutiChipRamA: number[] | Buffer
+      mutiChipRamA: number[] | Buffer,
     ): Promise<void>;
     tryWriteScannerRT5958TinyAfterglow(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      mutiChipRamA: number[] | Buffer
+      mutiChipRamA: number[] | Buffer,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createWriteScannerRT5958TinyAfterglow<Broadcast extends 
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  mutiChipRamA: number[] | Buffer
+  mutiChipRamA: number[] | Buffer,
 ): Request<Broadcast> {
   if (mutiChipRamA.length !== 0) throw new TypeError(`Invalid buffer size: ${mutiChipRamA.length}`);
   const req = new Request(mutiChipRamA, bBroadcast, 'WriteScannerRT5958TinyAfterglow');
@@ -40,14 +39,14 @@ Session.prototype.WriteScannerRT5958TinyAfterglow = async function WriteScannerR
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  mutiChipRamA: number[] | Buffer
+  mutiChipRamA: number[] | Buffer,
 ): Promise<void> {
   const req = createWriteScannerRT5958TinyAfterglow(
     addr,
     portAddr,
     scanBoardAddr,
     bBroadcast,
-    mutiChipRamA
+    mutiChipRamA,
   );
   await this.connection.send(req);
 };
@@ -57,14 +56,14 @@ Session.prototype.tryWriteScannerRT5958TinyAfterglow =
     addr: number,
     portAddr: number,
     scanBoardAddr: number,
-    mutiChipRamA: number[] | Buffer
+    mutiChipRamA: number[] | Buffer,
   ): Promise<ErrorType | null> {
     const req = createWriteScannerRT5958TinyAfterglow(
       addr,
       portAddr,
       scanBoardAddr,
       false,
-      mutiChipRamA
+      mutiChipRamA,
     );
     return (await this.connection.trySend(req))?.ack ?? null;
   };

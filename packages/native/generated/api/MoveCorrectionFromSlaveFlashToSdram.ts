@@ -1,7 +1,6 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
 import { CoefTypeEnum } from '../CoefType';
-
 declare module '@novastar/codec' {
   interface API {
     MoveCorrectionFromSlaveFlashToSdram(
@@ -9,13 +8,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      coef: CoefTypeEnum
+      coef: CoefTypeEnum,
     ): Promise<void>;
     tryMoveCorrectionFromSlaveFlashToSdram(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      coef: CoefTypeEnum
+      coef: CoefTypeEnum,
     ): Promise<ErrorType | null>;
   }
 }
@@ -24,12 +23,12 @@ export default function createMoveCorrectionFromSlaveFlashToSdram<Broadcast exte
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  coef: CoefTypeEnum
+  coef: CoefTypeEnum,
 ): Request<Broadcast> {
   const req = new Request(
     coef === CoefTypeEnum.MultiLayer ? Buffer.alloc(1) : [5],
     bBroadcast,
-    'MoveCorrectionFromSlaveFlashToSdram'
+    'MoveCorrectionFromSlaveFlashToSdram',
   );
   req.destination = addr;
   req.deviceType = 1;
@@ -48,14 +47,14 @@ Session.prototype.MoveCorrectionFromSlaveFlashToSdram =
     portAddr: number,
     scanBoardAddr: number,
     bBroadcast: boolean,
-    coef: CoefTypeEnum
+    coef: CoefTypeEnum,
   ): Promise<void> {
     const req = createMoveCorrectionFromSlaveFlashToSdram(
       addr,
       portAddr,
       scanBoardAddr,
       bBroadcast,
-      coef
+      coef,
     );
     await this.connection.send(req);
   };
@@ -65,14 +64,14 @@ Session.prototype.tryMoveCorrectionFromSlaveFlashToSdram =
     addr: number,
     portAddr: number,
     scanBoardAddr: number,
-    coef: CoefTypeEnum
+    coef: CoefTypeEnum,
   ): Promise<ErrorType | null> {
     const req = createMoveCorrectionFromSlaveFlashToSdram(
       addr,
       portAddr,
       scanBoardAddr,
       false,
-      coef
+      coef,
     );
     return (await this.connection.trySend(req))?.ack ?? null;
   };

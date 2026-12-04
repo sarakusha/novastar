@@ -1,41 +1,40 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
- // import
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
 export const ChipFM6353ExtendPropertyBase = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
-      RegFirst: common.withDefault(common.UInt16, 7536), // #944
-      RegSecond: common.withDefault(common.UInt16, 64853), // #957
-      RegThird: common.withDefault(common.UInt16, 16391), // #970
+      RegFirst: common.withDefault(common.UInt16, 7536), // #963
+      RegSecond: common.withDefault(common.UInt16, 64853), // #976
+      RegThird: common.withDefault(common.UInt16, 16391), // #989
       RegFourth: common.withDefault(common.UInt16, 64),
     }),
     t.partial({
-      LowAshPitsImprove: common.UInt8, // #996
-      IsElimateShadow: common.Bool, // #1009
-      Gain: common.UInt16, // #1022
-      LowGrayAdjustGrade: common.UInt8, // #1035
-      IsLowGrayAdjust: common.Bool, // #1048
-      IsLowGrayCompensate: common.Bool, // #1061
-      LowGrayCompensateGrade: common.UInt8, // #1074
-      IsFirstLineSlantsDark: common.Bool, // #1087
-      FirstLineSlantsDarkOptimization: common.UInt8, // #1100
+      LowAshPitsImprove: common.UInt8, // #1015
+      IsElimateShadow: common.Bool, // #1028
+      Gain: common.UInt16, // #1041
+      LowGrayAdjustGrade: common.UInt8, // #1054
+      IsLowGrayAdjust: common.Bool, // #1067
+      IsLowGrayCompensate: common.Bool, // #1080
+      LowGrayCompensateGrade: common.UInt8, // #1093
+      IsFirstLineSlantsDark: common.Bool, // #1106
+      FirstLineSlantsDarkOptimization: common.UInt8, // #1119
       IsUseNewModule: common.Bool,
     }),
   ],
-  'ChipFM6353ExtendPropertyBase'
+  'ChipFM6353ExtendPropertyBase',
 );
 /**
  * Codec for {@link ChipFM6353ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipFM6353.decompiled.cs:933
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipFM6353.decompiled.cs:952
  */
 export const ChipFM6353ExtendProperty = t.intersection(
   [
     ChipFM6353ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipFM6353ExtendProperty') }),
   ],
-  'ChipFM6353ExtendProperty'
+  'ChipFM6353ExtendProperty',
 );
 export interface ChipFM6353ExtendProperty extends t.TypeOf<typeof ChipFM6353ExtendProperty> {}

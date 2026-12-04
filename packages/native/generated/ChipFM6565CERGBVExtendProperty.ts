@@ -2,8 +2,7 @@ import * as t from 'io-ts';
 import * as common from '../lib/common';
 import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
 import { ChipFM6565CEExtendProperty } from './ChipFM6565CEExtendProperty'; // import
-import { ScanType, ScanTypeEnum } from './ScanType';
- // import
+import { ScanType, ScanTypeEnum } from './ScanType'; // import
 export const ChipFM6565CERGBVExtendPropertyBase = t.intersection(
   [
     ChipBaseExtendPropey,
@@ -35,7 +34,7 @@ export const ChipFM6565CERGBVExtendPropertyBase = t.intersection(
       SecondRegisterAddr: common.Int32,
     }),
   ],
-  'ChipFM6565CERGBVExtendPropertyBase'
+  'ChipFM6565CERGBVExtendPropertyBase',
 );
 /**
  * Codec for {@link ChipFM6565CERGBVExtendProperty}
@@ -47,10 +46,11 @@ export const ChipFM6565CERGBVExtendProperty = t.intersection(
     ChipFM6565CERGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipFM6565CERGBVExtendProperty') }),
   ],
-  'ChipFM6565CERGBVExtendProperty'
+  'ChipFM6565CERGBVExtendProperty',
 );
-export interface ChipFM6565CERGBVExtendProperty
-  extends t.TypeOf<typeof ChipFM6565CERGBVExtendProperty> {
+export interface ChipFM6565CERGBVExtendProperty extends t.TypeOf<
+  typeof ChipFM6565CERGBVExtendProperty
+> {
   RedProperty?: ChipFM6565CEExtendProperty;
   GreenProperty?: ChipFM6565CEExtendProperty;
   BlueProperty?: ChipFM6565CEExtendProperty;

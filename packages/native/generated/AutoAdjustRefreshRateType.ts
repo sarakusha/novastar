@@ -113,5 +113,5 @@ export enum AutoAdjustRefreshRateTypeEnum {
  */
 export const AutoAdjustRefreshRateType = EnumFromString(
   AutoAdjustRefreshRateTypeEnum,
-  'AutoAdjustRefreshRateType'
+  'AutoAdjustRefreshRateType',
 );

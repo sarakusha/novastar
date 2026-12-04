@@ -1,6 +1,5 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetUseColorAdjustMatrix(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      isEnableClrMatrix: boolean
+      isEnableClrMatrix: boolean,
     ): Promise<void>;
     trySetUseColorAdjustMatrix(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      isEnableClrMatrix: boolean
+      isEnableClrMatrix: boolean,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetUseColorAdjustMatrix<Broadcast extends boolean>
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  isEnableClrMatrix: boolean
+  isEnableClrMatrix: boolean,
 ): Request<Broadcast> {
   const req = new Request(isEnableClrMatrix ? [5] : [255], bBroadcast, 'SetUseColorAdjustMatrix');
   req.destination = addr;
@@ -39,14 +38,14 @@ Session.prototype.SetUseColorAdjustMatrix = async function SetUseColorAdjustMatr
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  isEnableClrMatrix: boolean
+  isEnableClrMatrix: boolean,
 ): Promise<void> {
   const req = createSetUseColorAdjustMatrix(
     addr,
     portAddr,
     scanBoardAddr,
     bBroadcast,
-    isEnableClrMatrix
+    isEnableClrMatrix,
   );
   await this.connection.send(req);
 };
@@ -55,14 +54,14 @@ Session.prototype.trySetUseColorAdjustMatrix = async function trySetUseColorAdju
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  isEnableClrMatrix: boolean
+  isEnableClrMatrix: boolean,
 ): Promise<ErrorType | null> {
   const req = createSetUseColorAdjustMatrix(
     addr,
     portAddr,
     scanBoardAddr,
     false,
-    isEnableClrMatrix
+    isEnableClrMatrix,
   );
   return (await this.connection.trySend(req))?.ack ?? null;
 };

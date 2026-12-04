@@ -1,6 +1,5 @@
 import { Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     ReadVoltageOfMonitorCard(
@@ -8,14 +7,14 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       readCountOfValtage: number,
-      beginIdnexOfValtage: number
+      beginIdnexOfValtage: number,
     ): Promise<Buffer>;
     tryReadVoltageOfMonitorCard(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
       readCountOfValtage: number,
-      beginIdnexOfValtage: number
+      beginIdnexOfValtage: number,
     ): Promise<Packet | null>;
   }
 }
@@ -24,11 +23,11 @@ export default function createReadVoltageOfMonitorCard(
   portAddr: number,
   scanBoardAddr: number,
   readCountOfValtage: number,
-  beginIdnexOfValtage: number
+  beginIdnexOfValtage: number,
 ): Request {
   const req = new Request(
     AddressMapping.Scanner_VoltageOfMonitorCardOccupancy * readCountOfValtage,
-    'ReadVoltageOfMonitorCard'
+    'ReadVoltageOfMonitorCard',
   );
   req.destination = addr;
   req.deviceType = 1;
@@ -45,14 +44,14 @@ Session.prototype.ReadVoltageOfMonitorCard = async function ReadVoltageOfMonitor
   portAddr: number,
   scanBoardAddr: number,
   readCountOfValtage: number,
-  beginIdnexOfValtage: number
+  beginIdnexOfValtage: number,
 ): Promise<Buffer> {
   const req = createReadVoltageOfMonitorCard(
     addr,
     portAddr,
     scanBoardAddr,
     readCountOfValtage,
-    beginIdnexOfValtage
+    beginIdnexOfValtage,
   );
   return (await this.connection.send(req)).data;
 };
@@ -62,14 +61,14 @@ Session.prototype.tryReadVoltageOfMonitorCard = async function tryReadVoltageOfM
   portAddr: number,
   scanBoardAddr: number,
   readCountOfValtage: number,
-  beginIdnexOfValtage: number
+  beginIdnexOfValtage: number,
 ): Promise<Packet | null> {
   const req = createReadVoltageOfMonitorCard(
     addr,
     portAddr,
     scanBoardAddr,
     readCountOfValtage,
-    beginIdnexOfValtage
+    beginIdnexOfValtage,
   );
   return this.connection.trySend(req);
 };

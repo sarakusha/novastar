@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetGenLinearScanBoardRunLineTable(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      genLinearTable: number
+      genLinearTable: number,
     ): Promise<void>;
     trySetGenLinearScanBoardRunLineTable(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      genLinearTable: number
+      genLinearTable: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,11 +22,11 @@ export default function createSetGenLinearScanBoardRunLineTable<Broadcast extend
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  genLinearTable: number
+  genLinearTable: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(
     genLinearTable,
-    AddressMapping.GenLinearScanBoardRunLineTableOccupancy
+    AddressMapping.GenLinearScanBoardRunLineTableOccupancy,
   );
   const req = new Request($data, bBroadcast, 'SetGenLinearScanBoardRunLineTable');
   req.destination = addr;
@@ -44,14 +43,14 @@ Session.prototype.SetGenLinearScanBoardRunLineTable =
     portAddr: number,
     scanBoardAddr: number,
     bBroadcast: boolean,
-    genLinearTable: number
+    genLinearTable: number,
   ): Promise<void> {
     const req = createSetGenLinearScanBoardRunLineTable(
       addr,
       portAddr,
       scanBoardAddr,
       bBroadcast,
-      genLinearTable
+      genLinearTable,
     );
     await this.connection.send(req);
   };
@@ -61,14 +60,14 @@ Session.prototype.trySetGenLinearScanBoardRunLineTable =
     addr: number,
     portAddr: number,
     scanBoardAddr: number,
-    genLinearTable: number
+    genLinearTable: number,
   ): Promise<ErrorType | null> {
     const req = createSetGenLinearScanBoardRunLineTable(
       addr,
       portAddr,
       scanBoardAddr,
       false,
-      genLinearTable
+      genLinearTable,
     );
     return (await this.connection.trySend(req))?.ack ?? null;
   };

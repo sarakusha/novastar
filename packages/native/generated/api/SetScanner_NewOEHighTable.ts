@@ -1,6 +1,5 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetScanner_NewOEHighTable(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      newOETable: number[] | Buffer
+      newOETable: number[] | Buffer,
     ): Promise<void>;
     trySetScanner_NewOEHighTable(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      newOETable: number[] | Buffer
+      newOETable: number[] | Buffer,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetScanner_NewOEHighTable<Broadcast extends boolea
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  newOETable: number[] | Buffer
+  newOETable: number[] | Buffer,
 ): Request<Broadcast> {
   if (newOETable.length !== AddressMapping.NewOEHighTableOccupancy)
     throw new TypeError(`Invalid buffer size: ${newOETable.length}`);
@@ -41,14 +40,14 @@ Session.prototype.SetScanner_NewOEHighTable = async function SetScanner_NewOEHig
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  newOETable: number[] | Buffer
+  newOETable: number[] | Buffer,
 ): Promise<void> {
   const req = createSetScanner_NewOEHighTable(
     addr,
     portAddr,
     scanBoardAddr,
     bBroadcast,
-    newOETable
+    newOETable,
   );
   await this.connection.send(req);
 };
@@ -57,7 +56,7 @@ Session.prototype.trySetScanner_NewOEHighTable = async function trySetScanner_Ne
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  newOETable: number[] | Buffer
+  newOETable: number[] | Buffer,
 ): Promise<ErrorType | null> {
   const req = createSetScanner_NewOEHighTable(addr, portAddr, scanBoardAddr, false, newOETable);
   return (await this.connection.trySend(req))?.ack ?? null;

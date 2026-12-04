@@ -1,6 +1,5 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetScanner18BitEnable(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      enable: boolean
+      enable: boolean,
     ): Promise<void>;
     trySetScanner18BitEnable(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      enable: boolean
+      enable: boolean,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetScanner18BitEnable<Broadcast extends boolean>(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  enable: boolean
+  enable: boolean,
 ): Request<Broadcast> {
   const req = new Request(enable ? [5] : [0], bBroadcast, 'SetScanner18BitEnable');
   req.destination = addr;
@@ -39,7 +38,7 @@ Session.prototype.SetScanner18BitEnable = async function SetScanner18BitEnable(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  enable: boolean
+  enable: boolean,
 ): Promise<void> {
   const req = createSetScanner18BitEnable(addr, portAddr, scanBoardAddr, bBroadcast, enable);
   await this.connection.send(req);
@@ -49,7 +48,7 @@ Session.prototype.trySetScanner18BitEnable = async function trySetScanner18BitEn
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  enable: boolean
+  enable: boolean,
 ): Promise<ErrorType | null> {
   const req = createSetScanner18BitEnable(addr, portAddr, scanBoardAddr, false, enable);
   return (await this.connection.trySend(req))?.ack ?? null;

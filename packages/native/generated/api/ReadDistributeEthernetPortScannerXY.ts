@@ -1,6 +1,5 @@
 import { Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     ReadDistributeEthernetPortScannerXY(
@@ -8,14 +7,14 @@ declare module '@novastar/codec' {
       portAddr: number,
       distributeAddr: number,
       portIndex: number,
-      scannerIndex: number
+      scannerIndex: number,
     ): Promise<Buffer>;
     tryReadDistributeEthernetPortScannerXY(
       addr: number,
       portAddr: number,
       distributeAddr: number,
       portIndex: number,
-      scannerIndex: number
+      scannerIndex: number,
     ): Promise<Packet | null>;
   }
 }
@@ -24,12 +23,12 @@ export default function createReadDistributeEthernetPortScannerXY(
   portAddr: number,
   distributeAddr: number,
   portIndex: number,
-  scannerIndex: number
+  scannerIndex: number,
 ): Request {
   const req = new Request(
     AddressMapping.DistributeEthernetPortScannerXOccupancy +
       AddressMapping.DistributeEthernetPortScannerYOccupancy,
-    'ReadDistributeEthernetPortScannerXY'
+    'ReadDistributeEthernetPortScannerXY',
   );
   req.destination = addr;
   req.deviceType = 3;
@@ -50,14 +49,14 @@ Session.prototype.ReadDistributeEthernetPortScannerXY =
     portAddr: number,
     distributeAddr: number,
     portIndex: number,
-    scannerIndex: number
+    scannerIndex: number,
   ): Promise<Buffer> {
     const req = createReadDistributeEthernetPortScannerXY(
       addr,
       portAddr,
       distributeAddr,
       portIndex,
-      scannerIndex
+      scannerIndex,
     );
     return (await this.connection.send(req)).data;
   };
@@ -68,14 +67,14 @@ Session.prototype.tryReadDistributeEthernetPortScannerXY =
     portAddr: number,
     distributeAddr: number,
     portIndex: number,
-    scannerIndex: number
+    scannerIndex: number,
   ): Promise<Packet | null> {
     const req = createReadDistributeEthernetPortScannerXY(
       addr,
       portAddr,
       distributeAddr,
       portIndex,
-      scannerIndex
+      scannerIndex,
     );
     return this.connection.trySend(req);
   };

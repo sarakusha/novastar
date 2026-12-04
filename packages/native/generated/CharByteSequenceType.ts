@@ -13,9 +13,9 @@ export enum CharByteSequenceTypeEnum {
 /**
  * Codec for {@link CharByteSequenceTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:73680
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:73710
  */
 export const CharByteSequenceType = EnumFromString(
   CharByteSequenceTypeEnum,
-  'CharByteSequenceType'
+  'CharByteSequenceType',
 );

@@ -1,6 +1,5 @@
 import { decodeUIntLE, Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     FuncCard_ReadPowerPortCtrlTotal(addr: number): Promise<number>;
@@ -10,7 +9,7 @@ declare module '@novastar/codec' {
 export default function createFuncCard_ReadPowerPortCtrlTotal(addr: number): Request {
   const req = new Request(
     AddressMapping.FuncCard_PowerPortCtrlTotalOccupancy,
-    'FuncCard_ReadPowerPortCtrlTotal'
+    'FuncCard_ReadPowerPortCtrlTotal',
   );
   req.destination = addr;
   req.address = AddressMapping.FuncCard_PowerPortCtrlTotalAddr;
@@ -18,7 +17,7 @@ export default function createFuncCard_ReadPowerPortCtrlTotal(addr: number): Req
 }
 Session.prototype.FuncCard_ReadPowerPortCtrlTotal = async function FuncCard_ReadPowerPortCtrlTotal(
   this: Session,
-  addr: number
+  addr: number,
 ): Promise<number> {
   const req = createFuncCard_ReadPowerPortCtrlTotal(addr);
   return decodeUIntLE(await this.connection.send(req));
@@ -26,7 +25,7 @@ Session.prototype.FuncCard_ReadPowerPortCtrlTotal = async function FuncCard_Read
 Session.prototype.tryFuncCard_ReadPowerPortCtrlTotal =
   async function tryFuncCard_ReadPowerPortCtrlTotal(
     this: Session,
-    addr: number
+    addr: number,
   ): Promise<Packet | null> {
     const req = createFuncCard_ReadPowerPortCtrlTotal(addr);
     return this.connection.trySend(req);

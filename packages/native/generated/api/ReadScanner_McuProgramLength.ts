@@ -1,28 +1,27 @@
 import { decodeUIntLE, Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     ReadScanner_McuProgramLength(
       addr: number,
       portAddr: number,
-      scanBoardAddr: number
+      scanBoardAddr: number,
     ): Promise<number>;
     tryReadScanner_McuProgramLength(
       addr: number,
       portAddr: number,
-      scanBoardAddr: number
+      scanBoardAddr: number,
     ): Promise<Packet | null>;
   }
 }
 export default function createReadScanner_McuProgramLength(
   addr: number,
   portAddr: number,
-  scanBoardAddr: number
+  scanBoardAddr: number,
 ): Request {
   const req = new Request(
     AddressMapping.Scanner_McuProgramLengthOccupancy,
-    'ReadScanner_McuProgramLength'
+    'ReadScanner_McuProgramLength',
   );
   req.destination = addr;
   req.deviceType = 1;
@@ -35,7 +34,7 @@ Session.prototype.ReadScanner_McuProgramLength = async function ReadScanner_McuP
   this: Session,
   addr: number,
   portAddr: number,
-  scanBoardAddr: number
+  scanBoardAddr: number,
 ): Promise<number> {
   const req = createReadScanner_McuProgramLength(addr, portAddr, scanBoardAddr);
   return decodeUIntLE(await this.connection.send(req));
@@ -44,7 +43,7 @@ Session.prototype.tryReadScanner_McuProgramLength = async function tryReadScanne
   this: Session,
   addr: number,
   portAddr: number,
-  scanBoardAddr: number
+  scanBoardAddr: number,
 ): Promise<Packet | null> {
   const req = createReadScanner_McuProgramLength(addr, portAddr, scanBoardAddr);
   return this.connection.trySend(req);

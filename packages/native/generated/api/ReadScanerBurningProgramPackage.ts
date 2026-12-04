@@ -1,18 +1,17 @@
 import { Packet, Request, Session } from '@novastar/codec';
-
 declare module '@novastar/codec' {
   interface API {
     ReadScanerBurningProgramPackage(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      readLength: number
+      readLength: number,
     ): Promise<Buffer>;
     tryReadScanerBurningProgramPackage(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      readLength: number
+      readLength: number,
     ): Promise<Packet | null>;
   }
 }
@@ -20,7 +19,7 @@ export default function createReadScanerBurningProgramPackage(
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  readLength: number
+  readLength: number,
 ): Request {
   const req = new Request(readLength, 'ReadScanerBurningProgramPackage');
   req.destination = addr;
@@ -35,7 +34,7 @@ Session.prototype.ReadScanerBurningProgramPackage = async function ReadScanerBur
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  readLength: number
+  readLength: number,
 ): Promise<Buffer> {
   const req = createReadScanerBurningProgramPackage(addr, portAddr, scanBoardAddr, readLength);
   return (await this.connection.send(req)).data;
@@ -46,7 +45,7 @@ Session.prototype.tryReadScanerBurningProgramPackage =
     addr: number,
     portAddr: number,
     scanBoardAddr: number,
-    readLength: number
+    readLength: number,
   ): Promise<Packet | null> {
     const req = createReadScanerBurningProgramPackage(addr, portAddr, scanBoardAddr, readLength);
     return this.connection.trySend(req);

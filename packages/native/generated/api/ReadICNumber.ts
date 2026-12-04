@@ -1,6 +1,5 @@
 import { decodeUIntLE, Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     ReadICNumber(addr: number, portAddr: number, scanBoardAddr: number): Promise<number>;
@@ -10,7 +9,7 @@ declare module '@novastar/codec' {
 export default function createReadICNumber(
   addr: number,
   portAddr: number,
-  scanBoardAddr: number
+  scanBoardAddr: number,
 ): Request {
   const req = new Request(AddressMapping.ICNumberOccupancy, 'ReadICNumber');
   req.destination = addr;
@@ -24,7 +23,7 @@ Session.prototype.ReadICNumber = async function ReadICNumber(
   this: Session,
   addr: number,
   portAddr: number,
-  scanBoardAddr: number
+  scanBoardAddr: number,
 ): Promise<number> {
   const req = createReadICNumber(addr, portAddr, scanBoardAddr);
   return decodeUIntLE(await this.connection.send(req));
@@ -33,7 +32,7 @@ Session.prototype.tryReadICNumber = async function tryReadICNumber(
   this: Session,
   addr: number,
   portAddr: number,
-  scanBoardAddr: number
+  scanBoardAddr: number,
 ): Promise<Packet | null> {
   const req = createReadICNumber(addr, portAddr, scanBoardAddr);
   return this.connection.trySend(req);

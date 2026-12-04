@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetGlobalBrightness(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      globalBrightness: number
+      globalBrightness: number,
     ): Promise<void>;
     trySetGlobalBrightness(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      globalBrightness: number
+      globalBrightness: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetGlobalBrightness<Broadcast extends boolean>(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  globalBrightness: number
+  globalBrightness: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(globalBrightness, AddressMapping.GlobalBrightnessOccupancy);
   const req = new Request($data, bBroadcast, 'SetGlobalBrightness');
@@ -40,14 +39,14 @@ Session.prototype.SetGlobalBrightness = async function SetGlobalBrightness(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  globalBrightness: number
+  globalBrightness: number,
 ): Promise<void> {
   const req = createSetGlobalBrightness(
     addr,
     portAddr,
     scanBoardAddr,
     bBroadcast,
-    globalBrightness
+    globalBrightness,
   );
   await this.connection.send(req);
 };
@@ -56,7 +55,7 @@ Session.prototype.trySetGlobalBrightness = async function trySetGlobalBrightness
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  globalBrightness: number
+  globalBrightness: number,
 ): Promise<ErrorType | null> {
   const req = createSetGlobalBrightness(addr, portAddr, scanBoardAddr, false, globalBrightness);
   return (await this.connection.trySend(req))?.ack ?? null;

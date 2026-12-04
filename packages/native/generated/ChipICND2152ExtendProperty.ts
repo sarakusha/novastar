@@ -1,7 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
- // import
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
 export const ChipICND2152ExtendPropertyBase = t.intersection(
   [
     ChipBaseExtendPropey,
@@ -21,7 +20,7 @@ export const ChipICND2152ExtendPropertyBase = t.intersection(
       CurrentGain: common.UInt8,
     }),
   ],
-  'ChipICND2152ExtendPropertyBase'
+  'ChipICND2152ExtendPropertyBase',
 );
 /**
  * Codec for {@link ChipICND2152ExtendProperty}
@@ -33,6 +32,6 @@ export const ChipICND2152ExtendProperty = t.intersection(
     ChipICND2152ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipICND2152ExtendProperty') }),
   ],
-  'ChipICND2152ExtendProperty'
+  'ChipICND2152ExtendProperty',
 );
 export interface ChipICND2152ExtendProperty extends t.TypeOf<typeof ChipICND2152ExtendProperty> {}

@@ -1,7 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
- // import
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
 export const ChipMBI5864ExtendPropertyBase = t.intersection(
   [
     ChipBaseExtendPropey,
@@ -23,7 +22,7 @@ export const ChipMBI5864ExtendPropertyBase = t.intersection(
       CurrentGain: common.UInt8,
     }),
   ],
-  'ChipMBI5864ExtendPropertyBase'
+  'ChipMBI5864ExtendPropertyBase',
 );
 /**
  * Codec for {@link ChipMBI5864ExtendProperty}
@@ -35,6 +34,6 @@ export const ChipMBI5864ExtendProperty = t.intersection(
     ChipMBI5864ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipMBI5864ExtendProperty') }),
   ],
-  'ChipMBI5864ExtendProperty'
+  'ChipMBI5864ExtendProperty',
 );
 export interface ChipMBI5864ExtendProperty extends t.TypeOf<typeof ChipMBI5864ExtendProperty> {}

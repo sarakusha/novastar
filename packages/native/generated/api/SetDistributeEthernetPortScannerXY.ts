@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetDistributeEthernetPortScannerXY(
@@ -11,7 +10,7 @@ declare module '@novastar/codec' {
       ethernetPortScannerX: number,
       ethernetPortScannerY: number,
       portIndex: number,
-      scannerIndex: number
+      scannerIndex: number,
     ): Promise<void>;
     trySetDistributeEthernetPortScannerXY(
       addr: number,
@@ -20,7 +19,7 @@ declare module '@novastar/codec' {
       ethernetPortScannerX: number,
       ethernetPortScannerY: number,
       portIndex: number,
-      scannerIndex: number
+      scannerIndex: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -32,12 +31,12 @@ export default function createSetDistributeEthernetPortScannerXY<Broadcast exten
   ethernetPortScannerX: number,
   ethernetPortScannerY: number,
   portIndex: number,
-  scannerIndex: number
+  scannerIndex: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(
     (ethernetPortScannerX << 16) + ethernetPortScannerY,
     AddressMapping.DistributeEthernetPortScannerXOccupancy +
-      AddressMapping.DistributeEthernetPortScannerYOccupancy
+      AddressMapping.DistributeEthernetPortScannerYOccupancy,
   );
   const req = new Request($data, bBroadcast, 'SetDistributeEthernetPortScannerXY');
   req.destination = addr;
@@ -62,7 +61,7 @@ Session.prototype.SetDistributeEthernetPortScannerXY =
     ethernetPortScannerX: number,
     ethernetPortScannerY: number,
     portIndex: number,
-    scannerIndex: number
+    scannerIndex: number,
   ): Promise<void> {
     const req = createSetDistributeEthernetPortScannerXY(
       addr,
@@ -72,7 +71,7 @@ Session.prototype.SetDistributeEthernetPortScannerXY =
       ethernetPortScannerX,
       ethernetPortScannerY,
       portIndex,
-      scannerIndex
+      scannerIndex,
     );
     await this.connection.send(req);
   };
@@ -85,7 +84,7 @@ Session.prototype.trySetDistributeEthernetPortScannerXY =
     ethernetPortScannerX: number,
     ethernetPortScannerY: number,
     portIndex: number,
-    scannerIndex: number
+    scannerIndex: number,
   ): Promise<ErrorType | null> {
     const req = createSetDistributeEthernetPortScannerXY(
       addr,
@@ -95,7 +94,7 @@ Session.prototype.trySetDistributeEthernetPortScannerXY =
       ethernetPortScannerX,
       ethernetPortScannerY,
       portIndex,
-      scannerIndex
+      scannerIndex,
     );
     return (await this.connection.trySend(req))?.ack ?? null;
   };

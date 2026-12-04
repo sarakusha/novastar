@@ -1,6 +1,5 @@
 import { decodeUIntLE, Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     ReadContrastValue(addr: number): Promise<number>;
@@ -15,14 +14,14 @@ export default function createReadContrastValue(addr: number): Request {
 }
 Session.prototype.ReadContrastValue = async function ReadContrastValue(
   this: Session,
-  addr: number
+  addr: number,
 ): Promise<number> {
   const req = createReadContrastValue(addr);
   return decodeUIntLE(await this.connection.send(req));
 };
 Session.prototype.tryReadContrastValue = async function tryReadContrastValue(
   this: Session,
-  addr: number
+  addr: number,
 ): Promise<Packet | null> {
   const req = createReadContrastValue(addr);
   return this.connection.trySend(req);

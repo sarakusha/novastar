@@ -1,7 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
- // import
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
 export const ChipFM6356ExtendPropertyBase = t.intersection(
   [
     ChipBaseExtendPropey,
@@ -23,7 +22,7 @@ export const ChipFM6356ExtendPropertyBase = t.intersection(
       ChipLibVersion: common.UInt8, // #202
     }),
   ],
-  'ChipFM6356ExtendPropertyBase'
+  'ChipFM6356ExtendPropertyBase',
 );
 /**
  * Codec for {@link ChipFM6356ExtendProperty}
@@ -35,6 +34,6 @@ export const ChipFM6356ExtendProperty = t.intersection(
     ChipFM6356ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipFM6356ExtendProperty') }),
   ],
-  'ChipFM6356ExtendProperty'
+  'ChipFM6356ExtendProperty',
 );
 export interface ChipFM6356ExtendProperty extends t.TypeOf<typeof ChipFM6356ExtendProperty> {}

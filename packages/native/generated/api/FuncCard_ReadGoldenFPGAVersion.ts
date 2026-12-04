@@ -1,6 +1,5 @@
 import { decodeUIntLE, Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     FuncCard_ReadGoldenFPGAVersion(addr: number): Promise<number>;
@@ -10,7 +9,7 @@ declare module '@novastar/codec' {
 export default function createFuncCard_ReadGoldenFPGAVersion(addr: number): Request {
   const req = new Request(
     AddressMapping.FuncCard_GoldenFPGAVersionOccupancy,
-    'FuncCard_ReadGoldenFPGAVersion'
+    'FuncCard_ReadGoldenFPGAVersion',
   );
   req.destination = addr;
   req.address = AddressMapping.FuncCard_GoldenFPGAVersionAddr;
@@ -18,7 +17,7 @@ export default function createFuncCard_ReadGoldenFPGAVersion(addr: number): Requ
 }
 Session.prototype.FuncCard_ReadGoldenFPGAVersion = async function FuncCard_ReadGoldenFPGAVersion(
   this: Session,
-  addr: number
+  addr: number,
 ): Promise<number> {
   const req = createFuncCard_ReadGoldenFPGAVersion(addr);
   return decodeUIntLE(await this.connection.send(req));
@@ -26,7 +25,7 @@ Session.prototype.FuncCard_ReadGoldenFPGAVersion = async function FuncCard_ReadG
 Session.prototype.tryFuncCard_ReadGoldenFPGAVersion =
   async function tryFuncCard_ReadGoldenFPGAVersion(
     this: Session,
-    addr: number
+    addr: number,
   ): Promise<Packet | null> {
     const req = createFuncCard_ReadGoldenFPGAVersion(addr);
     return this.connection.trySend(req);

@@ -1,27 +1,26 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
- // import
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
 export const Chip5359ExtendPropertyBase = t.intersection(
   [
     ChipBaseExtendPropey,
     t.partial({
-      OpenDetectionVoltage: common.UInt8, // #48200
-      CloseDetectionVoltage: common.UInt8, // #48213
-      CoarseGrade: common.UInt16, // #48226
-      AdvancedLowGayCompensation: common.UInt16, // #48239
-      LowGayCompensation: common.UInt16, // #48252
+      OpenDetectionVoltage: common.UInt8, // #48230
+      CloseDetectionVoltage: common.UInt8, // #48243
+      CoarseGrade: common.UInt16, // #48256
+      AdvancedLowGayCompensation: common.UInt16, // #48269
+      LowGayCompensation: common.UInt16, // #48282
     }),
   ],
-  'Chip5359ExtendPropertyBase'
+  'Chip5359ExtendPropertyBase',
 );
 /**
  * Codec for {@link Chip5359ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:48188
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:48218
  */
 export const Chip5359ExtendProperty = t.intersection(
   [Chip5359ExtendPropertyBase, t.partial({ '@_xsi:type': t.literal('Chip5359ExtendProperty') })],
-  'Chip5359ExtendProperty'
+  'Chip5359ExtendProperty',
 );
 export interface Chip5359ExtendProperty extends t.TypeOf<typeof Chip5359ExtendProperty> {}

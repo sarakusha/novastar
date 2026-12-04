@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     RecoveryCoefficientStore2SpiFlash(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      coefficientStore2SpiFlash: number
+      coefficientStore2SpiFlash: number,
     ): Promise<void>;
     tryRecoveryCoefficientStore2SpiFlash(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      coefficientStore2SpiFlash: number
+      coefficientStore2SpiFlash: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,11 +22,11 @@ export default function createRecoveryCoefficientStore2SpiFlash<Broadcast extend
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  coefficientStore2SpiFlash: number
+  coefficientStore2SpiFlash: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(
     coefficientStore2SpiFlash,
-    AddressMapping.CoefficientStore2SpiFlashOccupancy
+    AddressMapping.CoefficientStore2SpiFlashOccupancy,
   );
   const req = new Request($data, bBroadcast, 'RecoveryCoefficientStore2SpiFlash');
   req.destination = addr;
@@ -44,14 +43,14 @@ Session.prototype.RecoveryCoefficientStore2SpiFlash =
     portAddr: number,
     scanBoardAddr: number,
     bBroadcast: boolean,
-    coefficientStore2SpiFlash: number
+    coefficientStore2SpiFlash: number,
   ): Promise<void> {
     const req = createRecoveryCoefficientStore2SpiFlash(
       addr,
       portAddr,
       scanBoardAddr,
       bBroadcast,
-      coefficientStore2SpiFlash
+      coefficientStore2SpiFlash,
     );
     await this.connection.send(req);
   };
@@ -61,14 +60,14 @@ Session.prototype.tryRecoveryCoefficientStore2SpiFlash =
     addr: number,
     portAddr: number,
     scanBoardAddr: number,
-    coefficientStore2SpiFlash: number
+    coefficientStore2SpiFlash: number,
   ): Promise<ErrorType | null> {
     const req = createRecoveryCoefficientStore2SpiFlash(
       addr,
       portAddr,
       scanBoardAddr,
       false,
-      coefficientStore2SpiFlash
+      coefficientStore2SpiFlash,
     );
     return (await this.connection.trySend(req))?.ack ?? null;
   };

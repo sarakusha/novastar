@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetCoefficienceFromDvi(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      coefficienceFromDvi: number
+      coefficienceFromDvi: number,
     ): Promise<void>;
     trySetCoefficienceFromDvi(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      coefficienceFromDvi: number
+      coefficienceFromDvi: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetCoefficienceFromDvi<Broadcast extends boolean>(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  coefficienceFromDvi: number
+  coefficienceFromDvi: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(coefficienceFromDvi, AddressMapping.WriteCoefficienceFromDviOccupancy);
   const req = new Request($data, bBroadcast, 'SetCoefficienceFromDvi');
@@ -40,14 +39,14 @@ Session.prototype.SetCoefficienceFromDvi = async function SetCoefficienceFromDvi
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  coefficienceFromDvi: number
+  coefficienceFromDvi: number,
 ): Promise<void> {
   const req = createSetCoefficienceFromDvi(
     addr,
     portAddr,
     scanBoardAddr,
     bBroadcast,
-    coefficienceFromDvi
+    coefficienceFromDvi,
   );
   await this.connection.send(req);
 };
@@ -56,14 +55,14 @@ Session.prototype.trySetCoefficienceFromDvi = async function trySetCoefficienceF
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  coefficienceFromDvi: number
+  coefficienceFromDvi: number,
 ): Promise<ErrorType | null> {
   const req = createSetCoefficienceFromDvi(
     addr,
     portAddr,
     scanBoardAddr,
     false,
-    coefficienceFromDvi
+    coefficienceFromDvi,
   );
   return (await this.connection.trySend(req))?.ack ?? null;
 };

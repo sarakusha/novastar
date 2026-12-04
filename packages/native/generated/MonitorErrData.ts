@@ -3,23 +3,23 @@ import * as common from '../lib/common';
 /**
  * Codec for interface {@link MonitorErrData}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:76261
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:76289
  */
 export const MonitorErrData = t.partial(
   {
-    SBStatusErrCount: common.UInt32, // #76264
-    SmokeAlarmCount: common.UInt32, // #76266
-    TemperatureAlarmCount: common.UInt32, // #76268
-    HumidityAlarmCount: common.UInt32, // #76270
-    FanAlarmSwitchCount: common.UInt32, // #76272
-    PowerAlarmSwitchCount: common.UInt32, // #76274
-    SoketAlarmCount: common.UInt32, // #76276
-    BackPowerAlarmCount: common.UInt32, // #76278
-    MCStatusErrCount: common.UInt32, // #76280
-    GeneralSwitchErrCount: common.UInt32, // #76282
-    SenderDviExceptionCnt: common.UInt32, // #76284
-    SmartModuleStateErrCount: common.UInt32, // #76286
+    SBStatusErrCount: common.UInt32, // #76292
+    SmokeAlarmCount: common.UInt32, // #76294
+    TemperatureAlarmCount: common.UInt32, // #76296
+    HumidityAlarmCount: common.UInt32, // #76298
+    FanAlarmSwitchCount: common.UInt32, // #76300
+    PowerAlarmSwitchCount: common.UInt32, // #76302
+    SoketAlarmCount: common.UInt32, // #76304
+    BackPowerAlarmCount: common.UInt32, // #76306
+    MCStatusErrCount: common.UInt32, // #76308
+    GeneralSwitchErrCount: common.UInt32, // #76310
+    SenderDviExceptionCnt: common.UInt32, // #76312
+    SmartModuleStateErrCount: common.UInt32, // #76314
   },
-  'MonitorErrData'
+  'MonitorErrData',
 );
 export interface MonitorErrData extends t.TypeOf<typeof MonitorErrData> {}

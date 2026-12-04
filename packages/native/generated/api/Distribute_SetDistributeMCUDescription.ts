@@ -1,6 +1,5 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     Distribute_SetDistributeMCUDescription(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       distributeAddr: number,
       bBroadcast: boolean,
-      mcuDescription: number[] | Buffer
+      mcuDescription: number[] | Buffer,
     ): Promise<void>;
     tryDistribute_SetDistributeMCUDescription(
       addr: number,
       portAddr: number,
       distributeAddr: number,
-      mcuDescription: number[] | Buffer
+      mcuDescription: number[] | Buffer,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createDistribute_SetDistributeMCUDescription<Broadcast e
   portAddr: number,
   distributeAddr: number,
   bBroadcast: Broadcast,
-  mcuDescription: number[] | Buffer
+  mcuDescription: number[] | Buffer,
 ): Request<Broadcast> {
   if (mcuDescription.length !== AddressMapping.Distribute_MCUDescriptionOccupancy)
     throw new TypeError(`Invalid buffer size: ${mcuDescription.length}`);
@@ -42,14 +41,14 @@ Session.prototype.Distribute_SetDistributeMCUDescription =
     portAddr: number,
     distributeAddr: number,
     bBroadcast: boolean,
-    mcuDescription: number[] | Buffer
+    mcuDescription: number[] | Buffer,
   ): Promise<void> {
     const req = createDistribute_SetDistributeMCUDescription(
       addr,
       portAddr,
       distributeAddr,
       bBroadcast,
-      mcuDescription
+      mcuDescription,
     );
     await this.connection.send(req);
   };
@@ -59,14 +58,14 @@ Session.prototype.tryDistribute_SetDistributeMCUDescription =
     addr: number,
     portAddr: number,
     distributeAddr: number,
-    mcuDescription: number[] | Buffer
+    mcuDescription: number[] | Buffer,
   ): Promise<ErrorType | null> {
     const req = createDistribute_SetDistributeMCUDescription(
       addr,
       portAddr,
       distributeAddr,
       false,
-      mcuDescription
+      mcuDescription,
     );
     return (await this.connection.trySend(req))?.ack ?? null;
   };

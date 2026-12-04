@@ -1,6 +1,5 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetSender_FPGAProgramRemarks(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      sender_FPGAProgramRemarks: number[] | Buffer
+      sender_FPGAProgramRemarks: number[] | Buffer,
     ): Promise<void>;
     trySetSender_FPGAProgramRemarks(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      sender_FPGAProgramRemarks: number[] | Buffer
+      sender_FPGAProgramRemarks: number[] | Buffer,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetSender_FPGAProgramRemarks<Broadcast extends boo
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  sender_FPGAProgramRemarks: number[] | Buffer
+  sender_FPGAProgramRemarks: number[] | Buffer,
 ): Request<Broadcast> {
   if (sender_FPGAProgramRemarks.length !== AddressMapping.Sender_FPGAProgramRemarksOccupancy)
     throw new TypeError(`Invalid buffer size: ${sender_FPGAProgramRemarks.length}`);
@@ -40,14 +39,14 @@ Session.prototype.SetSender_FPGAProgramRemarks = async function SetSender_FPGAPr
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  sender_FPGAProgramRemarks: number[] | Buffer
+  sender_FPGAProgramRemarks: number[] | Buffer,
 ): Promise<void> {
   const req = createSetSender_FPGAProgramRemarks(
     addr,
     portAddr,
     scanBoardAddr,
     bBroadcast,
-    sender_FPGAProgramRemarks
+    sender_FPGAProgramRemarks,
   );
   await this.connection.send(req);
 };
@@ -56,14 +55,14 @@ Session.prototype.trySetSender_FPGAProgramRemarks = async function trySetSender_
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  sender_FPGAProgramRemarks: number[] | Buffer
+  sender_FPGAProgramRemarks: number[] | Buffer,
 ): Promise<ErrorType | null> {
   const req = createSetSender_FPGAProgramRemarks(
     addr,
     portAddr,
     scanBoardAddr,
     false,
-    sender_FPGAProgramRemarks
+    sender_FPGAProgramRemarks,
   );
   return (await this.connection.trySend(req))?.ack ?? null;
 };

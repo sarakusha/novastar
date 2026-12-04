@@ -1,20 +1,19 @@
 import { Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     GetScanerFunctionTable(Sender: number, portAddr: number, Scan: number): Promise<Buffer>;
     tryGetScanerFunctionTable(
       Sender: number,
       portAddr: number,
-      Scan: number
+      Scan: number,
     ): Promise<Packet | null>;
   }
 }
 export default function createGetScanerFunctionTable(
   Sender: number,
   portAddr: number,
-  Scan: number
+  Scan: number,
 ): Request {
   const req = new Request(AddressMapping.ScannerFunctionTableOccupancy, 'GetScanerFunctionTable');
   req.destination = Sender;
@@ -28,7 +27,7 @@ Session.prototype.GetScanerFunctionTable = async function GetScanerFunctionTable
   this: Session,
   Sender: number,
   portAddr: number,
-  Scan: number
+  Scan: number,
 ): Promise<Buffer> {
   const req = createGetScanerFunctionTable(Sender, portAddr, Scan);
   return (await this.connection.send(req)).data;
@@ -37,7 +36,7 @@ Session.prototype.tryGetScanerFunctionTable = async function tryGetScanerFunctio
   this: Session,
   Sender: number,
   portAddr: number,
-  Scan: number
+  Scan: number,
 ): Promise<Packet | null> {
   const req = createGetScanerFunctionTable(Sender, portAddr, Scan);
   return this.connection.trySend(req);

@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetCoefficientReloadFromSpiFlash(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      coefficientReloadFromSpiFlash: number
+      coefficientReloadFromSpiFlash: number,
     ): Promise<void>;
     trySetCoefficientReloadFromSpiFlash(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      coefficientReloadFromSpiFlash: number
+      coefficientReloadFromSpiFlash: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,11 +22,11 @@ export default function createSetCoefficientReloadFromSpiFlash<Broadcast extends
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  coefficientReloadFromSpiFlash: number
+  coefficientReloadFromSpiFlash: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(
     coefficientReloadFromSpiFlash,
-    AddressMapping.CoefficientReloadFromSpiFlashOccupancy
+    AddressMapping.CoefficientReloadFromSpiFlashOccupancy,
   );
   const req = new Request($data, bBroadcast, 'SetCoefficientReloadFromSpiFlash');
   req.destination = addr;
@@ -44,14 +43,14 @@ Session.prototype.SetCoefficientReloadFromSpiFlash =
     portAddr: number,
     scanBoardAddr: number,
     bBroadcast: boolean,
-    coefficientReloadFromSpiFlash: number
+    coefficientReloadFromSpiFlash: number,
   ): Promise<void> {
     const req = createSetCoefficientReloadFromSpiFlash(
       addr,
       portAddr,
       scanBoardAddr,
       bBroadcast,
-      coefficientReloadFromSpiFlash
+      coefficientReloadFromSpiFlash,
     );
     await this.connection.send(req);
   };
@@ -61,14 +60,14 @@ Session.prototype.trySetCoefficientReloadFromSpiFlash =
     addr: number,
     portAddr: number,
     scanBoardAddr: number,
-    coefficientReloadFromSpiFlash: number
+    coefficientReloadFromSpiFlash: number,
   ): Promise<ErrorType | null> {
     const req = createSetCoefficientReloadFromSpiFlash(
       addr,
       portAddr,
       scanBoardAddr,
       false,
-      coefficientReloadFromSpiFlash
+      coefficientReloadFromSpiFlash,
     );
     return (await this.connection.trySend(req))?.ack ?? null;
   };

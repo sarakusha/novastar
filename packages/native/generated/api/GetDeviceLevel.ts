@@ -1,6 +1,5 @@
 import { decodeUIntLE, Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     GetDeviceLevel(addr: number): Promise<number>;
@@ -15,14 +14,14 @@ export default function createGetDeviceLevel(addr: number): Request {
 }
 Session.prototype.GetDeviceLevel = async function GetDeviceLevel(
   this: Session,
-  addr: number
+  addr: number,
 ): Promise<number> {
   const req = createGetDeviceLevel(addr);
   return decodeUIntLE(await this.connection.send(req));
 };
 Session.prototype.tryGetDeviceLevel = async function tryGetDeviceLevel(
   this: Session,
-  addr: number
+  addr: number,
 ): Promise<Packet | null> {
   const req = createGetDeviceLevel(addr);
   return this.connection.trySend(req);

@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetVirtualMap(addr: number, bBroadcast: boolean, virtualMap: number): Promise<void>;
@@ -10,7 +9,7 @@ declare module '@novastar/codec' {
 export default function createSetVirtualMap<Broadcast extends boolean>(
   addr: number,
   bBroadcast: Broadcast,
-  virtualMap: number
+  virtualMap: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(virtualMap, AddressMapping.VirtualMapOccupancy);
   const req = new Request($data, bBroadcast, 'SetVirtualMap');
@@ -22,7 +21,7 @@ Session.prototype.SetVirtualMap = async function SetVirtualMap(
   this: Session,
   addr: number,
   bBroadcast: boolean,
-  virtualMap: number
+  virtualMap: number,
 ): Promise<void> {
   const req = createSetVirtualMap(addr, bBroadcast, virtualMap);
   await this.connection.send(req);
@@ -30,7 +29,7 @@ Session.prototype.SetVirtualMap = async function SetVirtualMap(
 Session.prototype.trySetVirtualMap = async function trySetVirtualMap(
   this: Session,
   addr: number,
-  virtualMap: number
+  virtualMap: number,
 ): Promise<ErrorType | null> {
   const req = createSetVirtualMap(addr, false, virtualMap);
   return (await this.connection.trySend(req))?.ack ?? null;

@@ -1,8 +1,7 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
 import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipNT27002SExtendProperty } from './ChipNT27002SExtendProperty';
- // import
+import { ChipNT27002SExtendProperty } from './ChipNT27002SExtendProperty'; // import
 export const ChipNT27002SRGBVExtendPropertyBase = t.intersection(
   [
     ChipBaseExtendPropey,
@@ -10,87 +9,88 @@ export const ChipNT27002SRGBVExtendPropertyBase = t.intersection(
       REG_LENGTH: common.Int32_196,
     }),
     t.partial({
-      RedProperty: ChipNT27002SExtendProperty, // #981
-      GreenProperty: ChipNT27002SExtendProperty, // #983
-      BlueProperty: ChipNT27002SExtendProperty, // #985
-      VRedProperty: ChipNT27002SExtendProperty, // #987
-      IsUseNewModule: common.Bool, // #989
-      ChipLibVersion: common.UInt8, // #991
-      ScanType: common.UInt8, // #993
-      IsAdvancedMode: common.Bool, // #1008
-      MyRedGain: common.Int32, // #1020
-      RedRangeGain: common.UInt8, // #1035
-      MyGreenGain: common.Int32, // #1050
-      GreenRangeGain: common.UInt8, // #1065
-      MyBlueGain: common.Int32, // #1080
-      BlueRangeGain: common.UInt8, // #1095
-      GraySteps: common.Int32, // #1110
-      GetTrueGraySteps: common.Int32, // #1127
-      NO_GCLK: common.Int32, // #1156
-      F_gclk: common.Int32, // #1176
-      FrameStartTime: common.Int32, // #1200
-      ScanBetweenTime: common.Int32, // #1215
-      ShadowEliminationTime: common.Int32, // #1239
-      PrechargeTime: common.Int32, // #1254
-      ScanShadowEliminationTime: common.Int32, // #1269
-      ScanOpeningDelayTime: common.Int32, // #1285
-      ScanCloseingDelayTime: common.Int32, // #1301
-      ScanShadowEliminationVoltage: common.Int32, // #1317
-      ShadowEliminationVoltageR: common.Int32, // #1333
-      ShadowEliminationVoltageG: common.Int32, // #1349
-      ShadowEliminationVoltageB: common.Int32, // #1365
-      PulseWidthCompensationR: common.Int32, // #1381
-      PulseWidthCompensationG: common.Int32, // #1397
-      PulseWidthCompensationB: common.Int32, // #1413
-      PrechargeVoltagR: common.Int32, // #1429
-      PrechargeVoltagG: common.Int32, // #1445
-      PrechargeVoltagB: common.Int32, // #1461
-      ColorTemperature1R: common.Int32, // #1477
-      ColorTemperature1G: common.Int32, // #1493
-      ColorTemperature1B: common.Int32, // #1509
-      ColorTemperature2R: common.Int32, // #1525
-      ColorTemperature2G: common.Int32, // #1541
-      ColorTemperature2B: common.Int32, // #1557
-      ColorTemperature3R: common.Int32, // #1573
-      ColorTemperature3G: common.Int32, // #1589
-      ColorTemperature3B: common.Int32, // #1605
-      AbnormalStatePattern: common.Int32, // #1621
-      OpenVoltageR: common.Int32, // #1646
-      OpenVoltageG: common.Int32, // #1662
-      OpenVoltageB: common.Int32, // #1678
-      DICOpenDateReplication: common.Bool, // #1694
-      DICOpenDark: common.Bool, // #1710
-      SavingMode: common.Bool, // #1726
-      TemperatureSelevtorEn: common.Bool, // #1745
-      TemperatureSelevtorLevel: common.Int32, // #1761
-      ChannelCloseMode: common.Int32, // #1777
-      FileNumber: common.Int32, // #1789
-      FirstDataLen: common.Int32, // #1801
-      FirstStartIndex: common.Int32, // #1803
-      FirstRegisterAddr: common.Int32, // #1805
-      SecondDataLen: common.Int32, // #1807
-      SecondStartIndex: common.Int32, // #1809
-      SecondRegisterAddr: common.Int32, // #1811
-      SpecialDataLen: common.Int32, // #1813
+      RedProperty: ChipNT27002SExtendProperty, // #983
+      GreenProperty: ChipNT27002SExtendProperty, // #985
+      BlueProperty: ChipNT27002SExtendProperty, // #987
+      VRedProperty: ChipNT27002SExtendProperty, // #989
+      IsUseNewModule: common.Bool, // #991
+      ChipLibVersion: common.UInt8, // #993
+      ScanType: common.UInt8, // #995
+      IsAdvancedMode: common.Bool, // #1010
+      MyRedGain: common.Int32, // #1022
+      RedRangeGain: common.UInt8, // #1037
+      MyGreenGain: common.Int32, // #1052
+      GreenRangeGain: common.UInt8, // #1067
+      MyBlueGain: common.Int32, // #1082
+      BlueRangeGain: common.UInt8, // #1097
+      GraySteps: common.Int32, // #1112
+      GetTrueGraySteps: common.Int32, // #1129
+      NO_GCLK: common.Int32, // #1158
+      F_gclk: common.Int32, // #1178
+      FrameStartTime: common.Int32, // #1202
+      ScanBetweenTime: common.Int32, // #1217
+      ShadowEliminationTime: common.Int32, // #1241
+      PrechargeTime: common.Int32, // #1256
+      ScanShadowEliminationTime: common.Int32, // #1271
+      ScanOpeningDelayTime: common.Int32, // #1287
+      ScanCloseingDelayTime: common.Int32, // #1303
+      ScanShadowEliminationVoltage: common.Int32, // #1319
+      ShadowEliminationVoltageR: common.Int32, // #1335
+      ShadowEliminationVoltageG: common.Int32, // #1351
+      ShadowEliminationVoltageB: common.Int32, // #1367
+      PulseWidthCompensationR: common.Int32, // #1383
+      PulseWidthCompensationG: common.Int32, // #1399
+      PulseWidthCompensationB: common.Int32, // #1415
+      PrechargeVoltagR: common.Int32, // #1431
+      PrechargeVoltagG: common.Int32, // #1447
+      PrechargeVoltagB: common.Int32, // #1463
+      ColorTemperature1R: common.Int32, // #1479
+      ColorTemperature1G: common.Int32, // #1495
+      ColorTemperature1B: common.Int32, // #1511
+      ColorTemperature2R: common.Int32, // #1527
+      ColorTemperature2G: common.Int32, // #1543
+      ColorTemperature2B: common.Int32, // #1559
+      ColorTemperature3R: common.Int32, // #1575
+      ColorTemperature3G: common.Int32, // #1591
+      ColorTemperature3B: common.Int32, // #1607
+      AbnormalStatePattern: common.Int32, // #1623
+      OpenVoltageR: common.Int32, // #1648
+      OpenVoltageG: common.Int32, // #1664
+      OpenVoltageB: common.Int32, // #1680
+      DICOpenDateReplication: common.Bool, // #1696
+      DICOpenDark: common.Bool, // #1712
+      SavingMode: common.Bool, // #1728
+      TemperatureSelevtorEn: common.Bool, // #1747
+      TemperatureSelevtorLevel: common.Int32, // #1763
+      ChannelCloseMode: common.Int32, // #1779
+      FileNumber: common.Int32, // #1791
+      FirstDataLen: common.Int32, // #1803
+      FirstStartIndex: common.Int32, // #1805
+      FirstRegisterAddr: common.Int32, // #1807
+      SecondDataLen: common.Int32, // #1809
+      SecondStartIndex: common.Int32, // #1811
+      SecondRegisterAddr: common.Int32, // #1813
+      SpecialDataLen: common.Int32, // #1815
       SpecialRegisterAddr: common.UInt32,
     }),
   ],
-  'ChipNT27002SRGBVExtendPropertyBase'
+  'ChipNT27002SRGBVExtendPropertyBase',
 );
 /**
  * Codec for {@link ChipNT27002SRGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipNT27002S.decompiled.cs:974
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipNT27002S.decompiled.cs:976
  */
 export const ChipNT27002SRGBVExtendProperty = t.intersection(
   [
     ChipNT27002SRGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipNT27002SRGBVExtendProperty') }),
   ],
-  'ChipNT27002SRGBVExtendProperty'
+  'ChipNT27002SRGBVExtendProperty',
 );
-export interface ChipNT27002SRGBVExtendProperty
-  extends t.TypeOf<typeof ChipNT27002SRGBVExtendProperty> {
+export interface ChipNT27002SRGBVExtendProperty extends t.TypeOf<
+  typeof ChipNT27002SRGBVExtendProperty
+> {
   RedProperty?: ChipNT27002SExtendProperty;
   GreenProperty?: ChipNT27002SExtendProperty;
   BlueProperty?: ChipNT27002SExtendProperty;

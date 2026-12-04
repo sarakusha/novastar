@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetGroupNumInModule(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      groupNumInModule: number
+      groupNumInModule: number,
     ): Promise<void>;
     trySetGroupNumInModule(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      groupNumInModule: number
+      groupNumInModule: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetGroupNumInModule<Broadcast extends boolean>(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  groupNumInModule: number
+  groupNumInModule: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(groupNumInModule, AddressMapping.GroupNumInModuleOccupancy);
   const req = new Request($data, bBroadcast, 'SetGroupNumInModule');
@@ -40,14 +39,14 @@ Session.prototype.SetGroupNumInModule = async function SetGroupNumInModule(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  groupNumInModule: number
+  groupNumInModule: number,
 ): Promise<void> {
   const req = createSetGroupNumInModule(
     addr,
     portAddr,
     scanBoardAddr,
     bBroadcast,
-    groupNumInModule
+    groupNumInModule,
   );
   await this.connection.send(req);
 };
@@ -56,7 +55,7 @@ Session.prototype.trySetGroupNumInModule = async function trySetGroupNumInModule
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  groupNumInModule: number
+  groupNumInModule: number,
 ): Promise<ErrorType | null> {
   const req = createSetGroupNumInModule(addr, portAddr, scanBoardAddr, false, groupNumInModule);
   return (await this.connection.trySend(req))?.ack ?? null;

@@ -1,8 +1,7 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
 import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipICND2100ExtendProperty } from './ChipICND2100ExtendProperty';
- // import
+import { ChipICND2100ExtendProperty } from './ChipICND2100ExtendProperty'; // import
 export const ChipICND2100RGBVExtendPropertyBase = t.intersection(
   [
     ChipBaseExtendPropey,
@@ -19,7 +18,7 @@ export const ChipICND2100RGBVExtendPropertyBase = t.intersection(
       FirstStartIndex: common.Int32, // #1610
     }),
   ],
-  'ChipICND2100RGBVExtendPropertyBase'
+  'ChipICND2100RGBVExtendPropertyBase',
 );
 /**
  * Codec for {@link ChipICND2100RGBVExtendProperty}
@@ -31,10 +30,11 @@ export const ChipICND2100RGBVExtendProperty = t.intersection(
     ChipICND2100RGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipICND2100RGBVExtendProperty') }),
   ],
-  'ChipICND2100RGBVExtendProperty'
+  'ChipICND2100RGBVExtendProperty',
 );
-export interface ChipICND2100RGBVExtendProperty
-  extends t.TypeOf<typeof ChipICND2100RGBVExtendProperty> {
+export interface ChipICND2100RGBVExtendProperty extends t.TypeOf<
+  typeof ChipICND2100RGBVExtendProperty
+> {
   RedProperty?: ChipICND2100ExtendProperty;
   GreenProperty?: ChipICND2100ExtendProperty;
   BlueProperty?: ChipICND2100ExtendProperty;

@@ -1,6 +1,5 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetScanner_ColorRestore(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      colorRestore: number[] | Buffer
+      colorRestore: number[] | Buffer,
     ): Promise<void>;
     trySetScanner_ColorRestore(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      colorRestore: number[] | Buffer
+      colorRestore: number[] | Buffer,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetScanner_ColorRestore<Broadcast extends boolean>
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  colorRestore: number[] | Buffer
+  colorRestore: number[] | Buffer,
 ): Request<Broadcast> {
   if (colorRestore.length !== AddressMapping.ColorRestoreOccupancy)
     throw new TypeError(`Invalid buffer size: ${colorRestore.length}`);
@@ -41,14 +40,14 @@ Session.prototype.SetScanner_ColorRestore = async function SetScanner_ColorResto
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  colorRestore: number[] | Buffer
+  colorRestore: number[] | Buffer,
 ): Promise<void> {
   const req = createSetScanner_ColorRestore(
     addr,
     portAddr,
     scanBoardAddr,
     bBroadcast,
-    colorRestore
+    colorRestore,
   );
   await this.connection.send(req);
 };
@@ -57,7 +56,7 @@ Session.prototype.trySetScanner_ColorRestore = async function trySetScanner_Colo
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  colorRestore: number[] | Buffer
+  colorRestore: number[] | Buffer,
 ): Promise<ErrorType | null> {
   const req = createSetScanner_ColorRestore(addr, portAddr, scanBoardAddr, false, colorRestore);
   return (await this.connection.trySend(req))?.ack ?? null;

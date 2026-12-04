@@ -11,9 +11,9 @@ export enum RegistorCfgGroupTypeEnum {
 /**
  * Codec for {@link RegistorCfgGroupTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:76666
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:76694
  */
 export const RegistorCfgGroupType = EnumFromString(
   RegistorCfgGroupTypeEnum,
-  'RegistorCfgGroupType'
+  'RegistorCfgGroupType',
 );

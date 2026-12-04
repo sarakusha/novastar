@@ -1,8 +1,7 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
 import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipCFD335AExtendProperty } from './ChipCFD335AExtendProperty';
- // import
+import { ChipCFD335AExtendProperty } from './ChipCFD335AExtendProperty'; // import
 export const ChipCFD335ARGBVExtendPropertyBase = t.intersection(
   [
     ChipBaseExtendPropey,
@@ -30,7 +29,7 @@ export const ChipCFD335ARGBVExtendPropertyBase = t.intersection(
       FourthRegisterAddr: common.Int32, // #3445
     }),
   ],
-  'ChipCFD335ARGBVExtendPropertyBase'
+  'ChipCFD335ARGBVExtendPropertyBase',
 );
 /**
  * Codec for {@link ChipCFD335ARGBVExtendProperty}
@@ -42,10 +41,11 @@ export const ChipCFD335ARGBVExtendProperty = t.intersection(
     ChipCFD335ARGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipCFD335ARGBVExtendProperty') }),
   ],
-  'ChipCFD335ARGBVExtendProperty'
+  'ChipCFD335ARGBVExtendProperty',
 );
-export interface ChipCFD335ARGBVExtendProperty
-  extends t.TypeOf<typeof ChipCFD335ARGBVExtendProperty> {
+export interface ChipCFD335ARGBVExtendProperty extends t.TypeOf<
+  typeof ChipCFD335ARGBVExtendProperty
+> {
   RedProperty?: ChipCFD335AExtendProperty;
   GreenProperty?: ChipCFD335AExtendProperty;
   BlueProperty?: ChipCFD335AExtendProperty;

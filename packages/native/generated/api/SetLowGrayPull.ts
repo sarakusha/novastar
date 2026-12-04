@@ -1,6 +1,5 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetLowGrayPull(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      data: number
+      data: number,
     ): Promise<void>;
     trySetLowGrayPull(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      data: number
+      data: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetLowGrayPull<Broadcast extends boolean>(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  data: number
+  data: number,
 ): Request<Broadcast> {
   const req = new Request([data], bBroadcast, 'SetLowGrayPull');
   req.destination = addr;
@@ -39,7 +38,7 @@ Session.prototype.SetLowGrayPull = async function SetLowGrayPull(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  data: number
+  data: number,
 ): Promise<void> {
   const req = createSetLowGrayPull(addr, portAddr, scanBoardAddr, bBroadcast, data);
   await this.connection.send(req);
@@ -49,7 +48,7 @@ Session.prototype.trySetLowGrayPull = async function trySetLowGrayPull(
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  data: number
+  data: number,
 ): Promise<ErrorType | null> {
   const req = createSetLowGrayPull(addr, portAddr, scanBoardAddr, false, data);
   return (await this.connection.trySend(req))?.ack ?? null;

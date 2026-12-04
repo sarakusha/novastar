@@ -1,6 +1,5 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     Set2038SBlankOptimizationLevel1(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      blankLevelValue: number
+      blankLevelValue: number,
     ): Promise<void>;
     trySet2038SBlankOptimizationLevel1(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      blankLevelValue: number
+      blankLevelValue: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSet2038SBlankOptimizationLevel1<Broadcast extends 
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  blankLevelValue: number
+  blankLevelValue: number,
 ): Request<Broadcast> {
   const req = new Request([blankLevelValue], bBroadcast, 'Set2038SBlankOptimizationLevel1');
   req.destination = addr;
@@ -39,14 +38,14 @@ Session.prototype.Set2038SBlankOptimizationLevel1 = async function Set2038SBlank
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  blankLevelValue: number
+  blankLevelValue: number,
 ): Promise<void> {
   const req = createSet2038SBlankOptimizationLevel1(
     addr,
     portAddr,
     scanBoardAddr,
     bBroadcast,
-    blankLevelValue
+    blankLevelValue,
   );
   await this.connection.send(req);
 };
@@ -56,14 +55,14 @@ Session.prototype.trySet2038SBlankOptimizationLevel1 =
     addr: number,
     portAddr: number,
     scanBoardAddr: number,
-    blankLevelValue: number
+    blankLevelValue: number,
   ): Promise<ErrorType | null> {
     const req = createSet2038SBlankOptimizationLevel1(
       addr,
       portAddr,
       scanBoardAddr,
       false,
-      blankLevelValue
+      blankLevelValue,
     );
     return (await this.connection.trySend(req))?.ack ?? null;
   };

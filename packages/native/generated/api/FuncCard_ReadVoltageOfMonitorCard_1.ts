@@ -1,6 +1,5 @@
 import { Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     FuncCard_ReadVoltageOfMonitorCard_1(
@@ -8,14 +7,14 @@ declare module '@novastar/codec' {
       portAddr: number,
       funcCardAddr: number,
       readCountOfValtage: number,
-      beginIdnexOfValtage: number
+      beginIdnexOfValtage: number,
     ): Promise<Buffer>;
     tryFuncCard_ReadVoltageOfMonitorCard_1(
       addr: number,
       portAddr: number,
       funcCardAddr: number,
       readCountOfValtage: number,
-      beginIdnexOfValtage: number
+      beginIdnexOfValtage: number,
     ): Promise<Packet | null>;
   }
 }
@@ -24,11 +23,11 @@ export default function createFuncCard_ReadVoltageOfMonitorCard_1(
   portAddr: number,
   funcCardAddr: number,
   readCountOfValtage: number,
-  beginIdnexOfValtage: number
+  beginIdnexOfValtage: number,
 ): Request {
   const req = new Request(
     AddressMapping.FuncCard_VoltageOfMonitorCardOccupancy * readCountOfValtage,
-    'FuncCard_ReadVoltageOfMonitorCard_1'
+    'FuncCard_ReadVoltageOfMonitorCard_1',
   );
   req.destination = addr;
   req.deviceType = 2;
@@ -46,14 +45,14 @@ Session.prototype.FuncCard_ReadVoltageOfMonitorCard_1 =
     portAddr: number,
     funcCardAddr: number,
     readCountOfValtage: number,
-    beginIdnexOfValtage: number
+    beginIdnexOfValtage: number,
   ): Promise<Buffer> {
     const req = createFuncCard_ReadVoltageOfMonitorCard_1(
       addr,
       portAddr,
       funcCardAddr,
       readCountOfValtage,
-      beginIdnexOfValtage
+      beginIdnexOfValtage,
     );
     return (await this.connection.send(req)).data;
   };
@@ -64,14 +63,14 @@ Session.prototype.tryFuncCard_ReadVoltageOfMonitorCard_1 =
     portAddr: number,
     funcCardAddr: number,
     readCountOfValtage: number,
-    beginIdnexOfValtage: number
+    beginIdnexOfValtage: number,
   ): Promise<Packet | null> {
     const req = createFuncCard_ReadVoltageOfMonitorCard_1(
       addr,
       portAddr,
       funcCardAddr,
       readCountOfValtage,
-      beginIdnexOfValtage
+      beginIdnexOfValtage,
     );
     return this.connection.trySend(req);
   };

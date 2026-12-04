@@ -11,5 +11,5 @@ export enum SourceSelectLoadModeEnum {
  */
 export const SourceSelectLoadMode = EnumFromString(
   SourceSelectLoadModeEnum,
-  'SourceSelectLoadMode'
+  'SourceSelectLoadMode',
 );

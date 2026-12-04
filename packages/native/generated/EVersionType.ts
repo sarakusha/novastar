@@ -12,6 +12,6 @@ export enum EVersionTypeEnum {
 /**
  * Codec for {@link EVersionTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:74257
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:74287
  */
 export const EVersionType = EnumFromString(EVersionTypeEnum, 'EVersionType');

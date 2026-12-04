@@ -24,7 +24,7 @@ export const SetBrightData = t.intersection(
       SelectAdjustMode: AdjustMode,
     }),
   ],
-  'SetBrightData'
+  'SetBrightData',
 );
 export interface SetBrightData extends t.TypeOf<typeof SetBrightData> {
   SelectAdjustMode?: AdjustModeEnum;

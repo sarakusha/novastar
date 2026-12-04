@@ -1,7 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
- // import
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
 export const ChipSM16380ExtendPropertyBase = t.intersection(
   [
     ChipBaseExtendPropey,
@@ -9,32 +8,32 @@ export const ChipSM16380ExtendPropertyBase = t.intersection(
       RegisterArray: common.XMLArray(common.UInt16, 'ushort'),
     }),
     t.partial({
-      FirstRegValue: common.UInt16, // #997
-      SecondRegValue: common.UInt16, // #999
-      ShadowEliminationLevel: common.UInt8, // #1001
-      ShadowEliminationTime: common.UInt8, // #1013
-      ShadowEliminationEnable: common.Bool, // #1025
-      FirstLineDarkCompensationLevel: common.UInt8, // #1037
-      LowGrayCompsention: common.UInt8, // #1049
-      CrossEliminationLevel: common.UInt8, // #1061
-      GrayScaleUniformity: common.UInt8, // #1073
-      CouplingOptimization: common.Int32, // #1085
-      EnergySavingMode: common.UInt8, // #1097
+      FirstRegValue: common.UInt16, // #1004
+      SecondRegValue: common.UInt16, // #1006
+      ShadowEliminationLevel: common.UInt8, // #1008
+      ShadowEliminationTime: common.UInt8, // #1020
+      ShadowEliminationEnable: common.Bool, // #1032
+      FirstLineDarkCompensationLevel: common.UInt8, // #1044
+      LowGrayCompsention: common.UInt8, // #1056
+      CrossEliminationLevel: common.UInt8, // #1068
+      GrayScaleUniformity: common.UInt8, // #1080
+      CouplingOptimization: common.Int32, // #1092
+      EnergySavingMode: common.UInt8, // #1104
       EnergySavingEnable: common.Bool,
     }),
   ],
-  'ChipSM16380ExtendPropertyBase'
+  'ChipSM16380ExtendPropertyBase',
 );
 /**
  * Codec for {@link ChipSM16380ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipSM16380.decompiled.cs:990
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipSM16380.decompiled.cs:998
  */
 export const ChipSM16380ExtendProperty = t.intersection(
   [
     ChipSM16380ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipSM16380ExtendProperty') }),
   ],
-  'ChipSM16380ExtendProperty'
+  'ChipSM16380ExtendProperty',
 );
 export interface ChipSM16380ExtendProperty extends t.TypeOf<typeof ChipSM16380ExtendProperty> {}

@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetRebootWorkMCUProgram(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      rebootWorkMCUProgram: number
+      rebootWorkMCUProgram: number,
     ): Promise<void>;
     trySetRebootWorkMCUProgram(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      rebootWorkMCUProgram: number
+      rebootWorkMCUProgram: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetRebootWorkMCUProgram<Broadcast extends boolean>
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  rebootWorkMCUProgram: number
+  rebootWorkMCUProgram: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(rebootWorkMCUProgram, AddressMapping.RebootWorkMCUProgramOccupancy);
   const req = new Request($data, bBroadcast, 'SetRebootWorkMCUProgram');
@@ -40,14 +39,14 @@ Session.prototype.SetRebootWorkMCUProgram = async function SetRebootWorkMCUProgr
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  rebootWorkMCUProgram: number
+  rebootWorkMCUProgram: number,
 ): Promise<void> {
   const req = createSetRebootWorkMCUProgram(
     addr,
     portAddr,
     scanBoardAddr,
     bBroadcast,
-    rebootWorkMCUProgram
+    rebootWorkMCUProgram,
   );
   await this.connection.send(req);
 };
@@ -56,14 +55,14 @@ Session.prototype.trySetRebootWorkMCUProgram = async function trySetRebootWorkMC
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  rebootWorkMCUProgram: number
+  rebootWorkMCUProgram: number,
 ): Promise<ErrorType | null> {
   const req = createSetRebootWorkMCUProgram(
     addr,
     portAddr,
     scanBoardAddr,
     false,
-    rebootWorkMCUProgram
+    rebootWorkMCUProgram,
   );
   return (await this.connection.trySend(req))?.ack ?? null;
 };

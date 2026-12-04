@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetRowChangePoint(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      rowChangePoint: number
+      rowChangePoint: number,
     ): Promise<void>;
     trySetRowChangePoint(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      rowChangePoint: number
+      rowChangePoint: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetRowChangePoint<Broadcast extends boolean>(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  rowChangePoint: number
+  rowChangePoint: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(rowChangePoint, AddressMapping.RowChangePointOccupancy);
   const req = new Request($data, bBroadcast, 'SetRowChangePoint');
@@ -40,7 +39,7 @@ Session.prototype.SetRowChangePoint = async function SetRowChangePoint(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  rowChangePoint: number
+  rowChangePoint: number,
 ): Promise<void> {
   const req = createSetRowChangePoint(addr, portAddr, scanBoardAddr, bBroadcast, rowChangePoint);
   await this.connection.send(req);
@@ -50,7 +49,7 @@ Session.prototype.trySetRowChangePoint = async function trySetRowChangePoint(
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  rowChangePoint: number
+  rowChangePoint: number,
 ): Promise<ErrorType | null> {
   const req = createSetRowChangePoint(addr, portAddr, scanBoardAddr, false, rowChangePoint);
   return (await this.connection.trySend(req))?.ack ?? null;

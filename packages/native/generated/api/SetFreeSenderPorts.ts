@@ -1,6 +1,5 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetFreeSenderPorts(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       bBroadcast: boolean,
       datas: number[] | Buffer,
       portInde: number,
-      freeIndex: number
+      freeIndex: number,
     ): Promise<void>;
     trySetFreeSenderPorts(
       senderAddr: number,
       datas: number[] | Buffer,
       portInde: number,
-      freeIndex: number
+      freeIndex: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetFreeSenderPorts<Broadcast extends boolean>(
   bBroadcast: Broadcast,
   datas: number[] | Buffer,
   portInde: number,
-  freeIndex: number
+  freeIndex: number,
 ): Request<Broadcast> {
   const req = new Request(datas, bBroadcast, 'SetFreeSenderPorts');
   req.destination = senderAddr;
@@ -36,7 +35,7 @@ Session.prototype.SetFreeSenderPorts = async function SetFreeSenderPorts(
   bBroadcast: boolean,
   datas: number[] | Buffer,
   portInde: number,
-  freeIndex: number
+  freeIndex: number,
 ): Promise<void> {
   const req = createSetFreeSenderPorts(senderAddr, bBroadcast, datas, portInde, freeIndex);
   await this.connection.send(req);
@@ -46,7 +45,7 @@ Session.prototype.trySetFreeSenderPorts = async function trySetFreeSenderPorts(
   senderAddr: number,
   datas: number[] | Buffer,
   portInde: number,
-  freeIndex: number
+  freeIndex: number,
 ): Promise<ErrorType | null> {
   const req = createSetFreeSenderPorts(senderAddr, false, datas, portInde, freeIndex);
   return (await this.connection.trySend(req))?.ack ?? null;

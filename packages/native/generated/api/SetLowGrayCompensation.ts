@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetLowGrayCompensation(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      lowGrayCpt: number
+      lowGrayCpt: number,
     ): Promise<void>;
     trySetLowGrayCompensation(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      lowGrayCpt: number
+      lowGrayCpt: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetLowGrayCompensation<Broadcast extends boolean>(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  lowGrayCpt: number
+  lowGrayCpt: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(lowGrayCpt, AddressMapping.LowGrayCompensationOccupancy);
   const req = new Request($data, bBroadcast, 'SetLowGrayCompensation');
@@ -40,7 +39,7 @@ Session.prototype.SetLowGrayCompensation = async function SetLowGrayCompensation
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  lowGrayCpt: number
+  lowGrayCpt: number,
 ): Promise<void> {
   const req = createSetLowGrayCompensation(addr, portAddr, scanBoardAddr, bBroadcast, lowGrayCpt);
   await this.connection.send(req);
@@ -50,7 +49,7 @@ Session.prototype.trySetLowGrayCompensation = async function trySetLowGrayCompen
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  lowGrayCpt: number
+  lowGrayCpt: number,
 ): Promise<ErrorType | null> {
   const req = createSetLowGrayCompensation(addr, portAddr, scanBoardAddr, false, lowGrayCpt);
   return (await this.connection.trySend(req))?.ack ?? null;

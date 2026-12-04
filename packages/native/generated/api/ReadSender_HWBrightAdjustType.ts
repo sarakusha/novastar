@@ -1,6 +1,5 @@
 import { decodeUIntLE, Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     ReadSender_HWBrightAdjustType(addr: number): Promise<number>;
@@ -10,7 +9,7 @@ declare module '@novastar/codec' {
 export default function createReadSender_HWBrightAdjustType(addr: number): Request {
   const req = new Request(
     AddressMapping.Sender_HWBrightAdjustTypeOccupancy,
-    'ReadSender_HWBrightAdjustType'
+    'ReadSender_HWBrightAdjustType',
   );
   req.destination = addr;
   req.address = AddressMapping.Sender_HWBrightAdjustTypeAddr;
@@ -18,7 +17,7 @@ export default function createReadSender_HWBrightAdjustType(addr: number): Reque
 }
 Session.prototype.ReadSender_HWBrightAdjustType = async function ReadSender_HWBrightAdjustType(
   this: Session,
-  addr: number
+  addr: number,
 ): Promise<number> {
   const req = createReadSender_HWBrightAdjustType(addr);
   return decodeUIntLE(await this.connection.send(req));
@@ -26,7 +25,7 @@ Session.prototype.ReadSender_HWBrightAdjustType = async function ReadSender_HWBr
 Session.prototype.tryReadSender_HWBrightAdjustType =
   async function tryReadSender_HWBrightAdjustType(
     this: Session,
-    addr: number
+    addr: number,
   ): Promise<Packet | null> {
     const req = createReadSender_HWBrightAdjustType(addr);
     return this.connection.trySend(req);

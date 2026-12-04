@@ -8,6 +8,6 @@ export enum ViderTypEnum {
 /**
  * Codec for {@link ViderTypEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:74294
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:74324
  */
 export const ViderTyp = EnumFromString(ViderTypEnum, 'ViderTyp');

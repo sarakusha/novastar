@@ -1,7 +1,6 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
 import { SmartSetModeEnum } from '../SmartSetMode';
-
 declare module '@novastar/codec' {
   interface API {
     SetSmartSetMode(
@@ -9,13 +8,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      smartMode: SmartSetModeEnum
+      smartMode: SmartSetModeEnum,
     ): Promise<void>;
     trySetSmartSetMode(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      smartMode: SmartSetModeEnum
+      smartMode: SmartSetModeEnum,
     ): Promise<ErrorType | null>;
   }
 }
@@ -24,7 +23,7 @@ export default function createSetSmartSetMode<Broadcast extends boolean>(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  smartMode: SmartSetModeEnum
+  smartMode: SmartSetModeEnum,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(smartMode, AddressMapping.SmartSetModeOccupancy);
   const req = new Request($data, bBroadcast, 'SetSmartSetMode');
@@ -41,7 +40,7 @@ Session.prototype.SetSmartSetMode = async function SetSmartSetMode(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  smartMode: SmartSetModeEnum
+  smartMode: SmartSetModeEnum,
 ): Promise<void> {
   const req = createSetSmartSetMode(addr, portAddr, scanBoardAddr, bBroadcast, smartMode);
   await this.connection.send(req);
@@ -51,7 +50,7 @@ Session.prototype.trySetSmartSetMode = async function trySetSmartSetMode(
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  smartMode: SmartSetModeEnum
+  smartMode: SmartSetModeEnum,
 ): Promise<ErrorType | null> {
   const req = createSetSmartSetMode(addr, portAddr, scanBoardAddr, false, smartMode);
   return (await this.connection.trySend(req))?.ack ?? null;

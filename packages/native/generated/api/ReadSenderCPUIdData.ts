@@ -1,5 +1,4 @@
 import { Packet, Request, Session } from '@novastar/codec';
-
 declare module '@novastar/codec' {
   interface API {
     ReadSenderCPUIdData(addr: number): Promise<Buffer>;
@@ -14,14 +13,14 @@ export default function createReadSenderCPUIdData(addr: number): Request {
 }
 Session.prototype.ReadSenderCPUIdData = async function ReadSenderCPUIdData(
   this: Session,
-  addr: number
+  addr: number,
 ): Promise<Buffer> {
   const req = createReadSenderCPUIdData(addr);
   return (await this.connection.send(req)).data;
 };
 Session.prototype.tryReadSenderCPUIdData = async function tryReadSenderCPUIdData(
   this: Session,
-  addr: number
+  addr: number,
 ): Promise<Packet | null> {
   const req = createReadSenderCPUIdData(addr);
   return this.connection.trySend(req);

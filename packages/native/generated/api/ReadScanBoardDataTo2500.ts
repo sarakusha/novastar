@@ -1,19 +1,18 @@
 import { Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     ReadScanBoardDataTo2500(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      length: number
+      length: number,
     ): Promise<Buffer>;
     tryReadScanBoardDataTo2500(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      length: number
+      length: number,
     ): Promise<Packet | null>;
   }
 }
@@ -21,7 +20,7 @@ export default function createReadScanBoardDataTo2500(
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  length: number
+  length: number,
 ): Request {
   const req = new Request(length, 'ReadScanBoardDataTo2500');
   req.destination = addr;
@@ -36,7 +35,7 @@ Session.prototype.ReadScanBoardDataTo2500 = async function ReadScanBoardDataTo25
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  length: number
+  length: number,
 ): Promise<Buffer> {
   const req = createReadScanBoardDataTo2500(addr, portAddr, scanBoardAddr, length);
   return (await this.connection.send(req)).data;
@@ -46,7 +45,7 @@ Session.prototype.tryReadScanBoardDataTo2500 = async function tryReadScanBoardDa
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  length: number
+  length: number,
 ): Promise<Packet | null> {
   const req = createReadScanBoardDataTo2500(addr, portAddr, scanBoardAddr, length);
   return this.connection.trySend(req);

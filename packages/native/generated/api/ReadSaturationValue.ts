@@ -1,6 +1,5 @@
 import { decodeUIntLE, Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     ReadSaturationValue(addr: number): Promise<number>;
@@ -15,14 +14,14 @@ export default function createReadSaturationValue(addr: number): Request {
 }
 Session.prototype.ReadSaturationValue = async function ReadSaturationValue(
   this: Session,
-  addr: number
+  addr: number,
 ): Promise<number> {
   const req = createReadSaturationValue(addr);
   return decodeUIntLE(await this.connection.send(req));
 };
 Session.prototype.tryReadSaturationValue = async function tryReadSaturationValue(
   this: Session,
-  addr: number
+  addr: number,
 ): Promise<Packet | null> {
   const req = createReadSaturationValue(addr);
   return this.connection.trySend(req);

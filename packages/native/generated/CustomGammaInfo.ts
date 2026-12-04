@@ -5,7 +5,7 @@ import { CustomImageQualityMode, CustomImageQualityModeEnum } from './CustomImag
 /**
  * Codec for interface {@link CustomGammaInfo}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:74852
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:74882
  */
 export const CustomGammaInfo = t.intersection(
   [
@@ -13,11 +13,11 @@ export const CustomGammaInfo = t.intersection(
       GrayBit: common.Int32_12,
     }),
     t.partial({
-      GammaMode: CustomGammaMode, // #74860
+      GammaMode: CustomGammaMode, // #74890
       ImageQualityMode: CustomImageQualityMode,
     }),
   ],
-  'CustomGammaInfo'
+  'CustomGammaInfo',
 );
 export interface CustomGammaInfo extends t.TypeOf<typeof CustomGammaInfo> {
   GammaMode?: CustomGammaModeEnum;

@@ -1,6 +1,5 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     Set9868APhotoBlankOptimizationLevel2(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      blankLevelValue: number
+      blankLevelValue: number,
     ): Promise<void>;
     trySet9868APhotoBlankOptimizationLevel2(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      blankLevelValue: number
+      blankLevelValue: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSet9868APhotoBlankOptimizationLevel2<Broadcast ext
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  blankLevelValue: number
+  blankLevelValue: number,
 ): Request<Broadcast> {
   const req = new Request([blankLevelValue], bBroadcast, 'Set9868APhotoBlankOptimizationLevel2');
   req.destination = addr;
@@ -40,14 +39,14 @@ Session.prototype.Set9868APhotoBlankOptimizationLevel2 =
     portAddr: number,
     scanBoardAddr: number,
     bBroadcast: boolean,
-    blankLevelValue: number
+    blankLevelValue: number,
   ): Promise<void> {
     const req = createSet9868APhotoBlankOptimizationLevel2(
       addr,
       portAddr,
       scanBoardAddr,
       bBroadcast,
-      blankLevelValue
+      blankLevelValue,
     );
     await this.connection.send(req);
   };
@@ -57,14 +56,14 @@ Session.prototype.trySet9868APhotoBlankOptimizationLevel2 =
     addr: number,
     portAddr: number,
     scanBoardAddr: number,
-    blankLevelValue: number
+    blankLevelValue: number,
   ): Promise<ErrorType | null> {
     const req = createSet9868APhotoBlankOptimizationLevel2(
       addr,
       portAddr,
       scanBoardAddr,
       false,
-      blankLevelValue
+      blankLevelValue,
     );
     return (await this.connection.trySend(req))?.ack ?? null;
   };

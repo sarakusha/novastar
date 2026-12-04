@@ -1,6 +1,5 @@
 import { decodeUIntLE, Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     ReadVirtualCaptureEnable(addr: number): Promise<number>;
@@ -15,14 +14,14 @@ export default function createReadVirtualCaptureEnable(addr: number): Request {
 }
 Session.prototype.ReadVirtualCaptureEnable = async function ReadVirtualCaptureEnable(
   this: Session,
-  addr: number
+  addr: number,
 ): Promise<number> {
   const req = createReadVirtualCaptureEnable(addr);
   return decodeUIntLE(await this.connection.send(req));
 };
 Session.prototype.tryReadVirtualCaptureEnable = async function tryReadVirtualCaptureEnable(
   this: Session,
-  addr: number
+  addr: number,
 ): Promise<Packet | null> {
   const req = createReadVirtualCaptureEnable(addr);
   return this.connection.trySend(req);

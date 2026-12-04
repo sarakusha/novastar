@@ -1,6 +1,5 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetSoftwareCoefficientAccelerateFlag(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      Is3x3: boolean
+      Is3x3: boolean,
     ): Promise<void>;
     trySetSoftwareCoefficientAccelerateFlag(
       Sender: number,
       portAddr: number,
       scanBoardAddr: number,
-      Is3x3: boolean
+      Is3x3: boolean,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetSoftwareCoefficientAccelerateFlag<Broadcast ext
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  Is3x3: boolean
+  Is3x3: boolean,
 ): Request<Broadcast> {
   const req = new Request(Is3x3 ? [2] : [0], bBroadcast, 'SetSoftwareCoefficientAccelerateFlag');
   req.destination = Sender;
@@ -40,14 +39,14 @@ Session.prototype.SetSoftwareCoefficientAccelerateFlag =
     portAddr: number,
     scanBoardAddr: number,
     bBroadcast: boolean,
-    Is3x3: boolean
+    Is3x3: boolean,
   ): Promise<void> {
     const req = createSetSoftwareCoefficientAccelerateFlag(
       Sender,
       portAddr,
       scanBoardAddr,
       bBroadcast,
-      Is3x3
+      Is3x3,
     );
     await this.connection.send(req);
   };
@@ -57,14 +56,14 @@ Session.prototype.trySetSoftwareCoefficientAccelerateFlag =
     Sender: number,
     portAddr: number,
     scanBoardAddr: number,
-    Is3x3: boolean
+    Is3x3: boolean,
   ): Promise<ErrorType | null> {
     const req = createSetSoftwareCoefficientAccelerateFlag(
       Sender,
       portAddr,
       scanBoardAddr,
       false,
-      Is3x3
+      Is3x3,
     );
     return (await this.connection.trySend(req))?.ack ?? null;
   };

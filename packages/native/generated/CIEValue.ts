@@ -3,14 +3,14 @@ import * as common from '../lib/common';
 /**
  * Codec for interface {@link CIEValue}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:72004
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:72034
  */
 export const CIEValue = t.partial(
   {
-    Cx: common.Numeric, // #72013
-    Cy: common.Numeric, // #72030
-    Y: common.Numeric, // #72047
+    Cx: common.Numeric, // #72043
+    Cy: common.Numeric, // #72060
+    Y: common.Numeric, // #72077
   },
-  'CIEValue'
+  'CIEValue',
 );
 export interface CIEValue extends t.TypeOf<typeof CIEValue> {}

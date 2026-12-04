@@ -1,12 +1,11 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     WriteDviOf4KInfo(
       addr: number,
       bBroadcast: boolean,
-      dviInfoBytes: number[] | Buffer
+      dviInfoBytes: number[] | Buffer,
     ): Promise<void>;
     tryWriteDviOf4KInfo(addr: number, dviInfoBytes: number[] | Buffer): Promise<ErrorType | null>;
   }
@@ -14,7 +13,7 @@ declare module '@novastar/codec' {
 export default function createWriteDviOf4KInfo<Broadcast extends boolean>(
   addr: number,
   bBroadcast: Broadcast,
-  dviInfoBytes: number[] | Buffer
+  dviInfoBytes: number[] | Buffer,
 ): Request<Broadcast> {
   const req = new Request(dviInfoBytes, bBroadcast, 'WriteDviOf4KInfo');
   req.destination = addr;
@@ -25,7 +24,7 @@ Session.prototype.WriteDviOf4KInfo = async function WriteDviOf4KInfo(
   this: Session,
   addr: number,
   bBroadcast: boolean,
-  dviInfoBytes: number[] | Buffer
+  dviInfoBytes: number[] | Buffer,
 ): Promise<void> {
   const req = createWriteDviOf4KInfo(addr, bBroadcast, dviInfoBytes);
   await this.connection.send(req);
@@ -33,7 +32,7 @@ Session.prototype.WriteDviOf4KInfo = async function WriteDviOf4KInfo(
 Session.prototype.tryWriteDviOf4KInfo = async function tryWriteDviOf4KInfo(
   this: Session,
   addr: number,
-  dviInfoBytes: number[] | Buffer
+  dviInfoBytes: number[] | Buffer,
 ): Promise<ErrorType | null> {
   const req = createWriteDviOf4KInfo(addr, false, dviInfoBytes);
   return (await this.connection.trySend(req))?.ack ?? null;

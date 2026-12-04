@@ -1,6 +1,5 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetMbi5042GrayEnhanced(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      isEnable: boolean
+      isEnable: boolean,
     ): Promise<void>;
     trySetMbi5042GrayEnhanced(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      isEnable: boolean
+      isEnable: boolean,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetMbi5042GrayEnhanced<Broadcast extends boolean>(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  isEnable: boolean
+  isEnable: boolean,
 ): Request<Broadcast> {
   const req = new Request(isEnable ? [5] : [255], bBroadcast, 'SetMbi5042GrayEnhanced');
   req.destination = addr;
@@ -39,7 +38,7 @@ Session.prototype.SetMbi5042GrayEnhanced = async function SetMbi5042GrayEnhanced
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  isEnable: boolean
+  isEnable: boolean,
 ): Promise<void> {
   const req = createSetMbi5042GrayEnhanced(addr, portAddr, scanBoardAddr, bBroadcast, isEnable);
   await this.connection.send(req);
@@ -49,7 +48,7 @@ Session.prototype.trySetMbi5042GrayEnhanced = async function trySetMbi5042GrayEn
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  isEnable: boolean
+  isEnable: boolean,
 ): Promise<ErrorType | null> {
   const req = createSetMbi5042GrayEnhanced(addr, portAddr, scanBoardAddr, false, isEnable);
   return (await this.connection.trySend(req))?.ack ?? null;

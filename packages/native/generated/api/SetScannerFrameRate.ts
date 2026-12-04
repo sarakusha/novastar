@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetScannerFrameRate(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      frameRate: number
+      frameRate: number,
     ): Promise<void>;
     trySetScannerFrameRate(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      frameRate: number
+      frameRate: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetScannerFrameRate<Broadcast extends boolean>(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  frameRate: number
+  frameRate: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(frameRate, AddressMapping.DoubleModelCardSpaceRecordFreOccupancy);
   const req = new Request($data, bBroadcast, 'SetScannerFrameRate');
@@ -40,7 +39,7 @@ Session.prototype.SetScannerFrameRate = async function SetScannerFrameRate(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  frameRate: number
+  frameRate: number,
 ): Promise<void> {
   const req = createSetScannerFrameRate(addr, portAddr, scanBoardAddr, bBroadcast, frameRate);
   await this.connection.send(req);
@@ -50,7 +49,7 @@ Session.prototype.trySetScannerFrameRate = async function trySetScannerFrameRate
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  frameRate: number
+  frameRate: number,
 ): Promise<ErrorType | null> {
   const req = createSetScannerFrameRate(addr, portAddr, scanBoardAddr, false, frameRate);
   return (await this.connection.trySend(req))?.ack ?? null;

@@ -1,7 +1,6 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
 import { CorrectTypeEnum } from '../CorrectType';
-
 declare module '@novastar/codec' {
   interface API {
     SetCorrectionOnROELine_1(
@@ -11,7 +10,7 @@ declare module '@novastar/codec' {
       bBroadcast: boolean,
       isOpenCorrect: boolean,
       type: CorrectTypeEnum,
-      retainClrInfo: boolean
+      retainClrInfo: boolean,
     ): Promise<void>;
     trySetCorrectionOnROELine_1(
       addr: number,
@@ -19,7 +18,7 @@ declare module '@novastar/codec' {
       scanBoardAddr: number,
       isOpenCorrect: boolean,
       type: CorrectTypeEnum,
-      retainClrInfo: boolean
+      retainClrInfo: boolean,
     ): Promise<ErrorType | null>;
   }
 }
@@ -30,14 +29,14 @@ export default function createSetCorrectionOnROELine_1<Broadcast extends boolean
   bBroadcast: Broadcast,
   isOpenCorrect: boolean,
   type: CorrectTypeEnum,
-  retainClrInfo: boolean
+  retainClrInfo: boolean,
 ): Request<Broadcast> {
   const req = new Request(
     isOpenCorrect
       ? [0 | 64]
       : [0, 0 | (isOpenCorrect ? 1 : 0), 0 | (type << 1), 0 | (!retainClrInfo ? 4 : 0)],
     bBroadcast,
-    'SetCorrectionOnROELine_1'
+    'SetCorrectionOnROELine_1',
   );
   req.destination = addr;
   req.deviceType = 1;
@@ -54,7 +53,7 @@ Session.prototype.SetCorrectionOnROELine_1 = async function SetCorrectionOnROELi
   bBroadcast: boolean,
   isOpenCorrect: boolean,
   type: CorrectTypeEnum,
-  retainClrInfo: boolean
+  retainClrInfo: boolean,
 ): Promise<void> {
   const req = createSetCorrectionOnROELine_1(
     addr,
@@ -63,7 +62,7 @@ Session.prototype.SetCorrectionOnROELine_1 = async function SetCorrectionOnROELi
     bBroadcast,
     isOpenCorrect,
     type,
-    retainClrInfo
+    retainClrInfo,
   );
   await this.connection.send(req);
 };
@@ -74,7 +73,7 @@ Session.prototype.trySetCorrectionOnROELine_1 = async function trySetCorrectionO
   scanBoardAddr: number,
   isOpenCorrect: boolean,
   type: CorrectTypeEnum,
-  retainClrInfo: boolean
+  retainClrInfo: boolean,
 ): Promise<ErrorType | null> {
   const req = createSetCorrectionOnROELine_1(
     addr,
@@ -83,7 +82,7 @@ Session.prototype.trySetCorrectionOnROELine_1 = async function trySetCorrectionO
     false,
     isOpenCorrect,
     type,
-    retainClrInfo
+    retainClrInfo,
   );
   return (await this.connection.trySend(req))?.ack ?? null;
 };

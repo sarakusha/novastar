@@ -1,8 +1,7 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
 import { DecodeChipParamBase } from './DecodeChipParamBase'; // import
-import { DecodeType, DecodeTypeEnum } from './DecodeType';
- // import
+import { DecodeType, DecodeTypeEnum } from './DecodeType'; // import
 export const ChipDP32129DecodeParamBase = t.intersection(
   [
     DecodeChipParamBase,
@@ -18,7 +17,7 @@ export const ChipDP32129DecodeParamBase = t.intersection(
       ArbitrarilyScanNum: common.UInt8, // #94
     }),
   ],
-  'ChipDP32129DecodeParamBase'
+  'ChipDP32129DecodeParamBase',
 );
 /**
  * Codec for {@link ChipDP32129DecodeParam}
@@ -27,7 +26,7 @@ export const ChipDP32129DecodeParamBase = t.intersection(
  */
 export const ChipDP32129DecodeParam = t.intersection(
   [ChipDP32129DecodeParamBase, t.partial({ '@_xsi:type': t.literal('ChipDP32129DecodeParam') })],
-  'ChipDP32129DecodeParam'
+  'ChipDP32129DecodeParam',
 );
 export interface ChipDP32129DecodeParam extends t.TypeOf<typeof ChipDP32129DecodeParam> {
   DecodeChipType?: DecodeTypeEnum;

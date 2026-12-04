@@ -1,8 +1,7 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
 import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipMBI6033ExtendProperty } from './ChipMBI6033ExtendProperty';
- // import
+import { ChipMBI6033ExtendProperty } from './ChipMBI6033ExtendProperty'; // import
 export const ChipMBI6033RGBVExtendPropertyBase = t.intersection(
   [
     ChipBaseExtendPropey,
@@ -25,7 +24,7 @@ export const ChipMBI6033RGBVExtendPropertyBase = t.intersection(
       ThirdRegisterAddr: common.Int32, // #142
     }),
   ],
-  'ChipMBI6033RGBVExtendPropertyBase'
+  'ChipMBI6033RGBVExtendPropertyBase',
 );
 /**
  * Codec for {@link ChipMBI6033RGBVExtendProperty}
@@ -37,10 +36,11 @@ export const ChipMBI6033RGBVExtendProperty = t.intersection(
     ChipMBI6033RGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipMBI6033RGBVExtendProperty') }),
   ],
-  'ChipMBI6033RGBVExtendProperty'
+  'ChipMBI6033RGBVExtendProperty',
 );
-export interface ChipMBI6033RGBVExtendProperty
-  extends t.TypeOf<typeof ChipMBI6033RGBVExtendProperty> {
+export interface ChipMBI6033RGBVExtendProperty extends t.TypeOf<
+  typeof ChipMBI6033RGBVExtendProperty
+> {
   RedProperty?: ChipMBI6033ExtendProperty;
   GreenProperty?: ChipMBI6033ExtendProperty;
   BlueProperty?: ChipMBI6033ExtendProperty;

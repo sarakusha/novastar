@@ -1,7 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
- // import
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
 export const ChipHB200BRGBVExtendPropertyBase = t.intersection(
   [
     ChipBaseExtendPropey,
@@ -48,7 +47,7 @@ export const ChipHB200BRGBVExtendPropertyBase = t.intersection(
       AntiInterferenceEn: common.Bool, // #1003
     }),
   ],
-  'ChipHB200BRGBVExtendPropertyBase'
+  'ChipHB200BRGBVExtendPropertyBase',
 );
 /**
  * Codec for {@link ChipHB200BRGBVExtendProperty}
@@ -60,7 +59,8 @@ export const ChipHB200BRGBVExtendProperty = t.intersection(
     ChipHB200BRGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipHB200BRGBVExtendProperty') }),
   ],
-  'ChipHB200BRGBVExtendProperty'
+  'ChipHB200BRGBVExtendProperty',
 );
-export interface ChipHB200BRGBVExtendProperty
-  extends t.TypeOf<typeof ChipHB200BRGBVExtendProperty> {}
+export interface ChipHB200BRGBVExtendProperty extends t.TypeOf<
+  typeof ChipHB200BRGBVExtendProperty
+> {}

@@ -4,8 +4,7 @@ import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
 import { LowAshGrade, LowAshGradeEnum } from './LowAshGrade'; // import
 import { MultiplierGrade, MultiplierGradeEnum } from './MultiplierGrade'; // import
 import { OpenTestVoltageGrade, OpenTestVoltageGradeEnum } from './OpenTestVoltageGrade'; // import
-import { PWMModel, PWMModelEnum } from './PWMModel';
- // import
+import { PWMModel, PWMModelEnum } from './PWMModel'; // import
 export const ChipSM16259ExtendPropertyBase = t.intersection(
   [
     ChipBaseExtendPropey,
@@ -32,7 +31,7 @@ export const ChipSM16259ExtendPropertyBase = t.intersection(
       LowAshGrade,
     }),
   ],
-  'ChipSM16259ExtendPropertyBase'
+  'ChipSM16259ExtendPropertyBase',
 );
 /**
  * Codec for {@link ChipSM16259ExtendProperty}
@@ -44,7 +43,7 @@ export const ChipSM16259ExtendProperty = t.intersection(
     ChipSM16259ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipSM16259ExtendProperty') }),
   ],
-  'ChipSM16259ExtendProperty'
+  'ChipSM16259ExtendProperty',
 );
 export interface ChipSM16259ExtendProperty extends t.TypeOf<typeof ChipSM16259ExtendProperty> {
   MultiplierGrade: MultiplierGradeEnum;

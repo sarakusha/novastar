@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     Set5pinControlLight(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      tem: number
+      tem: number,
     ): Promise<void>;
     trySet5pinControlLight(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      tem: number
+      tem: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSet5pinControlLight<Broadcast extends boolean>(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  tem: number
+  tem: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(tem, AddressMapping.ControlLightOccupancy);
   const req = new Request($data, bBroadcast, 'Set5pinControlLight');
@@ -40,7 +39,7 @@ Session.prototype.Set5pinControlLight = async function Set5pinControlLight(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  tem: number
+  tem: number,
 ): Promise<void> {
   const req = createSet5pinControlLight(addr, portAddr, scanBoardAddr, bBroadcast, tem);
   await this.connection.send(req);
@@ -50,7 +49,7 @@ Session.prototype.trySet5pinControlLight = async function trySet5pinControlLight
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  tem: number
+  tem: number,
 ): Promise<ErrorType | null> {
   const req = createSet5pinControlLight(addr, portAddr, scanBoardAddr, false, tem);
   return (await this.connection.trySend(req))?.ack ?? null;

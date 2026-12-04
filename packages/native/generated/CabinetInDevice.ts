@@ -19,6 +19,6 @@ export const CabinetInDevice = t.partial(
     ColIndexInScreen: common.Int32, // #1524
     DviIndex: common.UInt8, // #1526
   },
-  'CabinetInDevice'
+  'CabinetInDevice',
 );
 export interface CabinetInDevice extends t.TypeOf<typeof CabinetInDevice> {}

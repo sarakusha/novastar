@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetRedBrightness(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      redBrightness: number
+      redBrightness: number,
     ): Promise<void>;
     trySetRedBrightness(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      redBrightness: number
+      redBrightness: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetRedBrightness<Broadcast extends boolean>(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  redBrightness: number
+  redBrightness: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(redBrightness, AddressMapping.RedBrightnessOccupancy);
   const req = new Request($data, bBroadcast, 'SetRedBrightness');
@@ -40,7 +39,7 @@ Session.prototype.SetRedBrightness = async function SetRedBrightness(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  redBrightness: number
+  redBrightness: number,
 ): Promise<void> {
   const req = createSetRedBrightness(addr, portAddr, scanBoardAddr, bBroadcast, redBrightness);
   await this.connection.send(req);
@@ -50,7 +49,7 @@ Session.prototype.trySetRedBrightness = async function trySetRedBrightness(
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  redBrightness: number
+  redBrightness: number,
 ): Promise<ErrorType | null> {
   const req = createSetRedBrightness(addr, portAddr, scanBoardAddr, false, redBrightness);
   return (await this.connection.trySend(req))?.ack ?? null;

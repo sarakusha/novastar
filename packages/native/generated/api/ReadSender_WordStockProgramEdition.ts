@@ -1,6 +1,5 @@
 import { decodeUIntLE, Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     ReadSender_WordStockProgramEdition(addr: number): Promise<number>;
@@ -10,7 +9,7 @@ declare module '@novastar/codec' {
 export default function createReadSender_WordStockProgramEdition(addr: number): Request {
   const req = new Request(
     AddressMapping.Sender_WordStockProgramEditionOccupancy,
-    'ReadSender_WordStockProgramEdition'
+    'ReadSender_WordStockProgramEdition',
   );
   req.destination = addr;
   req.address = AddressMapping.Sender_WordStockProgramEditAddr;
@@ -24,7 +23,7 @@ Session.prototype.ReadSender_WordStockProgramEdition =
 Session.prototype.tryReadSender_WordStockProgramEdition =
   async function tryReadSender_WordStockProgramEdition(
     this: Session,
-    addr: number
+    addr: number,
   ): Promise<Packet | null> {
     const req = createReadSender_WordStockProgramEdition(addr);
     return this.connection.trySend(req);

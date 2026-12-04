@@ -1,6 +1,5 @@
 import { decodeUIntLE, Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     ReadSender_WebProgramTailEdition(addr: number): Promise<number>;
@@ -10,7 +9,7 @@ declare module '@novastar/codec' {
 export default function createReadSender_WebProgramTailEdition(addr: number): Request {
   const req = new Request(
     AddressMapping.Sender_WebProgramTailEditionOccupancy,
-    'ReadSender_WebProgramTailEdition'
+    'ReadSender_WebProgramTailEdition',
   );
   req.destination = addr;
   req.address = AddressMapping.Sender_WebProgramTailEditAddr;
@@ -24,7 +23,7 @@ Session.prototype.ReadSender_WebProgramTailEdition =
 Session.prototype.tryReadSender_WebProgramTailEdition =
   async function tryReadSender_WebProgramTailEdition(
     this: Session,
-    addr: number
+    addr: number,
   ): Promise<Packet | null> {
     const req = createReadSender_WebProgramTailEdition(addr);
     return this.connection.trySend(req);

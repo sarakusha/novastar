@@ -1,60 +1,60 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
 import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipDP3265ExtendProperty } from './ChipDP3265ExtendProperty';
- // import
+import { ChipDP3265ExtendProperty } from './ChipDP3265ExtendProperty'; // import
 export const ChipDP3265RGBVExtendPropertyBase = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
-      REG_LENGTH: common.Int32_14, // #4331
-      RefreshNum: common.Int32_32, // #4345
-      MaxRefreshNum: common.Int32_64, // #4450
-      GammaStepSize: common.UInt8_1, // #4452
+      REG_LENGTH: common.Int32_14, // #4322
+      RefreshNum: common.Int32_32, // #4336
+      MaxRefreshNum: common.Int32_64, // #4439
+      GammaStepSize: common.UInt8_1, // #4441
       GammaMaxRatio: common.Numeric_1,
     }),
     t.partial({
-      RedProperty: ChipDP3265ExtendProperty, // #4303
-      GreenProperty: ChipDP3265ExtendProperty, // #4306
-      BlueProperty: ChipDP3265ExtendProperty, // #4309
-      VRedProperty: ChipDP3265ExtendProperty, // #4312
-      RefreshNumPerVs: common.UInt8, // #4348
-      LineGclkNum: common.UInt8, // #4351
-      R: common.UInt8, // #4365
-      BlackScreenDynamicEnergySaving: common.UInt8, // #4379
-      HighGrayDataIndependentRefresh: common.UInt8, // #4393
-      EnableToRemoveBadPoints: common.Bool, // #4407
-      IsAdvancedMode: common.Bool, // #4421
-      IsGammaDllMode: common.Bool, // #4433
-      IsUseNewModule: common.Bool, // #4446
-      SpecialDataLen: common.Int32, // #4448
-      SpecialRegisterAddr: common.UInt32, // #4467
-      FourthDataLen: common.Int32, // #4482
-      FourthStartIndex: common.Int32, // #4484
-      FourthRegisterAddr: common.Int32, // #4486
-      ErrRedGain: common.Int32, // #4560
-      ErrGreenGain: common.Int32, // #4562
-      ErrBlueGain: common.Int32, // #4564
-      ErrVRedGain: common.Int32, // #4566
+      RedProperty: ChipDP3265ExtendProperty, // #4298
+      GreenProperty: ChipDP3265ExtendProperty, // #4300
+      BlueProperty: ChipDP3265ExtendProperty, // #4302
+      VRedProperty: ChipDP3265ExtendProperty, // #4304
+      RefreshNumPerVs: common.UInt8, // #4338
+      LineGclkNum: common.UInt8, // #4340
+      R: common.UInt8, // #4354
+      BlackScreenDynamicEnergySaving: common.UInt8, // #4368
+      HighGrayDataIndependentRefresh: common.UInt8, // #4382
+      EnableToRemoveBadPoints: common.Bool, // #4396
+      IsAdvancedMode: common.Bool, // #4410
+      IsGammaDllMode: common.Bool, // #4422
+      IsUseNewModule: common.Bool, // #4435
+      SpecialDataLen: common.Int32, // #4437
+      SpecialRegisterAddr: common.UInt32, // #4455
+      FourthDataLen: common.Int32, // #4469
+      FourthStartIndex: common.Int32, // #4471
+      FourthRegisterAddr: common.Int32, // #4473
+      ErrRedGain: common.Int32, // #4546
+      ErrGreenGain: common.Int32, // #4548
+      ErrBlueGain: common.Int32, // #4550
+      ErrVRedGain: common.Int32, // #4552
       ChipMemberIndex: common.Int32,
     }),
   ],
-  'ChipDP3265RGBVExtendPropertyBase'
+  'ChipDP3265RGBVExtendPropertyBase',
 );
 /**
  * Codec for {@link ChipDP3265RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipDP3265.decompiled.cs:4296
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipDP3265.decompiled.cs:4291
  */
 export const ChipDP3265RGBVExtendProperty = t.intersection(
   [
     ChipDP3265RGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipDP3265RGBVExtendProperty') }),
   ],
-  'ChipDP3265RGBVExtendProperty'
+  'ChipDP3265RGBVExtendProperty',
 );
-export interface ChipDP3265RGBVExtendProperty
-  extends t.TypeOf<typeof ChipDP3265RGBVExtendProperty> {
+export interface ChipDP3265RGBVExtendProperty extends t.TypeOf<
+  typeof ChipDP3265RGBVExtendProperty
+> {
   RedProperty?: ChipDP3265ExtendProperty;
   GreenProperty?: ChipDP3265ExtendProperty;
   BlueProperty?: ChipDP3265ExtendProperty;

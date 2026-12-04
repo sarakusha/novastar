@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetScanner_FPGAProgramLength(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      scanner_FPGAProgramLength: number
+      scanner_FPGAProgramLength: number,
     ): Promise<void>;
     trySetScanner_FPGAProgramLength(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      scanner_FPGAProgramLength: number
+      scanner_FPGAProgramLength: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,11 +22,11 @@ export default function createSetScanner_FPGAProgramLength<Broadcast extends boo
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  scanner_FPGAProgramLength: number
+  scanner_FPGAProgramLength: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(
     scanner_FPGAProgramLength,
-    AddressMapping.Scanner_FPGAProgramLengthOccupancy
+    AddressMapping.Scanner_FPGAProgramLengthOccupancy,
   );
   const req = new Request($data, bBroadcast, 'SetScanner_FPGAProgramLength');
   req.destination = addr;
@@ -43,14 +42,14 @@ Session.prototype.SetScanner_FPGAProgramLength = async function SetScanner_FPGAP
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  scanner_FPGAProgramLength: number
+  scanner_FPGAProgramLength: number,
 ): Promise<void> {
   const req = createSetScanner_FPGAProgramLength(
     addr,
     portAddr,
     scanBoardAddr,
     bBroadcast,
-    scanner_FPGAProgramLength
+    scanner_FPGAProgramLength,
   );
   await this.connection.send(req);
 };
@@ -59,14 +58,14 @@ Session.prototype.trySetScanner_FPGAProgramLength = async function trySetScanner
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  scanner_FPGAProgramLength: number
+  scanner_FPGAProgramLength: number,
 ): Promise<ErrorType | null> {
   const req = createSetScanner_FPGAProgramLength(
     addr,
     portAddr,
     scanBoardAddr,
     false,
-    scanner_FPGAProgramLength
+    scanner_FPGAProgramLength,
   );
   return (await this.connection.trySend(req))?.ack ?? null;
 };

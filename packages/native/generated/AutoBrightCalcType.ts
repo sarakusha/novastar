@@ -7,6 +7,6 @@ export enum AutoBrightCalcTypeEnum {
 /**
  * Codec for {@link AutoBrightCalcTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:73026
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:73056
  */
 export const AutoBrightCalcType = EnumFromString(AutoBrightCalcTypeEnum, 'AutoBrightCalcType');

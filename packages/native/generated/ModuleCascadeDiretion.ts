@@ -14,5 +14,5 @@ export enum ModuleCascadeDiretionEnum {
  */
 export const ModuleCascadeDiretion = EnumFromString(
   ModuleCascadeDiretionEnum,
-  'ModuleCascadeDiretion'
+  'ModuleCascadeDiretion',
 );

@@ -1,7 +1,6 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
 import { CardTypeEnum } from '../CardType';
-
 declare module '@novastar/codec' {
   interface API {
     SetNumberOfCardOrScanBoardInPort(
@@ -9,13 +8,13 @@ declare module '@novastar/codec' {
       bBroadcast: boolean,
       number: number,
       portIndex: number,
-      cardType: CardTypeEnum
+      cardType: CardTypeEnum,
     ): Promise<void>;
     trySetNumberOfCardOrScanBoardInPort(
       addr: number,
       number: number,
       portIndex: number,
-      cardType: CardTypeEnum
+      cardType: CardTypeEnum,
     ): Promise<ErrorType | null>;
   }
 }
@@ -24,7 +23,7 @@ export default function createSetNumberOfCardOrScanBoardInPort<Broadcast extends
   bBroadcast: Broadcast,
   number: number,
   portIndex: number,
-  cardType: CardTypeEnum
+  cardType: CardTypeEnum,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(number, AddressMapping.NumberOfCardOrBoardInPortOccupancy);
   const req = new Request($data, bBroadcast, 'SetNumberOfCardOrScanBoardInPort');
@@ -50,14 +49,14 @@ Session.prototype.SetNumberOfCardOrScanBoardInPort =
     bBroadcast: boolean,
     number: number,
     portIndex: number,
-    cardType: CardTypeEnum
+    cardType: CardTypeEnum,
   ): Promise<void> {
     const req = createSetNumberOfCardOrScanBoardInPort(
       addr,
       bBroadcast,
       number,
       portIndex,
-      cardType
+      cardType,
     );
     await this.connection.send(req);
   };
@@ -67,7 +66,7 @@ Session.prototype.trySetNumberOfCardOrScanBoardInPort =
     addr: number,
     number: number,
     portIndex: number,
-    cardType: CardTypeEnum
+    cardType: CardTypeEnum,
   ): Promise<ErrorType | null> {
     const req = createSetNumberOfCardOrScanBoardInPort(addr, false, number, portIndex, cardType);
     return (await this.connection.trySend(req))?.ack ?? null;

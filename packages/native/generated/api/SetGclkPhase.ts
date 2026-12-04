@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetGclkPhase(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      gclkPhase: number
+      gclkPhase: number,
     ): Promise<void>;
     trySetGclkPhase(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      gclkPhase: number
+      gclkPhase: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetGclkPhase<Broadcast extends boolean>(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  gclkPhase: number
+  gclkPhase: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(gclkPhase, AddressMapping.GclkPhaseOccupancy);
   const req = new Request($data, bBroadcast, 'SetGclkPhase');
@@ -40,7 +39,7 @@ Session.prototype.SetGclkPhase = async function SetGclkPhase(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  gclkPhase: number
+  gclkPhase: number,
 ): Promise<void> {
   const req = createSetGclkPhase(addr, portAddr, scanBoardAddr, bBroadcast, gclkPhase);
   await this.connection.send(req);
@@ -50,7 +49,7 @@ Session.prototype.trySetGclkPhase = async function trySetGclkPhase(
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  gclkPhase: number
+  gclkPhase: number,
 ): Promise<ErrorType | null> {
   const req = createSetGclkPhase(addr, portAddr, scanBoardAddr, false, gclkPhase);
   return (await this.connection.trySend(req))?.ack ?? null;

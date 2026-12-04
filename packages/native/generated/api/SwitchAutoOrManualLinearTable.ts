@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SwitchAutoOrManualLinearTable(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      switchAutoOrManualEnable: boolean
+      switchAutoOrManualEnable: boolean,
     ): Promise<void>;
     trySwitchAutoOrManualLinearTable(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      switchAutoOrManualEnable: boolean
+      switchAutoOrManualEnable: boolean,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,11 +22,11 @@ export default function createSwitchAutoOrManualLinearTable<Broadcast extends bo
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  switchAutoOrManualEnable: boolean
+  switchAutoOrManualEnable: boolean,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(
     switchAutoOrManualEnable ? 1 : 0,
-    AddressMapping.SwitchAutoOrManualLinearTableOccupancy
+    AddressMapping.SwitchAutoOrManualLinearTableOccupancy,
   );
   const req = new Request($data, bBroadcast, 'SwitchAutoOrManualLinearTable');
   req.destination = addr;
@@ -43,14 +42,14 @@ Session.prototype.SwitchAutoOrManualLinearTable = async function SwitchAutoOrMan
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  switchAutoOrManualEnable: boolean
+  switchAutoOrManualEnable: boolean,
 ): Promise<void> {
   const req = createSwitchAutoOrManualLinearTable(
     addr,
     portAddr,
     scanBoardAddr,
     bBroadcast,
-    switchAutoOrManualEnable
+    switchAutoOrManualEnable,
   );
   await this.connection.send(req);
 };
@@ -60,14 +59,14 @@ Session.prototype.trySwitchAutoOrManualLinearTable =
     addr: number,
     portAddr: number,
     scanBoardAddr: number,
-    switchAutoOrManualEnable: boolean
+    switchAutoOrManualEnable: boolean,
   ): Promise<ErrorType | null> {
     const req = createSwitchAutoOrManualLinearTable(
       addr,
       portAddr,
       scanBoardAddr,
       false,
-      switchAutoOrManualEnable
+      switchAutoOrManualEnable,
     );
     return (await this.connection.trySend(req))?.ack ?? null;
   };

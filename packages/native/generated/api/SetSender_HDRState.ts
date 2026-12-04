@@ -1,6 +1,5 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetSender_HDRState(addr: number, bBroadcast: boolean, enableHDRState: boolean): Promise<void>;
@@ -10,7 +9,7 @@ declare module '@novastar/codec' {
 export default function createSetSender_HDRState<Broadcast extends boolean>(
   addr: number,
   bBroadcast: Broadcast,
-  enableHDRState: boolean
+  enableHDRState: boolean,
 ): Request<Broadcast> {
   const req = new Request(enableHDRState ? [88] : [0], bBroadcast, 'SetSender_HDRState');
   req.destination = addr;
@@ -21,7 +20,7 @@ Session.prototype.SetSender_HDRState = async function SetSender_HDRState(
   this: Session,
   addr: number,
   bBroadcast: boolean,
-  enableHDRState: boolean
+  enableHDRState: boolean,
 ): Promise<void> {
   const req = createSetSender_HDRState(addr, bBroadcast, enableHDRState);
   await this.connection.send(req);
@@ -29,7 +28,7 @@ Session.prototype.SetSender_HDRState = async function SetSender_HDRState(
 Session.prototype.trySetSender_HDRState = async function trySetSender_HDRState(
   this: Session,
   addr: number,
-  enableHDRState: boolean
+  enableHDRState: boolean,
 ): Promise<ErrorType | null> {
   const req = createSetSender_HDRState(addr, false, enableHDRState);
   return (await this.connection.trySend(req))?.ack ?? null;

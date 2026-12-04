@@ -8,6 +8,6 @@ export enum XlSaveAsAccessModeEnum {
 /**
  * Codec for {@link XlSaveAsAccessModeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipXM11920G.decompiled.cs:4970
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipXM11920G.decompiled.cs:4957
  */
 export const XlSaveAsAccessMode = EnumFromString(XlSaveAsAccessModeEnum, 'XlSaveAsAccessMode');

@@ -1,7 +1,6 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
 import { GhostRemoveModeTypeEnum } from '../GhostRemoveModeType';
-
 declare module '@novastar/codec' {
   interface API {
     SetGhostRemoveMode(
@@ -9,13 +8,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      ghostRemoveMode: GhostRemoveModeTypeEnum
+      ghostRemoveMode: GhostRemoveModeTypeEnum,
     ): Promise<void>;
     trySetGhostRemoveMode(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      ghostRemoveMode: GhostRemoveModeTypeEnum
+      ghostRemoveMode: GhostRemoveModeTypeEnum,
     ): Promise<ErrorType | null>;
   }
 }
@@ -24,7 +23,7 @@ export default function createSetGhostRemoveMode<Broadcast extends boolean>(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  ghostRemoveMode: GhostRemoveModeTypeEnum
+  ghostRemoveMode: GhostRemoveModeTypeEnum,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(ghostRemoveMode, AddressMapping.GhostRemoveModeOccupancy);
   const req = new Request($data, bBroadcast, 'SetGhostRemoveMode');
@@ -41,7 +40,7 @@ Session.prototype.SetGhostRemoveMode = async function SetGhostRemoveMode(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  ghostRemoveMode: GhostRemoveModeTypeEnum
+  ghostRemoveMode: GhostRemoveModeTypeEnum,
 ): Promise<void> {
   const req = createSetGhostRemoveMode(addr, portAddr, scanBoardAddr, bBroadcast, ghostRemoveMode);
   await this.connection.send(req);
@@ -51,7 +50,7 @@ Session.prototype.trySetGhostRemoveMode = async function trySetGhostRemoveMode(
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  ghostRemoveMode: GhostRemoveModeTypeEnum
+  ghostRemoveMode: GhostRemoveModeTypeEnum,
 ): Promise<ErrorType | null> {
   const req = createSetGhostRemoveMode(addr, portAddr, scanBoardAddr, false, ghostRemoveMode);
   return (await this.connection.trySend(req))?.ack ?? null;

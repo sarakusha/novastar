@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetCheckModuleFlashCmd(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      checkModuleFlashCmd: number
+      checkModuleFlashCmd: number,
     ): Promise<void>;
     trySetCheckModuleFlashCmd(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      checkModuleFlashCmd: number
+      checkModuleFlashCmd: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetCheckModuleFlashCmd<Broadcast extends boolean>(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  checkModuleFlashCmd: number
+  checkModuleFlashCmd: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(checkModuleFlashCmd, AddressMapping.CheckModuleFlashCmdOccupancy);
   const req = new Request($data, bBroadcast, 'SetCheckModuleFlashCmd');
@@ -40,14 +39,14 @@ Session.prototype.SetCheckModuleFlashCmd = async function SetCheckModuleFlashCmd
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  checkModuleFlashCmd: number
+  checkModuleFlashCmd: number,
 ): Promise<void> {
   const req = createSetCheckModuleFlashCmd(
     addr,
     portAddr,
     scanBoardAddr,
     bBroadcast,
-    checkModuleFlashCmd
+    checkModuleFlashCmd,
   );
   await this.connection.send(req);
 };
@@ -56,14 +55,14 @@ Session.prototype.trySetCheckModuleFlashCmd = async function trySetCheckModuleFl
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  checkModuleFlashCmd: number
+  checkModuleFlashCmd: number,
 ): Promise<ErrorType | null> {
   const req = createSetCheckModuleFlashCmd(
     addr,
     portAddr,
     scanBoardAddr,
     false,
-    checkModuleFlashCmd
+    checkModuleFlashCmd,
   );
   return (await this.connection.trySend(req))?.ack ?? null;
 };

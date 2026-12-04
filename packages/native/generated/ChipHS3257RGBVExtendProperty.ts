@@ -1,8 +1,7 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
 import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipHS3257ExtendProperty } from './ChipHS3257ExtendProperty';
- // import
+import { ChipHS3257ExtendProperty } from './ChipHS3257ExtendProperty'; // import
 export const ChipHS3257RGBVExtendPropertyBase = t.intersection(
   [
     ChipBaseExtendPropey,
@@ -25,7 +24,7 @@ export const ChipHS3257RGBVExtendPropertyBase = t.intersection(
       FourthRegisterAddr: common.Int32,
     }),
   ],
-  'ChipHS3257RGBVExtendPropertyBase'
+  'ChipHS3257RGBVExtendPropertyBase',
 );
 /**
  * Codec for {@link ChipHS3257RGBVExtendProperty}
@@ -37,10 +36,11 @@ export const ChipHS3257RGBVExtendProperty = t.intersection(
     ChipHS3257RGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipHS3257RGBVExtendProperty') }),
   ],
-  'ChipHS3257RGBVExtendProperty'
+  'ChipHS3257RGBVExtendProperty',
 );
-export interface ChipHS3257RGBVExtendProperty
-  extends t.TypeOf<typeof ChipHS3257RGBVExtendProperty> {
+export interface ChipHS3257RGBVExtendProperty extends t.TypeOf<
+  typeof ChipHS3257RGBVExtendProperty
+> {
   RedProperty?: ChipHS3257ExtendProperty;
   GreenProperty?: ChipHS3257ExtendProperty;
   BlueProperty?: ChipHS3257ExtendProperty;

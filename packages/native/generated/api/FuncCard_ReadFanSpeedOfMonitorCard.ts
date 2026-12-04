@@ -1,28 +1,27 @@
 import { Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     FuncCard_ReadFanSpeedOfMonitorCard(
       addr: number,
       readCountOfFan: number,
-      beginIdnexOfFan: number
+      beginIdnexOfFan: number,
     ): Promise<Buffer>;
     tryFuncCard_ReadFanSpeedOfMonitorCard(
       addr: number,
       readCountOfFan: number,
-      beginIdnexOfFan: number
+      beginIdnexOfFan: number,
     ): Promise<Packet | null>;
   }
 }
 export default function createFuncCard_ReadFanSpeedOfMonitorCard(
   addr: number,
   readCountOfFan: number,
-  beginIdnexOfFan: number
+  beginIdnexOfFan: number,
 ): Request {
   const req = new Request(
     AddressMapping.FuncCard_FanSpeedOfMonitorCardOccupancy * readCountOfFan,
-    'FuncCard_ReadFanSpeedOfMonitorCard'
+    'FuncCard_ReadFanSpeedOfMonitorCard',
   );
   req.destination = addr;
   req.address =
@@ -35,7 +34,7 @@ Session.prototype.FuncCard_ReadFanSpeedOfMonitorCard =
     this: Session,
     addr: number,
     readCountOfFan: number,
-    beginIdnexOfFan: number
+    beginIdnexOfFan: number,
   ): Promise<Buffer> {
     const req = createFuncCard_ReadFanSpeedOfMonitorCard(addr, readCountOfFan, beginIdnexOfFan);
     return (await this.connection.send(req)).data;
@@ -45,7 +44,7 @@ Session.prototype.tryFuncCard_ReadFanSpeedOfMonitorCard =
     this: Session,
     addr: number,
     readCountOfFan: number,
-    beginIdnexOfFan: number
+    beginIdnexOfFan: number,
   ): Promise<Packet | null> {
     const req = createFuncCard_ReadFanSpeedOfMonitorCard(addr, readCountOfFan, beginIdnexOfFan);
     return this.connection.trySend(req);

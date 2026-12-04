@@ -1,6 +1,5 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetRowsCtrlByDataGroup(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      countCtrlByDataGroup: number[] | Buffer
+      countCtrlByDataGroup: number[] | Buffer,
     ): Promise<void>;
     trySetRowsCtrlByDataGroup(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      countCtrlByDataGroup: number[] | Buffer
+      countCtrlByDataGroup: number[] | Buffer,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetRowsCtrlByDataGroup<Broadcast extends boolean>(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  countCtrlByDataGroup: number[] | Buffer
+  countCtrlByDataGroup: number[] | Buffer,
 ): Request<Broadcast> {
   if (
     countCtrlByDataGroup.length !==
@@ -44,14 +43,14 @@ Session.prototype.SetRowsCtrlByDataGroup = async function SetRowsCtrlByDataGroup
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  countCtrlByDataGroup: number[] | Buffer
+  countCtrlByDataGroup: number[] | Buffer,
 ): Promise<void> {
   const req = createSetRowsCtrlByDataGroup(
     addr,
     portAddr,
     scanBoardAddr,
     bBroadcast,
-    countCtrlByDataGroup
+    countCtrlByDataGroup,
   );
   await this.connection.send(req);
 };
@@ -60,14 +59,14 @@ Session.prototype.trySetRowsCtrlByDataGroup = async function trySetRowsCtrlByDat
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  countCtrlByDataGroup: number[] | Buffer
+  countCtrlByDataGroup: number[] | Buffer,
 ): Promise<ErrorType | null> {
   const req = createSetRowsCtrlByDataGroup(
     addr,
     portAddr,
     scanBoardAddr,
     false,
-    countCtrlByDataGroup
+    countCtrlByDataGroup,
   );
   return (await this.connection.trySend(req))?.ack ?? null;
 };

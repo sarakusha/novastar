@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetEthernetPortScannerY(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       bBroadcast: boolean,
       ethernetPortScannerY: number,
       portIndex: number,
-      scannerIndex: number
+      scannerIndex: number,
     ): Promise<void>;
     trySetEthernetPortScannerY(
       addr: number,
       ethernetPortScannerY: number,
       portIndex: number,
-      scannerIndex: number
+      scannerIndex: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetEthernetPortScannerY<Broadcast extends boolean>
   bBroadcast: Broadcast,
   ethernetPortScannerY: number,
   portIndex: number,
-  scannerIndex: number
+  scannerIndex: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(ethernetPortScannerY, AddressMapping.EthernetPortScannerYOccupancy);
   const req = new Request($data, bBroadcast, 'SetEthernetPortScannerY');
@@ -42,14 +41,14 @@ Session.prototype.SetEthernetPortScannerY = async function SetEthernetPortScanne
   bBroadcast: boolean,
   ethernetPortScannerY: number,
   portIndex: number,
-  scannerIndex: number
+  scannerIndex: number,
 ): Promise<void> {
   const req = createSetEthernetPortScannerY(
     addr,
     bBroadcast,
     ethernetPortScannerY,
     portIndex,
-    scannerIndex
+    scannerIndex,
   );
   await this.connection.send(req);
 };
@@ -58,14 +57,14 @@ Session.prototype.trySetEthernetPortScannerY = async function trySetEthernetPort
   addr: number,
   ethernetPortScannerY: number,
   portIndex: number,
-  scannerIndex: number
+  scannerIndex: number,
 ): Promise<ErrorType | null> {
   const req = createSetEthernetPortScannerY(
     addr,
     false,
     ethernetPortScannerY,
     portIndex,
-    scannerIndex
+    scannerIndex,
   );
   return (await this.connection.trySend(req))?.ack ?? null;
 };

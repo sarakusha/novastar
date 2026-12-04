@@ -1,7 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
- // import
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
 export const ChipAXP020RGBVExtendPropertyBase = t.intersection(
   [
     ChipBaseExtendPropey,
@@ -28,7 +27,7 @@ export const ChipAXP020RGBVExtendPropertyBase = t.intersection(
       ColorOfBit: common.UInt8,
     }),
   ],
-  'ChipAXP020RGBVExtendPropertyBase'
+  'ChipAXP020RGBVExtendPropertyBase',
 );
 /**
  * Codec for {@link ChipAXP020RGBVExtendProperty}
@@ -40,7 +39,8 @@ export const ChipAXP020RGBVExtendProperty = t.intersection(
     ChipAXP020RGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipAXP020RGBVExtendProperty') }),
   ],
-  'ChipAXP020RGBVExtendProperty'
+  'ChipAXP020RGBVExtendProperty',
 );
-export interface ChipAXP020RGBVExtendProperty
-  extends t.TypeOf<typeof ChipAXP020RGBVExtendProperty> {}
+export interface ChipAXP020RGBVExtendProperty extends t.TypeOf<
+  typeof ChipAXP020RGBVExtendProperty
+> {}

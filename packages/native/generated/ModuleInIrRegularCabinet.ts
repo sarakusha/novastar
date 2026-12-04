@@ -5,7 +5,7 @@ import { ModuleGroupInCabinet } from './ModuleGroupInCabinet'; // import
 /**
  * Codec for interface {@link ModuleInIrRegularCabinet}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:27564
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:27587
  */
 export const ModuleInIrRegularCabinet = t.intersection(
   [
@@ -13,18 +13,18 @@ export const ModuleInIrRegularCabinet = t.intersection(
       GroupInfoInCabinet: common.XMLArray(ModuleGroupInCabinet, 'ModuleGroupInCabinet'),
     }),
     t.partial({
-      Id: t.string, // #27567
-      ModuleProperty: LEDModuleProperty, // #27569
-      HubIndex: common.Int32, // #27571
-      XInCabinet: common.Int32, // #27573
-      YInCabinet: common.Int32, // #27575
-      PixelColInCabinet: common.Int32, // #27577
-      PixelRowInCabinet: common.Int32, // #27581
-      IsSector: common.Bool, // #27583
+      Id: t.string, // #27590
+      ModuleProperty: LEDModuleProperty, // #27592
+      HubIndex: common.Int32, // #27594
+      XInCabinet: common.Int32, // #27596
+      YInCabinet: common.Int32, // #27598
+      PixelColInCabinet: common.Int32, // #27600
+      PixelRowInCabinet: common.Int32, // #27604
+      IsSector: common.Bool, // #27606
       SectorPoint: common.PointFromString,
     }),
   ],
-  'ModuleInIrRegularCabinet'
+  'ModuleInIrRegularCabinet',
 );
 export interface ModuleInIrRegularCabinet extends t.TypeOf<typeof ModuleInIrRegularCabinet> {
   ModuleProperty?: LEDModuleProperty;

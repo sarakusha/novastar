@@ -12,5 +12,5 @@ export enum DeviceConnectionTypeEnum {
  */
 export const DeviceConnectionType = EnumFromString(
   DeviceConnectionTypeEnum,
-  'DeviceConnectionType'
+  'DeviceConnectionType',
 );

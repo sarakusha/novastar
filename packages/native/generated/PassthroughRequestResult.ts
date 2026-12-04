@@ -12,5 +12,5 @@ export enum PassthroughRequestResultEnum {
  */
 export const PassthroughRequestResult = EnumFromString(
   PassthroughRequestResultEnum,
-  'PassthroughRequestResult'
+  'PassthroughRequestResult',
 );

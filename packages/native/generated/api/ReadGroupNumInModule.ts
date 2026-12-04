@@ -1,20 +1,19 @@
 import { decodeUIntLE, Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     ReadGroupNumInModule(addr: number, portAddr: number, scanBoardAddr: number): Promise<number>;
     tryReadGroupNumInModule(
       addr: number,
       portAddr: number,
-      scanBoardAddr: number
+      scanBoardAddr: number,
     ): Promise<Packet | null>;
   }
 }
 export default function createReadGroupNumInModule(
   addr: number,
   portAddr: number,
-  scanBoardAddr: number
+  scanBoardAddr: number,
 ): Request {
   const req = new Request(AddressMapping.GroupNumInModuleOccupancy, 'ReadGroupNumInModule');
   req.destination = addr;
@@ -28,7 +27,7 @@ Session.prototype.ReadGroupNumInModule = async function ReadGroupNumInModule(
   this: Session,
   addr: number,
   portAddr: number,
-  scanBoardAddr: number
+  scanBoardAddr: number,
 ): Promise<number> {
   const req = createReadGroupNumInModule(addr, portAddr, scanBoardAddr);
   return decodeUIntLE(await this.connection.send(req));
@@ -37,7 +36,7 @@ Session.prototype.tryReadGroupNumInModule = async function tryReadGroupNumInModu
   this: Session,
   addr: number,
   portAddr: number,
-  scanBoardAddr: number
+  scanBoardAddr: number,
 ): Promise<Packet | null> {
   const req = createReadGroupNumInModule(addr, portAddr, scanBoardAddr);
   return this.connection.trySend(req);

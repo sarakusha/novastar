@@ -34,7 +34,7 @@ export const ScreenDataInSoftSpace = t.intersection(
       DVIlist: t.record(common.Int32, common.PointFromString),
     }),
   ],
-  'ScreenDataInSoftSpace'
+  'ScreenDataInSoftSpace',
 );
 export interface ScreenDataInSoftSpace extends t.TypeOf<typeof ScreenDataInSoftSpace> {
   ScrType?: LEDDisplyTypeEnum;

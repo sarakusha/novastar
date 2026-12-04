@@ -1,6 +1,5 @@
 import { decodeUIntLE, Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     ReadPortEnable(addr: number, index: number): Promise<number>;
@@ -31,7 +30,7 @@ export default function createReadPortEnable(addr: number, index: number): Reque
 Session.prototype.ReadPortEnable = async function ReadPortEnable(
   this: Session,
   addr: number,
-  index: number
+  index: number,
 ): Promise<number> {
   const req = createReadPortEnable(addr, index);
   return decodeUIntLE(await this.connection.send(req));
@@ -39,7 +38,7 @@ Session.prototype.ReadPortEnable = async function ReadPortEnable(
 Session.prototype.tryReadPortEnable = async function tryReadPortEnable(
   this: Session,
   addr: number,
-  index: number
+  index: number,
 ): Promise<Packet | null> {
   const req = createReadPortEnable(addr, index);
   return this.connection.trySend(req);

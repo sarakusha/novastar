@@ -1,7 +1,6 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
 import { CoefficientSourceTypeEnum } from '../CoefficientSourceType';
-
 declare module '@novastar/codec' {
   interface API {
     SetCoefficientSource(
@@ -9,13 +8,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      coefficienceSource: CoefficientSourceTypeEnum
+      coefficienceSource: CoefficientSourceTypeEnum,
     ): Promise<void>;
     trySetCoefficientSource(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      coefficienceSource: CoefficientSourceTypeEnum
+      coefficienceSource: CoefficientSourceTypeEnum,
     ): Promise<ErrorType | null>;
   }
 }
@@ -24,7 +23,7 @@ export default function createSetCoefficientSource<Broadcast extends boolean>(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  coefficienceSource: CoefficientSourceTypeEnum
+  coefficienceSource: CoefficientSourceTypeEnum,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(coefficienceSource, AddressMapping.CoefficientSourceOccupancy);
   const req = new Request($data, bBroadcast, 'SetCoefficientSource');
@@ -41,14 +40,14 @@ Session.prototype.SetCoefficientSource = async function SetCoefficientSource(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  coefficienceSource: CoefficientSourceTypeEnum
+  coefficienceSource: CoefficientSourceTypeEnum,
 ): Promise<void> {
   const req = createSetCoefficientSource(
     addr,
     portAddr,
     scanBoardAddr,
     bBroadcast,
-    coefficienceSource
+    coefficienceSource,
   );
   await this.connection.send(req);
 };
@@ -57,7 +56,7 @@ Session.prototype.trySetCoefficientSource = async function trySetCoefficientSour
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  coefficienceSource: CoefficientSourceTypeEnum
+  coefficienceSource: CoefficientSourceTypeEnum,
 ): Promise<ErrorType | null> {
   const req = createSetCoefficientSource(addr, portAddr, scanBoardAddr, false, coefficienceSource);
   return (await this.connection.trySend(req))?.ack ?? null;

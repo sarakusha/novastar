@@ -1,6 +1,5 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetExtendRedGammaTableData(
@@ -9,14 +8,14 @@ declare module '@novastar/codec' {
       scanBoardAddr: number,
       bBroadcast: boolean,
       data: number[] | Buffer,
-      is22Bit: boolean
+      is22Bit: boolean,
     ): Promise<void>;
     trySetExtendRedGammaTableData(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
       data: number[] | Buffer,
-      is22Bit: boolean
+      is22Bit: boolean,
     ): Promise<ErrorType | null>;
   }
 }
@@ -26,7 +25,7 @@ export default function createSetExtendRedGammaTableData<Broadcast extends boole
   scanBoardAddr: number,
   bBroadcast: Broadcast,
   data: number[] | Buffer,
-  is22Bit: boolean
+  is22Bit: boolean,
 ): Request<Broadcast> {
   const req = new Request(data, bBroadcast, 'SetExtendRedGammaTableData');
   req.destination = addr;
@@ -46,7 +45,7 @@ Session.prototype.SetExtendRedGammaTableData = async function SetExtendRedGammaT
   scanBoardAddr: number,
   bBroadcast: boolean,
   data: number[] | Buffer,
-  is22Bit: boolean
+  is22Bit: boolean,
 ): Promise<void> {
   const req = createSetExtendRedGammaTableData(
     addr,
@@ -54,7 +53,7 @@ Session.prototype.SetExtendRedGammaTableData = async function SetExtendRedGammaT
     scanBoardAddr,
     bBroadcast,
     data,
-    is22Bit
+    is22Bit,
   );
   await this.connection.send(req);
 };
@@ -64,7 +63,7 @@ Session.prototype.trySetExtendRedGammaTableData = async function trySetExtendRed
   portAddr: number,
   scanBoardAddr: number,
   data: number[] | Buffer,
-  is22Bit: boolean
+  is22Bit: boolean,
 ): Promise<ErrorType | null> {
   const req = createSetExtendRedGammaTableData(addr, portAddr, scanBoardAddr, false, data, is22Bit);
   return (await this.connection.trySend(req))?.ack ?? null;

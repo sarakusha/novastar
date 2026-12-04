@@ -4,17 +4,17 @@ import { DecodeType, DecodeTypeEnum } from './DecodeType'; // import
 /**
  * Codec for interface {@link DecodeChipParamBase}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:31726
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:31753
  */
 export const DecodeChipParamBase = t.partial(
   {
-    DecodeChipType: DecodeType, // #31749
-    IsNewDecodeType: common.Bool, // #31751
-    BlankUnitNumPerScan: common.Int32, // #31753
-    RowChangePoint: common.Int32, // #31755
-    CtrEndPoint: common.Int32, // #31757
+    DecodeChipType: DecodeType, // #31776
+    IsNewDecodeType: common.Bool, // #31778
+    BlankUnitNumPerScan: common.Int32, // #31780
+    RowChangePoint: common.Int32, // #31782
+    CtrEndPoint: common.Int32, // #31784
   },
-  'DecodeChipParamBase'
+  'DecodeChipParamBase',
 );
 export interface DecodeChipParamBase extends t.TypeOf<typeof DecodeChipParamBase> {
   DecodeChipType?: DecodeTypeEnum;

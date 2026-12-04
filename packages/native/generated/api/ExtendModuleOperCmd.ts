@@ -1,6 +1,5 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     ExtendModuleOperCmd(
@@ -9,14 +8,14 @@ declare module '@novastar/codec' {
       scanBoardAddr: number,
       bBroadcast: boolean,
       data: number[] | Buffer,
-      length: number
+      length: number,
     ): Promise<void>;
     tryExtendModuleOperCmd(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
       data: number[] | Buffer,
-      length: number
+      length: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -26,7 +25,7 @@ export default function createExtendModuleOperCmd<Broadcast extends boolean>(
   scanBoardAddr: number,
   bBroadcast: Broadcast,
   data: number[] | Buffer,
-  length: number
+  length: number,
 ): Request<Broadcast> {
   if (data.length !== length) throw new TypeError(`Invalid buffer size: ${data.length}`);
   const req = new Request(data, bBroadcast, 'ExtendModuleOperCmd');
@@ -44,7 +43,7 @@ Session.prototype.ExtendModuleOperCmd = async function ExtendModuleOperCmd(
   scanBoardAddr: number,
   bBroadcast: boolean,
   data: number[] | Buffer,
-  length: number
+  length: number,
 ): Promise<void> {
   const req = createExtendModuleOperCmd(addr, portAddr, scanBoardAddr, bBroadcast, data, length);
   await this.connection.send(req);
@@ -55,7 +54,7 @@ Session.prototype.tryExtendModuleOperCmd = async function tryExtendModuleOperCmd
   portAddr: number,
   scanBoardAddr: number,
   data: number[] | Buffer,
-  length: number
+  length: number,
 ): Promise<ErrorType | null> {
   const req = createExtendModuleOperCmd(addr, portAddr, scanBoardAddr, false, data, length);
   return (await this.connection.trySend(req))?.ack ?? null;

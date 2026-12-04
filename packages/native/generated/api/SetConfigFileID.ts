@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetConfigFileID(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      configFileID: number
+      configFileID: number,
     ): Promise<void>;
     trySetConfigFileID(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      configFileID: number
+      configFileID: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetConfigFileID<Broadcast extends boolean>(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  configFileID: number
+  configFileID: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(configFileID, AddressMapping.ScannerConfigFileIDOccupancy);
   const req = new Request($data, bBroadcast, 'SetConfigFileID');
@@ -40,7 +39,7 @@ Session.prototype.SetConfigFileID = async function SetConfigFileID(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  configFileID: number
+  configFileID: number,
 ): Promise<void> {
   const req = createSetConfigFileID(addr, portAddr, scanBoardAddr, bBroadcast, configFileID);
   await this.connection.send(req);
@@ -50,7 +49,7 @@ Session.prototype.trySetConfigFileID = async function trySetConfigFileID(
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  configFileID: number
+  configFileID: number,
 ): Promise<ErrorType | null> {
   const req = createSetConfigFileID(addr, portAddr, scanBoardAddr, false, configFileID);
   return (await this.connection.trySend(req))?.ack ?? null;

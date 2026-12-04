@@ -1,6 +1,5 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     FuncCard_SetFuncCardMCUDescription_1(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       funcCardAddr: number,
       bBroadcast: boolean,
-      mcuDescription: number[] | Buffer
+      mcuDescription: number[] | Buffer,
     ): Promise<void>;
     tryFuncCard_SetFuncCardMCUDescription_1(
       addr: number,
       portAddr: number,
       funcCardAddr: number,
-      mcuDescription: number[] | Buffer
+      mcuDescription: number[] | Buffer,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createFuncCard_SetFuncCardMCUDescription_1<Broadcast ext
   portAddr: number,
   funcCardAddr: number,
   bBroadcast: Broadcast,
-  mcuDescription: number[] | Buffer
+  mcuDescription: number[] | Buffer,
 ): Request<Broadcast> {
   if (mcuDescription.length !== AddressMapping.FuncCard_MCUDescriptionOccupancy)
     throw new TypeError(`Invalid buffer size: ${mcuDescription.length}`);
@@ -42,14 +41,14 @@ Session.prototype.FuncCard_SetFuncCardMCUDescription_1 =
     portAddr: number,
     funcCardAddr: number,
     bBroadcast: boolean,
-    mcuDescription: number[] | Buffer
+    mcuDescription: number[] | Buffer,
   ): Promise<void> {
     const req = createFuncCard_SetFuncCardMCUDescription_1(
       addr,
       portAddr,
       funcCardAddr,
       bBroadcast,
-      mcuDescription
+      mcuDescription,
     );
     await this.connection.send(req);
   };
@@ -59,14 +58,14 @@ Session.prototype.tryFuncCard_SetFuncCardMCUDescription_1 =
     addr: number,
     portAddr: number,
     funcCardAddr: number,
-    mcuDescription: number[] | Buffer
+    mcuDescription: number[] | Buffer,
   ): Promise<ErrorType | null> {
     const req = createFuncCard_SetFuncCardMCUDescription_1(
       addr,
       portAddr,
       funcCardAddr,
       false,
-      mcuDescription
+      mcuDescription,
     );
     return (await this.connection.trySend(req))?.ack ?? null;
   };

@@ -1,6 +1,5 @@
 import { Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     FuncCard_ReadOutTAndHumValue(addr: number): Promise<Buffer>;
@@ -10,7 +9,7 @@ declare module '@novastar/codec' {
 export default function createFuncCard_ReadOutTAndHumValue(addr: number): Request {
   const req = new Request(
     AddressMapping.FuncCard_ReadTemAndHumOccupancy,
-    'FuncCard_ReadOutTAndHumValue'
+    'FuncCard_ReadOutTAndHumValue',
   );
   req.destination = addr;
   req.address = AddressMapping.FuncCard_ReadOutDeviceAddr;
@@ -18,14 +17,14 @@ export default function createFuncCard_ReadOutTAndHumValue(addr: number): Reques
 }
 Session.prototype.FuncCard_ReadOutTAndHumValue = async function FuncCard_ReadOutTAndHumValue(
   this: Session,
-  addr: number
+  addr: number,
 ): Promise<Buffer> {
   const req = createFuncCard_ReadOutTAndHumValue(addr);
   return (await this.connection.send(req)).data;
 };
 Session.prototype.tryFuncCard_ReadOutTAndHumValue = async function tryFuncCard_ReadOutTAndHumValue(
   this: Session,
-  addr: number
+  addr: number,
 ): Promise<Packet | null> {
   const req = createFuncCard_ReadOutTAndHumValue(addr);
   return this.connection.trySend(req);

@@ -8,33 +8,33 @@ import { VirtualModeType, VirtualModeTypeEnum } from './VirtualModeType'; // imp
 /**
  * Codec for interface {@link SimpleLEDDisplayInfo}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:68639
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:68669
  */
 export const SimpleLEDDisplayInfo = t.intersection(
   [
     t.type({
-      PixelColsInScanBd: common.UInt16_32, // #68695
-      PixelRowsInScanBd: common.UInt16_32, // #68789
+      PixelColsInScanBd: common.UInt16_32, // #68725
+      PixelRowsInScanBd: common.UInt16_32, // #68819
       PortScanBdInfoList: common.XMLArray(PortScanBoardInfo, 'PortScanBoardInfo'),
     }),
     t.partial({
-      X: common.UInt16, // #68687
-      Y: common.UInt16, // #68689
-      ScanBdCols: common.UInt16, // #68691
-      ScanBdRows: common.UInt16, // #68697
-      SenderIndex: common.UInt8, // #68699
-      VirtualModeParams, // #68713
-      IsOpen18Bit: common.Bool, // #68725
-      IsOpenClearview: common.Bool, // #68737
-      Type: LEDDisplyType, // #68749
-      VirtualMode: VirtualModeType, // #68751
-      PortCols: common.UInt8, // #68763
-      PortRows: common.UInt8, // #68775
-      ScannerCount: common.Int32, // #68787
+      X: common.UInt16, // #68717
+      Y: common.UInt16, // #68719
+      ScanBdCols: common.UInt16, // #68721
+      ScanBdRows: common.UInt16, // #68727
+      SenderIndex: common.UInt8, // #68729
+      VirtualModeParams, // #68743
+      IsOpen18Bit: common.Bool, // #68755
+      IsOpenClearview: common.Bool, // #68767
+      Type: LEDDisplyType, // #68779
+      VirtualMode: VirtualModeType, // #68781
+      PortCols: common.UInt8, // #68793
+      PortRows: common.UInt8, // #68805
+      ScannerCount: common.Int32, // #68817
       ScrAdjustParams: ScreenAdjustParams,
     }),
   ],
-  'SimpleLEDDisplayInfo'
+  'SimpleLEDDisplayInfo',
 );
 export interface SimpleLEDDisplayInfo extends t.TypeOf<typeof SimpleLEDDisplayInfo> {
   VirtualModeParams?: VirtualModeParams;

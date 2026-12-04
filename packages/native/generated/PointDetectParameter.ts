@@ -19,7 +19,7 @@ export const PointDetectParameter = t.partial(
     TheTallyMode: common.UInt8, // #871
     DetectTypeValue: common.Int32, // #873
   },
-  'PointDetectParameter'
+  'PointDetectParameter',
 );
 export interface PointDetectParameter extends t.TypeOf<typeof PointDetectParameter> {
   DetectType?: DetectPointTypeEnum;

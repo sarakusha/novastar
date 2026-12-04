@@ -25,9 +25,10 @@ export const AutoAdjustRefreshRateParameters = t.intersection(
     }),
     t.partial({}),
   ],
-  'AutoAdjustRefreshRateParameters'
+  'AutoAdjustRefreshRateParameters',
 );
-export interface AutoAdjustRefreshRateParameters
-  extends t.TypeOf<typeof AutoAdjustRefreshRateParameters> {
+export interface AutoAdjustRefreshRateParameters extends t.TypeOf<
+  typeof AutoAdjustRefreshRateParameters
+> {
   AdjustRateType: AutoAdjustRefreshRateTypeEnum;
 }

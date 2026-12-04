@@ -2,7 +2,6 @@ import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
 import { BaudRateTypeEnum } from '../BaudRateType';
 import makeOutDeviceBytes from '../../lib/common/makeOutDeviceBytes';
-
 declare module '@novastar/codec' {
   interface API {
     FuncCard_SetOutDevice_3(
@@ -12,7 +11,7 @@ declare module '@novastar/codec' {
       bBroadcast: boolean,
       outDeviceAddr: number,
       baudType: BaudRateTypeEnum,
-      otherDeviceProtocol: number[] | Buffer
+      otherDeviceProtocol: number[] | Buffer,
     ): Promise<void>;
     tryFuncCard_SetOutDevice_3(
       addr: number,
@@ -20,7 +19,7 @@ declare module '@novastar/codec' {
       funcCardAddr: number,
       outDeviceAddr: number,
       baudType: BaudRateTypeEnum,
-      otherDeviceProtocol: number[] | Buffer
+      otherDeviceProtocol: number[] | Buffer,
     ): Promise<ErrorType | null>;
   }
 }
@@ -31,7 +30,7 @@ export default function createFuncCard_SetOutDevice_3<Broadcast extends boolean>
   bBroadcast: Broadcast,
   outDeviceAddr: number,
   baudType: BaudRateTypeEnum,
-  otherDeviceProtocol: number[] | Buffer
+  otherDeviceProtocol: number[] | Buffer,
 ): Request<Broadcast> {
   const $data = makeOutDeviceBytes(outDeviceAddr, baudType, otherDeviceProtocol);
   const req = new Request($data, bBroadcast, 'FuncCard_SetOutDevice_3');
@@ -50,7 +49,7 @@ Session.prototype.FuncCard_SetOutDevice_3 = async function FuncCard_SetOutDevice
   bBroadcast: boolean,
   outDeviceAddr: number,
   baudType: BaudRateTypeEnum,
-  otherDeviceProtocol: number[] | Buffer
+  otherDeviceProtocol: number[] | Buffer,
 ): Promise<void> {
   const req = createFuncCard_SetOutDevice_3(
     addr,
@@ -59,7 +58,7 @@ Session.prototype.FuncCard_SetOutDevice_3 = async function FuncCard_SetOutDevice
     bBroadcast,
     outDeviceAddr,
     baudType,
-    otherDeviceProtocol
+    otherDeviceProtocol,
   );
   await this.connection.send(req);
 };
@@ -70,7 +69,7 @@ Session.prototype.tryFuncCard_SetOutDevice_3 = async function tryFuncCard_SetOut
   funcCardAddr: number,
   outDeviceAddr: number,
   baudType: BaudRateTypeEnum,
-  otherDeviceProtocol: number[] | Buffer
+  otherDeviceProtocol: number[] | Buffer,
 ): Promise<ErrorType | null> {
   const req = createFuncCard_SetOutDevice_3(
     addr,
@@ -79,7 +78,7 @@ Session.prototype.tryFuncCard_SetOutDevice_3 = async function tryFuncCard_SetOut
     false,
     outDeviceAddr,
     baudType,
-    otherDeviceProtocol
+    otherDeviceProtocol,
   );
   return (await this.connection.trySend(req))?.ack ?? null;
 };

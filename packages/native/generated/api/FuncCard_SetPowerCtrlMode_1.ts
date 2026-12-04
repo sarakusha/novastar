@@ -1,7 +1,6 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
 import { PowerCtrlModeEnum } from '../PowerCtrlMode';
-
 declare module '@novastar/codec' {
   interface API {
     FuncCard_SetPowerCtrlMode_1(
@@ -9,13 +8,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       funcCardAddr: number,
       bBroadcast: boolean,
-      powerCtrlMode: PowerCtrlModeEnum
+      powerCtrlMode: PowerCtrlModeEnum,
     ): Promise<void>;
     tryFuncCard_SetPowerCtrlMode_1(
       addr: number,
       portAddr: number,
       funcCardAddr: number,
-      powerCtrlMode: PowerCtrlModeEnum
+      powerCtrlMode: PowerCtrlModeEnum,
     ): Promise<ErrorType | null>;
   }
 }
@@ -24,7 +23,7 @@ export default function createFuncCard_SetPowerCtrlMode_1<Broadcast extends bool
   portAddr: number,
   funcCardAddr: number,
   bBroadcast: Broadcast,
-  powerCtrlMode: PowerCtrlModeEnum
+  powerCtrlMode: PowerCtrlModeEnum,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(powerCtrlMode, AddressMapping.FuncCard_PowerCtrlModeOccupancy);
   const req = new Request($data, bBroadcast, 'FuncCard_SetPowerCtrlMode_1');
@@ -41,14 +40,14 @@ Session.prototype.FuncCard_SetPowerCtrlMode_1 = async function FuncCard_SetPower
   portAddr: number,
   funcCardAddr: number,
   bBroadcast: boolean,
-  powerCtrlMode: PowerCtrlModeEnum
+  powerCtrlMode: PowerCtrlModeEnum,
 ): Promise<void> {
   const req = createFuncCard_SetPowerCtrlMode_1(
     addr,
     portAddr,
     funcCardAddr,
     bBroadcast,
-    powerCtrlMode
+    powerCtrlMode,
   );
   await this.connection.send(req);
 };
@@ -57,7 +56,7 @@ Session.prototype.tryFuncCard_SetPowerCtrlMode_1 = async function tryFuncCard_Se
   addr: number,
   portAddr: number,
   funcCardAddr: number,
-  powerCtrlMode: PowerCtrlModeEnum
+  powerCtrlMode: PowerCtrlModeEnum,
 ): Promise<ErrorType | null> {
   const req = createFuncCard_SetPowerCtrlMode_1(addr, portAddr, funcCardAddr, false, powerCtrlMode);
   return (await this.connection.trySend(req))?.ack ?? null;

@@ -1,7 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
- // import
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
 export const ChipHS3257ExtendPropertyBase = t.intersection(
   [
     ChipBaseExtendPropey,
@@ -14,7 +13,7 @@ export const ChipHS3257ExtendPropertyBase = t.intersection(
       ChipLibVersion: common.UInt8, // #949
     }),
   ],
-  'ChipHS3257ExtendPropertyBase'
+  'ChipHS3257ExtendPropertyBase',
 );
 /**
  * Codec for {@link ChipHS3257ExtendProperty}
@@ -26,6 +25,6 @@ export const ChipHS3257ExtendProperty = t.intersection(
     ChipHS3257ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipHS3257ExtendProperty') }),
   ],
-  'ChipHS3257ExtendProperty'
+  'ChipHS3257ExtendProperty',
 );
 export interface ChipHS3257ExtendProperty extends t.TypeOf<typeof ChipHS3257ExtendProperty> {}

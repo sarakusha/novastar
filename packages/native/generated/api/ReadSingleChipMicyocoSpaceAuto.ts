@@ -1,28 +1,27 @@
 import { Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     ReadSingleChipMicyocoSpaceAuto(
       addr: number,
       portAddr: number,
-      scanBoardAddr: number
+      scanBoardAddr: number,
     ): Promise<Buffer>;
     tryReadSingleChipMicyocoSpaceAuto(
       addr: number,
       portAddr: number,
-      scanBoardAddr: number
+      scanBoardAddr: number,
     ): Promise<Packet | null>;
   }
 }
 export default function createReadSingleChipMicyocoSpaceAuto(
   addr: number,
   portAddr: number,
-  scanBoardAddr: number
+  scanBoardAddr: number,
 ): Request {
   const req = new Request(
     AddressMapping.SingleChipMicyocoSpaceAutoOccupancy,
-    'ReadSingleChipMicyocoSpaceAuto'
+    'ReadSingleChipMicyocoSpaceAuto',
   );
   req.destination = addr;
   req.deviceType = 1;
@@ -35,7 +34,7 @@ Session.prototype.ReadSingleChipMicyocoSpaceAuto = async function ReadSingleChip
   this: Session,
   addr: number,
   portAddr: number,
-  scanBoardAddr: number
+  scanBoardAddr: number,
 ): Promise<Buffer> {
   const req = createReadSingleChipMicyocoSpaceAuto(addr, portAddr, scanBoardAddr);
   return (await this.connection.send(req)).data;
@@ -45,7 +44,7 @@ Session.prototype.tryReadSingleChipMicyocoSpaceAuto =
     this: Session,
     addr: number,
     portAddr: number,
-    scanBoardAddr: number
+    scanBoardAddr: number,
   ): Promise<Packet | null> {
     const req = createReadSingleChipMicyocoSpaceAuto(addr, portAddr, scanBoardAddr);
     return this.connection.trySend(req);

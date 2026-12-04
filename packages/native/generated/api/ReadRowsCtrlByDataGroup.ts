@@ -1,24 +1,23 @@
 import { Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     ReadRowsCtrlByDataGroup(addr: number, portAddr: number, scanBoardAddr: number): Promise<Buffer>;
     tryReadRowsCtrlByDataGroup(
       addr: number,
       portAddr: number,
-      scanBoardAddr: number
+      scanBoardAddr: number,
     ): Promise<Packet | null>;
   }
 }
 export default function createReadRowsCtrlByDataGroup(
   addr: number,
   portAddr: number,
-  scanBoardAddr: number
+  scanBoardAddr: number,
 ): Request {
   const req = new Request(
     AddressMapping.RowsCtrlByDataGroupOccupancy * AddressMapping.RowsCtrlByDataGroupNum,
-    'ReadRowsCtrlByDataGroup'
+    'ReadRowsCtrlByDataGroup',
   );
   req.destination = addr;
   req.deviceType = 1;
@@ -31,7 +30,7 @@ Session.prototype.ReadRowsCtrlByDataGroup = async function ReadRowsCtrlByDataGro
   this: Session,
   addr: number,
   portAddr: number,
-  scanBoardAddr: number
+  scanBoardAddr: number,
 ): Promise<Buffer> {
   const req = createReadRowsCtrlByDataGroup(addr, portAddr, scanBoardAddr);
   return (await this.connection.send(req)).data;
@@ -40,7 +39,7 @@ Session.prototype.tryReadRowsCtrlByDataGroup = async function tryReadRowsCtrlByD
   this: Session,
   addr: number,
   portAddr: number,
-  scanBoardAddr: number
+  scanBoardAddr: number,
 ): Promise<Packet | null> {
   const req = createReadRowsCtrlByDataGroup(addr, portAddr, scanBoardAddr);
   return this.connection.trySend(req);

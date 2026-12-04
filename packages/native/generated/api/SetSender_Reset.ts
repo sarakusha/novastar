@@ -1,6 +1,5 @@
 import { Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetSender_Reset(): Promise<void>;

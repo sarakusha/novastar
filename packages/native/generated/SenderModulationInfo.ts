@@ -4,7 +4,7 @@ import { ModulationModeType } from './ModulationModeType'; // import
 /**
  * Codec for interface {@link SenderModulationInfo}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:71020
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:71050
  */
 export const SenderModulationInfo = t.intersection(
   [
@@ -12,11 +12,11 @@ export const SenderModulationInfo = t.intersection(
       ModulationModeTypeInfoList: common.XMLArray(ModulationModeType, 'ModulationModeType'),
     }),
     t.partial({
-      SenderIndex: common.UInt8, // #71031
-      PortIndex: common.UInt8, // #71055
+      SenderIndex: common.UInt8, // #71061
+      PortIndex: common.UInt8, // #71085
       IsUseDistributor: common.Bool,
     }),
   ],
-  'SenderModulationInfo'
+  'SenderModulationInfo',
 );
 export interface SenderModulationInfo extends t.TypeOf<typeof SenderModulationInfo> {}

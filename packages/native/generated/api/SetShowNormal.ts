@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetShowNormal(addr: number, bBroadcast: boolean, data: number): Promise<void>;
@@ -10,7 +9,7 @@ declare module '@novastar/codec' {
 export default function createSetShowNormal<Broadcast extends boolean>(
   addr: number,
   bBroadcast: Broadcast,
-  data: number
+  data: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(data, AddressMapping.ShowNormalOccupancy);
   const req = new Request($data, bBroadcast, 'SetShowNormal');
@@ -22,7 +21,7 @@ Session.prototype.SetShowNormal = async function SetShowNormal(
   this: Session,
   addr: number,
   bBroadcast: boolean,
-  data: number
+  data: number,
 ): Promise<void> {
   const req = createSetShowNormal(addr, bBroadcast, data);
   await this.connection.send(req);
@@ -30,7 +29,7 @@ Session.prototype.SetShowNormal = async function SetShowNormal(
 Session.prototype.trySetShowNormal = async function trySetShowNormal(
   this: Session,
   addr: number,
-  data: number
+  data: number,
 ): Promise<ErrorType | null> {
   const req = createSetShowNormal(addr, false, data);
   return (await this.connection.trySend(req))?.ack ?? null;

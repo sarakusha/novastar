@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetSingleChipMicyocoSpace(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      singleChipMicyocoSpace: number
+      singleChipMicyocoSpace: number,
     ): Promise<void>;
     trySetSingleChipMicyocoSpace(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      singleChipMicyocoSpace: number
+      singleChipMicyocoSpace: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,11 +22,11 @@ export default function createSetSingleChipMicyocoSpace<Broadcast extends boolea
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  singleChipMicyocoSpace: number
+  singleChipMicyocoSpace: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(
     singleChipMicyocoSpace,
-    AddressMapping.ConnectRelayTemperatureOccupancy
+    AddressMapping.ConnectRelayTemperatureOccupancy,
   );
   const req = new Request($data, bBroadcast, 'SetSingleChipMicyocoSpace');
   req.destination = addr;
@@ -43,14 +42,14 @@ Session.prototype.SetSingleChipMicyocoSpace = async function SetSingleChipMicyoc
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  singleChipMicyocoSpace: number
+  singleChipMicyocoSpace: number,
 ): Promise<void> {
   const req = createSetSingleChipMicyocoSpace(
     addr,
     portAddr,
     scanBoardAddr,
     bBroadcast,
-    singleChipMicyocoSpace
+    singleChipMicyocoSpace,
   );
   await this.connection.send(req);
 };
@@ -59,14 +58,14 @@ Session.prototype.trySetSingleChipMicyocoSpace = async function trySetSingleChip
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  singleChipMicyocoSpace: number
+  singleChipMicyocoSpace: number,
 ): Promise<ErrorType | null> {
   const req = createSetSingleChipMicyocoSpace(
     addr,
     portAddr,
     scanBoardAddr,
     false,
-    singleChipMicyocoSpace
+    singleChipMicyocoSpace,
   );
   return (await this.connection.trySend(req))?.ack ?? null;
 };

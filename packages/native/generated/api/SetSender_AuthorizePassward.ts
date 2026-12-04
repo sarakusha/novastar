@@ -1,23 +1,22 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetSender_AuthorizePassward(
       addr: number,
       bBroadcast: boolean,
-      Passward: number[] | Buffer
+      Passward: number[] | Buffer,
     ): Promise<void>;
     trySetSender_AuthorizePassward(
       addr: number,
-      Passward: number[] | Buffer
+      Passward: number[] | Buffer,
     ): Promise<ErrorType | null>;
   }
 }
 export default function createSetSender_AuthorizePassward<Broadcast extends boolean>(
   addr: number,
   bBroadcast: Broadcast,
-  Passward: number[] | Buffer
+  Passward: number[] | Buffer,
 ): Request<Broadcast> {
   if (Passward.length !== AddressMapping.Sender_AuthorizePasswardOccupancy)
     throw new TypeError(`Invalid buffer size: ${Passward.length}`);
@@ -30,7 +29,7 @@ Session.prototype.SetSender_AuthorizePassward = async function SetSender_Authori
   this: Session,
   addr: number,
   bBroadcast: boolean,
-  Passward: number[] | Buffer
+  Passward: number[] | Buffer,
 ): Promise<void> {
   const req = createSetSender_AuthorizePassward(addr, bBroadcast, Passward);
   await this.connection.send(req);
@@ -38,7 +37,7 @@ Session.prototype.SetSender_AuthorizePassward = async function SetSender_Authori
 Session.prototype.trySetSender_AuthorizePassward = async function trySetSender_AuthorizePassward(
   this: Session,
   addr: number,
-  Passward: number[] | Buffer
+  Passward: number[] | Buffer,
 ): Promise<ErrorType | null> {
   const req = createSetSender_AuthorizePassward(addr, false, Passward);
   return (await this.connection.trySend(req))?.ack ?? null;

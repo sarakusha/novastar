@@ -1,20 +1,19 @@
 import { decodeUIntLE, Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     ReadReduceHighContrast(addr: number, portAddr: number, scanBoardAddr: number): Promise<number>;
     tryReadReduceHighContrast(
       addr: number,
       portAddr: number,
-      scanBoardAddr: number
+      scanBoardAddr: number,
     ): Promise<Packet | null>;
   }
 }
 export default function createReadReduceHighContrast(
   addr: number,
   portAddr: number,
-  scanBoardAddr: number
+  scanBoardAddr: number,
 ): Request {
   const req = new Request(AddressMapping.ReduceHighContrastOccupancy, 'ReadReduceHighContrast');
   req.destination = addr;
@@ -28,7 +27,7 @@ Session.prototype.ReadReduceHighContrast = async function ReadReduceHighContrast
   this: Session,
   addr: number,
   portAddr: number,
-  scanBoardAddr: number
+  scanBoardAddr: number,
 ): Promise<number> {
   const req = createReadReduceHighContrast(addr, portAddr, scanBoardAddr);
   return decodeUIntLE(await this.connection.send(req));
@@ -37,7 +36,7 @@ Session.prototype.tryReadReduceHighContrast = async function tryReadReduceHighCo
   this: Session,
   addr: number,
   portAddr: number,
-  scanBoardAddr: number
+  scanBoardAddr: number,
 ): Promise<Packet | null> {
   const req = createReadReduceHighContrast(addr, portAddr, scanBoardAddr);
   return this.connection.trySend(req);

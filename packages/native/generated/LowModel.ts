@@ -8,6 +8,6 @@ export enum LowModelEnum {
 /**
  * Codec for {@link LowModelEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.CorrectionProtocol.decompiled.cs:2014
+ * @see Automatically generated from ../decompiled/Nova.LCT.CorrectionProtocol.decompiled.cs:2018
  */
 export const LowModel = EnumFromString(LowModelEnum, 'LowModel');

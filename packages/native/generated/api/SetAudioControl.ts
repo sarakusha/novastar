@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetAudioControl(addr: number, bBroadcast: boolean, audioControl: number): Promise<void>;
@@ -10,7 +9,7 @@ declare module '@novastar/codec' {
 export default function createSetAudioControl<Broadcast extends boolean>(
   addr: number,
   bBroadcast: Broadcast,
-  audioControl: number
+  audioControl: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(audioControl, AddressMapping.AudioControlOccupancy);
   const req = new Request($data, bBroadcast, 'SetAudioControl');
@@ -22,7 +21,7 @@ Session.prototype.SetAudioControl = async function SetAudioControl(
   this: Session,
   addr: number,
   bBroadcast: boolean,
-  audioControl: number
+  audioControl: number,
 ): Promise<void> {
   const req = createSetAudioControl(addr, bBroadcast, audioControl);
   await this.connection.send(req);
@@ -30,7 +29,7 @@ Session.prototype.SetAudioControl = async function SetAudioControl(
 Session.prototype.trySetAudioControl = async function trySetAudioControl(
   this: Session,
   addr: number,
-  audioControl: number
+  audioControl: number,
 ): Promise<ErrorType | null> {
   const req = createSetAudioControl(addr, false, audioControl);
   return (await this.connection.trySend(req))?.ack ?? null;

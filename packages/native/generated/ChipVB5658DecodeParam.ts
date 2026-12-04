@@ -1,8 +1,7 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
 import { DecodeChipParamBase } from './DecodeChipParamBase'; // import
-import { DecodeType, DecodeTypeEnum } from './DecodeType';
- // import
+import { DecodeType, DecodeTypeEnum } from './DecodeType'; // import
 export const ChipVB5658DecodeParamBase = t.intersection(
   [
     DecodeChipParamBase,
@@ -13,7 +12,7 @@ export const ChipVB5658DecodeParamBase = t.intersection(
       EliminateShadowElectricPotentialLevel: common.UInt8, // #43
     }),
   ],
-  'ChipVB5658DecodeParamBase'
+  'ChipVB5658DecodeParamBase',
 );
 /**
  * Codec for {@link ChipVB5658DecodeParam}
@@ -22,7 +21,7 @@ export const ChipVB5658DecodeParamBase = t.intersection(
  */
 export const ChipVB5658DecodeParam = t.intersection(
   [ChipVB5658DecodeParamBase, t.partial({ '@_xsi:type': t.literal('ChipVB5658DecodeParam') })],
-  'ChipVB5658DecodeParam'
+  'ChipVB5658DecodeParam',
 );
 export interface ChipVB5658DecodeParam extends t.TypeOf<typeof ChipVB5658DecodeParam> {
   DecodeChipType?: DecodeTypeEnum;

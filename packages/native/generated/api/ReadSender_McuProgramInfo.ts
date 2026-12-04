@@ -1,6 +1,5 @@
 import { Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     ReadSender_McuProgramInfo(addr: number): Promise<Buffer>;
@@ -10,7 +9,7 @@ declare module '@novastar/codec' {
 export default function createReadSender_McuProgramInfo(addr: number): Request {
   const req = new Request(
     AddressMapping.Sender_McuProgramInfoOccupancy,
-    'ReadSender_McuProgramInfo'
+    'ReadSender_McuProgramInfo',
   );
   req.destination = addr;
   req.address = AddressMapping.Sender_McuProgramInfoAddr;
@@ -18,14 +17,14 @@ export default function createReadSender_McuProgramInfo(addr: number): Request {
 }
 Session.prototype.ReadSender_McuProgramInfo = async function ReadSender_McuProgramInfo(
   this: Session,
-  addr: number
+  addr: number,
 ): Promise<Buffer> {
   const req = createReadSender_McuProgramInfo(addr);
   return (await this.connection.send(req)).data;
 };
 Session.prototype.tryReadSender_McuProgramInfo = async function tryReadSender_McuProgramInfo(
   this: Session,
-  addr: number
+  addr: number,
 ): Promise<Packet | null> {
   const req = createReadSender_McuProgramInfo(addr);
   return this.connection.trySend(req);

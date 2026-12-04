@@ -1,7 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
- // import
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
 export const ChipCNS7253ExtendPropertyBase = t.intersection(
   [
     ChipBaseExtendPropey,
@@ -28,7 +27,7 @@ export const ChipCNS7253ExtendPropertyBase = t.intersection(
       OPEN_RST: common.Bool, // #281
     }),
   ],
-  'ChipCNS7253ExtendPropertyBase'
+  'ChipCNS7253ExtendPropertyBase',
 );
 /**
  * Codec for {@link ChipCNS7253ExtendProperty}
@@ -40,6 +39,6 @@ export const ChipCNS7253ExtendProperty = t.intersection(
     ChipCNS7253ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipCNS7253ExtendProperty') }),
   ],
-  'ChipCNS7253ExtendProperty'
+  'ChipCNS7253ExtendProperty',
 );
 export interface ChipCNS7253ExtendProperty extends t.TypeOf<typeof ChipCNS7253ExtendProperty> {}

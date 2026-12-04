@@ -1,20 +1,19 @@
 import { decodeUIntLE, Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     ReadPointNumPerDrive(addr: number, portAddr: number, scanBoardAddr: number): Promise<number>;
     tryReadPointNumPerDrive(
       addr: number,
       portAddr: number,
-      scanBoardAddr: number
+      scanBoardAddr: number,
     ): Promise<Packet | null>;
   }
 }
 export default function createReadPointNumPerDrive(
   addr: number,
   portAddr: number,
-  scanBoardAddr: number
+  scanBoardAddr: number,
 ): Request {
   const req = new Request(AddressMapping.PointNumPerDriveOccupancy, 'ReadPointNumPerDrive');
   req.destination = addr;
@@ -28,7 +27,7 @@ Session.prototype.ReadPointNumPerDrive = async function ReadPointNumPerDrive(
   this: Session,
   addr: number,
   portAddr: number,
-  scanBoardAddr: number
+  scanBoardAddr: number,
 ): Promise<number> {
   const req = createReadPointNumPerDrive(addr, portAddr, scanBoardAddr);
   return decodeUIntLE(await this.connection.send(req));
@@ -37,7 +36,7 @@ Session.prototype.tryReadPointNumPerDrive = async function tryReadPointNumPerDri
   this: Session,
   addr: number,
   portAddr: number,
-  scanBoardAddr: number
+  scanBoardAddr: number,
 ): Promise<Packet | null> {
   const req = createReadPointNumPerDrive(addr, portAddr, scanBoardAddr);
   return this.connection.trySend(req);

@@ -1,7 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
- // import
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
 export const ChipRT5967ExtendPropertyBase = t.intersection(
   [
     ChipBaseExtendPropey,
@@ -34,7 +33,7 @@ export const ChipRT5967ExtendPropertyBase = t.intersection(
       CurrentGain: common.UInt8,
     }),
   ],
-  'ChipRT5967ExtendPropertyBase'
+  'ChipRT5967ExtendPropertyBase',
 );
 /**
  * Codec for {@link ChipRT5967ExtendProperty}
@@ -46,6 +45,6 @@ export const ChipRT5967ExtendProperty = t.intersection(
     ChipRT5967ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipRT5967ExtendProperty') }),
   ],
-  'ChipRT5967ExtendProperty'
+  'ChipRT5967ExtendProperty',
 );
 export interface ChipRT5967ExtendProperty extends t.TypeOf<typeof ChipRT5967ExtendProperty> {}

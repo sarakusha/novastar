@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetSerialRGBCode(
@@ -11,7 +10,7 @@ declare module '@novastar/codec' {
       red: number,
       green: number,
       blue: number,
-      virtualRed: number
+      virtualRed: number,
     ): Promise<void>;
     trySetSerialRGBCode(
       addr: number,
@@ -20,7 +19,7 @@ declare module '@novastar/codec' {
       red: number,
       green: number,
       blue: number,
-      virtualRed: number
+      virtualRed: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -32,11 +31,11 @@ export default function createSetSerialRGBCode<Broadcast extends boolean>(
   red: number,
   green: number,
   blue: number,
-  virtualRed: number
+  virtualRed: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(
     red | (green << 2) | (blue << 4) | (virtualRed << 6),
-    AddressMapping.SerialRGBCodeOccupancy
+    AddressMapping.SerialRGBCodeOccupancy,
   );
   const req = new Request($data, bBroadcast, 'SetSerialRGBCode');
   req.destination = addr;
@@ -55,7 +54,7 @@ Session.prototype.SetSerialRGBCode = async function SetSerialRGBCode(
   red: number,
   green: number,
   blue: number,
-  virtualRed: number
+  virtualRed: number,
 ): Promise<void> {
   const req = createSetSerialRGBCode(
     addr,
@@ -65,7 +64,7 @@ Session.prototype.SetSerialRGBCode = async function SetSerialRGBCode(
     red,
     green,
     blue,
-    virtualRed
+    virtualRed,
   );
   await this.connection.send(req);
 };
@@ -77,7 +76,7 @@ Session.prototype.trySetSerialRGBCode = async function trySetSerialRGBCode(
   red: number,
   green: number,
   blue: number,
-  virtualRed: number
+  virtualRed: number,
 ): Promise<ErrorType | null> {
   const req = createSetSerialRGBCode(
     addr,
@@ -87,7 +86,7 @@ Session.prototype.trySetSerialRGBCode = async function trySetSerialRGBCode(
     red,
     green,
     blue,
-    virtualRed
+    virtualRed,
   );
   return (await this.connection.trySend(req))?.ack ?? null;
 };

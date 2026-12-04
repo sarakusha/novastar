@@ -1,6 +1,5 @@
 import { decodeUIntLE, Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     ReadSender_ScreenAdjustBrightFlag(addr: number): Promise<number>;
@@ -10,7 +9,7 @@ declare module '@novastar/codec' {
 export default function createReadSender_ScreenAdjustBrightFlag(addr: number): Request {
   const req = new Request(
     AddressMapping.BrightnessSyncAdjustFlagOccupancy,
-    'ReadSender_ScreenAdjustBrightFlag'
+    'ReadSender_ScreenAdjustBrightFlag',
   );
   req.destination = addr;
   req.address = AddressMapping.BrightnessSyncAdjustFlagAddr;
@@ -24,7 +23,7 @@ Session.prototype.ReadSender_ScreenAdjustBrightFlag =
 Session.prototype.tryReadSender_ScreenAdjustBrightFlag =
   async function tryReadSender_ScreenAdjustBrightFlag(
     this: Session,
-    addr: number
+    addr: number,
   ): Promise<Packet | null> {
     const req = createReadSender_ScreenAdjustBrightFlag(addr);
     return this.connection.trySend(req);

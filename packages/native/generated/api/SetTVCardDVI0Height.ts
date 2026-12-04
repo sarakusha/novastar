@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetTVCardDVI0Height(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      dviHeight: number
+      dviHeight: number,
     ): Promise<void>;
     trySetTVCardDVI0Height(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      dviHeight: number
+      dviHeight: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetTVCardDVI0Height<Broadcast extends boolean>(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  dviHeight: number
+  dviHeight: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(dviHeight, AddressMapping.TVCardDVI0HeightOccupancy);
   const req = new Request($data, bBroadcast, 'SetTVCardDVI0Height');
@@ -40,7 +39,7 @@ Session.prototype.SetTVCardDVI0Height = async function SetTVCardDVI0Height(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  dviHeight: number
+  dviHeight: number,
 ): Promise<void> {
   const req = createSetTVCardDVI0Height(addr, portAddr, scanBoardAddr, bBroadcast, dviHeight);
   await this.connection.send(req);
@@ -50,7 +49,7 @@ Session.prototype.trySetTVCardDVI0Height = async function trySetTVCardDVI0Height
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  dviHeight: number
+  dviHeight: number,
 ): Promise<ErrorType | null> {
   const req = createSetTVCardDVI0Height(addr, portAddr, scanBoardAddr, false, dviHeight);
   return (await this.connection.trySend(req))?.ack ?? null;

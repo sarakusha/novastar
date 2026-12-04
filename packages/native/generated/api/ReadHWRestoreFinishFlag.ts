@@ -1,6 +1,5 @@
 import { Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     ReadHWRestoreFinishFlag(addr: number, length: number): Promise<Buffer>;
@@ -16,7 +15,7 @@ export default function createReadHWRestoreFinishFlag(addr: number, length: numb
 Session.prototype.ReadHWRestoreFinishFlag = async function ReadHWRestoreFinishFlag(
   this: Session,
   addr: number,
-  length: number
+  length: number,
 ): Promise<Buffer> {
   const req = createReadHWRestoreFinishFlag(addr, length);
   return (await this.connection.send(req)).data;
@@ -24,7 +23,7 @@ Session.prototype.ReadHWRestoreFinishFlag = async function ReadHWRestoreFinishFl
 Session.prototype.tryReadHWRestoreFinishFlag = async function tryReadHWRestoreFinishFlag(
   this: Session,
   addr: number,
-  length: number
+  length: number,
 ): Promise<Packet | null> {
   const req = createReadHWRestoreFinishFlag(addr, length);
   return this.connection.trySend(req);

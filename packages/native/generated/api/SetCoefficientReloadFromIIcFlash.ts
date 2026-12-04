@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetCoefficientReloadFromIIcFlash(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      coefficientReloadFromIIcFlash: number
+      coefficientReloadFromIIcFlash: number,
     ): Promise<void>;
     trySetCoefficientReloadFromIIcFlash(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      coefficientReloadFromIIcFlash: number
+      coefficientReloadFromIIcFlash: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,11 +22,11 @@ export default function createSetCoefficientReloadFromIIcFlash<Broadcast extends
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  coefficientReloadFromIIcFlash: number
+  coefficientReloadFromIIcFlash: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(
     coefficientReloadFromIIcFlash,
-    AddressMapping.CoefficientReloadFromIIcFlashOccupancy
+    AddressMapping.CoefficientReloadFromIIcFlashOccupancy,
   );
   const req = new Request($data, bBroadcast, 'SetCoefficientReloadFromIIcFlash');
   req.destination = addr;
@@ -44,14 +43,14 @@ Session.prototype.SetCoefficientReloadFromIIcFlash =
     portAddr: number,
     scanBoardAddr: number,
     bBroadcast: boolean,
-    coefficientReloadFromIIcFlash: number
+    coefficientReloadFromIIcFlash: number,
   ): Promise<void> {
     const req = createSetCoefficientReloadFromIIcFlash(
       addr,
       portAddr,
       scanBoardAddr,
       bBroadcast,
-      coefficientReloadFromIIcFlash
+      coefficientReloadFromIIcFlash,
     );
     await this.connection.send(req);
   };
@@ -61,14 +60,14 @@ Session.prototype.trySetCoefficientReloadFromIIcFlash =
     addr: number,
     portAddr: number,
     scanBoardAddr: number,
-    coefficientReloadFromIIcFlash: number
+    coefficientReloadFromIIcFlash: number,
   ): Promise<ErrorType | null> {
     const req = createSetCoefficientReloadFromIIcFlash(
       addr,
       portAddr,
       scanBoardAddr,
       false,
-      coefficientReloadFromIIcFlash
+      coefficientReloadFromIIcFlash,
     );
     return (await this.connection.trySend(req))?.ack ?? null;
   };

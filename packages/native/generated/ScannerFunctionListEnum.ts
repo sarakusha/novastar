@@ -61,5 +61,5 @@ export enum ScannerFunctionListEnumEnum {
  */
 export const ScannerFunctionListEnum = EnumFromString(
   ScannerFunctionListEnumEnum,
-  'ScannerFunctionListEnum'
+  'ScannerFunctionListEnum',
 );

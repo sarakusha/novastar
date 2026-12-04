@@ -1,28 +1,27 @@
 import { decodeUIntLE, Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     ReadLogicalTotalDataGroupNum(
       addr: number,
       portAddr: number,
-      scanBoardAddr: number
+      scanBoardAddr: number,
     ): Promise<number>;
     tryReadLogicalTotalDataGroupNum(
       addr: number,
       portAddr: number,
-      scanBoardAddr: number
+      scanBoardAddr: number,
     ): Promise<Packet | null>;
   }
 }
 export default function createReadLogicalTotalDataGroupNum(
   addr: number,
   portAddr: number,
-  scanBoardAddr: number
+  scanBoardAddr: number,
 ): Request {
   const req = new Request(
     AddressMapping.LogicalTotalDataGroupNumOccupancy,
-    'ReadLogicalTotalDataGroupNum'
+    'ReadLogicalTotalDataGroupNum',
   );
   req.destination = addr;
   req.deviceType = 1;
@@ -35,7 +34,7 @@ Session.prototype.ReadLogicalTotalDataGroupNum = async function ReadLogicalTotal
   this: Session,
   addr: number,
   portAddr: number,
-  scanBoardAddr: number
+  scanBoardAddr: number,
 ): Promise<number> {
   const req = createReadLogicalTotalDataGroupNum(addr, portAddr, scanBoardAddr);
   return decodeUIntLE(await this.connection.send(req));
@@ -44,7 +43,7 @@ Session.prototype.tryReadLogicalTotalDataGroupNum = async function tryReadLogica
   this: Session,
   addr: number,
   portAddr: number,
-  scanBoardAddr: number
+  scanBoardAddr: number,
 ): Promise<Packet | null> {
   const req = createReadLogicalTotalDataGroupNum(addr, portAddr, scanBoardAddr);
   return this.connection.trySend(req);

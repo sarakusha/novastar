@@ -17,5 +17,5 @@ export enum SenderFunctionListEnumEnum {
  */
 export const SenderFunctionListEnum = EnumFromString(
   SenderFunctionListEnumEnum,
-  'SenderFunctionListEnum'
+  'SenderFunctionListEnum',
 );

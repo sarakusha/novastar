@@ -1,6 +1,5 @@
 import { decodeUIntLE, Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     ReadPortHeight(addr: number, index: number): Promise<number>;
@@ -31,7 +30,7 @@ export default function createReadPortHeight(addr: number, index: number): Reque
 Session.prototype.ReadPortHeight = async function ReadPortHeight(
   this: Session,
   addr: number,
-  index: number
+  index: number,
 ): Promise<number> {
   const req = createReadPortHeight(addr, index);
   return decodeUIntLE(await this.connection.send(req));
@@ -39,7 +38,7 @@ Session.prototype.ReadPortHeight = async function ReadPortHeight(
 Session.prototype.tryReadPortHeight = async function tryReadPortHeight(
   this: Session,
   addr: number,
-  index: number
+  index: number,
 ): Promise<Packet | null> {
   const req = createReadPortHeight(addr, index);
   return this.connection.trySend(req);

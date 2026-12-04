@@ -11,5 +11,5 @@ export enum DriverCurrentSpeedTypeEnum {
  */
 export const DriverCurrentSpeedType = EnumFromString(
   DriverCurrentSpeedTypeEnum,
-  'DriverCurrentSpeedType'
+  'DriverCurrentSpeedType',
 );

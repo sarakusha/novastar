@@ -1,19 +1,18 @@
 import { Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     ReadScannerMouldeState(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      readLength: number
+      readLength: number,
     ): Promise<Buffer>;
     tryReadScannerMouldeState(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      readLength: number
+      readLength: number,
     ): Promise<Packet | null>;
   }
 }
@@ -21,7 +20,7 @@ export default function createReadScannerMouldeState(
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  readLength: number
+  readLength: number,
 ): Request {
   const req = new Request(readLength, 'ReadScannerMouldeState');
   req.destination = addr;
@@ -36,7 +35,7 @@ Session.prototype.ReadScannerMouldeState = async function ReadScannerMouldeState
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  readLength: number
+  readLength: number,
 ): Promise<Buffer> {
   const req = createReadScannerMouldeState(addr, portAddr, scanBoardAddr, readLength);
   return (await this.connection.send(req)).data;
@@ -46,7 +45,7 @@ Session.prototype.tryReadScannerMouldeState = async function tryReadScannerMould
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  readLength: number
+  readLength: number,
 ): Promise<Packet | null> {
   const req = createReadScannerMouldeState(addr, portAddr, scanBoardAddr, readLength);
   return this.connection.trySend(req);

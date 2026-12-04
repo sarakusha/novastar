@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetParameterCorrectCoefficientComponent(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      parameterChromaOrBrightness: number
+      parameterChromaOrBrightness: number,
     ): Promise<void>;
     trySetParameterCorrectCoefficientComponent(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      parameterChromaOrBrightness: number
+      parameterChromaOrBrightness: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,11 +22,11 @@ export default function createSetParameterCorrectCoefficientComponent<Broadcast 
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  parameterChromaOrBrightness: number
+  parameterChromaOrBrightness: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(
     parameterChromaOrBrightness,
-    AddressMapping.CorrectCoefficientComponentOccupancy
+    AddressMapping.CorrectCoefficientComponentOccupancy,
   );
   const req = new Request($data, bBroadcast, 'SetParameterCorrectCoefficientComponent');
   req.destination = addr;
@@ -44,14 +43,14 @@ Session.prototype.SetParameterCorrectCoefficientComponent =
     portAddr: number,
     scanBoardAddr: number,
     bBroadcast: boolean,
-    parameterChromaOrBrightness: number
+    parameterChromaOrBrightness: number,
   ): Promise<void> {
     const req = createSetParameterCorrectCoefficientComponent(
       addr,
       portAddr,
       scanBoardAddr,
       bBroadcast,
-      parameterChromaOrBrightness
+      parameterChromaOrBrightness,
     );
     await this.connection.send(req);
   };
@@ -61,14 +60,14 @@ Session.prototype.trySetParameterCorrectCoefficientComponent =
     addr: number,
     portAddr: number,
     scanBoardAddr: number,
-    parameterChromaOrBrightness: number
+    parameterChromaOrBrightness: number,
   ): Promise<ErrorType | null> {
     const req = createSetParameterCorrectCoefficientComponent(
       addr,
       portAddr,
       scanBoardAddr,
       false,
-      parameterChromaOrBrightness
+      parameterChromaOrBrightness,
     );
     return (await this.connection.trySend(req))?.ack ?? null;
   };

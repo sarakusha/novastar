@@ -7,6 +7,6 @@ export enum ByteDataTypeEnum {
 /**
  * Codec for {@link ByteDataTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:73691
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:73721
  */
 export const ByteDataType = EnumFromString(ByteDataTypeEnum, 'ByteDataType');

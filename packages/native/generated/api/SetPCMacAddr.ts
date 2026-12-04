@@ -1,6 +1,5 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetPCMacAddr(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      sendCardSn: number[] | Buffer
+      sendCardSn: number[] | Buffer,
     ): Promise<void>;
     trySetPCMacAddr(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      sendCardSn: number[] | Buffer
+      sendCardSn: number[] | Buffer,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetPCMacAddr<Broadcast extends boolean>(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  sendCardSn: number[] | Buffer
+  sendCardSn: number[] | Buffer,
 ): Request<Broadcast> {
   if (sendCardSn.length !== AddressMapping.PCMacAddrOccupancy)
     throw new TypeError(`Invalid buffer size: ${sendCardSn.length}`);
@@ -41,7 +40,7 @@ Session.prototype.SetPCMacAddr = async function SetPCMacAddr(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  sendCardSn: number[] | Buffer
+  sendCardSn: number[] | Buffer,
 ): Promise<void> {
   const req = createSetPCMacAddr(addr, portAddr, scanBoardAddr, bBroadcast, sendCardSn);
   await this.connection.send(req);
@@ -51,7 +50,7 @@ Session.prototype.trySetPCMacAddr = async function trySetPCMacAddr(
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  sendCardSn: number[] | Buffer
+  sendCardSn: number[] | Buffer,
 ): Promise<ErrorType | null> {
   const req = createSetPCMacAddr(addr, portAddr, scanBoardAddr, false, sendCardSn);
   return (await this.connection.trySend(req))?.ack ?? null;

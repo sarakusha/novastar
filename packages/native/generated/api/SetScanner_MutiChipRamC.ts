@@ -1,6 +1,5 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetScanner_MutiChipRamC(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      mutiChipRamC: number[] | Buffer
+      mutiChipRamC: number[] | Buffer,
     ): Promise<void>;
     trySetScanner_MutiChipRamC(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      mutiChipRamC: number[] | Buffer
+      mutiChipRamC: number[] | Buffer,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetScanner_MutiChipRamC<Broadcast extends boolean>
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  mutiChipRamC: number[] | Buffer
+  mutiChipRamC: number[] | Buffer,
 ): Request<Broadcast> {
   if (mutiChipRamC.length !== 0) throw new TypeError(`Invalid buffer size: ${mutiChipRamC.length}`);
   const req = new Request(mutiChipRamC, bBroadcast, 'SetScanner_MutiChipRamC');
@@ -40,14 +39,14 @@ Session.prototype.SetScanner_MutiChipRamC = async function SetScanner_MutiChipRa
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  mutiChipRamC: number[] | Buffer
+  mutiChipRamC: number[] | Buffer,
 ): Promise<void> {
   const req = createSetScanner_MutiChipRamC(
     addr,
     portAddr,
     scanBoardAddr,
     bBroadcast,
-    mutiChipRamC
+    mutiChipRamC,
   );
   await this.connection.send(req);
 };
@@ -56,7 +55,7 @@ Session.prototype.trySetScanner_MutiChipRamC = async function trySetScanner_Muti
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  mutiChipRamC: number[] | Buffer
+  mutiChipRamC: number[] | Buffer,
 ): Promise<ErrorType | null> {
   const req = createSetScanner_MutiChipRamC(addr, portAddr, scanBoardAddr, false, mutiChipRamC);
   return (await this.connection.trySend(req))?.ack ?? null;

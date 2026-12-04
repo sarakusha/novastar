@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetDoubleCardEaraseState(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      EaraseTag: number
+      EaraseTag: number,
     ): Promise<void>;
     trySetDoubleCardEaraseState(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      EaraseTag: number
+      EaraseTag: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,11 +22,11 @@ export default function createSetDoubleCardEaraseState<Broadcast extends boolean
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  EaraseTag: number
+  EaraseTag: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(
     EaraseTag,
-    AddressMapping.DoubleModelCardSpaceNandFlashEaraseOccupancy
+    AddressMapping.DoubleModelCardSpaceNandFlashEaraseOccupancy,
   );
   const req = new Request($data, bBroadcast, 'SetDoubleCardEaraseState');
   req.destination = addr;
@@ -43,7 +42,7 @@ Session.prototype.SetDoubleCardEaraseState = async function SetDoubleCardEaraseS
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  EaraseTag: number
+  EaraseTag: number,
 ): Promise<void> {
   const req = createSetDoubleCardEaraseState(addr, portAddr, scanBoardAddr, bBroadcast, EaraseTag);
   await this.connection.send(req);
@@ -53,7 +52,7 @@ Session.prototype.trySetDoubleCardEaraseState = async function trySetDoubleCardE
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  EaraseTag: number
+  EaraseTag: number,
 ): Promise<ErrorType | null> {
   const req = createSetDoubleCardEaraseState(addr, portAddr, scanBoardAddr, false, EaraseTag);
   return (await this.connection.trySend(req))?.ack ?? null;

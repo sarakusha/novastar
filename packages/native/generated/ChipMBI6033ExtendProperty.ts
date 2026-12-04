@@ -1,7 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
- // import
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
 export const ChipMBI6033ExtendPropertyBase = t.intersection(
   [
     ChipBaseExtendPropey,
@@ -13,7 +12,7 @@ export const ChipMBI6033ExtendPropertyBase = t.intersection(
       ChipLibVersion: common.UInt8, // #50
     }),
   ],
-  'ChipMBI6033ExtendPropertyBase'
+  'ChipMBI6033ExtendPropertyBase',
 );
 /**
  * Codec for {@link ChipMBI6033ExtendProperty}
@@ -25,6 +24,6 @@ export const ChipMBI6033ExtendProperty = t.intersection(
     ChipMBI6033ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipMBI6033ExtendProperty') }),
   ],
-  'ChipMBI6033ExtendProperty'
+  'ChipMBI6033ExtendProperty',
 );
 export interface ChipMBI6033ExtendProperty extends t.TypeOf<typeof ChipMBI6033ExtendProperty> {}

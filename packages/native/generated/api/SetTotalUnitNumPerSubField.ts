@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetTotalUnitNumPerSubField(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      totalUnitNumPerSubField: number
+      totalUnitNumPerSubField: number,
     ): Promise<void>;
     trySetTotalUnitNumPerSubField(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      totalUnitNumPerSubField: number
+      totalUnitNumPerSubField: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,11 +22,11 @@ export default function createSetTotalUnitNumPerSubField<Broadcast extends boole
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  totalUnitNumPerSubField: number
+  totalUnitNumPerSubField: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(
     totalUnitNumPerSubField,
-    AddressMapping.TotalUnitNumPerSubFieldOccupancy
+    AddressMapping.TotalUnitNumPerSubFieldOccupancy,
   );
   const req = new Request($data, bBroadcast, 'SetTotalUnitNumPerSubField');
   req.destination = addr;
@@ -43,14 +42,14 @@ Session.prototype.SetTotalUnitNumPerSubField = async function SetTotalUnitNumPer
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  totalUnitNumPerSubField: number
+  totalUnitNumPerSubField: number,
 ): Promise<void> {
   const req = createSetTotalUnitNumPerSubField(
     addr,
     portAddr,
     scanBoardAddr,
     bBroadcast,
-    totalUnitNumPerSubField
+    totalUnitNumPerSubField,
   );
   await this.connection.send(req);
 };
@@ -59,14 +58,14 @@ Session.prototype.trySetTotalUnitNumPerSubField = async function trySetTotalUnit
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  totalUnitNumPerSubField: number
+  totalUnitNumPerSubField: number,
 ): Promise<ErrorType | null> {
   const req = createSetTotalUnitNumPerSubField(
     addr,
     portAddr,
     scanBoardAddr,
     false,
-    totalUnitNumPerSubField
+    totalUnitNumPerSubField,
   );
   return (await this.connection.trySend(req))?.ack ?? null;
 };

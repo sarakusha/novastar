@@ -4,20 +4,20 @@ import { PeripheralsType, PeripheralsTypeEnum } from './PeripheralsType'; // imp
 /**
  * Codec for interface {@link PeripheralsLocation}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:72891
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:72921
  */
 export const PeripheralsLocation = t.partial(
   {
-    IsEable: common.Bool, // #72893
-    CommPort: t.string, // #72895
-    FirstSenderSN: t.string, // #72897
-    SensorType: PeripheralsType, // #72899
-    SenderIndex: common.Int32, // #72901
-    PortIndex: common.Int32, // #72903
-    FuncCardIndex: common.Int32, // #72905
-    SensorIndex: common.Int32, // #72907
+    IsEable: common.Bool, // #72923
+    CommPort: t.string, // #72925
+    FirstSenderSN: t.string, // #72927
+    SensorType: PeripheralsType, // #72929
+    SenderIndex: common.Int32, // #72931
+    PortIndex: common.Int32, // #72933
+    FuncCardIndex: common.Int32, // #72935
+    SensorIndex: common.Int32, // #72937
   },
-  'PeripheralsLocation'
+  'PeripheralsLocation',
 );
 export interface PeripheralsLocation extends t.TypeOf<typeof PeripheralsLocation> {
   SensorType?: PeripheralsTypeEnum;

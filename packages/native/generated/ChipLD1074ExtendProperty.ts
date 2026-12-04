@@ -1,7 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
- // import
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
 export const ChipLD1074ExtendPropertyBase = t.intersection(
   [
     ChipBaseExtendPropey,
@@ -16,7 +15,7 @@ export const ChipLD1074ExtendPropertyBase = t.intersection(
       Gain: common.Int32, // #123
     }),
   ],
-  'ChipLD1074ExtendPropertyBase'
+  'ChipLD1074ExtendPropertyBase',
 );
 /**
  * Codec for {@link ChipLD1074ExtendProperty}
@@ -28,6 +27,6 @@ export const ChipLD1074ExtendProperty = t.intersection(
     ChipLD1074ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipLD1074ExtendProperty') }),
   ],
-  'ChipLD1074ExtendProperty'
+  'ChipLD1074ExtendProperty',
 );
 export interface ChipLD1074ExtendProperty extends t.TypeOf<typeof ChipLD1074ExtendProperty> {}

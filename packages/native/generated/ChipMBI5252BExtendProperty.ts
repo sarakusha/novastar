@@ -1,7 +1,6 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
- // import
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
 export const ChipMBI5252BExtendPropertyBase = t.intersection(
   [
     ChipBaseExtendPropey,
@@ -10,23 +9,23 @@ export const ChipMBI5252BExtendPropertyBase = t.intersection(
       RegisterArray: common.XMLArray(common.UInt16, 'ushort'),
     }),
     t.partial({
-      DarkBlockCompensationOne: common.UInt8, // #1150
-      DarkBlockCompensationTwo: common.UInt8, // #1162
-      DarkBlockCompensationThree: common.UInt8, // #1174
-      FirstSweepElimination: common.UInt8, // #1186
-      UnderEliminateGhost: common.UInt8, // #1198
-      GrayHorizontalStripesEliminateEn: common.Bool, // #1210
-      LowAshColorCastCompensation: common.UInt8, // #1222
-      AdvancedRLowAshColorCastCompensation1: common.UInt8, // #1234
-      AdvancedRLowAshColorCastCompensation2: common.UInt8, // #1246
-      AdvancedRLowAshColorCastCompensation3: common.UInt8, // #1258
-      GradientCompensation: common.UInt8, // #1270
-      GradientCompensation1: common.UInt8, // #1282
-      DislodgeBadPointsGrade: common.UInt8, // #1294
+      DarkBlockCompensationOne: common.UInt8, // #1149
+      DarkBlockCompensationTwo: common.UInt8, // #1161
+      DarkBlockCompensationThree: common.UInt8, // #1173
+      FirstSweepElimination: common.UInt8, // #1185
+      UnderEliminateGhost: common.UInt8, // #1197
+      GrayHorizontalStripesEliminateEn: common.Bool, // #1209
+      LowAshColorCastCompensation: common.UInt8, // #1221
+      AdvancedRLowAshColorCastCompensation1: common.UInt8, // #1233
+      AdvancedRLowAshColorCastCompensation2: common.UInt8, // #1245
+      AdvancedRLowAshColorCastCompensation3: common.UInt8, // #1257
+      GradientCompensation: common.UInt8, // #1269
+      GradientCompensation1: common.UInt8, // #1281
+      DislodgeBadPointsGrade: common.UInt8, // #1293
       CurrentGain: common.UInt8,
     }),
   ],
-  'ChipMBI5252BExtendPropertyBase'
+  'ChipMBI5252BExtendPropertyBase',
 );
 /**
  * Codec for {@link ChipMBI5252BExtendProperty}
@@ -38,6 +37,6 @@ export const ChipMBI5252BExtendProperty = t.intersection(
     ChipMBI5252BExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipMBI5252BExtendProperty') }),
   ],
-  'ChipMBI5252BExtendProperty'
+  'ChipMBI5252BExtendProperty',
 );
 export interface ChipMBI5252BExtendProperty extends t.TypeOf<typeof ChipMBI5252BExtendProperty> {}

@@ -1,6 +1,5 @@
 import { decodeUIntLE, Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     ReadLanguageLibraryFlag(addr: number): Promise<number>;
@@ -15,14 +14,14 @@ export default function createReadLanguageLibraryFlag(addr: number): Request {
 }
 Session.prototype.ReadLanguageLibraryFlag = async function ReadLanguageLibraryFlag(
   this: Session,
-  addr: number
+  addr: number,
 ): Promise<number> {
   const req = createReadLanguageLibraryFlag(addr);
   return decodeUIntLE(await this.connection.send(req));
 };
 Session.prototype.tryReadLanguageLibraryFlag = async function tryReadLanguageLibraryFlag(
   this: Session,
-  addr: number
+  addr: number,
 ): Promise<Packet | null> {
   const req = createReadLanguageLibraryFlag(addr);
   return this.connection.trySend(req);

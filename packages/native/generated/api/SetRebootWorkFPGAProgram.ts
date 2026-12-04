@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetRebootWorkFPGAProgram(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      rebootWorkFPGAProgram: number
+      rebootWorkFPGAProgram: number,
     ): Promise<void>;
     trySetRebootWorkFPGAProgram(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      rebootWorkFPGAProgram: number
+      rebootWorkFPGAProgram: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetRebootWorkFPGAProgram<Broadcast extends boolean
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  rebootWorkFPGAProgram: number
+  rebootWorkFPGAProgram: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(rebootWorkFPGAProgram, AddressMapping.RebootWorkFPGAProgramOccupancy);
   const req = new Request($data, bBroadcast, 'SetRebootWorkFPGAProgram');
@@ -40,14 +39,14 @@ Session.prototype.SetRebootWorkFPGAProgram = async function SetRebootWorkFPGAPro
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  rebootWorkFPGAProgram: number
+  rebootWorkFPGAProgram: number,
 ): Promise<void> {
   const req = createSetRebootWorkFPGAProgram(
     addr,
     portAddr,
     scanBoardAddr,
     bBroadcast,
-    rebootWorkFPGAProgram
+    rebootWorkFPGAProgram,
   );
   await this.connection.send(req);
 };
@@ -56,14 +55,14 @@ Session.prototype.trySetRebootWorkFPGAProgram = async function trySetRebootWorkF
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  rebootWorkFPGAProgram: number
+  rebootWorkFPGAProgram: number,
 ): Promise<ErrorType | null> {
   const req = createSetRebootWorkFPGAProgram(
     addr,
     portAddr,
     scanBoardAddr,
     false,
-    rebootWorkFPGAProgram
+    rebootWorkFPGAProgram,
   );
   return (await this.connection.trySend(req))?.ack ?? null;
 };

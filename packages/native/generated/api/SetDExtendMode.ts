@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetDExtendMode(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      extendMode: number
+      extendMode: number,
     ): Promise<void>;
     trySetDExtendMode(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      extendMode: number
+      extendMode: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetDExtendMode<Broadcast extends boolean>(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  extendMode: number
+  extendMode: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(extendMode, AddressMapping.DExtendModeOccupancy);
   const req = new Request($data, bBroadcast, 'SetDExtendMode');
@@ -40,7 +39,7 @@ Session.prototype.SetDExtendMode = async function SetDExtendMode(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  extendMode: number
+  extendMode: number,
 ): Promise<void> {
   const req = createSetDExtendMode(addr, portAddr, scanBoardAddr, bBroadcast, extendMode);
   await this.connection.send(req);
@@ -50,7 +49,7 @@ Session.prototype.trySetDExtendMode = async function trySetDExtendMode(
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  extendMode: number
+  extendMode: number,
 ): Promise<ErrorType | null> {
   const req = createSetDExtendMode(addr, portAddr, scanBoardAddr, false, extendMode);
   return (await this.connection.trySend(req))?.ack ?? null;

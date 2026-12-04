@@ -10,6 +10,6 @@ export enum MessageTypeEnum {
 /**
  * Codec for {@link MessageTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:29137
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:29162
  */
 export const MessageType = EnumFromString(MessageTypeEnum, 'MessageType');

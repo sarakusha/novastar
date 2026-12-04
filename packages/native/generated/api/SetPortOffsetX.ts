@@ -1,13 +1,12 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetPortOffsetX(
       addr: number,
       bBroadcast: boolean,
       portOffsetX: number,
-      index: number
+      index: number,
     ): Promise<void>;
     trySetPortOffsetX(addr: number, portOffsetX: number, index: number): Promise<ErrorType | null>;
   }
@@ -16,7 +15,7 @@ export default function createSetPortOffsetX<Broadcast extends boolean>(
   addr: number,
   bBroadcast: Broadcast,
   portOffsetX: number,
-  index: number
+  index: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(portOffsetX, AddressMapping.PortOffsetXOccupancy);
   const req = new Request($data, bBroadcast, 'SetPortOffsetX');
@@ -44,7 +43,7 @@ Session.prototype.SetPortOffsetX = async function SetPortOffsetX(
   addr: number,
   bBroadcast: boolean,
   portOffsetX: number,
-  index: number
+  index: number,
 ): Promise<void> {
   const req = createSetPortOffsetX(addr, bBroadcast, portOffsetX, index);
   await this.connection.send(req);
@@ -53,7 +52,7 @@ Session.prototype.trySetPortOffsetX = async function trySetPortOffsetX(
   this: Session,
   addr: number,
   portOffsetX: number,
-  index: number
+  index: number,
 ): Promise<ErrorType | null> {
   const req = createSetPortOffsetX(addr, false, portOffsetX, index);
   return (await this.connection.trySend(req))?.ack ?? null;

@@ -8,6 +8,6 @@ export enum GammaStateEnum {
 /**
  * Codec for {@link GammaStateEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:71922
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:71952
  */
 export const GammaState = EnumFromString(GammaStateEnum, 'GammaState');

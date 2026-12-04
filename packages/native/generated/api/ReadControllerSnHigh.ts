@@ -1,6 +1,5 @@
 import { Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     ReadControllerSnHigh(addr: number): Promise<Buffer>;
@@ -15,14 +14,14 @@ export default function createReadControllerSnHigh(addr: number): Request {
 }
 Session.prototype.ReadControllerSnHigh = async function ReadControllerSnHigh(
   this: Session,
-  addr: number
+  addr: number,
 ): Promise<Buffer> {
   const req = createReadControllerSnHigh(addr);
   return (await this.connection.send(req)).data;
 };
 Session.prototype.tryReadControllerSnHigh = async function tryReadControllerSnHigh(
   this: Session,
-  addr: number
+  addr: number,
 ): Promise<Packet | null> {
   const req = createReadControllerSnHigh(addr);
   return this.connection.trySend(req);

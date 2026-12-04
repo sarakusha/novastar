@@ -19,7 +19,7 @@ export const SystemParameterConfig = t.intersection(
       SyncVideoData: common.Base64,
     }),
   ],
-  'SystemParameterConfig'
+  'SystemParameterConfig',
 );
 export interface SystemParameterConfig extends t.TypeOf<typeof SystemParameterConfig> {
   SacnBdProp?: ScanBoardProperty;

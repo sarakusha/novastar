@@ -10,6 +10,6 @@ export enum UserLoginTypeEnum {
 /**
  * Codec for {@link UserLoginTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:71804
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:71834
  */
 export const UserLoginType = EnumFromString(UserLoginTypeEnum, 'UserLoginType');

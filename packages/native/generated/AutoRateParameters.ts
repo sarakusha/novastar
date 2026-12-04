@@ -30,7 +30,7 @@ export const AutoRateParameters = t.intersection(
     }),
     t.partial({}),
   ],
-  'AutoRateParameters'
+  'AutoRateParameters',
 );
 export interface AutoRateParameters extends t.TypeOf<typeof AutoRateParameters> {
   AdjustRateType: AutoAdjustRefreshRateTypeEnum;

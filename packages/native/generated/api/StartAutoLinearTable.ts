@@ -1,18 +1,17 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     StartAutoLinearTable(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      bBroadcast: boolean
+      bBroadcast: boolean,
     ): Promise<void>;
     tryStartAutoLinearTable(
       addr: number,
       portAddr: number,
-      scanBoardAddr: number
+      scanBoardAddr: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -20,7 +19,7 @@ export default function createStartAutoLinearTable<Broadcast extends boolean>(
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  bBroadcast: Broadcast
+  bBroadcast: Broadcast,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(1, AddressMapping.StartAutoLinearTableOccupancy);
   const req = new Request($data, bBroadcast, 'StartAutoLinearTable');
@@ -36,7 +35,7 @@ Session.prototype.StartAutoLinearTable = async function StartAutoLinearTable(
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  bBroadcast: boolean
+  bBroadcast: boolean,
 ): Promise<void> {
   const req = createStartAutoLinearTable(addr, portAddr, scanBoardAddr, bBroadcast);
   await this.connection.send(req);
@@ -45,7 +44,7 @@ Session.prototype.tryStartAutoLinearTable = async function tryStartAutoLinearTab
   this: Session,
   addr: number,
   portAddr: number,
-  scanBoardAddr: number
+  scanBoardAddr: number,
 ): Promise<ErrorType | null> {
   const req = createStartAutoLinearTable(addr, portAddr, scanBoardAddr, false);
   return (await this.connection.trySend(req))?.ack ?? null;

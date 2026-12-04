@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetMCUWorkProgramStore(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      MCUWorkProgramStore: number
+      MCUWorkProgramStore: number,
     ): Promise<void>;
     trySetMCUWorkProgramStore(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      MCUWorkProgramStore: number
+      MCUWorkProgramStore: number,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetMCUWorkProgramStore<Broadcast extends boolean>(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  MCUWorkProgramStore: number
+  MCUWorkProgramStore: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(MCUWorkProgramStore, AddressMapping.MCUWorkProgramStoreOccupancy);
   const req = new Request($data, bBroadcast, 'SetMCUWorkProgramStore');
@@ -40,14 +39,14 @@ Session.prototype.SetMCUWorkProgramStore = async function SetMCUWorkProgramStore
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  MCUWorkProgramStore: number
+  MCUWorkProgramStore: number,
 ): Promise<void> {
   const req = createSetMCUWorkProgramStore(
     addr,
     portAddr,
     scanBoardAddr,
     bBroadcast,
-    MCUWorkProgramStore
+    MCUWorkProgramStore,
   );
   await this.connection.send(req);
 };
@@ -56,14 +55,14 @@ Session.prototype.trySetMCUWorkProgramStore = async function trySetMCUWorkProgra
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  MCUWorkProgramStore: number
+  MCUWorkProgramStore: number,
 ): Promise<ErrorType | null> {
   const req = createSetMCUWorkProgramStore(
     addr,
     portAddr,
     scanBoardAddr,
     false,
-    MCUWorkProgramStore
+    MCUWorkProgramStore,
   );
   return (await this.connection.trySend(req))?.ack ?? null;
 };

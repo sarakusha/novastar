@@ -1,6 +1,5 @@
 import { decodeUIntLE, Packet, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     ReadDistributeEthernetPortScannerX(
@@ -8,14 +7,14 @@ declare module '@novastar/codec' {
       portAddr: number,
       distributeAddr: number,
       portIndex: number,
-      scannerIndex: number
+      scannerIndex: number,
     ): Promise<number>;
     tryReadDistributeEthernetPortScannerX(
       addr: number,
       portAddr: number,
       distributeAddr: number,
       portIndex: number,
-      scannerIndex: number
+      scannerIndex: number,
     ): Promise<Packet | null>;
   }
 }
@@ -24,11 +23,11 @@ export default function createReadDistributeEthernetPortScannerX(
   portAddr: number,
   distributeAddr: number,
   portIndex: number,
-  scannerIndex: number
+  scannerIndex: number,
 ): Request {
   const req = new Request(
     AddressMapping.DistributeEthernetPortScannerXOccupancy,
-    'ReadDistributeEthernetPortScannerX'
+    'ReadDistributeEthernetPortScannerX',
   );
   req.destination = addr;
   req.deviceType = 3;
@@ -50,14 +49,14 @@ Session.prototype.ReadDistributeEthernetPortScannerX =
     portAddr: number,
     distributeAddr: number,
     portIndex: number,
-    scannerIndex: number
+    scannerIndex: number,
   ): Promise<number> {
     const req = createReadDistributeEthernetPortScannerX(
       addr,
       portAddr,
       distributeAddr,
       portIndex,
-      scannerIndex
+      scannerIndex,
     );
     return decodeUIntLE(await this.connection.send(req));
   };
@@ -68,14 +67,14 @@ Session.prototype.tryReadDistributeEthernetPortScannerX =
     portAddr: number,
     distributeAddr: number,
     portIndex: number,
-    scannerIndex: number
+    scannerIndex: number,
   ): Promise<Packet | null> {
     const req = createReadDistributeEthernetPortScannerX(
       addr,
       portAddr,
       distributeAddr,
       portIndex,
-      scannerIndex
+      scannerIndex,
     );
     return this.connection.trySend(req);
   };

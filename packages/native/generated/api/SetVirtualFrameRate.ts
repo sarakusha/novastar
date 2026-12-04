@@ -1,6 +1,5 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetVirtualFrameRate(addr: number, bBroadcast: boolean, virtualFrameRate: number): Promise<void>;
@@ -10,7 +9,7 @@ declare module '@novastar/codec' {
 export default function createSetVirtualFrameRate<Broadcast extends boolean>(
   addr: number,
   bBroadcast: Broadcast,
-  virtualFrameRate: number
+  virtualFrameRate: number,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(virtualFrameRate, AddressMapping.VirtualFrameRateOccupancy);
   const req = new Request($data, bBroadcast, 'SetVirtualFrameRate');
@@ -22,7 +21,7 @@ Session.prototype.SetVirtualFrameRate = async function SetVirtualFrameRate(
   this: Session,
   addr: number,
   bBroadcast: boolean,
-  virtualFrameRate: number
+  virtualFrameRate: number,
 ): Promise<void> {
   const req = createSetVirtualFrameRate(addr, bBroadcast, virtualFrameRate);
   await this.connection.send(req);
@@ -30,7 +29,7 @@ Session.prototype.SetVirtualFrameRate = async function SetVirtualFrameRate(
 Session.prototype.trySetVirtualFrameRate = async function trySetVirtualFrameRate(
   this: Session,
   addr: number,
-  virtualFrameRate: number
+  virtualFrameRate: number,
 ): Promise<ErrorType | null> {
   const req = createSetVirtualFrameRate(addr, false, virtualFrameRate);
   return (await this.connection.trySend(req))?.ack ?? null;

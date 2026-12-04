@@ -1,6 +1,5 @@
 import { ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
-
 declare module '@novastar/codec' {
   interface API {
     SetScannerBacklightSwitch(
@@ -8,13 +7,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      isOpen: boolean
+      isOpen: boolean,
     ): Promise<void>;
     trySetScannerBacklightSwitch(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      isOpen: boolean
+      isOpen: boolean,
     ): Promise<ErrorType | null>;
   }
 }
@@ -23,7 +22,7 @@ export default function createSetScannerBacklightSwitch<Broadcast extends boolea
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  isOpen: boolean
+  isOpen: boolean,
 ): Request<Broadcast> {
   const req = new Request(isOpen ? [22] : [0], bBroadcast, 'SetScannerBacklightSwitch');
   req.destination = addr;
@@ -39,7 +38,7 @@ Session.prototype.SetScannerBacklightSwitch = async function SetScannerBacklight
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  isOpen: boolean
+  isOpen: boolean,
 ): Promise<void> {
   const req = createSetScannerBacklightSwitch(addr, portAddr, scanBoardAddr, bBroadcast, isOpen);
   await this.connection.send(req);
@@ -49,7 +48,7 @@ Session.prototype.trySetScannerBacklightSwitch = async function trySetScannerBac
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  isOpen: boolean
+  isOpen: boolean,
 ): Promise<ErrorType | null> {
   const req = createSetScannerBacklightSwitch(addr, portAddr, scanBoardAddr, false, isOpen);
   return (await this.connection.trySend(req))?.ack ?? null;

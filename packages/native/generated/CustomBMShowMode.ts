@@ -8,6 +8,6 @@ export enum CustomBMShowModeEnum {
 /**
  * Codec for {@link CustomBMShowModeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.CorrectionProtocol.decompiled.cs:1605
+ * @see Automatically generated from ../decompiled/Nova.LCT.CorrectionProtocol.decompiled.cs:1609
  */
 export const CustomBMShowMode = EnumFromString(CustomBMShowModeEnum, 'CustomBMShowMode');

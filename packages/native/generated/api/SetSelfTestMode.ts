@@ -1,7 +1,6 @@
 import { encodeUIntLE, ErrorType, Request, Session } from '@novastar/codec';
 import AddressMapping from '../AddressMapping';
 import { TestModeEnum } from '../TestMode';
-
 declare module '@novastar/codec' {
   interface API {
     SetSelfTestMode(
@@ -9,13 +8,13 @@ declare module '@novastar/codec' {
       portAddr: number,
       scanBoardAddr: number,
       bBroadcast: boolean,
-      selfTestMode: TestModeEnum
+      selfTestMode: TestModeEnum,
     ): Promise<void>;
     trySetSelfTestMode(
       addr: number,
       portAddr: number,
       scanBoardAddr: number,
-      selfTestMode: TestModeEnum
+      selfTestMode: TestModeEnum,
     ): Promise<ErrorType | null>;
   }
 }
@@ -24,7 +23,7 @@ export default function createSetSelfTestMode<Broadcast extends boolean>(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: Broadcast,
-  selfTestMode: TestModeEnum
+  selfTestMode: TestModeEnum,
 ): Request<Broadcast> {
   const $data = encodeUIntLE(selfTestMode, AddressMapping.SelfTestModeOccupancy);
   const req = new Request($data, bBroadcast, 'SetSelfTestMode');
@@ -41,7 +40,7 @@ Session.prototype.SetSelfTestMode = async function SetSelfTestMode(
   portAddr: number,
   scanBoardAddr: number,
   bBroadcast: boolean,
-  selfTestMode: TestModeEnum
+  selfTestMode: TestModeEnum,
 ): Promise<void> {
   const req = createSetSelfTestMode(addr, portAddr, scanBoardAddr, bBroadcast, selfTestMode);
   await this.connection.send(req);
@@ -51,7 +50,7 @@ Session.prototype.trySetSelfTestMode = async function trySetSelfTestMode(
   addr: number,
   portAddr: number,
   scanBoardAddr: number,
-  selfTestMode: TestModeEnum
+  selfTestMode: TestModeEnum,
 ): Promise<ErrorType | null> {
   const req = createSetSelfTestMode(addr, portAddr, scanBoardAddr, false, selfTestMode);
   return (await this.connection.trySend(req))?.ack ?? null;
