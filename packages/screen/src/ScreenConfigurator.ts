@@ -23,18 +23,17 @@ import { SimpleLEDDisplayInfo } from '@novastar/native/SimpleLEDDisplayInfo';
 import SoftwareSpaceBaseAddress from '@novastar/native/SoftwareSpaceBaseAddress';
 import { TestModeEnum } from '@novastar/native/TestMode';
 import { VirtualModeTypeEnum } from '@novastar/native/VirtualModeType';
+import createSetReturnFactoryValues from '@novastar/native/api/SetReturnFactoryValues';
 import { makeStruct, UInt16 } from '@novastar/native/common';
 import debugFactory from 'debug';
 import range from 'lodash/range.js';
 
-import { isValidScanBdProp, isValidStandardLedModuleProp } from './CommonCalculator';
 import ConfigurationError from './ConfigurationError';
-import { GetSmartMode, IsSystemController } from './CustomTransform';
+import { IsSystemController } from './CustomTransform';
 import { DeviceInfo } from './DeviceInfo';
 import { DviScreenConfigInfo, DviScreenInfoFlag } from './DviScreenConfigInfo';
 import GetScreenPortAddrInfo from './GetScreenPortAddrInfo';
 import GetScreenSenderAddrInfo from './GetScreenSenderAddrInfo';
-import { GetAutoRefreshRateBytesSeq, SetVariousScanBdRefreshRate } from './HWAccessorCalculator';
 import { HWStatus } from './HWStatus';
 import {
   decodeModulationInfo,
@@ -133,31 +132,9 @@ type Codec<I, O = I> = (value: I) => O;
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const identity = <T>(value: any): T => value;
 
-/*
-type AsyncGeneratorType<T> = T extends AsyncGenerator<infer R> ? R : never;
-
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-type GeneratorFactory = (...args: ReadonlyArray<any>) => AsyncGenerator<any>;
-
-type FirstWrapper<T extends GeneratorFactory> = (
-  ...args: Parameters<T>
-) => Promise<AsyncGeneratorType<ReturnType<T>> | null>;
-
-type FirstWrapperCreator = <T extends GeneratorFactory>(gen: T) => FirstWrapper<T>;
-
-const first: FirstWrapperCreator = gen =>
-  async (...args) => {
-    const generator = gen(...args);
-    for await (const res of generator) {
-      if (res !== null) return res;
-    }
-    return null;
-  };
-*/
-
 const stringConverter = (res: Packet): string => {
-  const end = Math.max(0, res.data.indexOf(0));
-  return res.data.toString('utf-8', 0, end);
+  const end = res.data.indexOf(0);
+  return res.data.toString('utf8', 0, end < 0 ? res.data.length : end);
 };
 
 // noinspection JSMethodCanBeStatic,JSUnusedGlobalSymbols
@@ -356,13 +333,10 @@ export default class ScreenConfigurator {
     return consolidateResults(results);
   }
 
-  async FactoryReset(screen = 0): Promise<ErrorType | null> {
-    this.session.pushTimeout(60000);
-    try {
-      return this.session.trySetReturnFactoryValues(screen, 0);
-    } finally {
-      this.session.popTimeout();
-    }
+  async FactoryReset(sender = 0): Promise<ErrorType | null> {
+    const request = createSetReturnFactoryValues(sender, false, 0);
+    request.timeout = 60_000;
+    return (await this.session.connection.trySend(request))?.ack ?? null;
   }
 
   async SendRemoveDeadPixels(): Promise<boolean | null> {
@@ -557,50 +531,19 @@ export default class ScreenConfigurator {
     );
   }
 
-  // ScannerPropertyAccessor
+  /**
+   * @deprecated The old XML sender only implemented the setup registers. Use the addressed
+   * RCFGX BIN transfer for a complete configuration. This hook rejects before touching hardware.
+   */
   protected async sendParametersToScanBoardGroupImpl(
-    scanBdProperty: Readonly<ScanBoardProperty>,
-    isSmartMode = false,
+    _scanBdProperty: Readonly<ScanBoardProperty>,
+    _isSmartMode = false,
     _isSmartNoSend = true,
-    senderIndex = 255,
-    portIndex = 255,
-    scanBdIndex = 0xffff,
+    _senderIndex = 255,
+    _portIndex = 255,
+    _scanBdIndex = 0xffff,
   ): Promise<void> {
-    if (!isValidScanBdProp(scanBdProperty)) throw new TypeError('Invalid ScanBoardProperty');
-    const copy = { ...scanBdProperty };
-    const { StandardLedModuleProp, Support22BitModel } = scanBdProperty;
-    if (!isValidStandardLedModuleProp(StandardLedModuleProp))
-      throw new TypeError('Invalid StandardLedModuleProp');
-    const { ScreenDriveType, DriverChipType } = StandardLedModuleProp;
-    // ChipDataMaker.GetChipInfo <- skipped (2053)
-    if (!isSmartMode) {
-      await this.session.SetSelfTestMode(
-        senderIndex,
-        portIndex,
-        scanBdIndex,
-        false,
-        TestModeEnum.ParaFreeze,
-      );
-      await delay(1000);
-    }
-    // ScannerPropertyDataProcess.Instance.ScanBdPropertyExchanged <- skipped
-    if (Support22BitModel) {
-      await this.session.SetScannerxBitEnable(senderIndex, portIndex, scanBdIndex, false, 100);
-      await delay(100);
-    }
-    const autoRefreshRates = GetAutoRefreshRateBytesSeq(
-      SetVariousScanBdRefreshRate(scanBdProperty, isSmartMode),
-    );
-    await this.session.SetScanner_AutoRefreshRate(
-      senderIndex,
-      portIndex,
-      scanBdIndex,
-      false,
-      autoRefreshRates,
-    );
-    const smartMode = GetSmartMode(isSmartMode, ScreenDriveType, DriverChipType);
-    await this.session.SetSmartSetMode(senderIndex, portIndex, scanBdIndex, false, smartMode);
-    copy.IsEnableOtherRefreshNumParams = !isSmartMode;
+    throw new Error('Sending XML-derived receiving-card settings requires a compiled RCCB');
   }
 
   /**
@@ -617,8 +560,12 @@ export default class ScreenConfigurator {
     while (attempts > 0) {
       // ReadRegisterState
       // eslint-disable-next-line no-await-in-loop
-      const res = await this.session.tryReadScannerFunctionInfo(destination, port, rcvIndex);
-      if (res) return;
+      const res = await this.session.tryReadScannerFunctionInfo(
+        destination === AllSenders ? 0 : destination,
+        port === AllPorts ? 0 : port,
+        rcvIndex === AllScanBoards ? 0 : rcvIndex,
+      );
+      if (res?.ack === ErrorType.Succeeded) return;
       attempts -= 1;
       // eslint-disable-next-line no-await-in-loop
       if (attempts) await delay(400);
