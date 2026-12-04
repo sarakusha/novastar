@@ -71,7 +71,7 @@ const legacyMethods = [
 
 for (const extension of ['cts', 'mts']) {
   test(`legacy factories and session methods are deprecated in .${extension} consumers`, () => {
-    const filename = path.join(__dirname, `legacy-consumer.${extension}`);
+    const filename = path.join(__dirname, `legacy-consumer.${extension}`).split(path.sep).join('/');
     const imports = legacyMethods.map(name => `import ${name} from '@novastar/native/api/${name}';`);
     const references = legacyMethods.flatMap(name => [
       name,
