@@ -34,7 +34,7 @@ export function decodeScreenConfig(buffer: Buffer): ScrConfig {
   if (buffer.length < DviScreenConfigInfo.baseSize) throw new RangeError('Truncated DSCI header');
   const bytes = Buffer.from(buffer);
   const header = new DviScreenConfigInfo(bytes);
-  if (header.header !== DviScreenInfoFlag) throw new TypeError('Invalid DSCI header');
+  if (bytes.toString('latin1', 0, 4) !== DviScreenInfoFlag) throw new TypeError('Invalid DSCI header');
   const start = DviScreenConfigInfo.baseSize;
   const screenStart = start + header.dviInfoLength;
   const adjustStart = screenStart + header.screenInfoLength;
@@ -117,7 +117,7 @@ export function encodeScreenConfig(config: ScrConfig): Buffer {
   }
   const header = saved ? Buffer.from(saved.header) : Buffer.alloc(DviScreenConfigInfo.baseSize);
   const fields = new DviScreenConfigInfo(header);
-  fields.header = DviScreenInfoFlag;
+  header.write(DviScreenInfoFlag, 'ascii');
   fields.dviInfoLength = dvi.length;
   fields.screenInfoLength = screen.length;
   fields.adjustInfoLength = adjust.length;

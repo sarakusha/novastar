@@ -91,7 +91,7 @@ export const encodeModulationInfo = (
   const infoHeader = new ModulationInfoHeader(ModulationInfoHeader.baseSize + totalLength);
   previous?.copy(ModulationInfoHeader.raw(infoHeader), 0, 0, ModulationInfoHeader.baseSize);
   suffix?.copy(infoHeader.data, length);
-  infoHeader.header = SenderModulationFlag;
+  ModulationInfoHeader.raw(infoHeader).write(SenderModulationFlag, 'ascii');
   infoHeader.length = totalLength;
   infoHeader.version = previous?.length ? previous.readUInt16LE(4) : SenderModulationDataVer;
   infoHeader.count = modulations.length;
