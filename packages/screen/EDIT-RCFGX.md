@@ -1,4 +1,4 @@
-<!-- cspell:ignore Configurator Readback Rcfgx -->
+<!-- cspell:ignore Configurator Readback Rcfgx Bord Borad -->
 
 # Send an edited receiving-card configuration
 
@@ -75,3 +75,22 @@ The test pairs the repository's Q8 XML with the 68-record vendor output
 vendor builds, one changing all five common brightness fields and one changing
 the driver-specific byte. [Original Q8 file](../../cfg/Q8_ICND2153_40x40.rcfgx) ·
 [DataClass assembly](../native/dll/Nova.LCT.GigabitSystem.DataClass.dll)
+
+## Physical receiver check
+
+A MCTRL300 on COM4 at 115200 baud addressed an ICN2053 cabinet at sender 0,
+port 0, card 0. Its capture contained a 320×120 cabinet, 35 RCCB records and
+a 204,800-byte cabinet point table. With the original brightness of 255 still
+active, verification of the edited file reported exactly one differing byte at
+`GlobalBrightnessAddr`. Applying the file changed the live register to 254.
+Reapplying the original capture restored the live register to 255. After each
+transfer, all 31 comparable spans matched and every attempted read succeeded.
+The report status was `incomplete` because 43 entries covered transfer timing,
+commands, vendor-normalized bytes or ranges outside the verifier's coverage.
+
+NovaLCT 5.9.4 opened both real archives through `RcfgxOperation.GetScanBordInfo`.
+Its `ScanBoradParamAccessor.GetScanBdRdNoSendParamsList` accepted both RCCB
+checksums and decoded all 35 records, including the respective brightness
+values in the 512-byte parameter table. A final verification over the raw serial stream
+read every comparable span successfully. The physical test used active settings
+and performed no explicit SPI flash save.

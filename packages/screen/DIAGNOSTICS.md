@@ -42,6 +42,11 @@ Pass `receiverCounts: 'read'` to read the sender's last available count table. O
 
 The firmware may leave the table in a non-ready state or return an unsupported-command ACK. Ready tables list the receiver count per reported port and omit inactive ports. Counts provide a wiring cross-check and contain no individual card addresses or cabinet coordinates. Applying or saving configuration is outside these operations.
 
+On a physical MCTRL300 at 115200 baud, the model probe returned ID 1 and
+`ReadAllStatus` succeeded for the ICN2053 receiver at 0/0/0. This sender timed
+out on both the count-table read and the refresh trigger. Its individual card
+remained reachable throughout the test.
+
 ## NovaLCT reference
 
 The sender, receiving-card and count requests use `TGProtocolParser.ReadControllerModelId`, `ReadAllStatus`, `ReadScanerCountOfSenderCard` and `WriteSenderCardToGetScanerCount` from [Nova.Equipment.Protocol.TGProtocol.dll](../native/dll/Nova.Equipment.Protocol.TGProtocol.dll).
