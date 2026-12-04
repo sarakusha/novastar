@@ -7,12 +7,15 @@ if (!assemblies.length) throw new Error('No DLLs found in dll/');
 
 mkdirSync('decompiled', { recursive: true });
 for (const assembly of assemblies) {
-  // Keep each assembly complete and use the C# syntax understood by the generator.
+  // Only the receiving-card model is needed from the desktop application's data layer.
+  const typeFilter = assembly.endsWith('Nova.DMLayer.Object.dll')
+    ? ['-t', 'Nova.DMLayer.Object.DecodeParamCbb']
+    : [];
   execFileSync(
     'dotnet',
     [
       'tool', 'run', 'ilspycmd', '--', '--disable-updatecheck',
-      '-lv', 'CSharp8_0', '-o', 'decompiled', assembly,
+      '-lv', 'CSharp8_0', ...typeFilter, '-o', 'decompiled', assembly,
     ],
     { stdio: 'inherit' },
   );

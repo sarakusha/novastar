@@ -151,9 +151,9 @@ A description of the generated API is also available [here](https://sarakusha.gi
 
 The checked-in DLLs come from NovaLCT V5.9.4. The assemblies at the root of
 `dll/` come from the application's `Bin/` directory, including `TGDataManager.dll`,
-which defines addresses and register lengths for receiving cards. `dll/ChipLib/`
-contains the DLLs directly under `Bin/ChipLib/`. Some companion tools ship their own
-copies of these assemblies under different paths.
+which defines addresses and register lengths for receiving cards. The generator
+also uses the `DecodeParamCbb` model from `Nova.DMLayer.Object.dll`.
+`dll/ChipLib/` contains the DLLs directly under `Bin/ChipLib/`.
 
 ## Development
 
