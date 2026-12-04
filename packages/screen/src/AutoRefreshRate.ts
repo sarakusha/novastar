@@ -1,5 +1,5 @@
 /* eslint-disable no-bitwise,no-param-reassign */
-import { ExtractType, Struct } from 'typed-struct';
+import { Struct } from 'typed-struct';
 
 export const AutoRefreshRate = new Struct('AutoRefreshRate')
   .UInt16LE('TotalUnitNum')
@@ -30,4 +30,4 @@ export const AutoRefreshRate = new Struct('AutoRefreshRate')
   .UInt16LE('LightTimeNum2')
   .compile();
 
-export type AutoRefreshRate = ExtractType<typeof AutoRefreshRate, false>;
+export type AutoRefreshRate = InstanceType<typeof AutoRefreshRate>;

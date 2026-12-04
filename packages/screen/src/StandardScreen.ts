@@ -4,7 +4,7 @@ import { VirtualModeTypeEnum } from '@novastar/native/VirtualModeType';
 import debugFactory from 'debug';
 import { isLeft } from 'fp-ts/lib/Either.js';
 import { PathReporter } from 'io-ts/lib/PathReporter.js';
-import { ExtractType, Struct, typed } from 'typed-struct';
+import { Struct, typed } from 'typed-struct';
 
 import { RegionInfo } from './RegionInfo';
 
@@ -19,7 +19,7 @@ export const StandardScreen = new Struct('StandardScreen')
   .StructArray('ScannerRegionList', RegionInfo)
   .compile();
 
-export type StandardScreen = ExtractType<typeof StandardScreen, false>;
+export type StandardScreen = InstanceType<typeof StandardScreen>;
 
 export const decodeStandardLEDDisplayInfo = (data: Buffer): StandardLEDDisplayInfo => {
   const screen = new StandardScreen(data).toJSON();

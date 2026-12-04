@@ -1,6 +1,6 @@
 import { SenderRedundancyInfo } from '@novastar/native/SenderRedundancyInfo';
 import { makeStruct } from '@novastar/native/common';
-import { ExtractType, Struct } from 'typed-struct';
+import { Struct } from 'typed-struct';
 
 import { crc16 } from './common';
 
@@ -22,7 +22,7 @@ export const RedundancyInfo = new Struct('RedundancyInfo')
   .StructArray('items', RedundancyItem)
   .compile();
 
-export type RedundancyInfo = ExtractType<typeof RedundancyInfo, false>;
+export type RedundancyInfo = InstanceType<typeof RedundancyInfo>;
 
 const dataOffset = RedundancyInfo.getOffsetOf('crc') + 2;
 

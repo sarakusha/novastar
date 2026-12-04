@@ -4,7 +4,7 @@ import MaxValue from '@novastar/native/MaxValue';
 import MaxValueInfo from '@novastar/native/MaxValueInfo';
 import { RotateAngleEnum } from '@novastar/native/RotateAngle';
 import type { ScanBoardProperty } from '@novastar/native/ScanBoardProperty';
-import { ExtractType, Getter, Setter, Struct } from 'typed-struct';
+import { Getter, Setter, Struct } from 'typed-struct';
 
 import { isValidScanBdProp } from './CommonCalculator';
 import { hasProps } from './common';
@@ -415,7 +415,7 @@ export const ScanboardData = new Struct('ScanboardData')
 // .UInt8('')
 // .UInt8('');
 
-export type ScanboardData = ExtractType<typeof ScanboardData, false>;
+export type ScanboardData = InstanceType<typeof ScanboardData>;
 
 const hasEnhancedMode = hasProps('EnhancedMode', 'EnhancedModeSwitch');
 

@@ -1,4 +1,4 @@
-import { ExtractType, Struct } from 'typed-struct';
+import { Struct } from 'typed-struct';
 
 export const DviScreenInfoFlag = 'DSCI';
 /**
@@ -16,4 +16,7 @@ export const DviScreenConfigInfo = new Struct('DviScreenConfigInfo')
   .Buffer('data')
   .compile();
 
-export type DviScreenConfigInfo = ExtractType<typeof DviScreenConfigInfo>;
+export type DviScreenConfigInfo = Omit<
+  InstanceType<typeof DviScreenConfigInfo>,
+  '__struct' | 'toJSON'
+>;

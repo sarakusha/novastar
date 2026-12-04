@@ -1,7 +1,7 @@
 import { GraphicsDVIPortInfo } from '@novastar/native/GraphicsDVIPortInfo';
 import { isLeft } from 'fp-ts/lib/Either.js';
 import { PathReporter } from 'io-ts/lib/PathReporter.js';
-import { ExtractType, Struct } from 'typed-struct';
+import { Struct } from 'typed-struct';
 
 import { crc16 } from './common';
 
@@ -14,7 +14,7 @@ export const DVIInfo = new Struct('DVIInfo')
   .UInt16LE('GraphicsHeight')
   .compile();
 
-export type DVIInfo = ExtractType<typeof DVIInfo, false>;
+export type DVIInfo = InstanceType<typeof DVIInfo>;
 
 export const decodeGraphicsDVIPortInfo = (data: Buffer): [GraphicsDVIPortInfo, number] => {
   if (data.length < DVIInfo.baseSize) throw new RangeError('Truncated DVI information');

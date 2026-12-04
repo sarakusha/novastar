@@ -1,4 +1,4 @@
-import { ExtractType, Struct } from 'typed-struct';
+import { Struct } from 'typed-struct';
 
 export const ComplexRegionInfo = new Struct('ComplexRegionInfo')
   .UInt8('SenderIndex')
@@ -12,4 +12,4 @@ export const ComplexRegionInfo = new Struct('ComplexRegionInfo')
   .UInt16LE('Height')
   .compile();
 
-export type ComplexRegionInfo = ExtractType<typeof ComplexRegionInfo, false>;
+export type ComplexRegionInfo = InstanceType<typeof ComplexRegionInfo>;

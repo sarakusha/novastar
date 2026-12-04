@@ -1,5 +1,5 @@
 import { ScanBoardConnectTypeEnum } from '@novastar/native/ScanBoardConnectType';
-import { ExtractType, Struct, typed } from 'typed-struct';
+import { Struct, typed } from 'typed-struct';
 
 export const PortInfo = new Struct('PortInfo')
   .UInt8('ConnectType', typed<ScanBoardConnectTypeEnum>())
@@ -10,4 +10,4 @@ export const PortInfo = new Struct('PortInfo')
   .UInt16LE('ScanBdEndRowNo')
   .compile();
 
-export type PortInfo = ExtractType<typeof PortInfo, false>;
+export type PortInfo = InstanceType<typeof PortInfo>;

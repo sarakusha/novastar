@@ -4,7 +4,7 @@ import { VirtualModeTypeEnum } from '@novastar/native/VirtualModeType';
 import debugFactory from 'debug';
 import { isLeft } from 'fp-ts/lib/Either.js';
 import { PathReporter } from 'io-ts/lib/PathReporter.js';
-import { ExtractType, Struct, typed } from 'typed-struct';
+import { Struct, typed } from 'typed-struct';
 
 import { PortInfo } from './PortInfo';
 
@@ -25,9 +25,7 @@ export const SimpleSingleScreen = new Struct('SimpleSingleScreen')
   .StructArray('PortScanBdInfoList', PortInfo)
   .compile();
 
-// export type ExtractType<C> = C extends new () => infer T ? T : never;
-
-export type SimpleSingleScreen = ExtractType<typeof SimpleSingleScreen, false>;
+export type SimpleSingleScreen = InstanceType<typeof SimpleSingleScreen>;
 
 export const decodeSimpleLEDDisplayInfo = (data: Buffer): SimpleLEDDisplayInfo => {
   const screen = new SimpleSingleScreen(data).toJSON();

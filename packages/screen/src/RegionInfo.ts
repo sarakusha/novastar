@@ -1,4 +1,4 @@
-import { ExtractType, Struct } from 'typed-struct';
+import { Struct } from 'typed-struct';
 
 export const RegionInfo = new Struct('RegionInfo')
   .UInt8('SenderIndex')
@@ -13,4 +13,4 @@ export const RegionInfo = new Struct('RegionInfo')
   .UInt8('DVIIndex')
   .compile();
 
-export type RegionInfo = ExtractType<typeof RegionInfo, false>;
+export type RegionInfo = InstanceType<typeof RegionInfo>;

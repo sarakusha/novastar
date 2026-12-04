@@ -1,4 +1,4 @@
-import { ExtractType, Struct, typed } from 'typed-struct';
+import { Struct, typed } from 'typed-struct';
 
 export const TAURUS_PACKET_FLAG = 0x4e4f5641;
 export const TAURUS_REQUEST = 0x5251;
@@ -19,7 +19,7 @@ const TaurusRequest = new Struct('TaurusRequest')
   .seek(2) // reserved
   .compile();
 
-export interface TaurusRequest extends ExtractType<typeof TaurusRequest, false> {}
+export interface TaurusRequest extends InstanceType<typeof TaurusRequest> {}
 
 /**
  * Taurus response argument.
@@ -35,7 +35,7 @@ const TaurusResponse = new Struct('TaurusResponse')
   .UInt8('type')
   .compile();
 
-export interface TaurusResponse extends ExtractType<typeof TaurusResponse, false> {}
+export interface TaurusResponse extends InstanceType<typeof TaurusResponse> {}
 
 /**
  * Taurus packet.
@@ -63,7 +63,7 @@ export const TaurusPacket = new Struct('TaurusPacket')
   .Buffer('body')
   .compile();
 
-export interface TaurusPacket extends ExtractType<typeof TaurusPacket, false> {}
+export interface TaurusPacket extends InstanceType<typeof TaurusPacket> {}
 
 export interface TaurusCommand {
   what: number;

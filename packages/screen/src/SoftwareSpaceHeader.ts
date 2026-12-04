@@ -1,4 +1,4 @@
-import { ExtractType, Struct } from 'typed-struct';
+import { Struct } from 'typed-struct';
 
 export const SoftwareSpaceHeaderFlag = 'NSSD';
 export const SoftwareSpaceHeaderVersion = 1001;
@@ -16,4 +16,4 @@ export const SoftwareSpaceHeader = new Struct('SoftwareSpaceHeader')
   .UInt16LE('fileInfoCRC') // 20
   .compile();
 
-export type SoftwareSpaceHeader = ExtractType<typeof SoftwareSpaceHeader, false>;
+export type SoftwareSpaceHeader = InstanceType<typeof SoftwareSpaceHeader>;

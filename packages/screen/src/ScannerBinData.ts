@@ -1,5 +1,5 @@
 // cspell:ignore RCCB Borad
-import { ExtractType, Struct } from 'typed-struct';
+import { Struct } from 'typed-struct';
 
 import { ScanBdRecordNoSendParams, SendParam } from './ScanBdRecordNoSendParams';
 import { crc16 } from './common';
@@ -21,7 +21,7 @@ export const ScannerBinData = new Struct('ScannerBinData')
   .Buffer('data')
   .compile();
 
-export type ScannerBinData = ExtractType<typeof ScannerBinData, false>;
+export type ScannerBinData = InstanceType<typeof ScannerBinData>;
 
 /**
  * Validate and decode RCCB records in file order, including their encoded delays.

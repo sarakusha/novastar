@@ -1,5 +1,5 @@
 import { ScanBoardConnectTypeEnum } from '@novastar/native/ScanBoardConnectType';
-import { ExtractType, Struct, typed } from 'typed-struct';
+import { Struct, typed } from 'typed-struct';
 
 export const ScreenConfigInfo = new Struct('ScreenConfigInfo')
   .UInt8('Type', typed<1 | 3 | 5>())
@@ -67,4 +67,4 @@ export const ScreenConfigInfo = new Struct('ScreenConfigInfo')
   .UInt16LE('CabinetsPerPort')
   .compile();
 
-export type ScreenConfigInfo = ExtractType<typeof ScreenConfigInfo, false>;
+export type ScreenConfigInfo = InstanceType<typeof ScreenConfigInfo>;
