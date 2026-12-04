@@ -175,10 +175,13 @@ function createExportStatement(key: string, a: ts.Expression, b?: ts.Expression)
       b,
     ]);
   } else {
+    const name = factory.createStringLiteral(key, true);
+    // Older receiving cards use 32 DATA groups despite the current 64-entry maximum.
+    const args = key === 'buffer_MAX_SCANNER_DATAGROUP' ? [name] : [name, a];
     expression = factory.createNewExpression(
       factory.createIdentifier('BufferFromBase64'),
       undefined,
-      [factory.createStringLiteral(key, true), a]
+      args
     );
   }
   return factory.createVariableStatement(
