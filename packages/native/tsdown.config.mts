@@ -1,7 +1,7 @@
-import { globSync } from 'glob';
+import { globSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { defineConfig, type Options } from 'tsdown';
+import { defineConfig } from 'tsdown';
 
 const entries = Object.fromEntries(
   globSync('generated/**/*.ts').map(file => [
@@ -9,9 +9,8 @@ const entries = Object.fromEntries(
     fileURLToPath(new URL(file, import.meta.url)),
   ])
 );
-// console.log(dts);
 
-const nodeConfig: Options = {
+export default defineConfig({
   name: 'node',
   platform: 'node',
   entry: { ...entries, common: 'lib/common/index.ts' },
@@ -22,11 +21,4 @@ const nodeConfig: Options = {
   target: 'es2022',
   treeshake: true,
   sourcemap: true,
-  splitting: true,
-  esbuildOptions(opts) {
-    // opts.entryNames = '[dir]/[name]/index';
-    opts.chunkNames = 'chunks/[name]-[hash]';
-  },
-};
-
-export default defineConfig(nodeConfig);
+});

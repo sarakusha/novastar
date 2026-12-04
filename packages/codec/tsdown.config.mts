@@ -1,6 +1,6 @@
-import { defineConfig, type Options } from 'tsdown';
+import { defineConfig } from 'tsdown';
 
-const nodeConfig: Options = {
+export default defineConfig({
   name: 'node',
   platform: 'node',
   entry: ['src/index.ts'],
@@ -11,6 +11,4 @@ const nodeConfig: Options = {
   target: 'es2022',
   treeshake: true,
   sourcemap: true,
-};
-
-export default defineConfig(nodeConfig);
+});

@@ -1,6 +1,6 @@
-import { defineConfig, type Options } from 'tsdown';
+import { defineConfig } from 'tsdown';
 
-const nodeConfig: Options = {
+export default defineConfig({
   name: 'node',
   platform: 'node',
   entry: ['src/serial.ts'],
@@ -8,10 +8,7 @@ const nodeConfig: Options = {
   dts: true,
   format: ['cjs', 'esm'],
   minify: false,
-  // outDir: 'build',
   target: 'es2022',
   treeshake: true,
   sourcemap: true,
-};
-
-export default defineConfig(nodeConfig);
+});

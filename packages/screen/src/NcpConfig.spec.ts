@@ -26,7 +26,7 @@ const encryptedZip = async (
   return Buffer.from(await writer.close());
 };
 
-const scannerRecord = (address: number, values: readonly number[]): Buffer => {
+const scannerRecord = (address: number, values: readonly number[] | Uint8Array): Buffer => {
   const data = Buffer.from(values);
   const record = Buffer.alloc(32 + data.length);
   record.writeUInt32LE(record.length, 0);

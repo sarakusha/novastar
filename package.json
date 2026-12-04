@@ -1,38 +1,36 @@
 {
   "private": true,
+  "engines": {
+    "node": "^26.13.0"
+  },
   "devDependencies": {
-    "@commitlint/cli": "^21.0.1",
-    "@commitlint/config-conventional": "^21.0.1",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
     "@eslint/js": "^10.0.1",
     "@types/debug": "^4.1.13",
     "@types/jest": "^30.0.0",
-    "@types/node": "^25.8.0",
-    "@typescript-eslint/eslint-plugin": "^8.59.3",
-    "@typescript-eslint/parser": "^8.59.3",
-    "cspell": "^10.0.0",
-    "cz-conventional-changelog": "^3.3.0",
-    "eslint": "^10.4.0",
-    "eslint-config-prettier": "^10.1.8",
-    "eslint-import-resolver-typescript": "^4.4.4",
-    "eslint-plugin-import": "^2.32.0",
+    "@types/node": "^26.6.11",
+    "@typescript-eslint/eslint-plugin": "^8.74.0",
+    "@typescript-eslint/parser": "^8.74.0",
+    "cspell": "^10.7.0",
+    "cz-conventional-changelog": "^4.0.0",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
     "eslint-plugin-unused-imports": "^4.4.1",
     "gh-pages": "^6.3.0",
     "husky": "^9.1.7",
-    "jest": "^30.4.2",
-    "@changesets/cli": "^2.31.0",
-    "mkdirp": "^3.0.1",
-    "npm-run-all": "^4.1.5",
+    "jest": "^30.5.2",
+    "@changesets/cli": "^3.1.0",
     "open-cli": "^9.0.0",
-    "prettier": "^3.8.3",
-    "resolve.exports": "^2.0.3",
-    "rimraf": "^6.1.3",
-    "run-script-os": "^1.1.6",
-    "ts-jest": "^29.4.9",
+    "prettier": "^3.10.1",
+    "rimraf": "^6.1.4",
+    "ts-jest": "^29.4.15",
     "ts-node": "^10.9.2",
-    "tsdown": "^0.22.0",
-    "typedoc": "^0.28.19",
+    "tsdown": "^0.23.8",
+    "typedoc": "^0.28.20",
     "typedoc-plugin-rename-defaults": "^0.7.3",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "npm-run-all2": "^9.1.0"
   },
   "scripts": {
     "build": "pnpm -r run build",
@@ -53,5 +51,5 @@
       "path": "cz-conventional-changelog"
     }
   },
-  "packageManager": "pnpm@11.1.3+sha512.c85357fe17ca12dd23dd7071822666dfd7e3cb76fe214e3370b5ea2fb34f2a231185509b63e717f3cd0acb38dd3f8d82bcd5e8172400ae678b70ea4fbed0896d"
+  "packageManager": "pnpm@12.26.0+sha512.5b4e5e08e703dcbc8bfe091e747d1cf70b3449d96da39137b050cb4904f3eaa4ce3cf9e45fb09a3290a64f03d8e8b370f95b90ef9a937fd00fb39f83348345a9"
 }

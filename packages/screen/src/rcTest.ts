@@ -137,7 +137,7 @@ const readChipType = async (): Promise<void> => {
 };
 
 const showMenu = async (m: Menu<Keys>): Promise<void> => {
-  for (let quit = false, show = true; !quit; ) {
+  for (let quit = false, show = true; !quit;) {
     const connected = screen?.session.isConnected;
     const entries = Object.entries(m.items).filter((_, i) => !i || connected) as [Keys, MenuItem][];
     if (show) {

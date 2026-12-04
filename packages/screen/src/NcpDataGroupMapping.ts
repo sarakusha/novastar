@@ -34,7 +34,7 @@ export const getNcpDataGroupMapping = (
   if (!parameter) return undefined;
 
   const blocks: NcpDataGroupBlock[] = [];
-  for (let physicalGroup = 0; physicalGroup < parameter.data.length; ) {
+  for (let physicalGroup = 0; physicalGroup < parameter.data.length;) {
     if (parameter.data[physicalGroup] === unusedDataGroup) {
       physicalGroup += 1;
       continue;

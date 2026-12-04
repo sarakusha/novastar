@@ -44,7 +44,7 @@ export default class NovastarDecoder extends Transform {
   }
 
   private recognize(data: Buffer): Buffer {
-    for (let offset = 0; ; ) {
+    for (let offset = 0; ;) {
       const rest = data.length - offset;
       if (rest <= 0) return empty;
       const start = data.indexOf(

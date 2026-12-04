@@ -28,7 +28,7 @@ export const decodeScannerBinData = (buffer: Buffer): SendParam[] => {
   if (crc16(data, 0x5555) !== binCrc) throw new Error('Invalid ScannerBinData CRC');
   const params: SendParam[] = [];
   const dataLength = length - ScannerBinData.baseSize;
-  for (let offset = 0; offset < dataLength; ) {
+  for (let offset = 0; offset < dataLength;) {
     const {
       address,
       data: paramData,

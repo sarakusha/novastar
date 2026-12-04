@@ -30,7 +30,7 @@ export class TaurusResponseError extends Error {
 
 export class TaurusConnection {
   readonly #pending = new Map<number, PendingRequest>();
-  #buffer = Buffer.alloc(0);
+  #buffer: Buffer = Buffer.alloc(0);
   #sequence = 0;
   #closed = false;
 

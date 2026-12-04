@@ -293,7 +293,7 @@ const rewriteScannerDataGroupOrder = (
   const result = Buffer.from(binary);
   const dataLength = result.length - ScannerBinData.baseSize;
   let parameterIndex = 0;
-  for (let offset = 0; offset < dataLength; ) {
+  for (let offset = 0; offset < dataLength;) {
     const recordOffset = ScannerBinData.baseSize + offset;
     const record = new ScanBdRecordNoSendParams(result.subarray(recordOffset));
     if (

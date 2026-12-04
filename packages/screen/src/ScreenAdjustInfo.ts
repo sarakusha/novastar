@@ -36,7 +36,6 @@ const ScreenAdjustInfo = new Struct('ScreenAdjustInfo')
   .StructArray('params', ScreenAdjustParam)
   .compile();
 
-// eslint-disable-next-line import/prefer-default-export
 export function decodeScreenAdjustInfo(buffer: Buffer): Required<ScreenAdjustParams>[] {
   const info = new ScreenAdjustInfo(buffer).toJSON();
   const { version, count } = info;

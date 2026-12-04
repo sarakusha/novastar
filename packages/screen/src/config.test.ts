@@ -9,7 +9,7 @@ describe('cfg', () => {
   it('SCFG', async () => {
     const pathname = path.resolve(__dirname, '../../../cfg/20210917.scfg');
     const config = await loadSystemConfig(pathname);
-    expect(config.SacnBdProp.ConfigFileVersion).toBeDefined();
+    expect(config.SacnBdProp?.ConfigFileVersion).toBeDefined();
   });
   it('RCFG', async () => {
     const pathname = path.resolve(__dirname, '../../../cfg/Q8_ICND2153_40x40.rcfgx');

@@ -29,7 +29,7 @@
   "dependencies": {
     "@novastar/codec": "^2.2.1",
     "@serialport/bindings-cpp": "^13.0.1",
-    "conf": "^15.1.0",
+    "conf": "^16.0.0",
     "serialport": "^13.0.0",
     "tiny-typed-emitter": "^2.1.0"
   },
@@ -60,6 +60,7 @@
   "jest": {
     "preset": "ts-jest",
     "testEnvironment": "node",
+    "testMatch": ["**/*.{spec,test}.ts"],
     "collectCoverage": true,
     "coverageReporters": [
       "lcov",

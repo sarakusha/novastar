@@ -1,16 +1,8 @@
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-
 import js from '@eslint/js';
 import tsParser from '@typescript-eslint/parser';
 import tsPlugin from '@typescript-eslint/eslint-plugin';
-import importPlugin from 'eslint-plugin-import';
 import unusedImports from 'eslint-plugin-unused-imports';
 import eslintConfigPrettier from 'eslint-config-prettier';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const customImportResolver = path.resolve(__dirname, 'eslint-plugin-import-resolver.js');
 
 export default [
   {
@@ -56,17 +48,7 @@ export default [
     },
     plugins: {
       '@typescript-eslint': tsPlugin,
-      import: importPlugin,
       'unused-imports': unusedImports,
-    },
-    settings: {
-      'import/resolver': {
-        typescript: {
-          alwaysTryTypes: true,
-          project: 'packages/*/tsconfig.json',
-        },
-        [customImportResolver]: { someConfig: 1 },
-      },
     },
     rules: {
       ...tsPlugin.configs.recommended.rules,
