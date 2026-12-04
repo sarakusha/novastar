@@ -21,11 +21,17 @@ import type {
 // PollingScannerRegisterAccessor. TCP/5200 forwards receiving-card registers
 // only while the same host has an authenticated Taurus management session.
 export const CALIBRATION_REGISTER = {
+  /** @see AddressMapping.CheckModuleFlashCmdAddr */
   checkModules: 0x01000074,
+  /** @see AddressMapping.CoefficientReloadFromIIcFlashAddr */
   loadFromModules: 0x01000007,
+  /** @see AddressMapping.CoefficientStore2SpiFlashAddr */
   saveToReceivingCard: 0x01000004,
+  /** @see PollingScannerRegisterAccessor.ReadRegisterState */
   ready: 0x02000200,
+  /** @see AddressMapping.LightPlankFlashTopologyAddr */
   topology: 0x03002000,
+  /** @see TGProtocolParser.ReadCheckModuleFlashResult overload with readDataLength (CheckModuleFlashResultAddr + 16). */
   moduleResults: 0x03003010,
 } as const;
 
