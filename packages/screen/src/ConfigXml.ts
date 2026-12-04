@@ -1,9 +1,12 @@
 import { isDeepStrictEqual } from 'node:util';
 
+import { encodeChipTypeXml } from '@novastar/native/ChipType';
 import { XMLBuilder, XMLParser, XMLValidator } from 'fast-xml-parser';
 import { isLeft } from 'fp-ts/lib/Either.js';
 import type * as t from 'io-ts';
 import { PathReporter } from 'io-ts/lib/PathReporter.js';
+
+import { cloneConfigValue } from './cloneConfigValue';
 
 const parserOptions = { ignoreAttributes: false, parseTagValue: false };
 const parser = new XMLParser(parserOptions);
@@ -50,18 +53,6 @@ function writeText(text: string, encoding: XmlEncoding): Buffer {
 
 const isFields = (value: unknown): value is XmlFields =>
   value !== null && typeof value === 'object' && !Array.isArray(value);
-
-// Build the snapshot in the current realm and copy mutable bytes, including codec defaults.
-function snapshot(value: unknown): unknown {
-  if (Buffer.isBuffer(value)) return Buffer.from(value);
-  if (value instanceof Uint8Array) return value.slice();
-  if (value instanceof Date) return new Date(value.getTime());
-  if (Array.isArray(value)) return value.map(snapshot);
-  if (isFields(value)) {
-    return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, snapshot(item)]));
-  }
-  return value;
-}
 
 function childCodec(codec: t.Mixed | undefined, name: string): t.Mixed | undefined {
   if (!codec) return undefined;
@@ -132,6 +123,23 @@ function patchNode(
   const result: XmlNode = { ...node };
   if (node[':@']) result[':@'] = { ...node[':@'] };
   let children = childNodes(node, name);
+  // 5.9.4 serializes driver identities as ChipType objects. Preserve this representation
+  // on edits, including unrelated changes to older files that still use legacy enum text.
+  if (
+    name === 'DriverChipType' &&
+    typeof after === 'string' &&
+    children.some((child) => 'ChipCode' in child) &&
+    codec
+  ) {
+    const driver = codec.decode(after);
+    if (isLeft(driver)) throw new TypeError('Unknown receiving-card driver');
+    const changed = encodeChipTypeXml(driver.right);
+    for (const [key, value] of Object.entries(changed)) {
+      children = patchChildren(children, key, [], [value]);
+    }
+    result[name] = children;
+    return result;
+  }
   if (Array.isArray(after)) {
     const previousItems = Array.isArray(before) ? before : [];
     const item = listItemName(codec, children);
@@ -254,8 +262,8 @@ export class ConfigXml<C extends t.Mixed> {
   ) {
     this.#source = Buffer.from(bytes);
     this.#encoding = getEncoding(bytes);
-    this.value = snapshot(decodeValue(codec, readText(bytes, this.#encoding))) as t.TypeOf<C>;
-    this.#original = snapshot(this.value) as t.TypeOf<C>;
+    this.value = cloneConfigValue(decodeValue(codec, readText(bytes, this.#encoding)));
+    this.#original = cloneConfigValue(this.value);
   }
 
   hasChanged(config: t.TypeOf<C>): boolean {
@@ -289,11 +297,52 @@ export const encodeNewConfigXml = <C extends t.Mixed>(
   fieldOrder: readonly string[],
   encodeValue: C['encode'] = codec.encode,
 ): Buffer => {
-  const encoded = encodeValue(config) as XmlFields;
+  return buildConfigXml(codec, config, encodeValue(config) as XmlFields, fieldOrder);
+};
+
+function buildConfigXml(
+  codec: t.Mixed,
+  config: unknown,
+  encoded: XmlFields,
+  fieldOrder: readonly string[],
+): Buffer {
   const ordered: XmlFields = { ...xmlns };
   for (const field of fieldOrder) ordered[field] = encoded[field];
   const root = patchNode({ [codec.name]: [] }, codec.name, {}, { ...ordered, ...encoded }, codec);
   const text = `<?xml version="1.0" encoding="utf-8"?>\n${builder.build([root])}`;
   assertRoundTrip(config, decodeValue(codec, text), codec.name);
   return Buffer.from(text);
-};
+}
+
+/** Encode only fields decoded from live registers. Unobserved properties retain NovaLCT defaults on load. */
+export function encodeObservedConfigXml(codec: t.Mixed, fields: XmlFields): Buffer {
+  const encodeFields = (parent: t.Mixed, values: XmlFields): XmlFields =>
+    Object.fromEntries(
+      Object.entries(values)
+        .filter(([, value]) => value !== undefined)
+        .map(([name, value]) => {
+          if (name.startsWith('@_')) return [name, value];
+          const field = childCodec(parent, name);
+          if (!field) throw new TypeError(`Unknown property: ${parent.name}.${name}`);
+          if (name === 'DriverChipType' && typeof value === 'number')
+            return [name, encodeChipTypeXml(value)];
+          if (
+            Array.isArray(value) &&
+            value.length &&
+            value.every((item) => isFields(item)) &&
+            'type' in field
+          ) {
+            return [name, value.map((item) => encodeFields(field.type as t.Mixed, item))];
+          }
+          if (isFields(value) && !(value instanceof Uint8Array) && !(value instanceof Date)) {
+            const subtype =
+              'selectXmlSubtype' in field && typeof field.selectXmlSubtype === 'function'
+                ? field.selectXmlSubtype(value['@_xsi:type'])
+                : field;
+            return [name, encodeFields(subtype ?? field, value)];
+          }
+          return [name, field.encode(value)];
+        }),
+    );
+  return buildConfigXml(codec, fields, encodeFields(codec, fields), []);
+}

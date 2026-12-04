@@ -86,3 +86,11 @@ export type { NcpSendOptions, NcpSendProgress, NcpTarget } from './NcpSender';
 
 export { applyReceivingCardConfig } from './RcfgxSender';
 export type { ReceivingCardTarget } from './ReceivingCardTarget';
+
+export {
+  readReceivingCardConfig,
+  readReceivingCardRegisters,
+  persistReceivingCardConfig,
+} from './RcfgxReader';
+export type { ReceivingCardReadback, ReceivingCardRegisters } from './RcfgxReader';
+export type { ReceivingCardReadbackProperty } from './ReceivingCardPropertyReadback';

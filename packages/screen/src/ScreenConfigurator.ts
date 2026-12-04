@@ -49,6 +49,11 @@ import {
   ReduFlag,
   RedundancyInfo,
 } from './RedundancyInfo';
+import {
+  persistReceivingCardConfig,
+  readReceivingCardConfig,
+  type ReceivingCardReadback,
+} from './RcfgxReader';
 import { applyReceivingCardConfig } from './RcfgxSender';
 import type { ReceivingCardTarget } from './ReceivingCardTarget';
 import type { ReceivingCardConfig } from './ReceivingCardConfig';
@@ -171,6 +176,29 @@ export default class ScreenConfigurator {
 
   #applyToCard = this.queue((target: ReceivingCardTarget, config: ReceivingCardConfig) =>
     applyReceivingCardConfig(this.session, target, config),
+  );
+
+  /**
+   * Read the active register configuration of one zero-based physical target for RCFGX export.
+   * See observed for decoded XML fields and registers for the data returned by hardware.
+   * @see ScanBoardFormatPainter.dll — ScannerReaderOperate.ReadScanBorad
+   */
+  readReceivingCardConfig = (target: ReceivingCardTarget): Promise<ReceivingCardReadback> =>
+    this.#readCard({ ...target });
+
+  #readCard = this.queue((target: ReceivingCardTarget) =>
+    readReceivingCardConfig(this.session, target),
+  );
+
+  /**
+   * Store this card's active parameters in SPI flash, resolving on acknowledgement.
+   * @see Nova.Equipment.Protocol.TGProtocol.dll — TGProtocolParser.SetParameterStore2SpiFlash
+   */
+  persistReceivingCardConfig = (target: ReceivingCardTarget): Promise<void> =>
+    this.#persistCard({ ...target });
+
+  #persistCard = this.queue((target: ReceivingCardTarget) =>
+    persistReceivingCardConfig(this.session, target),
   );
 
   /**

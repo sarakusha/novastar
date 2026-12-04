@@ -86,6 +86,41 @@ writes depend on the file. The two request factories come from `@novastar/native
 [SetRcfgxKillMode](../native/generated/api/SetRcfgxKillMode.ts) ·
 [WriteCorrectionDataToScan](../native/generated/api/WriteCorrectionDataToScan.ts)
 
+### Read one receiving card and save its RCFGX
+
+```ts
+import { saveReceivingCardConfig, ScreenConfigurator } from '@novastar/screen';
+
+const controller = new ScreenConfigurator(session);
+const card = { sender: 0, port: 1, receivingCard: 2 };
+const snapshot = await controller.readReceivingCardConfig(card);
+saveReceivingCardConfig('cabinet.rcfgx', snapshot);
+console.log(snapshot.observed.Width, snapshot.observed.StandardLedModuleProp.DriverChipType);
+```
+
+Indices are zero-based. The standalone form is `readReceivingCardConfig(session, card)`.
+The reader requests the live registers from that address, including capability-dependent
+point tables, gamma and driver RAM. It requires no topology discovery. `snapshot.registers`
+contains the original register buffers. `snapshot.observed` contains the fields decoded
+into XML, including the supported driver, dimensions, brightness, and applicable tables.
+The ordinary `snapshot.property` also includes the defaults supplied by the native XML model.
+Chip-specific XML decoding has dedicated support for ICN2053 and ICN2050. Other recognized
+drivers retain their register data in the BIN. NovaLCT edits that rely on private driver
+fields require a complete XML decoder for that driver.
+
+For irregular cabinets the reader captures the active cabinet point table directly. The
+read skips NovaLCT's cabinet-label latch command, so weight, voltage and other label data
+are outside this snapshot. No requests write to the card. NCP-only cards reject RCFGX readback.
+A missing register requiring NovaLCT's XML-to-BIN rebuild or a driver the XML model cannot
+represent rejects export. Use `readReceivingCardRegisters(session, card)` to inspect the raw
+tables and `missingRegisters` for supported RCFGX hardware.
+
+The resulting file contains a compiled RCCB and can be passed to `applyReceivingCardConfig`.
+To request nonvolatile storage of this one card's **current** active settings, explicitly call
+`await controller.persistReceivingCardConfig(card)`. This sends the addressed
+`SetParameterStore2SpiFlash` command and waits for its acknowledgement. Reading the card,
+saving a file and applying an RCFGX do not issue this additional command.
+
 ### Where to find the original implementation
 
 These names refer to NovaLCT 5.9.4. The C# spelling of each class and method is
@@ -97,6 +132,8 @@ preserved so it can be found directly in ILSpy.
 | Sender topology | Same assembly | `ScreenInfoAccessor.LoadDviScreenInfoFromHW` / `SaveDviScreenInfoToHW`, `NewScreenDataConvertor.GetDeviceScreenData`, `NewSoftSpaceBasicAccessor.CompressFile` / `ConstructSpaceHeader` |
 | SCFG | `NovaLCT.exe` and `Nova.LCT.GigabitSystem.LEDScreenConfig.dll` | `FrmSysConfigMode.DeserializeSysConfigFile`, `Form_LEDScreenConfig.SaveSystemConfig`, `SystemParameterConfigXmlSerializer.Get` |
 | RCFGX archive and RCCB | `Nova.LCT.GigabitSystem.LEDScreenConfig.dll` | `RcfgxOperation.GetScanBordInfo` / `SaveScanProToFile`, `BackUpFileSaver.GetScannerBinData` |
+| Read one card and construct RCCB | `ScanBoardFormatPainter.dll` | `FormatPainter.InitRegisterAddr`, `ReadFormatPainterData`, `GetScanBoardPropertyByData`, `AdditionalRegisterAddr` and `ScannerReaderOperate.SetBinData` / `GetScannerBinData`. The UI entry is `UC_ScanBoard.crystalButton_loadFromScanBoard_Click` in `Nova.LCT.GigabitSystem.LEDScreenConfig.dll`. |
+| Decode live XML fields | [Nova.LCT.GigabitSystem.DataClass.dll](../native/dll/Nova.LCT.GigabitSystem.DataClass.dll) | `ScanBoardProperty.FromArray`, `CustomTransform.HWChipTypeToRealChipType`, `ChipICN2053RegistorConfig.FromBytes` |
 | Apply a selected card's BIN | `Nova.LCT.GigabitSystem.LEDScreenConfig.dll` and `Nova.LCT.GigabitSystem.LEDConfigAccessor.dll` | `BINScannerDataSender.SendScannerData` calls `ScanBoradParamAccessor.SendConfigArray`. The overload taking a sender byte, port byte and card index implements the selected address. |
 | Packet layout and legacy screen operations | [Nova.Equipment.Protocol.TGProtocol.dll](../native/dll/Nova.Equipment.Protocol.TGProtocol.dll) | Search `TGProtocolParser` for the native method named in the JSDoc, for example `ReadAllStatus`, `ReadGlobalBrightness`, `SetGamma` or `SetReturnFactoryValues`. |
 

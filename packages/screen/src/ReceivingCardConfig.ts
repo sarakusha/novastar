@@ -1,3 +1,4 @@
+// cspell:ignore Readback
 import fs from 'node:fs';
 import path from 'node:path';
 import { crc32 } from 'node:zlib';
@@ -5,7 +6,8 @@ import { crc32 } from 'node:zlib';
 import { ScanBoardProperty } from '@novastar/native/ScanBoardProperty';
 import Zip from 'adm-zip';
 
-import { ConfigXml, encodeNewConfigXml } from './ConfigXml';
+import { ConfigXml, encodeNewConfigXml, encodeObservedConfigXml } from './ConfigXml';
+import type { ReceivingCardReadbackProperty } from './ReceivingCardPropertyReadback';
 import type { SendParam } from './ScanBdRecordNoSendParams';
 import { decodeScannerBinData } from './ScannerBinData';
 import { writeConfigFile } from './writeConfigFile';
@@ -211,3 +213,14 @@ export const saveReceivingCardConfig = (
  */
 export const getReceivingCardParameters = (config: ReceivingCardConfig): SendParam[] =>
   config.getParameters();
+
+/** Pair the XML fields actually recognized by the reader with the RCCB built from that same capture. */
+export function configFromReadback(
+  fields: ReceivingCardReadbackProperty,
+  records: Buffer,
+): ReceivingCardConfig {
+  const zip = new Zip({ noSort: true });
+  zip.addFile('receiver.xml', encodeObservedConfigXml(ScanBoardProperty, fields));
+  zip.addFile('receiver.bin', records);
+  return ReceivingCardConfig.decode(zip.toBuffer());
+}
