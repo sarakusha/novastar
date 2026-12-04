@@ -28,9 +28,7 @@ export default class NovastarDecoder extends Transform {
   public _transform(chunk: unknown, encoding: BufferEncoding, callback: TransformCallback) {
     if (Buffer.isBuffer(chunk)) {
       const data = Buffer.concat([this.buf, chunk]);
-      if (data.length >= preamble.length) {
-        this.buf = this.recognize(data);
-      }
+      this.buf = this.recognize(data);
 
       if (this.last.length > 0) debug(`>>> [${this.last.map((pkg) => pkg.serno).join(', ')}]`);
       this.last.length = 0;
@@ -47,11 +45,11 @@ export default class NovastarDecoder extends Transform {
     for (let offset = 0; ;) {
       const rest = data.length - offset;
       if (rest <= 0) return empty;
-      const start = data.indexOf(
-        rest < preamble.length ? preamble.slice(0, rest) : preamble,
-        offset,
-      );
-      if (start === -1) return empty;
+      const start = data.indexOf(preamble, offset);
+      if (start === -1) {
+        // A serial read may end between the two response header bytes.
+        return data[data.length - 1] === preamble[0] ? data.subarray(-1) : empty;
+      }
       const frame = data.slice(start);
       if (frame.length < Packet.baseSize) return frame;
       const length = frame.readUInt16LE(lengthOffset);

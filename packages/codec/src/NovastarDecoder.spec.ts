@@ -20,6 +20,22 @@ describe('NovastarDecoder', () => {
     });
     decoder.write(raw);
   });
+  it.each([{ prefix: [] }, { prefix: [0x00, 0x7f] }])(
+    'keeps a split response header after $prefix',
+    ({ prefix }) => {
+      const packet = new Packet(Buffer.alloc(Packet.baseSize + 1));
+      packet.head = RESPONSE;
+      packet.destination = COMPUTER;
+      packet.length = 1;
+      packet.data[0] = 17;
+      Packet.crc(packet, true);
+      const raw = Packet.raw(packet);
+      const decoder = new NovastarDecoder();
+      decoder.write(Buffer.from([...prefix, raw[0]]));
+      decoder.write(raw.subarray(1));
+      expect(decoder.read()).toEqual(packet);
+    },
+  );
   it('decode hex', () => {
     const raw = Buffer.from('55AA007AFEFF00000000010000000001010000CF57', 'hex');
     const packet = new Packet(raw);
