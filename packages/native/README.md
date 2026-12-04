@@ -203,3 +203,17 @@ If NovaLCT restores a declaration, the generator uses the DLL again.
 | `pnpm test` | Build the package and check packet bytes and addresses through its public API. |
 | `pnpm run rebuild` | Recreate `decompiled/` from the DLLs, regenerate TypeScript and build the package. |
 | `pnpm run clean` | Remove local build output from `bin/`, `obj/`, `build/` and `dist/`. |
+
+## Ethernet port receiving-card positions
+
+The buffer overload accepts NovaLCT’s complete 4096-byte position file for one Ethernet port. Each of its 1024 entries stores X and Y in pixels as little-endian 16-bit integers. The request factory builds the packet without communicating with a controller.
+
+```ts
+import positions from '@novastar/native/api/SetEthernetPortScannerXYBuffer';
+
+const table = Buffer.alloc(4096);
+table.writeUInt16LE(64, 4); // The second receiving card starts at X = 64.
+const request = positions(0, false, 1, table); // Sender 0, port 1, acknowledgements enabled.
+```
+
+The packet layout comes from the file overload of `TGProtocolParser.SetEthernetPortScannerXY` in [Nova.Equipment.Protocol.TGProtocol.dll](dll/Nova.Equipment.Protocol.TGProtocol.dll).

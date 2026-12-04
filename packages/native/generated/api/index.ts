@@ -1137,3 +1137,4 @@ export { default as createReadGreenBrightness } from './ReadGreenBrightness';
 export { default as createReadBlueBrightness } from './ReadBlueBrightness';
 export { default as createSendFunctionToHW } from './SendFunctionToHW';
 export { default as createSaveFunctionToHW } from './SaveFunctionToHW';
+export { default as createSetEthernetPortScannerXYBuffer } from './SetEthernetPortScannerXYBuffer';
