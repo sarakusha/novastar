@@ -170,7 +170,7 @@ export class BufferFromBase64 extends t.Type<Uint8Array, string> {
       (i, c) => {
         if (
           typeof i === 'string' &&
-          /^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(i)
+          i.length % 4 === 0 && /^[A-Za-z0-9+/]*={0,2}$/u.test(i)
         ) {
           const buffer = Uint8Array.from(atob(i), ch => ch.charCodeAt(0)) // Buffer.from(i, 'base64');
           if (
@@ -184,7 +184,13 @@ export class BufferFromBase64 extends t.Type<Uint8Array, string> {
         }
         return t.failure(i, c, 'Invalid base64');
       },
-      b => btoa(String.fromCharCode.apply(null, [...b])),
+      bytes => {
+        let binary = '';
+        for (let offset = 0; offset < bytes.length; offset += 8192) {
+          binary += String.fromCharCode(...bytes.subarray(offset, offset + 8192));
+        }
+        return btoa(binary);
+      },
     );
   }
 }
