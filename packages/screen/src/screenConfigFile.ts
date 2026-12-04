@@ -30,12 +30,16 @@ export type ScrConfig = ScreenInfo & {
   [source]?: Sections;
 };
 
-/** Decode the DSCI bytes from a .scr file or the ScreenCfgInfo field of a system configuration. */
+/**
+ * Decode the DSCI bytes from a .scr file or the ScreenCfgInfo field of a system configuration.
+ * @see Nova.LCT.GigabitSystem.CommonInfoAccessor.dll — SoftWareSpaceAnalyser.ArrayToDviScreenInfo
+ */
 export function decodeScreenConfig(buffer: Buffer): ScrConfig {
   if (buffer.length < DviScreenConfigInfo.baseSize) throw new RangeError('Truncated DSCI header');
   const bytes = Buffer.from(buffer);
   const header = new DviScreenConfigInfo(bytes);
-  if (bytes.toString('latin1', 0, 4) !== DviScreenInfoFlag) throw new TypeError('Invalid DSCI header');
+  if (bytes.toString('latin1', 0, 4) !== DviScreenInfoFlag)
+    throw new TypeError('Invalid DSCI header');
   const start = DviScreenConfigInfo.baseSize;
   const screenStart = start + header.dviInfoLength;
   const adjustStart = screenStart + header.screenInfoLength;
@@ -76,12 +80,18 @@ export function decodeScreenConfig(buffer: Buffer): ScrConfig {
   };
 }
 
-/** Read a .scr file synchronously. The returned object can be edited and passed to saveScreenConfig. */
+/**
+ * Read a .scr file synchronously. The returned object can be edited and passed to saveScreenConfig.
+ * @see Nova.LCT.GigabitSystem.CommonInfoAccessor.dll — ScreenInfoAccessor.LoadDviScreenInfoFromFile
+ */
 export function loadScreenConfig(pathname: string): ScrConfig {
   return decodeScreenConfig(fs.readFileSync(pathname));
 }
 
-/** Encode a .scr topology and update its section lengths and checksums. Decoded files retain reserved bytes. */
+/**
+ * Encode a .scr topology and update its section lengths and checksums. Decoded files retain reserved bytes.
+ * @see Nova.LCT.GigabitSystem.CommonInfoAccessor.dll — SoftWareSpaceAnalyser.DviScreenInfoToArray
+ */
 export function encodeScreenConfig(config: ScrConfig): Buffer {
   const saved = config[source];
   const dvi = saved ? Buffer.from(saved.dvi) : Buffer.alloc(128);
@@ -134,7 +144,10 @@ export function encodeScreenConfig(config: ScrConfig): Buffer {
   return result;
 }
 
-/** Write the encoded .scr file synchronously. Encoding completes before the destination is opened. */
+/**
+ * Write the encoded .scr file synchronously. Encoding completes before the destination is opened.
+ * @see Nova.LCT.GigabitSystem.CommonInfoAccessor.dll — ScreenInfoAccessor.SaveDviScreenInfoToFile
+ */
 export function saveScreenConfig(pathname: string, config: ScrConfig): void {
   writeConfigFile(pathname, encodeScreenConfig(config));
 }

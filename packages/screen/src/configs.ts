@@ -1,3 +1,4 @@
+// cspell:ignore GetScanBordInfo
 import type { ScanBoardProperty } from '@novastar/native/ScanBoardProperty';
 
 import { loadReceivingCardConfig } from './ReceivingCardConfig';

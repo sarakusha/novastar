@@ -1,3 +1,4 @@
+// cspell:ignore ScanBoradParamAccessor
 import { delay, type Request } from '@novastar/codec';
 import AddressMapping from '@novastar/native/AddressMapping';
 import SystemAddress from '@novastar/native/SystemAddress';

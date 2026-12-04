@@ -1,3 +1,4 @@
+// cspell:ignore ScanBoradParamAccessor
 /* eslint-disable no-bitwise */
 import { Duplex } from 'stream';
 
@@ -81,6 +82,7 @@ type ConsolidatedResult = null | boolean;
 const consolidateResults = (results: (ErrorType | null)[]): ConsolidatedResult =>
   results.every((res) => res == null) ? null : results.every((res) => res === ErrorType.Succeeded);
 
+/** Raw overall, red, green, blue and virtual-red brightness bytes (0–255). */
 export type BrightnessRGBV = {
   overall: number;
   red: number;
@@ -112,14 +114,10 @@ type ValueType<T> = T extends WriteFunction<infer V> ? V : never;
 
 type ValueTypeFromName<N extends WriteNames> = ValueType<SessionAPI[N]>;
 
-/**
- * Factory method for creating an asynchronous generator function to sequentially read data from
- * all receiving cards of the specified screen.
- * @template T Return type
- * @param screen Selected screen
- */
+/** Iterate over individual cards on a screen (default 0). An unsuccessful reply yields null. */
 export type ScreenReadAsyncGenerator<T> = (screen?: number) => AsyncGenerator<T | null>;
 
+/** Write to screen ports. An omitted index selects all senders. See the method's acknowledgement policy. */
 export type ScreenWriter<T> = (value: T, screen?: number) => Promise<ConsolidatedResult>;
 
 const firstCreator =
@@ -139,23 +137,22 @@ const stringConverter = (res: Packet): string => {
   return res.data.toString('utf8', 0, end < 0 ? res.data.length : end);
 };
 
-// noinspection JSMethodCanBeStatic,JSUnusedGlobalSymbols
-/**
- *
- */
+/** Discover sender topology and address receiving cards over an existing NovaStar session. */
 export default class ScreenConfigurator {
-  /**
-   * Current session
-   */
+  /** The session used for discovery and all hardware operations. */
   readonly session: SessionAPI;
 
   /**
-   * Find all connected devices in the current session/connection, read screen configurations.
+   * Discover senders and load their topology, redundancy and modulation settings.
+   * If discovery fails, the local lists are cleared.
+   * @see Nova.LCT.GigabitSystem.CommonInfoAccessor.dll — ScreenInfoAccessor.LoadDviScreenInfoFromHW
    */
   reload: () => Promise<void> = this.queue(this.reloadImpl);
 
   /**
-   * Save screen configurations to devices.
+   * Save the current screen descriptions in the referenced senders' software space.
+   * All images are prepared before the first write. A transport failure may leave a partial update.
+   * @see Nova.LCT.GigabitSystem.CommonInfoAccessor.dll — ScreenInfoAccessor.SaveDviScreenInfoToHW
    */
   save: () => Promise<void> = this.queue(this.saveImpl);
 
@@ -170,49 +167,94 @@ export default class ScreenConfigurator {
       applyReceivingCardConfig(this.session, target, config),
   );
 
+  /**
+   * Yield hardware status and monitoring values from each card on the screen.
+   * @see Nova.Equipment.Protocol.TGProtocol.dll — TGProtocolParser.ReadAllStatus
+   */
   ReadHWStatus: ScreenReadAsyncGenerator<ReturnType<HWStatus['toJSON']>> = this.createReadGenerator(
     'ReadAllStatus',
     (res) => new HWStatus(res.data).toJSON(),
   );
 
+  /**
+   * Yield the MCU program remarks of each receiving card as UTF-8.
+   * @see Nova.Equipment.Protocol.TGProtocol.dll — TGProtocolParser.ReadScanner_McuProgramRemarks
+   */
   ReadReceivingCardMCURemarks = this.createReadGenerator(
     'ReadScanner_McuProgramRemarks',
     stringConverter,
   );
 
+  /**
+   * Yield the FPGA program remarks of each receiving card as UTF-8.
+   * @see Nova.Equipment.Protocol.TGProtocol.dll — TGProtocolParser.ReadScanner_FPGAProgramRemarks
+   */
   ReadReceivingCardFPGARemarks = this.createReadGenerator(
     'ReadScanner_FPGAProgramRemarks',
     stringConverter,
   );
 
+  /**
+   * Yield the driver chip type reported by each card.
+   * @see Nova.Equipment.Protocol.TGProtocol.dll — TGProtocolParser.ReadDriverType
+   */
   ReadChipType = this.createReadGenerator('ReadDriverType', decodeUIntLE);
 
+  /** Return the first reported driver chip type, or null. */
   ReadFirstChipType = firstCreator(this.ReadChipType);
 
+  /**
+   * Set overall brightness to 0–100 percent (clamped). The default addresses every sender.
+   * Sends without an acknowledgement and returns null.
+   * @see Nova.Equipment.Protocol.TGProtocol.dll — TGProtocolParser.SetGlobalBrightness
+   */
   WriteBrightness: ScreenWriter<number> = this.createWriter('SetGlobalBrightness', (percent) =>
     Math.ceil((minimax(0, 100, percent) * 255) / 100),
   );
 
+  /**
+   * Yield each card’s overall brightness in percent, rounded to two decimal places.
+   * @see Nova.Equipment.Protocol.TGProtocol.dll — TGProtocolParser.ReadGlobalBrightness
+   */
   ReadBrightness: ScreenReadAsyncGenerator<number> = this.createReadGenerator(
     'ReadGlobalBrightness',
     (res) => Math.round((decodeUIntLE(res) * 10000) / 255) / 100,
   );
 
+  /** Return the first available overall brightness in percent, or null. */
   ReadFirstBrightness = firstCreator(this.ReadBrightness);
 
+  /**
+   * Set the receiving-card self-test mode on all senders or the ports of one screen.
+   * @see Nova.Equipment.Protocol.TGProtocol.dll — TGProtocolParser.SetSelfTestMode
+   */
   WriteDisplayMode: ScreenWriter<TestModeEnum> = this.createWriter('SetSelfTestMode');
 
+  /**
+   * Yield the self-test mode reported by each card.
+   * @see Nova.Equipment.Protocol.TGProtocol.dll — TGProtocolParser.ReadSelfTestMode
+   */
   ReadDisplayMode = this.createReadGenerator('ReadSelfTestMode', decodeUIntLE);
 
+  /** Return the first reported self-test mode, or null. */
   ReadFirstDisplayMode = firstCreator(this.ReadDisplayMode);
 
+  /**
+   * Yield the gamma exponent reported by each card in steps of 0.1.
+   * @see Nova.Equipment.Protocol.TGProtocol.dll — TGProtocolParser.ReadGamma
+   */
   ReadGamma: ScreenReadAsyncGenerator<number> = this.createReadGenerator(
     'ReadGamma',
     (res) => decodeUIntLE(res) / 10,
   );
 
+  /** Return the first reported gamma exponent, or null. */
   ReadFirstGamma = firstCreator(this.ReadGamma);
 
+  /**
+   * Yield the five raw brightness bytes for each card.
+   * @see Nova.Equipment.Protocol.TGProtocol.dll — TGProtocolParser.ReadAllBrightnessInfo
+   */
   ReadRGBVBrightness: ScreenReadAsyncGenerator<BrightnessRGBV> = this.createReadGenerator(
     'ReadAllBrightnessInfo',
     (res) => {
@@ -227,12 +269,23 @@ export default class ScreenConfigurator {
     },
   );
 
+  /** Return the first available set of five raw brightness values, or null. */
   ReadFirstRGBVBrightness = firstCreator(this.ReadRGBVBrightness);
 
+  /**
+   * Set the gamma exponent in steps of 0.1 on all senders or the ports of one screen.
+   * @see Nova.Equipment.Protocol.TGProtocol.dll — TGProtocolParser.SetGamma
+   */
   WriteGamma: ScreenWriter<number> = this.createWriter('SetGamma', (gamma) => (gamma * 10) & 0xff);
 
+  /** Return the first valid ambient-light reading from sender 0, or null. */
   ReadFirstFuncCardLightSensor = firstCreator(this.ReadAllFuncCardLightSensor.bind(this));
 
+  /**
+   * Read one function card’s light sensor. Sender, port and card default to 0.
+   * Returns twice the raw sensor value, or null for a failed or invalid reply.
+   * @see Nova.Equipment.Protocol.TGProtocol.dll — TGProtocolParser.FuncCard_ReadOutDeviceValue_1
+   */
   ReadFuncCardLightSensor = this.queue(this.readFuncCardLightSensorImpl);
 
   #ready = Promise.resolve();
@@ -253,22 +306,27 @@ export default class ScreenConfigurator {
     this.session = arg instanceof Connection ? new Session(arg) : arg;
   }
 
+  /** Senders found by the last reload, indexed by device address. */
   get devices(): ReadonlyArray<Readonly<DeviceInfo>> {
     return this.#devices;
   }
 
+  /** Screen layouts assembled by the last reload. Their indices select screen operations. */
   get screens(): ReadonlyArray<Readonly<LEDDisplayInfo>> {
     return this.#screens;
   }
 
+  /** Primary and backup sender-port mappings discovered during reload. */
   get reduList(): ReadonlyArray<Readonly<Required<SenderRedundancyInfo>>> {
     return this.#reduList;
   }
 
+  /** Sender modulation records discovered during reload. */
   get modulations(): ReadonlyArray<Readonly<Required<SenderModulationInfo>>> {
     return this.#modulations;
   }
 
+  /** Clear cached devices, screens, redundancy and modulation without device I/O. */
   reset(): void {
     this.#devices = [];
     this.#screens = [];
@@ -277,7 +335,9 @@ export default class ScreenConfigurator {
   }
 
   /**
-   * FormMain
+   * Resolve a screen index to its primary ports and optional redundancy addresses.
+   * Read mode returns each physical card. Write mode returns one group per output port.
+   * A write to -1 selects all senders, ports and cards.
    */
   GetScreenAllPort(
     screen: number,
@@ -327,6 +387,10 @@ export default class ScreenConfigurator {
     return toRead ? list.filter(({ SenderIndex }) => SenderIndex !== AllSenders) : list;
   }
 
+  /**
+   * Write five raw brightness bytes on the ports of screen 0 by default. Pass -1 for all senders.
+   * Returns true for all successful replies, null for no replies, or false otherwise.
+   */
   async WriteRGBVBrightness(
     { overall, red, green, blue, vRed }: BrightnessRGBV,
     screen = 0,
@@ -346,15 +410,24 @@ export default class ScreenConfigurator {
     return consolidateResults(results);
   }
 
+  /**
+   * Request a factory reset on the sender (default 0) with a 60-second timeout.
+   * Returns the device acknowledgement code, or null on timeout.
+   * @see Nova.Equipment.Protocol.TGProtocol.dll — TGProtocolParser.SetReturnFactoryValues
+   */
   async FactoryReset(sender = 0): Promise<ErrorType | null> {
     const request = createSetReturnFactoryValues(sender, false, 0);
     request.timeout = 60_000;
     return (await this.session.connection.trySend(request))?.ack ?? null;
   }
 
+  /**
+   * Send the dead-pixel removal command to every sender, port and card.
+   * Returns true for a successful ACK, false for a device error or null on timeout.
+   */
   async SendRemoveDeadPixels(): Promise<boolean | null> {
     const req = new Request([2]);
-    req.address = 0x0100_009e;
+    req.address = AddressMapping.ErrorPoint16259Addr;
     req.deviceType = DeviceType.ReceivingCard;
     req.destination = AllSenders;
     req.port = AllPorts;
@@ -363,11 +436,17 @@ export default class ScreenConfigurator {
     return res && res.ack === ErrorType.Succeeded;
   }
 
+  /**
+   * Check DVI input on one sender (default 0). Returns false for no signal or an error ACK,
+   * and null on timeout.
+   * @see Nova.Equipment.Protocol.TGProtocol.dll — TGProtocolParser.ReadIsHasDVI
+   */
   async ReadHasDVISignalIn(device = 0): Promise<boolean | null> {
     const res = await this.session.tryReadIsHasDVI(device);
     return res && res.ack === 0 && res.data[0] !== 0;
   }
 
+  /** Read function card 0 on each port of sender 0. Before discovery, scan four ports. */
   async *ReadAllFuncCardLightSensor(): AsyncGenerator<number | null> {
     const { portCount = 4 } = this.devices[0] ?? [];
     for (let PortIndex = 0; PortIndex < portCount; PortIndex += 1) {
@@ -697,20 +776,6 @@ export default class ScreenConfigurator {
     );
     const { screens } = decodeScreenConfig(data);
     this.#screens = index === 0 ? screens : this.#screens.concat(screens);
-    // if (crc(data, crc(DviScreenConfigInfo.raw(dsci).slice(6), 0)) !== crcInfo)
-    //   throw new Error(`Invalid DviScreenConfigInfo crc`);
-    // [this.#dviInfo, this.#dviVersion] = parseGraphicsDVIPortInfo(data.slice(0, dviInfoLength));
-    // debug(`dviInfo: ${JSON.stringify(this.#dviInfo)}`);
-    // debug(`dviVersion: ${this.#dviVersion}`);
-    // [this.#screens, this.#screenVersion] = parseScreenInfo(
-    //   data.slice(dviInfoLength, dviInfoLength + screenInfoLength)
-    // );
-    // const adjustInfo = parseScreenAdjustInfo(data.slice(dviInfoLength + screenInfoLength));
-    // if (adjustInfo.length > 0) {
-    //   if (adjustInfo.length !== this.screens.length) throw new Error('Invalid adjust info
-    // count'); this.#screens = this.#screens.map(({ ScrAdjustParams, ...other }, i) => ({
-    // ...other, ScrAdjustParams: adjustInfo[i], })); } debug(`screens:
-    // ${JSON.stringify(this.#screens)}`);
   }
 
   private async ReadSenderScreenConfigInfo(index: number): Promise<void> {

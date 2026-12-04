@@ -1,6 +1,6 @@
 # @novastar/screen
 
-<!-- cspell:ignore Configurator RCCB reseiving -->
+<!-- cspell:ignore Configurator RCCB reseiving SoftWareSpaceAnalyser GetScanBordInfo ScanBoradParamAccessor -->
 
 Go to [API](https://sarakusha.github.io/novastar/modules/_novastar_screen.html) documentation.
 
@@ -19,6 +19,88 @@ $ yarn add @novastar/screen@next
 ```
 
 ## NovaLCT configuration files
+
+The file functions run synchronously. `load…(path)` and `save…(path, config)` work on disk.
+`decode…(buffer)` and `encode…(config)` work in memory.
+
+| Format | File functions | Buffer functions | Contents |
+| --- | --- | --- | --- |
+| `.scfg` | `loadSystemConfig`, `saveSystemConfig` | `decodeSystemConfig`, `encodeSystemConfig` | Native `SystemParameterConfig`, including redundancy, receiving-card properties and the embedded screen description. |
+| `.scr` | `loadScreenConfig`, `saveScreenConfig` | `decodeScreenConfig`, `encodeScreenConfig` | DVI input, screen geometry and wiring, adjustment parameters and optional sender modulation. |
+| `.rcfgx` | `loadReceivingCardConfig`, `saveReceivingCardConfig` | `decodeReceivingCardConfig`, `encodeReceivingCardConfig` | A `ReceivingCardConfig` containing XML properties and, when present, the original RCCB register data. |
+
+Edit the object returned by `loadSystemConfig` to retain its original XML, including
+unknown nodes. A new system configuration can also be encoded from a native model.
+When `ScreenCfgInfo` is present, its bytes can be decoded as a screen topology.
+
+```ts
+import {
+  decodeScreenConfig, loadSystemConfig, ReceivingCardConfig,
+  saveReceivingCardConfig, saveScreenConfig,
+} from '@novastar/screen';
+
+const system = loadSystemConfig('installation.scfg');
+if (system.ScreenCfgInfo?.length) {
+  const topology = decodeScreenConfig(Buffer.from(system.ScreenCfgInfo));
+  saveScreenConfig('installation.scr', topology);
+}
+if (system.SacnBdProp) {
+  const receiver = ReceivingCardConfig.fromProperty(system.SacnBdProp, 'cabinet');
+  saveReceivingCardConfig('cabinet.rcfgx', receiver);
+}
+```
+
+`ReceivingCardConfig.fromProperty` creates an XML-only archive. A loaded RCFGX with
+a compiled BIN can also be edited. After changing `config.property`, pass
+`{ discardBinary: true }` to `saveReceivingCardConfig` or `encodeReceivingCardConfig`.
+This replaces the stale register data with NovaLCT's two-byte XML-only marker.
+Saving an unchanged archive preserves its original bytes. `loadScanBoardConfig(path)`
+provides the older tuple form `[property, records]`, with an empty list for XML-only files.
+
+### Apply an RCFGX to one receiving card
+
+```ts
+import { loadReceivingCardConfig, ScreenConfigurator } from '@novastar/screen';
+import type { SessionAPI } from '@novastar/screen';
+
+async function configureCabinet(session: SessionAPI) {
+  const config = loadReceivingCardConfig('cabinet-with-bin.rcfgx');
+  const controller = new ScreenConfigurator(session);
+  await controller.applyReceivingCardConfig({ sender: 0, port: 1, receivingCard: 2 }, config);
+}
+```
+
+The example targets the third card on the second port of the first sender. The physical
+address is sufficient, so `reload()` is optional. The standalone form is
+`applyReceivingCardConfig(session, target, config)`. `getReceivingCardParameters(config)`
+returns a fresh copy of the validated RCCB records for inspection. An absent BIN,
+edits to its matching XML, or a wildcard address cause the operation to reject
+before the first write.
+
+The transfer follows the regular addressed BIN path in NovaLCT 5.9.4. It sends kill
+mode, waits 100 ms, writes eligible records in file order with their specified delays,
+and closes thermal compensation if that record is absent. Each write requires an ACK,
+including the setup and final command. A failure stops the sequence and earlier writes
+may already have taken effect. The API adds no flash-save step. Additional register
+writes depend on the file. The two request factories come from `@novastar/native`.
+[SetRcfgxKillMode](../native/generated/api/SetRcfgxKillMode.ts) ·
+[WriteCorrectionDataToScan](../native/generated/api/WriteCorrectionDataToScan.ts)
+
+### Where to find the original implementation
+
+These names refer to NovaLCT 5.9.4. The C# spelling of each class and method is
+preserved so it can be found directly in ILSpy.
+
+| Operation | Assembly | Class and method |
+| --- | --- | --- |
+| SCR files | [Nova.LCT.GigabitSystem.CommonInfoAccessor.dll](../native/dll/Nova.LCT.GigabitSystem.CommonInfoAccessor.dll) | `ScreenInfoAccessor.LoadDviScreenInfoFromFile` / `SaveDviScreenInfoToFile`, `SoftWareSpaceAnalyser.ArrayToDviScreenInfo` / `DviScreenInfoToArray` |
+| Sender topology | Same assembly | `ScreenInfoAccessor.LoadDviScreenInfoFromHW` / `SaveDviScreenInfoToHW`, `NewScreenDataConvertor.GetDeviceScreenData`, `NewSoftSpaceBasicAccessor.CompressFile` / `ConstructSpaceHeader` |
+| SCFG | `NovaLCT.exe` and `Nova.LCT.GigabitSystem.LEDScreenConfig.dll` | `FrmSysConfigMode.DeserializeSysConfigFile`, `Form_LEDScreenConfig.SaveSystemConfig`, `SystemParameterConfigXmlSerializer.Get` |
+| RCFGX archive and RCCB | `Nova.LCT.GigabitSystem.LEDScreenConfig.dll` | `RcfgxOperation.GetScanBordInfo` / `SaveScanProToFile`, `BackUpFileSaver.GetScannerBinData` |
+| Apply a selected card's BIN | `Nova.LCT.GigabitSystem.LEDScreenConfig.dll` and `Nova.LCT.GigabitSystem.LEDConfigAccessor.dll` | `BINScannerDataSender.SendScannerData` calls `ScanBoradParamAccessor.SendConfigArray`. The overload taking a sender byte, port byte and card index implements the selected address. |
+| Packet layout and legacy screen operations | [Nova.Equipment.Protocol.TGProtocol.dll](../native/dll/Nova.Equipment.Protocol.TGProtocol.dll) | Search `TGProtocolParser` for the native method named in the JSDoc, for example `ReadAllStatus`, `ReadGlobalBrightness`, `SetGamma` or `SetReturnFactoryValues`. |
+
+### NCP cabinet packages
 
 `@novastar/screen` can inspect and decode current NovaLCT cabinet (`.ncp`)
 packages. Use `loadNcpConfigInfo` for metadata only, or `loadNcpConfig` to
@@ -66,17 +148,6 @@ coordinate columns in the irregular-cabinet point table (`0x04000000`) and retur
 cabinet copy without changing the decoded NCP or its embedded RCCB binary.
 `saveNcpDataGroupOrder` writes a separately encrypted NCP, updates the selected cabinet RCCB binary
 and its CRC, and retains the other package files. The source NCP is never overwritten by this API.
-
-NovaLCT screen topology (`.scr`) files can be decoded separately. They describe the screens,
-receiving-card regions, sender ports, connection order and offsets, but do not contain the cabinet
-scan configuration from an NCP:
-
-```ts
-import { loadScreenConfig } from '@novastar/screen';
-
-const topology = loadScreenConfig('screen.scr');
-console.log(topology.screens);
-```
 
 `sendNcpCabinetConfig` requires an explicit receiving-card address for readiness polling. By default
 it writes only to that address. Set `allReceivingCards` to reproduce NovaLCT's **All Rv Cards** mode:
@@ -146,3 +217,60 @@ import { net } from '@novastar/net';
 const session: SessionAPI = net.open('192.168.1.40');
 const gamma = await session.ReadGamma(0, 0, 0);
 ```
+
+## ScreenConfigurator reference
+
+`new ScreenConfigurator(sessionOrConnection)` accepts a `SessionAPI` or a codec
+`Connection`. The `session` property exposes the active session. Sender, port,
+screen and card indices are zero-based.
+
+### Topology and state
+
+| Method or property | Behavior |
+| --- | --- |
+| `await reload()` | Discovers senders and reads screen topology, redundancy and modulation settings from supported controllers. |
+| `devices`, `screens` | Read-only lists of discovered senders and configured screen layouts. A device entry includes its model, port count and maximum packet size. |
+| `reduList`, `modulations` | Read-only lists of sender redundancy mappings and modulation settings loaded by `reload()`. |
+| `reset()` | Synchronously clears all four local lists. The connection stays open. |
+| `await save()` | Writes the current screen topology to the software space of the senders it references. |
+| `GetScreenAllPort(screen, toRead = false)` | Returns `SenderIndex`, `PortIndex` and `ScanIndex` targets, plus backup sender and port indices where configured. Pass `true` for individual receiving cards. The default yields a group address for every output port used by the screen. |
+
+Screen reads default to screen `0`. Use `for await` to read the cards in order.
+A card that times out or returns an error acknowledgement yields `null`.
+`ReadFirst…` methods stop at the first successful result and resolve to `null`
+when there is none. An empty screen list yields no readings. An unknown
+screen index in a loaded topology raises a `TypeError`.
+
+### Receiving-card settings
+
+| Read all cards on a screen | Read the first available value | Write | Value |
+| --- | --- | --- | --- |
+| `ReadBrightness(screen?)` | `ReadFirstBrightness(screen?)` | `WriteBrightness(percent, screen = -1)` | Overall brightness in percent. Writes clamp to 0–100 and round up to a device step on the 0–255 scale. |
+| `ReadRGBVBrightness(screen?)` | `ReadFirstRGBVBrightness(screen?)` | `WriteRGBVBrightness(value, screen = 0)` | Five independent byte values, 0–255 each, with keys `overall`, `red`, `green`, `blue` and `vRed`. |
+| `ReadGamma(screen?)` | `ReadFirstGamma(screen?)` | `WriteGamma(gamma, screen = -1)` | Gamma exponent in steps of 0.1. Pass `2.2` for a device value of `22`. |
+| `ReadDisplayMode(screen?)` | `ReadFirstDisplayMode(screen?)` | `WriteDisplayMode(mode, screen = -1)` | The receiving card's numeric `TestModeEnum` value from `@novastar/native/TestMode`. |
+| `ReadChipType(screen?)` | `ReadFirstChipType(screen?)` | | Numeric driver chip type. |
+| `ReadHWStatus(screen?)` | | | Decoded status object with receiving-card and monitoring-card readings, including temperature, voltage and fan speed. Check each reading's `IsValid` flag. |
+| `ReadReceivingCardMCURemarks(screen?)`, `ReadReceivingCardFPGARemarks(screen?)` | | | MCU or FPGA program remarks as UTF-8 strings. |
+
+A screen-specific write addresses all cards on each primary output port used by
+that screen. If another screen shares a port, its cards receive the write too.
+Use `screen = -1` to address all senders, ports and receiving cards.
+`WriteBrightness`, `WriteDisplayMode` and `WriteGamma` use this scope when the
+screen argument is omitted. `WriteRGBVBrightness` defaults to screen `0`.
+`WriteBrightness` sends without waiting for acknowledgements and resolves to
+`null`, including when it logs a transport failure. The other three writers
+resolve to `true` when every addressed port acknowledges success, `null` when
+there are no targets or no replies, and `false` for a device error or a mixture
+of replies and timeouts. A transport exception can reject the operation.
+
+### Inputs and hardware commands
+
+| Method | Address and result |
+| --- | --- |
+| `ReadHasDVISignalIn(device = 0)` | Queries one sender. Resolves to `true` for a detected DVI input, `false` for no signal or an error acknowledgement, and `null` on timeout. |
+| `ReadFuncCardLightSensor(sender = 0, port = 0, card = 0)` | Queries the ambient-light sensor on one function card. Returns the sensor's 15-bit reading scaled by two, or `null` for an invalid response or timeout. |
+| `ReadAllFuncCardLightSensor()` | Async generator that queries function card `0` on every port of sender `0`. Uses four ports when device information is unavailable. |
+| `ReadFirstFuncCardLightSensor()` | Resolves to the first successful reading from that scan, or `null`. |
+| `SendRemoveDeadPixels()` | Issues the dead-pixel removal command to all senders, ports and receiving cards. Returns `true` on a successful acknowledgement, `false` on an error acknowledgement, or `null` on timeout. |
+| `FactoryReset(sender = 0)` | Requests a factory reset on the sender at this index. Returns the numeric codec `ErrorType` acknowledgement (`0` for success), or `null` on timeout. |

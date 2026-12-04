@@ -68,7 +68,10 @@ async function readSection(session: SessionAPI, sender: number, info: FileInfoOb
   return data;
 }
 
-/** Read the topology section selected by NovaLCT's ScreenInfoAccessor. */
+/**
+ * Read the topology section selected by ScreenInfoAccessor in NovaLCT.
+ * @see Nova.LCT.GigabitSystem.CommonInfoAccessor.dll — ScreenInfoAccessor.NewSoftSpaceReadCompeleteCallBack
+ */
 export async function readSoftSpaceScreens(session: SessionAPI, sender: number, header: Buffer) {
   const directory = await readDirectory(session, sender, header);
   const screens: ScreenDataInSoftSpace[] = [];
@@ -85,7 +88,10 @@ export async function readSoftSpaceScreens(session: SessionAPI, sender: number, 
   return screens;
 }
 
-/** Build NovaLCT's NSSD layout, retaining compressed sections owned by other accessors. */
+/**
+ * Build the NSSD layout used by NovaLCT, retaining compressed sections owned by other accessors.
+ * @see Nova.LCT.GigabitSystem.CommonInfoAccessor.dll — NewSoftSpaceBasicAccessor.CompressFile and ConstructSpaceHeader
+ */
 export async function prepareScreenSoftSpace(
   session: SessionAPI,
   sender: number,
