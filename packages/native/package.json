@@ -59,30 +59,29 @@
     }
   },
   "scripts": {
-    "requirements": "requirements && dotnet tool list -g",
-    "ilspycmd:install": "dotnet tool install ilspycmd -g",
-    "clean": "rimraf {bin,build,decompiled,generated,obj}",
-    "decompile": "run-script-os",
-    "decompile:nix": "mkdirp decompiled && glob-run ilspycmd ./dll/\\*\\*/\\*.dll -o decompiled/",
-    "decompile:win": "mkdirp decompiled && glob-run ilspycmd ./dll/**/*.dll -o decompiled/",
+    "requirements": "node scripts/requirements.cjs",
+    "ilspycmd:install": "dotnet tool restore",
+    "clean": "rimraf bin build decompiled generated obj",
+    "decompile": "node scripts/decompile.cjs",
+    "decompile:nix": "pnpm run decompile",
+    "decompile:win": "pnpm run decompile",
     "gen:build": "dotnet build",
-    "gen:generate": "dotnet run bin/Debug/net8.0/gen.dll ./decompiled ./generated ./lib/common",
+    "gen:generate": "dotnet run -- ./decompiled ./generated ./lib/common",
     "gen:split": "ts-node post-gen/splitter.ts",
     "gen:pack": "ts-node post-gen/pack.ts",
     "fix:lint": "../../node_modules/.bin/eslint --fix generated/ lib/common/",
     "build": "tsdown",
-    "rebuild": "pnpm clean && pnpm decompile && pnpm gen:build && pnpm compile",
-    "rebuild:win": "pnpm clean && pnpm decompile:win && pnpm gen:build && pnpm compile",
-    "compile": "rimraf generated && pnpm gen:generate && pnpm gen:split && pnpm gen:pack && pnpm fix:lint && pnpm build",
+    "rebuild": "pnpm requirements && rimraf decompiled && pnpm decompile && pnpm compile",
+    "rebuild:win": "pnpm run rebuild",
+    "generate": "rimraf generated && pnpm gen:generate && pnpm gen:split && pnpm gen:pack && pnpm fix:lint",
+    "compile": "pnpm run generate && pnpm run build",
     "yalc:push": "yalc push",
     "yalc:update": "pnpm build && yalc publish --push"
   },
   "devDependencies": {
     "glob": "^13.0.6",
-    "glob-run": "^0.1.7",
     "prettier": "^3.8.3",
-    "replace-in-file": "^8.4.0",
-    "requirements": "^4.0.0"
+    "replace-in-file": "^8.4.0"
   },
   "dependencies": {
     "@novastar/codec": "^2.2.1",

@@ -144,29 +144,31 @@ A description of the generated API is also available [here](https://sarakusha.gi
 
 ## Development
 
-Install dependencies
+From the repository root, install the workspace dependencies and build the codec used by the generator.
 
 ```bash
 pnpm install
+pnpm --filter @novastar/codec run build
+cd packages/native
 ```
 
-To decompile binary libraries, [dotnet](https://dotnet.microsoft.com/en-us/download)
-version 8 or higher is required, and the `ilspycmd` package must also be installed.
-
-To check the prerequisites, run the command
-
-```bash
-pnpm run requirements
-```
-
-To install `ilspycmd` run the command:
+Install the [.NET SDK](https://dotnet.microsoft.com/en-us/download) (8 or later). Restore the project's pinned ILSpy tool and check the prerequisites.
 
 ```bash
 pnpm run ilspycmd:install
+pnpm run requirements
 ```
 
-To automatically generate the typescript code, run the command:
+To go from the DLLs in `dll/` to a built package in `dist/`, run:
 
 ```bash
 pnpm run rebuild
+```
+
+To keep or edit the intermediate C# files, run the stages separately:
+
+```bash
+pnpm run decompile  # dll/ -> decompiled/ (one .cs per assembly)
+pnpm run generate   # decompiled/ -> generated/ and lib/common/types.ts
+pnpm run build      # generated/ -> dist/
 ```
