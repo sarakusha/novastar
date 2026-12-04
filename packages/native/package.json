@@ -73,7 +73,7 @@
     "build": "tsdown",
     "rebuild": "pnpm requirements && rimraf decompiled && pnpm decompile && pnpm compile",
     "rebuild:win": "pnpm run rebuild",
-    "generate": "rimraf generated && pnpm gen:generate && pnpm gen:split && pnpm gen:pack && pnpm fix:lint",
+    "generate": "node scripts/generate.cjs && pnpm gen:split && pnpm gen:pack && pnpm fix:lint",
     "compile": "pnpm run generate && pnpm run build",
     "yalc:push": "yalc push",
     "yalc:update": "pnpm build && yalc publish --push"

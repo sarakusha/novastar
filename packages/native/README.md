@@ -85,9 +85,8 @@ The full code can be viewed at the [link](https://github.com/sarakusha/novastar/
 ```ts
 import * as t from 'io-ts';
 import { XMLParser, type X2jOptions } from 'fast-xml-parser';
-import { isLeft } from 'fp-ts/Either';
-import * as t from 'io-ts';
-import { PathReporter } from 'io-ts/PathReporter';
+import { isLeft } from 'fp-ts/lib/Either.js';
+import { PathReporter } from 'io-ts/lib/PathReporter.js';
 import fs from 'fs';
 
 import { SystemParameterConfig } from '@novastar/native/SystemParameterConfig';
@@ -144,15 +143,16 @@ A description of the generated API is also available [here](https://sarakusha.gi
 
 ## Development
 
-From the repository root, install the workspace dependencies and build the codec used by the generator.
+From the repository root, select Node.js 26 LTS, install the workspace dependencies and build the codec used by the generator.
 
 ```bash
+nvm use
 pnpm install
 pnpm --filter @novastar/codec run build
 cd packages/native
 ```
 
-Install the [.NET SDK](https://dotnet.microsoft.com/en-us/download) (8 or later). Restore the project's pinned ILSpy tool and check the prerequisites.
+Install the [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0). Restore the project's pinned ILSpy tool and check the prerequisites.
 
 ```bash
 pnpm run ilspycmd:install

@@ -3,7 +3,7 @@
   "isRoot": true,
   "tools": {
     "ilspycmd": {
-      "version": "8.2.0.7535",
+      "version": "11.2.0.10050",
       "commands": ["ilspycmd"]
     }
   }

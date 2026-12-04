@@ -647,8 +647,7 @@ namespace gen
         private static ClassDeclarationSyntax FindClass(SyntaxNode root, string name)
         {
             return root.DescendantNodes()
-                .Where(node => node.Kind() == SyntaxKind.ClassDeclaration)
-                .Select(node => (ClassDeclarationSyntax)node)
+                .OfType<ClassDeclarationSyntax>()
                 .SingleOrDefault(node => node.Identifier.ValueText == name);
         }
 
@@ -681,7 +680,7 @@ namespace gen
         {
             var parent = node.Parent;
             if (parent == null) return null;
-            return parent.Kind() == kind ? parent : GetParentNode(kind, parent);
+            return parent.IsKind(kind) ? parent : GetParentNode(kind, parent);
         }
 
         private static string FindAddressDeclarations(string lowAddress, string highAddress, BlockSyntax node,

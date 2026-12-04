@@ -9,22 +9,16 @@ function checkVersion(name, version, supported, expected) {
 
 try {
   const [major, minor] = process.versions.node.split('.').map(Number);
-  checkVersion(
-    'Node.js',
-    process.versions.node,
-    (major === 22 && minor >= 18) || major >= 24,
-    '22.18+ on the 22.x line or 24+',
-  );
+  checkVersion('Node.js', process.versions.node, major === 26 && minor >= 13, '26 LTS (26.13+)');
 
   const { version } = require('typescript/package.json');
   checkVersion('TypeScript', version, version.startsWith('6.'), '6.x');
 
   const sdk = execFileSync('dotnet', ['--version'], { encoding: 'utf8' }).trim();
-  checkVersion('.NET SDK', sdk, Number.parseInt(sdk, 10) >= 8, '8 or later');
+  checkVersion('.NET SDK', sdk, Number.parseInt(sdk, 10) >= 10, '10 or later');
 
   try {
     execFileSync('dotnet', ['tool', 'run', 'ilspycmd', '--', '--version'], {
-      env: { ...process.env, DOTNET_ROLL_FORWARD: 'Major' },
       stdio: 'inherit',
     });
   } catch {
