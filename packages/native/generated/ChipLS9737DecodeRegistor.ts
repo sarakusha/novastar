@@ -3,7 +3,7 @@ import * as common from '../lib/common';
 /**
  * Codec for interface {@link ChipLS9737DecodeRegistor}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DecodeChip_LS9737.decompiled.cs:764
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DecodeChip_LS9737.decompiled.cs:766
  */
 export const ChipLS9737DecodeRegistor = t.partial(
   {

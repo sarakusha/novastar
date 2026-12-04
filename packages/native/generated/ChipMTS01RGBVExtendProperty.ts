@@ -50,7 +50,7 @@ export const ChipMTS01RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipMTS01RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMTS01.decompiled.cs:3045
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMTS01.decompiled.cs:3047
  */
 export const ChipMTS01RGBVExtendProperty: t.Type<
   ChipMTS01RGBVExtendProperty,

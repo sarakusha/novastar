@@ -5,7 +5,7 @@ import { SmartBrightAdjustType, SmartBrightAdjustTypeEnum } from './SmartBrightA
 /**
  * Codec for interface {@link OneSmartBrightEasyConfig}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:73226
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:73228
  */
 export const OneSmartBrightEasyConfig = t.intersection(
   [

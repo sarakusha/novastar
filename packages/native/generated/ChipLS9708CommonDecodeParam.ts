@@ -23,7 +23,7 @@ export const ChipLS9708CommonDecodeParamBase: t.Type<
 /**
  * Codec for {@link ChipLS9708CommonDecodeParam}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DecodeChip_LS9708_Common.decompiled.cs:34
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DecodeChip_LS9708_Common.decompiled.cs:37
  */
 export const ChipLS9708CommonDecodeParam: t.Type<
   ChipLS9708CommonDecodeParam,

@@ -38,7 +38,7 @@ export const ChipAP6111LRGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipAP6111LRGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipAP6111L.decompiled.cs:44
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipAP6111L.decompiled.cs:46
  */
 export const ChipAP6111LRGBVExtendProperty: t.Type<
   ChipAP6111LRGBVExtendProperty,

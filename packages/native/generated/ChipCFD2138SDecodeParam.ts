@@ -27,7 +27,7 @@ export const ChipCFD2138SDecodeParamBase: t.Type<
 /**
  * Codec for {@link ChipCFD2138SDecodeParam}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DecodeChip_CFD2138S.decompiled.cs:35
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DecodeChip_CFD2138S.decompiled.cs:38
  */
 export const ChipCFD2138SDecodeParam: t.Type<
   ChipCFD2138SDecodeParam,

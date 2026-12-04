@@ -8,7 +8,7 @@ import { VirtualModeType, VirtualModeTypeEnum } from './VirtualModeType'; // imp
 /**
  * Codec for interface {@link SimpleLEDDisplayInfo}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:68669
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:68671
  */
 export const SimpleLEDDisplayInfo = t.intersection(
   [

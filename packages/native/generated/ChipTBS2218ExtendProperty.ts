@@ -41,7 +41,7 @@ export const ChipTBS2218ExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipTBS2218ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipTBS2218.decompiled.cs:3381
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipTBS2218.decompiled.cs:3383
  */
 export const ChipTBS2218ExtendProperty: t.Type<
   ChipTBS2218ExtendProperty,

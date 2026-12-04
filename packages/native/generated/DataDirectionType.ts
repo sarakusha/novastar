@@ -8,6 +8,6 @@ export enum DataDirectionTypeEnum {
 /**
  * Codec for {@link DataDirectionTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:1961
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:1963
  */
 export const DataDirectionType = EnumFromString(DataDirectionTypeEnum, 'DataDirectionType');

@@ -42,7 +42,7 @@ export const ChipNT27052RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipNT27052RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.Chip_NT27052.decompiled.cs:3440
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.Chip_NT27052.decompiled.cs:3442
  */
 export const ChipNT27052RGBVExtendProperty: t.Type<
   ChipNT27052RGBVExtendProperty,

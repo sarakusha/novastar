@@ -10,6 +10,6 @@ export enum DeviceTypesEnum {
 /**
  * Codec for {@link DeviceTypesEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2101
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2103
  */
 export const DeviceTypes = EnumFromString(DeviceTypesEnum, 'DeviceTypes');

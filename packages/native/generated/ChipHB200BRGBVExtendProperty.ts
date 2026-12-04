@@ -56,7 +56,7 @@ export const ChipHB200BRGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipHB200BRGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipHB200B.decompiled.cs:813
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipHB200B.decompiled.cs:815
  */
 export const ChipHB200BRGBVExtendProperty: t.Type<
   ChipHB200BRGBVExtendProperty,

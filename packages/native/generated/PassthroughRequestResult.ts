@@ -8,7 +8,7 @@ export enum PassthroughRequestResultEnum {
 /**
  * Codec for {@link PassthroughRequestResultEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.CorrectionProtocol.decompiled.cs:219
+ * @see Automatically generated from ../decompiled/Nova.LCT.CorrectionProtocol.decompiled.cs:220
  */
 export const PassthroughRequestResult = EnumFromString(
   PassthroughRequestResultEnum,

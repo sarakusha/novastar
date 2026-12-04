@@ -7,6 +7,6 @@ export enum WorkModeEnumEnum {
 /**
  * Codec for {@link WorkModeEnumEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2333
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2335
  */
 export const WorkModeEnum = EnumFromString(WorkModeEnumEnum, 'WorkModeEnum');

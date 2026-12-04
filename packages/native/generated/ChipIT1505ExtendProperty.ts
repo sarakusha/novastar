@@ -31,7 +31,7 @@ export const ChipIT1505ExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipIT1505ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:65179
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:65180
  */
 export const ChipIT1505ExtendProperty: t.Type<
   ChipIT1505ExtendProperty,

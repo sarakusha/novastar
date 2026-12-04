@@ -3,7 +3,7 @@ import * as common from '../lib/common';
 /**
  * Codec for interface {@link LS9933Data}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:2551
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:2553
  */
 export const LS9933Data = t.intersection(
   [

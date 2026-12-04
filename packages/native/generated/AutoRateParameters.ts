@@ -7,7 +7,7 @@ import {
 /**
  * Codec for interface {@link AutoRateParameters}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.LEDConfigAccessorBase.decompiled.cs:209
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.LEDConfigAccessorBase.decompiled.cs:211
  */
 export const AutoRateParameters = t.intersection(
   [

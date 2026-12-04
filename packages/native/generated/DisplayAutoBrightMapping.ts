@@ -3,7 +3,7 @@ import * as common from '../lib/common';
 /**
  * Codec for interface {@link DisplayAutoBrightMapping}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:73541
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:73543
  */
 export const DisplayAutoBrightMapping = t.partial(
   {

@@ -4,7 +4,7 @@ import { RedundantStateType } from './RedundantStateType'; // import
 /**
  * Codec for interface {@link RedundantStateInfo}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:76348
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:76350
  */
 export const RedundantStateInfo = t.intersection(
   [

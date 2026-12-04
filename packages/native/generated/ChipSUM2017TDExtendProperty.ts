@@ -23,7 +23,7 @@ export const ChipSUM2017TDExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipSUM2017TDExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:65073
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:65074
  */
 export const ChipSUM2017TDExtendProperty: t.Type<
   ChipSUM2017TDExtendProperty,

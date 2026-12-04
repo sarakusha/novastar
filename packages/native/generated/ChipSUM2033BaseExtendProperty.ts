@@ -27,7 +27,7 @@ export const ChipSUM2033BaseExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipSUM2033BaseExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:64096
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:64097
  */
 export const ChipSUM2033BaseExtendProperty: t.Type<
   ChipSUM2033BaseExtendProperty,

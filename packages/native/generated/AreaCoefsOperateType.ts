@@ -8,7 +8,7 @@ export enum AreaCoefsOperateTypeEnum {
 /**
  * Codec for {@link AreaCoefsOperateTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2269
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2270
  */
 export const AreaCoefsOperateType = EnumFromString(
   AreaCoefsOperateTypeEnum,

@@ -19,7 +19,7 @@ export const ChipDM413ExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipDM413ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipDM413.decompiled.cs:39
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipDM413.decompiled.cs:40
  */
 export const ChipDM413ExtendProperty: t.Type<
   ChipDM413ExtendProperty,

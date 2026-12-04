@@ -40,7 +40,7 @@ export const ChipFM6518ExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipFM6518ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipFM6518.decompiled.cs:2788
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipFM6518.decompiled.cs:2790
  */
 export const ChipFM6518ExtendProperty: t.Type<
   ChipFM6518ExtendProperty,

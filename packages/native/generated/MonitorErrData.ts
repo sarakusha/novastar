@@ -3,7 +3,7 @@ import * as common from '../lib/common';
 /**
  * Codec for interface {@link MonitorErrData}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:76289
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:76291
  */
 export const MonitorErrData = t.partial(
   {

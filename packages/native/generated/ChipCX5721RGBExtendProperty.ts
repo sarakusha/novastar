@@ -43,7 +43,7 @@ export const ChipCX5721RGBExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipCX5721RGBExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCX5721.decompiled.cs:278
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCX5721.decompiled.cs:280
  */
 export const ChipCX5721RGBExtendProperty: t.Type<
   ChipCX5721RGBExtendProperty,

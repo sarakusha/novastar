@@ -5,7 +5,7 @@ import { SingleRefreshRateParam } from './SingleRefreshRateParam'; // import
 /**
  * Codec for interface {@link ChipAutoAdjustRefreshRateParamBase}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:30300
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:30305
  */
 export const ChipAutoAdjustRefreshRateParamBase: t.Type<
   ChipAutoAdjustRefreshRateParamBase,

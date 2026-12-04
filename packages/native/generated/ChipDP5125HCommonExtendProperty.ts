@@ -18,7 +18,7 @@ export const ChipDP5125HCommonExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipDP5125HCommonExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipDP5125HCommon.decompiled.cs:46
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipDP5125HCommon.decompiled.cs:48
  */
 export const ChipDP5125HCommonExtendProperty: t.Type<
   ChipDP5125HCommonExtendProperty,

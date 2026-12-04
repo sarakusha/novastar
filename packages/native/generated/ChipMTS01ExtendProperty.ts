@@ -32,7 +32,7 @@ export const ChipMTS01ExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipMTS01ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMTS01.decompiled.cs:2834
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMTS01.decompiled.cs:2836
  */
 export const ChipMTS01ExtendProperty: t.Type<
   ChipMTS01ExtendProperty,

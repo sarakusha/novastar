@@ -4,7 +4,7 @@ import { ModulationModeType } from './ModulationModeType'; // import
 /**
  * Codec for interface {@link SenderModulationInfo}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:71050
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:71052
  */
 export const SenderModulationInfo = t.intersection(
   [

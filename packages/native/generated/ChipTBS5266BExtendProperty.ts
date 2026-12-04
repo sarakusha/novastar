@@ -46,7 +46,7 @@ export const ChipTBS5266BExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipTBS5266BExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipTBS5266B.decompiled.cs:3487
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipTBS5266B.decompiled.cs:3489
  */
 export const ChipTBS5266BExtendProperty: t.Type<
   ChipTBS5266BExtendProperty,

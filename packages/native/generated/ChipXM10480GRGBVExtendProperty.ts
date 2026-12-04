@@ -26,7 +26,7 @@ export const ChipXM10480GRGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipXM10480GRGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipXM10480G.decompiled.cs:923
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipXM10480G.decompiled.cs:925
  */
 export const ChipXM10480GRGBVExtendProperty: t.Type<
   ChipXM10480GRGBVExtendProperty,

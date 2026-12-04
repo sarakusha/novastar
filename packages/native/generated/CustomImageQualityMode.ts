@@ -7,7 +7,7 @@ export enum CustomImageQualityModeEnum {
 /**
  * Codec for {@link CustomImageQualityModeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:589
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:591
  */
 export const CustomImageQualityMode = EnumFromString(
   CustomImageQualityModeEnum,

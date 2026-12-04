@@ -9,6 +9,6 @@ export enum ControlModeTypeEnum {
 /**
  * Codec for {@link ControlModeTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:554
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:556
  */
 export const ControlModeType = EnumFromString(ControlModeTypeEnum, 'ControlModeType');

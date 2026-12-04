@@ -50,7 +50,7 @@ import { VirtualModeType, VirtualModeTypeEnum } from './VirtualModeType'; // imp
 /**
  * Codec for interface {@link ScanBoardProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:38629
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:38631
  */
 export const ScanBoardProperty = t.intersection(
   [

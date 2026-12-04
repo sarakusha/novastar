@@ -8,6 +8,6 @@ export enum EnLightSensorSiteEnum {
 /**
  * Codec for {@link EnLightSensorSiteEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:120
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:121
  */
 export const EnLightSensorSite = EnumFromString(EnLightSensorSiteEnum, 'EnLightSensorSite');

@@ -42,7 +42,7 @@ export const ChipICN3100RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipICN3100RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICN3100.decompiled.cs:47
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICN3100.decompiled.cs:49
  */
 export const ChipICN3100RGBVExtendProperty: t.Type<
   ChipICN3100RGBVExtendProperty,

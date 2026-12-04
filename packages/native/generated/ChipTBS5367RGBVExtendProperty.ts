@@ -102,7 +102,7 @@ export const ChipTBS5367RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipTBS5367RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipTBS3268.decompiled.cs:4405
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipTBS3268.decompiled.cs:4407
  */
 export const ChipTBS5367RGBVExtendProperty: t.Type<
   ChipTBS5367RGBVExtendProperty,

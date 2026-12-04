@@ -23,7 +23,7 @@ export const ChipSM5368DecodeParamBase: t.Type<
 /**
  * Codec for {@link ChipSM5368DecodeParam}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DecodeChip_SM5368.decompiled.cs:34
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DecodeChip_SM5368.decompiled.cs:37
  */
 export const ChipSM5368DecodeParam: t.Type<
   ChipSM5368DecodeParam,

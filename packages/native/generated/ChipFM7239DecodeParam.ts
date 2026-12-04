@@ -42,7 +42,7 @@ export const ChipFM7239DecodeParamBase: t.Type<
 /**
  * Codec for {@link ChipFM7239DecodeParam}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DecodeChip_FM7239.decompiled.cs:35
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DecodeChip_FM7239.decompiled.cs:38
  */
 export const ChipFM7239DecodeParam: t.Type<
   ChipFM7239DecodeParam,

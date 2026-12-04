@@ -60,7 +60,7 @@ export const ChipCFD465AExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipCFD465AExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCFD456A.decompiled.cs:111
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCFD456A.decompiled.cs:113
  */
 export const ChipCFD465AExtendProperty: t.Type<
   ChipCFD465AExtendProperty,

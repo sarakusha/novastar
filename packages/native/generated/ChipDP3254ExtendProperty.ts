@@ -42,7 +42,7 @@ export const ChipDP3254ExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipDP3254ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipDP3254.decompiled.cs:3995
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipDP3254.decompiled.cs:3997
  */
 export const ChipDP3254ExtendProperty: t.Type<
   ChipDP3254ExtendProperty,

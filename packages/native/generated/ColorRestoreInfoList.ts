@@ -4,7 +4,7 @@ import { AddColorRestoreInfo } from './AddColorRestoreInfo'; // import
 /**
  * Codec for interface {@link ColorRestoreInfoList}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:72572
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:72574
  */
 export const ColorRestoreInfoList = t.intersection(
   [

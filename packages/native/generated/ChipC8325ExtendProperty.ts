@@ -34,7 +34,7 @@ export const ChipC8325ExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipC8325ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipC8325.decompiled.cs:2436
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipC8325.decompiled.cs:2438
  */
 export const ChipC8325ExtendProperty: t.Type<
   ChipC8325ExtendProperty,

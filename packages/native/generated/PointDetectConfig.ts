@@ -6,7 +6,7 @@ import { ThresholdType, ThresholdTypeEnum } from './ThresholdType'; // import
 /**
  * Codec for interface {@link PointDetectConfig}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.GigabitController.ProgramInnerData.decompiled.cs:487
+ * @see Automatically generated from ../decompiled/Nova.GigabitController.ProgramInnerData.decompiled.cs:489
  */
 export const PointDetectConfig = t.intersection(
   [

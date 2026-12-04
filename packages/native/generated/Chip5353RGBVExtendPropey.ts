@@ -43,7 +43,7 @@ export const Chip5353RGBVExtendPropeyBase: t.Type<
 /**
  * Codec for {@link Chip5353RGBVExtendPropey}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:55771
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:55772
  */
 export const Chip5353RGBVExtendPropey: t.Type<
   Chip5353RGBVExtendPropey,

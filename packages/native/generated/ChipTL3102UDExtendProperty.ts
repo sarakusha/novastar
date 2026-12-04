@@ -19,7 +19,7 @@ export const ChipTL3102UDExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipTL3102UDExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipTL3102UD.decompiled.cs:45
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipTL3102UD.decompiled.cs:47
  */
 export const ChipTL3102UDExtendProperty: t.Type<
   ChipTL3102UDExtendProperty,

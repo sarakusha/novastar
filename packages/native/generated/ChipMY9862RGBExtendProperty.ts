@@ -23,7 +23,7 @@ export const ChipMY9862RGBExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipMY9862RGBExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:56670
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:56671
  */
 export const ChipMY9862RGBExtendProperty: t.Type<
   ChipMY9862RGBExtendProperty,

@@ -24,6 +24,6 @@ export enum AutoSetStepTypeEnum {
 /**
  * Codec for {@link AutoSetStepTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:74302
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:74303
  */
 export const AutoSetStepType = EnumFromString(AutoSetStepTypeEnum, 'AutoSetStepType');

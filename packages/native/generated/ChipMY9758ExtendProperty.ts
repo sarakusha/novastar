@@ -54,7 +54,7 @@ export const ChipMY9758ExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipMY9758ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.ChipMY9758.decompiled.cs:1012
+ * @see Automatically generated from ../decompiled/Nova.LCT.ChipMY9758.decompiled.cs:1013
  */
 export const ChipMY9758ExtendProperty: t.Type<
   ChipMY9758ExtendProperty,

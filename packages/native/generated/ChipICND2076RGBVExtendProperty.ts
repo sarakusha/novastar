@@ -76,7 +76,7 @@ export const ChipICND2076RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipICND2076RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND2076.decompiled.cs:51
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND2076.decompiled.cs:53
  */
 export const ChipICND2076RGBVExtendProperty: t.Type<
   ChipICND2076RGBVExtendProperty,

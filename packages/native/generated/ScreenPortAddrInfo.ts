@@ -4,7 +4,7 @@ import { ClearViewInfo } from './ClearViewInfo'; // import
 /**
  * Codec for interface {@link ScreenPortAddrInfo}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:70787
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:70789
  */
 export const ScreenPortAddrInfo = t.partial(
   {

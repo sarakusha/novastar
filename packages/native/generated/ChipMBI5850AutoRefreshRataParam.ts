@@ -26,7 +26,7 @@ export const ChipMBI5850AutoRefreshRataParamBase: t.Type<
 /**
  * Codec for {@link ChipMBI5850AutoRefreshRataParam}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMBI5850.decompiled.cs:49
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMBI5850.decompiled.cs:51
  */
 export const ChipMBI5850AutoRefreshRataParam: t.Type<
   ChipMBI5850AutoRefreshRataParam,

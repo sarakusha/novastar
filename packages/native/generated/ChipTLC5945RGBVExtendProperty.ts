@@ -18,7 +18,7 @@ export const ChipTLC5945RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipTLC5945RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipTLC5945.decompiled.cs:944
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipTLC5945.decompiled.cs:946
  */
 export const ChipTLC5945RGBVExtendProperty: t.Type<
   ChipTLC5945RGBVExtendProperty,

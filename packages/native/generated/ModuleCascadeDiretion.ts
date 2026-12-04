@@ -10,7 +10,7 @@ export enum ModuleCascadeDiretionEnum {
 /**
  * Codec for {@link ModuleCascadeDiretionEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:1686
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:1688
  */
 export const ModuleCascadeDiretion = EnumFromString(
   ModuleCascadeDiretionEnum,

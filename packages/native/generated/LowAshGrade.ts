@@ -9,6 +9,6 @@ export enum LowAshGradeEnum {
 /**
  * Codec for {@link LowAshGradeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipSM16259.decompiled.cs:69
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipSM16259.decompiled.cs:70
  */
 export const LowAshGrade = EnumFromString(LowAshGradeEnum, 'LowAshGrade');

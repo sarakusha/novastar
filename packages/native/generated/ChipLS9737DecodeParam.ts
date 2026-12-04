@@ -29,7 +29,7 @@ export const ChipLS9737DecodeParamBase: t.Type<
 /**
  * Codec for {@link ChipLS9737DecodeParam}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DecodeChip_LS9737.decompiled.cs:803
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DecodeChip_LS9737.decompiled.cs:807
  */
 export const ChipLS9737DecodeParam: t.Type<
   ChipLS9737DecodeParam,

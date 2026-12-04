@@ -9,6 +9,6 @@ export enum VideoSourceModeEnum {
 /**
  * Codec for {@link VideoSourceModeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:71940
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:71941
  */
 export const VideoSourceMode = EnumFromString(VideoSourceModeEnum, 'VideoSourceMode');

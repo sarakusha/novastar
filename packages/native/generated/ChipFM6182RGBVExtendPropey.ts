@@ -25,7 +25,7 @@ export const ChipFM6182RGBVExtendPropeyBase: t.Type<
 /**
  * Codec for {@link ChipFM6182RGBVExtendPropey}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:57691
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:57692
  */
 export const ChipFM6182RGBVExtendPropey: t.Type<
   ChipFM6182RGBVExtendPropey,

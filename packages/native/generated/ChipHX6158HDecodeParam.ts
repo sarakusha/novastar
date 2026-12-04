@@ -23,7 +23,7 @@ export const ChipHX6158HDecodeParamBase: t.Type<
 /**
  * Codec for {@link ChipHX6158HDecodeParam}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DecodeChip_HX6158H.decompiled.cs:385
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DecodeChip_HX6158H.decompiled.cs:388
  */
 export const ChipHX6158HDecodeParam: t.Type<
   ChipHX6158HDecodeParam,

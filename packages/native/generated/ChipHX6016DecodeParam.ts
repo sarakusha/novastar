@@ -23,7 +23,7 @@ export const ChipHX6016DecodeParamBase: t.Type<
 /**
  * Codec for {@link ChipHX6016DecodeParam}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DecodeChip_HX6016.decompiled.cs:34
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DecodeChip_HX6016.decompiled.cs:37
  */
 export const ChipHX6016DecodeParam: t.Type<
   ChipHX6016DecodeParam,

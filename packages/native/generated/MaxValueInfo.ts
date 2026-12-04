@@ -1,5 +1,5 @@
 /**
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:548
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:549
  */
 enum MaxValueInfo {
   MAX_PARAMETER_TABLE_LEN = 512, // 0x200

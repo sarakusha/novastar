@@ -28,7 +28,7 @@ export const ChipUCS5603RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipUCS5603RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipUCS5603.decompiled.cs:812
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipUCS5603.decompiled.cs:814
  */
 export const ChipUCS5603RGBVExtendProperty: t.Type<
   ChipUCS5603RGBVExtendProperty,

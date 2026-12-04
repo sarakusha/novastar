@@ -11,7 +11,7 @@ import { ScreenDriveType, ScreenDriveTypeEnum } from './ScreenDriveType'; // imp
 /**
  * Codec for interface {@link LEDModuleProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:37644
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:37646
  */
 export const LEDModuleProperty = t.intersection(
   [

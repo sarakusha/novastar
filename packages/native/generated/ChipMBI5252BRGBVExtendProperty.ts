@@ -42,7 +42,7 @@ export const ChipMBI5252BRGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipMBI5252BRGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMBI5252B.decompiled.cs:1389
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMBI5252B.decompiled.cs:1391
  */
 export const ChipMBI5252BRGBVExtendProperty: t.Type<
   ChipMBI5252BRGBVExtendProperty,

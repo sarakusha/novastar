@@ -30,7 +30,7 @@ export const ChipICND2100RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipICND2100RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND2100.decompiled.cs:1351
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND2100.decompiled.cs:1353
  */
 export const ChipICND2100RGBVExtendProperty: t.Type<
   ChipICND2100RGBVExtendProperty,

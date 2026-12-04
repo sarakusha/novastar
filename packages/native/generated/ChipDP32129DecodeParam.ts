@@ -26,7 +26,7 @@ export const ChipDP32129DecodeParamBase: t.Type<
 /**
  * Codec for {@link ChipDP32129DecodeParam}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DecodeChip_DP32129.decompiled.cs:34
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DecodeChip_DP32129.decompiled.cs:37
  */
 export const ChipDP32129DecodeParam: t.Type<
   ChipDP32129DecodeParam,

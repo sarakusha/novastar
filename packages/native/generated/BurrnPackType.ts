@@ -11,6 +11,6 @@ export enum BurrnPackTypeEnum {
 /**
  * Codec for {@link BurrnPackTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2296
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2297
  */
 export const BurrnPackType = EnumFromString(BurrnPackTypeEnum, 'BurrnPackType');

@@ -275,6 +275,6 @@ export enum NSCardTypeEnum {
 /**
  * Codec for {@link NSCardTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:76384
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:76386
  */
 export const NSCardType = EnumFromString(NSCardTypeEnum, 'NSCardType');

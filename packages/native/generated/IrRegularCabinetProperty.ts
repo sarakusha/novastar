@@ -5,7 +5,7 @@ import { ModuleInIrRegularCabinet } from './ModuleInIrRegularCabinet'; // import
 /**
  * Codec for interface {@link IrRegularCabinetProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:27547
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:27549
  */
 export const IrRegularCabinetProperty = t.intersection(
   [

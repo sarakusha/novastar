@@ -25,7 +25,7 @@ export const ChipFM7519DecodeParamBase: t.Type<
 /**
  * Codec for {@link ChipFM7519DecodeParam}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DecodeChip_FM7519.decompiled.cs:35
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DecodeChip_FM7519.decompiled.cs:38
  */
 export const ChipFM7519DecodeParam: t.Type<
   ChipFM7519DecodeParam,

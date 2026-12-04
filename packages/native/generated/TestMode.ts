@@ -20,6 +20,6 @@ export enum TestModeEnum {
 /**
  * Codec for {@link TestModeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:1942
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:1944
  */
 export const TestMode = EnumFromString(TestModeEnum, 'TestMode');

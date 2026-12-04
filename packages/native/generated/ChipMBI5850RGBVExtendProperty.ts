@@ -26,7 +26,7 @@ export const ChipMBI5850RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipMBI5850RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMBI5850.decompiled.cs:282
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMBI5850.decompiled.cs:284
  */
 export const ChipMBI5850RGBVExtendProperty: t.Type<
   ChipMBI5850RGBVExtendProperty,

@@ -21,7 +21,7 @@ export const ChipSM16318ExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipSM16318ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipSM16318.decompiled.cs:1924
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipSM16318.decompiled.cs:1926
  */
 export const ChipSM16318ExtendProperty: t.Type<
   ChipSM16318ExtendProperty,

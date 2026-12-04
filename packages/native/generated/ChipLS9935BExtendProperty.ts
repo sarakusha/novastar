@@ -8,7 +8,7 @@ export const ChipLS9935BExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipLS9935BExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipLS9935B.decompiled.cs:41
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipLS9935B.decompiled.cs:43
  */
 export const ChipLS9935BExtendProperty: t.Type<
   ChipLS9935BExtendProperty,

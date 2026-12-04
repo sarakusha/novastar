@@ -42,7 +42,7 @@ export const ChipICND2153PRGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipICND2153PRGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND2153P.decompiled.cs:2563
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND2153P.decompiled.cs:2565
  */
 export const ChipICND2153PRGBVExtendProperty: t.Type<
   ChipICND2153PRGBVExtendProperty,

@@ -36,7 +36,7 @@ export const ChipMBI6033RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipMBI6033RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMBI6033.decompiled.cs:84
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMBI6033.decompiled.cs:86
  */
 export const ChipMBI6033RGBVExtendProperty: t.Type<
   ChipMBI6033RGBVExtendProperty,

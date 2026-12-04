@@ -8,7 +8,7 @@ import { SetBrightData } from './SetBrightData'; // import
 /**
  * Codec for interface {@link AutoBrightExtendData}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:73420
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:73422
  */
 export const AutoBrightExtendData = t.intersection(
   [

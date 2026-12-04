@@ -8,7 +8,7 @@ export enum MultiLayerSwitchTypeEnum {
 /**
  * Codec for {@link MultiLayerSwitchTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.CorrectionProtocol.decompiled.cs:1963
+ * @see Automatically generated from ../decompiled/Nova.LCT.CorrectionProtocol.decompiled.cs:1964
  */
 export const MultiLayerSwitchType = EnumFromString(
   MultiLayerSwitchTypeEnum,

@@ -1,5 +1,5 @@
 /**
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:75040
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:75041
  */
 enum ScreenInfoRelativeAddress {
   SCREEN_HEADERINFO_VERSION = 0,

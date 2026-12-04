@@ -12,6 +12,6 @@ export enum DisplayPatternTypeEnum {
 /**
  * Codec for {@link DisplayPatternTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.CorrectionProtocol.decompiled.cs:1644
+ * @see Automatically generated from ../decompiled/Nova.LCT.CorrectionProtocol.decompiled.cs:1645
  */
 export const DisplayPatternType = EnumFromString(DisplayPatternTypeEnum, 'DisplayPatternType');

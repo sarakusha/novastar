@@ -36,7 +36,7 @@ export const ChipAXP020RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipAXP020RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.Chip_AXP020.decompiled.cs:41
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.Chip_AXP020.decompiled.cs:43
  */
 export const ChipAXP020RGBVExtendProperty: t.Type<
   ChipAXP020RGBVExtendProperty,

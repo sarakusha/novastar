@@ -40,7 +40,7 @@ export const ChipCX5720RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipCX5720RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCX5720.decompiled.cs:1714
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCX5720.decompiled.cs:1716
  */
 export const ChipCX5720RGBVExtendProperty: t.Type<
   ChipCX5720RGBVExtendProperty,

@@ -7,6 +7,6 @@ export enum GhostRemoveModeTypeEnum {
 /**
  * Codec for {@link GhostRemoveModeTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2001
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2003
  */
 export const GhostRemoveModeType = EnumFromString(GhostRemoveModeTypeEnum, 'GhostRemoveModeType');

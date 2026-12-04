@@ -5,7 +5,7 @@ import { SubpixelLightPointMode, SubpixelLightPointModeEnum } from './SubpixelLi
 /**
  * Codec for interface {@link VirtualModeParams}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:71551
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:71553
  */
 export const VirtualModeParams = t.intersection(
   [

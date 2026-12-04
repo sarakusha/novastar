@@ -16,6 +16,6 @@ export enum EnumBehaviourTypeEnum {
 /**
  * Codec for {@link EnumBehaviourTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.ChipGroupManager.decompiled.cs:513
+ * @see Automatically generated from ../decompiled/Nova.LCT.ChipGroupManager.decompiled.cs:514
  */
 export const EnumBehaviourType = EnumFromString(EnumBehaviourTypeEnum, 'EnumBehaviourType');

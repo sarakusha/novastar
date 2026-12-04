@@ -47,7 +47,7 @@ export const ChipICND1065LRGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipICND1065LRGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND1065L.decompiled.cs:671
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND1065L.decompiled.cs:673
  */
 export const ChipICND1065LRGBVExtendProperty: t.Type<
   ChipICND1065LRGBVExtendProperty,

@@ -39,7 +39,7 @@ export const ChipMBI5268ExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipMBI5268ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMBI5268.decompiled.cs:4834
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMBI5268.decompiled.cs:4836
  */
 export const ChipMBI5268ExtendProperty: t.Type<
   ChipMBI5268ExtendProperty,

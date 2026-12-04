@@ -21,7 +21,7 @@ export const ChipHBS1910ExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipHBS1910ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipHBS1910.decompiled.cs:1109
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipHBS1910.decompiled.cs:1111
  */
 export const ChipHBS1910ExtendProperty: t.Type<
   ChipHBS1910ExtendProperty,

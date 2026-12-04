@@ -9,6 +9,6 @@ export enum GammaAdjustEnumEnum {
 /**
  * Codec for {@link GammaAdjustEnumEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:1668
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:1670
  */
 export const GammaAdjustEnum = EnumFromString(GammaAdjustEnumEnum, 'GammaAdjustEnum');

@@ -174,7 +174,7 @@ export const ChipLS9903ExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipLS9903ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipLS9903.decompiled.cs:3385
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipLS9903.decompiled.cs:3387
  */
 export const ChipLS9903ExtendProperty: t.Type<
   ChipLS9903ExtendProperty,

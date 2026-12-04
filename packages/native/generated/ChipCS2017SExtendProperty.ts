@@ -27,7 +27,7 @@ export const ChipCS2017SExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipCS2017SExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCS2017S.decompiled.cs:47
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCS2017S.decompiled.cs:49
  */
 export const ChipCS2017SExtendProperty: t.Type<
   ChipCS2017SExtendProperty,

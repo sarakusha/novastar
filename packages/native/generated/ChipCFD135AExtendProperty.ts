@@ -25,7 +25,7 @@ export const ChipCFD135AExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipCFD135AExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCFD135A.decompiled.cs:2215
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCFD135A.decompiled.cs:2217
  */
 export const ChipCFD135AExtendProperty: t.Type<
   ChipCFD135AExtendProperty,

@@ -10,7 +10,7 @@ import { ModuleCascadeDiretion, ModuleCascadeDiretionEnum } from './ModuleCascad
 /**
  * Codec for interface {@link ScanBoardPropertyForMonitor}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:26647
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:26649
  */
 export const ScanBoardPropertyForMonitor = t.intersection(
   [

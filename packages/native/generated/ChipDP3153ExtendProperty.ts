@@ -45,7 +45,7 @@ export const ChipDP3153ExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipDP3153ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipDP3153.decompiled.cs:3398
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipDP3153.decompiled.cs:3400
  */
 export const ChipDP3153ExtendProperty: t.Type<
   ChipDP3153ExtendProperty,

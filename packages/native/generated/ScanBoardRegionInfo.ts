@@ -6,7 +6,7 @@ import { ScanBoardProperty } from './ScanBoardProperty'; // import
 /**
  * Codec for interface {@link ScanBoardRegionInfo}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:68227
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:68229
  */
 export const ScanBoardRegionInfo = t.intersection(
   [

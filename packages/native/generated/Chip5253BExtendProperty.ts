@@ -34,7 +34,7 @@ export const Chip5253BExtendPropertyBase: t.Type<
 /**
  * Codec for {@link Chip5253BExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:47214
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:47215
  */
 export const Chip5253BExtendProperty: t.Type<
   Chip5253BExtendProperty,

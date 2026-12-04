@@ -9,7 +9,7 @@ export enum AutoAdjustFreqConfigModeEnum {
 /**
  * Codec for {@link AutoAdjustFreqConfigModeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2479
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2481
  */
 export const AutoAdjustFreqConfigMode = EnumFromString(
   AutoAdjustFreqConfigModeEnum,

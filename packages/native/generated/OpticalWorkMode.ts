@@ -8,6 +8,6 @@ export enum OpticalWorkModeEnum {
 /**
  * Codec for {@link OpticalWorkModeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2339
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2341
  */
 export const OpticalWorkMode = EnumFromString(OpticalWorkModeEnum, 'OpticalWorkMode');

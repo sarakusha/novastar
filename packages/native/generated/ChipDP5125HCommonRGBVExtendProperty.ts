@@ -33,7 +33,7 @@ export const ChipDP5125HCommonRGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipDP5125HCommonRGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipDP5125HCommon.decompiled.cs:94
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipDP5125HCommon.decompiled.cs:96
  */
 export const ChipDP5125HCommonRGBVExtendProperty: t.Type<
   ChipDP5125HCommonRGBVExtendProperty,

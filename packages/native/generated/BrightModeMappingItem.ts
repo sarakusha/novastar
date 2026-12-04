@@ -4,7 +4,7 @@ import { ChipType, ChipTypeEnum } from './ChipType'; // import
 /**
  * Codec for interface {@link BrightModeMappingItem}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:74439
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:74441
  */
 export const BrightModeMappingItem = t.partial(
   {

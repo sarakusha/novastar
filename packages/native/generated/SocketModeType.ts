@@ -11,6 +11,6 @@ export enum SocketModeTypeEnum {
 /**
  * Codec for {@link SocketModeTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:1676
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:1678
  */
 export const SocketModeType = EnumFromString(SocketModeTypeEnum, 'SocketModeType');

@@ -47,7 +47,7 @@ export const ChipCFD455CExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipCFD455CExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCFD455C.decompiled.cs:3770
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCFD455C.decompiled.cs:3772
  */
 export const ChipCFD455CExtendProperty: t.Type<
   ChipCFD455CExtendProperty,

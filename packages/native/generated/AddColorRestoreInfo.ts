@@ -5,7 +5,7 @@ import { RGBCIEType, RGBCIETypeEnum } from './RGBCIEType'; // import
 /**
  * Codec for interface {@link AddColorRestoreInfo}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:72441
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:72443
  */
 export const AddColorRestoreInfo = t.intersection(
   [

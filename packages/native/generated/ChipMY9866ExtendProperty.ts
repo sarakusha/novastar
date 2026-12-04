@@ -30,7 +30,7 @@ export const ChipMY9866ExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipMY9866ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:45703
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:45704
  */
 export const ChipMY9866ExtendProperty: t.Type<
   ChipMY9866ExtendProperty,

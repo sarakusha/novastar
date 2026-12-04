@@ -25,7 +25,7 @@ export const Chip16169sRGBExtendPropertyBase: t.Type<
 /**
  * Codec for {@link Chip16169sRGBExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:66570
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:66571
  */
 export const Chip16169sRGBExtendProperty: t.Type<
   Chip16169sRGBExtendProperty,

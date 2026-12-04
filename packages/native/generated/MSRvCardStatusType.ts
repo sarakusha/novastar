@@ -11,6 +11,6 @@ export enum MSRvCardStatusTypeEnum {
 /**
  * Codec for {@link MSRvCardStatusTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:76029
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:76030
  */
 export const MSRvCardStatusType = EnumFromString(MSRvCardStatusTypeEnum, 'MSRvCardStatusType');

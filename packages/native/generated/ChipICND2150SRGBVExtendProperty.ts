@@ -42,7 +42,7 @@ export const ChipICND2150SRGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipICND2150SRGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND2150S.decompiled.cs:2563
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND2150S.decompiled.cs:2565
  */
 export const ChipICND2150SRGBVExtendProperty: t.Type<
   ChipICND2150SRGBVExtendProperty,

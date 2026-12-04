@@ -43,7 +43,7 @@ export const ChipFM6047RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipFM6047RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipFM6047.decompiled.cs:3057
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipFM6047.decompiled.cs:3059
  */
 export const ChipFM6047RGBVExtendProperty: t.Type<
   ChipFM6047RGBVExtendProperty,

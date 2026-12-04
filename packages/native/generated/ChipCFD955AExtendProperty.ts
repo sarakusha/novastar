@@ -58,7 +58,7 @@ export const ChipCFD955AExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipCFD955AExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCFD955A.decompiled.cs:3656
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCFD955A.decompiled.cs:3658
  */
 export const ChipCFD955AExtendProperty: t.Type<
   ChipCFD955AExtendProperty,

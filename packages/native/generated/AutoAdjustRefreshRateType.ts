@@ -109,7 +109,7 @@ export enum AutoAdjustRefreshRateTypeEnum {
 /**
  * Codec for {@link AutoAdjustRefreshRateTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.LEDConfigAccessorBase.decompiled.cs:461
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.LEDConfigAccessorBase.decompiled.cs:463
  */
 export const AutoAdjustRefreshRateType = EnumFromString(
   AutoAdjustRefreshRateTypeEnum,

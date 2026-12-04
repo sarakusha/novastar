@@ -37,7 +37,7 @@ export const ChipHX5011RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipHX5011RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipHX5011.decompiled.cs:803
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipHX5011.decompiled.cs:805
  */
 export const ChipHX5011RGBVExtendProperty: t.Type<
   ChipHX5011RGBVExtendProperty,

@@ -26,7 +26,7 @@ export const ChipSCL8080AutoRefreshRataParamBase: t.Type<
 /**
  * Codec for {@link ChipSCL8080AutoRefreshRataParam}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipSCL8080.decompiled.cs:48
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipSCL8080.decompiled.cs:50
  */
 export const ChipSCL8080AutoRefreshRataParam: t.Type<
   ChipSCL8080AutoRefreshRataParam,

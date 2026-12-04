@@ -48,6 +48,6 @@ export enum FunctionEnumEnum {
 /**
  * Codec for {@link FunctionEnumEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.CorrectionProtocol.decompiled.cs:1906
+ * @see Automatically generated from ../decompiled/Nova.LCT.CorrectionProtocol.decompiled.cs:1907
  */
 export const FunctionEnum = EnumFromString(FunctionEnumEnum, 'FunctionEnum');

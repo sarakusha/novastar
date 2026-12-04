@@ -47,7 +47,7 @@ export const ChipCFD8385ExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipCFD8385ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCFD8385.decompiled.cs:3244
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCFD8385.decompiled.cs:3246
  */
 export const ChipCFD8385ExtendProperty: t.Type<
   ChipCFD8385ExtendProperty,

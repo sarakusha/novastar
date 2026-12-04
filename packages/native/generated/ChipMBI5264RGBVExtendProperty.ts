@@ -50,7 +50,7 @@ export const ChipMBI5264RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipMBI5264RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMBI5264.decompiled.cs:5817
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMBI5264.decompiled.cs:5819
  */
 export const ChipMBI5264RGBVExtendProperty: t.Type<
   ChipMBI5264RGBVExtendProperty,

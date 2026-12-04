@@ -13,6 +13,6 @@ export enum DetectPointTypeEnum {
 /**
  * Codec for {@link DetectPointTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:9058
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:9059
  */
 export const DetectPointType = EnumFromString(DetectPointTypeEnum, 'DetectPointType');

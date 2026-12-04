@@ -8,6 +8,6 @@ export enum SetGammaModelEnum {
 /**
  * Codec for {@link SetGammaModelEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.CorrectionProtocol.decompiled.cs:2024
+ * @see Automatically generated from ../decompiled/Nova.LCT.CorrectionProtocol.decompiled.cs:2025
  */
 export const SetGammaModel = EnumFromString(SetGammaModelEnum, 'SetGammaModel');

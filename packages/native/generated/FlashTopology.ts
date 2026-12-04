@@ -5,7 +5,7 @@ import { FlashTopologyAndMeaasge } from './FlashTopologyAndMeaasge'; // import
 /**
  * Codec for interface {@link FlashTopology}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:66743
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:66745
  */
 export const FlashTopology = t.intersection(
   [

@@ -8,6 +8,6 @@ export enum CustomGammaModeEnum {
 /**
  * Codec for {@link CustomGammaModeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:582
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:584
  */
 export const CustomGammaMode = EnumFromString(CustomGammaModeEnum, 'CustomGammaMode');

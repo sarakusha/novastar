@@ -72,7 +72,7 @@ export const ChipICN2038SExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipICN2038SExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:43898
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:43899
  */
 export const ChipICN2038SExtendProperty: t.Type<
   ChipICN2038SExtendProperty,

@@ -8,6 +8,6 @@ export enum HWBrightAdjustTypeEnum {
 /**
  * Codec for {@link HWBrightAdjustTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2283
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2285
  */
 export const HWBrightAdjustType = EnumFromString(HWBrightAdjustTypeEnum, 'HWBrightAdjustType');

@@ -28,7 +28,7 @@ export const ChipHX8055RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipHX8055RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipHX8055.decompiled.cs:1778
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipHX8055.decompiled.cs:1780
  */
 export const ChipHX8055RGBVExtendProperty: t.Type<
   ChipHX8055RGBVExtendProperty,

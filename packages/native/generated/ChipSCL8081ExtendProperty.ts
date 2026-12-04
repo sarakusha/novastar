@@ -22,7 +22,7 @@ export const ChipSCL8081ExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipSCL8081ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipSCL8081.decompiled.cs:851
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipSCL8081.decompiled.cs:853
  */
 export const ChipSCL8081ExtendProperty: t.Type<
   ChipSCL8081ExtendProperty,

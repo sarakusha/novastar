@@ -11,7 +11,7 @@ import { WorkStatusType, WorkStatusTypeEnum } from './WorkStatusType'; // import
 /**
  * Codec for interface {@link ScannerMonitorData}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:76065
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:76067
  */
 export const ScannerMonitorData = t.intersection(
   [

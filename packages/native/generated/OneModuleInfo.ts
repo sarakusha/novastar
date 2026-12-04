@@ -4,7 +4,7 @@ import { ValueInfo } from './ValueInfo'; // import
 /**
  * Codec for interface {@link OneModuleInfo}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:76244
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:76246
  */
 export const OneModuleInfo = t.partial(
   {

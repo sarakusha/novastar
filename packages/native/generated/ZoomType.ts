@@ -8,6 +8,6 @@ export enum ZoomTypeEnum {
 /**
  * Codec for {@link ZoomTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2230
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2231
  */
 export const ZoomType = EnumFromString(ZoomTypeEnum, 'ZoomType');

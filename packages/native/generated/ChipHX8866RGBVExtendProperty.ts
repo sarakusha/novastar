@@ -43,7 +43,7 @@ export const ChipHX8866RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipHX8866RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipHX8866.decompiled.cs:3474
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipHX8866.decompiled.cs:3476
  */
 export const ChipHX8866RGBVExtendProperty: t.Type<
   ChipHX8866RGBVExtendProperty,

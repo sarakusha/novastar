@@ -38,7 +38,7 @@ export const ChipHX8863ExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipHX8863ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipHX8863.decompiled.cs:2958
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipHX8863.decompiled.cs:2960
  */
 export const ChipHX8863ExtendProperty: t.Type<
   ChipHX8863ExtendProperty,

@@ -61,7 +61,7 @@ export const ChipICND3065ExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipICND3065ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND3065.decompiled.cs:4166
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND3065.decompiled.cs:4168
  */
 export const ChipICND3065ExtendProperty: t.Type<
   ChipICND3065ExtendProperty,

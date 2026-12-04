@@ -22,7 +22,7 @@ export const ChipNT27002SExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipNT27002SExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipNT27002S.decompiled.cs:920
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipNT27002S.decompiled.cs:922
  */
 export const ChipNT27002SExtendProperty: t.Type<
   ChipNT27002SExtendProperty,

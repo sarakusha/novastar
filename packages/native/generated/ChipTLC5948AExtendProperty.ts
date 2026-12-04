@@ -40,7 +40,7 @@ export const ChipTLC5948AExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipTLC5948AExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:58393
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:58394
  */
 export const ChipTLC5948AExtendProperty: t.Type<
   ChipTLC5948AExtendProperty,

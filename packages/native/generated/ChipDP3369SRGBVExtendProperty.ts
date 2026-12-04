@@ -55,7 +55,7 @@ export const ChipDP3369SRGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipDP3369SRGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipDP3369S.decompiled.cs:4661
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipDP3369S.decompiled.cs:4663
  */
 export const ChipDP3369SRGBVExtendProperty: t.Type<
   ChipDP3369SRGBVExtendProperty,

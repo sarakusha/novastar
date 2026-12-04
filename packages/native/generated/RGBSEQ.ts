@@ -11,6 +11,6 @@ export enum RGBSEQEnum {
 /**
  * Codec for {@link RGBSEQEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipLSBase.decompiled.cs:1396
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipLSBase.decompiled.cs:1397
  */
 export const RGBSEQ = EnumFromString(RGBSEQEnum, 'RGBSEQ');

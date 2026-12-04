@@ -14,6 +14,6 @@ export enum DviSelectModeEnum {
 /**
  * Codec for {@link DviSelectModeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2176
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2177
  */
 export const DviSelectMode = EnumFromString(DviSelectModeEnum, 'DviSelectMode');

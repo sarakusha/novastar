@@ -29,7 +29,7 @@ export const Chip5051BRGBVExtendPropeyBase: t.Type<
 /**
  * Codec for {@link Chip5051BRGBVExtendPropey}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:43098
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:43099
  */
 export const Chip5051BRGBVExtendPropey: t.Type<
   Chip5051BRGBVExtendPropey,

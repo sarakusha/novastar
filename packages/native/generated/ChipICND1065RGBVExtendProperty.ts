@@ -41,7 +41,7 @@ export const ChipICND1065RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipICND1065RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND1065.decompiled.cs:512
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND1065.decompiled.cs:514
  */
 export const ChipICND1065RGBVExtendProperty: t.Type<
   ChipICND1065RGBVExtendProperty,

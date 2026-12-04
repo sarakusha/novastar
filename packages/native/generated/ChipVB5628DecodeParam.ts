@@ -20,7 +20,7 @@ export const ChipVB5628DecodeParamBase: t.Type<
 /**
  * Codec for {@link ChipVB5628DecodeParam}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DecodeChip_VB5628.decompiled.cs:33
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DecodeChip_VB5628.decompiled.cs:36
  */
 export const ChipVB5628DecodeParam: t.Type<
   ChipVB5628DecodeParam,

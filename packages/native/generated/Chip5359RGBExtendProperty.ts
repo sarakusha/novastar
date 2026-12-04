@@ -65,7 +65,7 @@ export const Chip5359RGBExtendPropertyBase: t.Type<
 /**
  * Codec for {@link Chip5359RGBExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:47496
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:47497
  */
 export const Chip5359RGBExtendProperty: t.Type<
   Chip5359RGBExtendProperty,

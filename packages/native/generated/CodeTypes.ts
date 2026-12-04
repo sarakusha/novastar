@@ -9,6 +9,6 @@ export enum CodeTypesEnum {
 /**
  * Codec for {@link CodeTypesEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2083
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2085
  */
 export const CodeTypes = EnumFromString(CodeTypesEnum, 'CodeTypes');

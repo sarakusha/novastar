@@ -46,7 +46,7 @@ export const ChipICN2260RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipICN2260RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICN2260.decompiled.cs:4592
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICN2260.decompiled.cs:4594
  */
 export const ChipICN2260RGBVExtendProperty: t.Type<
   ChipICN2260RGBVExtendProperty,

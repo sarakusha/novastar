@@ -41,7 +41,7 @@ export const ChipICND2152RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipICND2152RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND2152.decompiled.cs:212
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND2152.decompiled.cs:214
  */
 export const ChipICND2152RGBVExtendProperty: t.Type<
   ChipICND2152RGBVExtendProperty,

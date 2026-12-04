@@ -18,15 +18,16 @@ namespace gen
         private static readonly Func<string, string> Common = path => $"common.{path}";
 
         private static ICollection<(string line, string comment)> GetLocationComment(string outDir,
-            FileLinePositionSpan lineSpan, params string[] comments)
+            BaseTypeDeclarationSyntax declaration, params string[] comments)
         {
+            var lineSpan = declaration.Identifier.GetLocation().GetLineSpan();
             var list = new List<(string line, string comment)>
             {
                 ("/**", null),
             };
             list.AddRange(comments.Select(comment => ($" * {comment}", (string)null)));
             list.Add(
-                ($" * @see Automatically generated from {Path.GetRelativePath(outDir, lineSpan.Path)}:{lineSpan.StartLinePosition.Line}",
+                ($" * @see Automatically generated from {Path.GetRelativePath(outDir, lineSpan.Path)}:{lineSpan.StartLinePosition.Line + 1}",
                     null));
 
             list.Add((" */\n", null));
@@ -171,8 +172,7 @@ namespace gen
 
             var dict = new Dictionary<string, int>();
             var name = node.Identifier.ValueText;
-            var lines = new List<(string line, string comment)>(GetLocationComment(outDir,
-                    node.GetLocation().GetLineSpan()))
+            var lines = new List<(string line, string comment)>(GetLocationComment(outDir, node))
                 { ($"{(removeConstMod ? string.Empty : "const ")}enum {name} {{", null) };
 
             foreach (var member in members)
@@ -252,8 +252,7 @@ namespace gen
             }
 
             lines.Add(("}\n", null));
-            lines.AddRange(GetLocationComment(outDir,
-                node.GetLocation().GetLineSpan(), $"Codec for {{@link {name}Enum}}", "@category Codecs"));
+            lines.AddRange(GetLocationComment(outDir, node, $"Codec for {{@link {name}Enum}}", "@category Codecs"));
             lines.Add(($"export const {name} = EnumFromString({name}Enum, '{name}');\n", null));
             // lines.Add(($"export type {name} = typeof {name}Enum;\n", null));
             using StreamWriter file = new(Path.Join(outDir, $"{name}.ts"));
@@ -446,8 +445,7 @@ namespace gen
             }
             else
             {
-                lines.AddRange(GetLocationComment(outDir,
-                    node.GetLocation().GetLineSpan(),
+                lines.AddRange(GetLocationComment(outDir, node,
                     $"Codec for interface {{@link {className}}}",
                     "@category Codecs"
                 ));
@@ -646,8 +644,7 @@ namespace gen
             if (parent != null)
             {
                 lines.Add(($"}})], '{className}Base');\n", null));
-                lines.AddRange(GetLocationComment(outDir,
-                    node.GetLocation().GetLineSpan(),
+                lines.AddRange(GetLocationComment(outDir, node,
                     $"Codec for {{@link {className}}}",
                     "@category Codecs"
                 ));
@@ -1287,8 +1284,7 @@ namespace gen
                 "import { BaudRateTypeEnum } from './BaudRateType';"
             };
 
-            var lines = new List<string>(GetLocationComment(outDir,
-                node.GetLocation().GetLineSpan()).Select(code => code.line))
+            var lines = new List<string>(GetLocationComment(outDir, node).Select(code => code.line))
             {
                 "import { Buffer } from 'buffer';",
                 "import { Duplex } from 'stream';\n",

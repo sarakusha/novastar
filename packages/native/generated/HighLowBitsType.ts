@@ -9,6 +9,6 @@ export enum HighLowBitsTypeEnum {
 /**
  * Codec for {@link HighLowBitsTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:73703
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:73704
  */
 export const HighLowBitsType = EnumFromString(HighLowBitsTypeEnum, 'HighLowBitsType');

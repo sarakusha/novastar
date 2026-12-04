@@ -10,6 +10,6 @@ export enum GrayModeTypeEnum {
 /**
  * Codec for {@link GrayModeTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:1968
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:1970
  */
 export const GrayModeType = EnumFromString(GrayModeTypeEnum, 'GrayModeType');

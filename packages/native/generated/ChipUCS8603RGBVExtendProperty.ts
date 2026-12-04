@@ -48,7 +48,7 @@ export const ChipUCS8603RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipUCS8603RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipUCS8603.decompiled.cs:46
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipUCS8603.decompiled.cs:48
  */
 export const ChipUCS8603RGBVExtendProperty: t.Type<
   ChipUCS8603RGBVExtendProperty,

@@ -30,7 +30,7 @@ export const ChipLD1074RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipLD1074RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipLD1074.decompiled.cs:167
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipLD1074.decompiled.cs:169
  */
 export const ChipLD1074RGBVExtendProperty: t.Type<
   ChipLD1074RGBVExtendProperty,

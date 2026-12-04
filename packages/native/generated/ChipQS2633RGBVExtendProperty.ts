@@ -44,7 +44,7 @@ export const ChipQS2633RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipQS2633RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipQS2633.decompiled.cs:46
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipQS2633.decompiled.cs:48
  */
 export const ChipQS2633RGBVExtendProperty: t.Type<
   ChipQS2633RGBVExtendProperty,

@@ -55,7 +55,7 @@ export const ChipDP3365SExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipDP3365SExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipDP3365S.decompiled.cs:4686
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipDP3365S.decompiled.cs:4688
  */
 export const ChipDP3365SExtendProperty: t.Type<
   ChipDP3365SExtendProperty,

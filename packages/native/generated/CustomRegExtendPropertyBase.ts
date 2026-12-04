@@ -22,7 +22,7 @@ export const CustomRegExtendPropertyBaseBase: t.Type<
 /**
  * Codec for {@link CustomRegExtendPropertyBase}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:64006
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:64007
  */
 export const CustomRegExtendPropertyBase: t.Type<
   CustomRegExtendPropertyBase,

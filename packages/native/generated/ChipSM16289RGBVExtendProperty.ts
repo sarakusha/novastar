@@ -54,7 +54,7 @@ export const ChipSM16289RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipSM16289RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipSM16289.decompiled.cs:4034
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipSM16289.decompiled.cs:4036
  */
 export const ChipSM16289RGBVExtendProperty: t.Type<
   ChipSM16289RGBVExtendProperty,

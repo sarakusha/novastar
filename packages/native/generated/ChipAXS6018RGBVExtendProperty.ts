@@ -68,7 +68,7 @@ export const ChipAXS6018RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipAXS6018RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipAXS6018.decompiled.cs:2075
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipAXS6018.decompiled.cs:2077
  */
 export const ChipAXS6018RGBVExtendProperty: t.Type<
   ChipAXS6018RGBVExtendProperty,

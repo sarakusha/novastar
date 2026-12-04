@@ -6,7 +6,7 @@ import { PictureShowMode, PictureShowModeEnum } from './PictureShowMode'; // imp
 /**
  * Codec for interface {@link PicturePrestoreConfig}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.GigabitController.ProgramInnerData.decompiled.cs:729
+ * @see Automatically generated from ../decompiled/Nova.GigabitController.ProgramInnerData.decompiled.cs:731
  */
 export const PicturePrestoreConfig = t.intersection(
   [

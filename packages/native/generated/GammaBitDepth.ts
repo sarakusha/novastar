@@ -7,6 +7,6 @@ export enum GammaBitDepthEnum {
 /**
  * Codec for {@link GammaBitDepthEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:71947
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:71948
  */
 export const GammaBitDepth = EnumFromString(GammaBitDepthEnum, 'GammaBitDepth');

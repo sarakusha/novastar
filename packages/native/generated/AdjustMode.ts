@@ -7,6 +7,6 @@ export enum AdjustModeEnum {
 /**
  * Codec for {@link AdjustModeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2290
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2292
  */
 export const AdjustMode = EnumFromString(AdjustModeEnum, 'AdjustMode');

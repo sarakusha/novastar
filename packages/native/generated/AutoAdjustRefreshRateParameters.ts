@@ -7,7 +7,7 @@ import {
 /**
  * Codec for interface {@link AutoAdjustRefreshRateParameters}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.LEDConfigAccessorBase.decompiled.cs:32
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.LEDConfigAccessorBase.decompiled.cs:34
  */
 export const AutoAdjustRefreshRateParameters = t.intersection(
   [

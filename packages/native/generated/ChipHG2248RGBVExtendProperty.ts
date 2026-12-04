@@ -61,7 +61,7 @@ export const ChipHG2248RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipHG2248RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipHG2248.decompiled.cs:43
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipHG2248.decompiled.cs:45
  */
 export const ChipHG2248RGBVExtendProperty: t.Type<
   ChipHG2248RGBVExtendProperty,

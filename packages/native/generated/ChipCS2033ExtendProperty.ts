@@ -47,7 +47,7 @@ export const ChipCS2033ExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipCS2033ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCS2033.decompiled.cs:2975
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCS2033.decompiled.cs:2977
  */
 export const ChipCS2033ExtendProperty: t.Type<
   ChipCS2033ExtendProperty,

@@ -3,7 +3,7 @@ import * as common from '../lib/common';
 /**
  * Codec for interface {@link DviResolutionInfo}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.GigabitController.ProgramInnerData.decompiled.cs:381
+ * @see Automatically generated from ../decompiled/Nova.GigabitController.ProgramInnerData.decompiled.cs:383
  */
 export const DviResolutionInfo = t.intersection(
   [

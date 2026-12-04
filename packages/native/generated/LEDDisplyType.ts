@@ -9,6 +9,6 @@ export enum LEDDisplyTypeEnum {
 /**
  * Codec for {@link LEDDisplyTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:71376
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:71378
  */
 export const LEDDisplyType = EnumFromString(LEDDisplyTypeEnum, 'LEDDisplyType');

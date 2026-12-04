@@ -14,6 +14,6 @@ export enum BaudRateTypeEnum {
 /**
  * Codec for {@link BaudRateTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2060
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2062
  */
 export const BaudRateType = EnumFromString(BaudRateTypeEnum, 'BaudRateType');

@@ -34,7 +34,7 @@ export const ChipXM10486GRGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipXM10486GRGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipXM10486G.decompiled.cs:53
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipXM10486G.decompiled.cs:55
  */
 export const ChipXM10486GRGBVExtendProperty: t.Type<
   ChipXM10486GRGBVExtendProperty,

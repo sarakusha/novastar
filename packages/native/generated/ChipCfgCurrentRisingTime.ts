@@ -9,7 +9,7 @@ export enum ChipCfgCurrentRisingTimeEnum {
 /**
  * Codec for {@link ChipCfgCurrentRisingTimeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2143
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2145
  */
 export const ChipCfgCurrentRisingTime = EnumFromString(
   ChipCfgCurrentRisingTimeEnum,

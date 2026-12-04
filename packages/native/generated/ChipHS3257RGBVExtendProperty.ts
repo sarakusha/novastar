@@ -36,7 +36,7 @@ export const ChipHS3257RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipHS3257RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipHS3257.decompiled.cs:984
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipHS3257.decompiled.cs:986
  */
 export const ChipHS3257RGBVExtendProperty: t.Type<
   ChipHS3257RGBVExtendProperty,

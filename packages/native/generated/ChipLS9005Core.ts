@@ -1,5 +1,5 @@
 /**
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipLS9005.decompiled.cs:50
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipLS9005.decompiled.cs:51
  */
 enum ChipLS9005Core {
   GammaBufferLen = 768,

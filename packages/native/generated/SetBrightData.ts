@@ -5,7 +5,7 @@ import { LightSensorData } from './LightSensorData'; // import
 /**
  * Codec for interface {@link SetBrightData}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:126
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:127
  */
 export const SetBrightData = t.intersection(
   [

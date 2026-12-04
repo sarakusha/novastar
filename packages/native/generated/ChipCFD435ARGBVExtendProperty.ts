@@ -43,7 +43,7 @@ export const ChipCFD435ARGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipCFD435ARGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCFD435A.decompiled.cs:4164
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCFD435A.decompiled.cs:4166
  */
 export const ChipCFD435ARGBVExtendProperty: t.Type<
   ChipCFD435ARGBVExtendProperty,

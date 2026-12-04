@@ -9,6 +9,6 @@ export enum XlWBATemplateEnum {
 /**
  * Codec for {@link XlWBATemplateEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipXM11920G.decompiled.cs:4965
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipXM11920G.decompiled.cs:4968
  */
 export const XlWBATemplate = EnumFromString(XlWBATemplateEnum, 'XlWBATemplate');

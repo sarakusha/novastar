@@ -45,7 +45,7 @@ export const ChipUCS512_V2RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipUCS512_V2RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipUCS512V2.decompiled.cs:40
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipUCS512V2.decompiled.cs:42
  */
 export const ChipUCS512_V2RGBVExtendProperty: t.Type<
   ChipUCS512_V2RGBVExtendProperty,

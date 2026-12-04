@@ -5,7 +5,7 @@ import { SenderRedundancyInfo } from './SenderRedundancyInfo'; // import
 /**
  * Codec for interface {@link SystemParameterConfig}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.GigabitController.ProgramInnerData.decompiled.cs:895
+ * @see Automatically generated from ../decompiled/Nova.GigabitController.ProgramInnerData.decompiled.cs:897
  */
 export const SystemParameterConfig = t.intersection(
   [

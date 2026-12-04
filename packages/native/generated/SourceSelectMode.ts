@@ -21,6 +21,6 @@ export enum SourceSelectModeEnum {
 /**
  * Codec for {@link SourceSelectModeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2188
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2189
  */
 export const SourceSelectMode = EnumFromString(SourceSelectModeEnum, 'SourceSelectMode');

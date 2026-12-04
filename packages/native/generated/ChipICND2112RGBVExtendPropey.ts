@@ -26,7 +26,7 @@ export const ChipICND2112RGBVExtendPropeyBase: t.Type<
 /**
  * Codec for {@link ChipICND2112RGBVExtendPropey}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND2112.decompiled.cs:161
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND2112.decompiled.cs:163
  */
 export const ChipICND2112RGBVExtendPropey: t.Type<
   ChipICND2112RGBVExtendPropey,

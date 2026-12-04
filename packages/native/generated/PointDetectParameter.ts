@@ -6,7 +6,7 @@ import { ThresholdType, ThresholdTypeEnum } from './ThresholdType'; // import
 /**
  * Codec for interface {@link PointDetectParameter}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:857
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:858
  */
 export const PointDetectParameter = t.partial(
   {

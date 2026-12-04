@@ -4,7 +4,7 @@ import { ScanBoardConnectType, ScanBoardConnectTypeEnum } from './ScanBoardConne
 /**
  * Codec for interface {@link OnePortLoadInfo}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.CommonInfoAccessor.decompiled.cs:1297
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.CommonInfoAccessor.decompiled.cs:1299
  */
 export const OnePortLoadInfo = t.partial(
   {

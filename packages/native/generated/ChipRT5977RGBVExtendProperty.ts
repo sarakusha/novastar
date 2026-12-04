@@ -36,7 +36,7 @@ export const ChipRT5977RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipRT5977RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipRT5977.decompiled.cs:1786
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipRT5977.decompiled.cs:1788
  */
 export const ChipRT5977RGBVExtendProperty: t.Type<
   ChipRT5977RGBVExtendProperty,

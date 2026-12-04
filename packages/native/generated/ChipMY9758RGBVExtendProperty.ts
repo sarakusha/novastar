@@ -46,7 +46,7 @@ export const ChipMY9758RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipMY9758RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.ChipMY9758.decompiled.cs:1476
+ * @see Automatically generated from ../decompiled/Nova.LCT.ChipMY9758.decompiled.cs:1478
  */
 export const ChipMY9758RGBVExtendProperty: t.Type<
   ChipMY9758RGBVExtendProperty,

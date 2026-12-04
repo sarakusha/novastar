@@ -5,7 +5,7 @@ import { ScanBoardProperty } from './ScanBoardProperty'; // import
 /**
  * Codec for interface {@link BrightAndSBProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:74414
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:74416
  */
 export const BrightAndSBProperty = t.intersection(
   [

@@ -9,6 +9,6 @@ export enum ModulationModeTypeEnum {
 /**
  * Codec for {@link ModulationModeTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2275
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2277
  */
 export const ModulationModeType = EnumFromString(ModulationModeTypeEnum, 'ModulationModeType');

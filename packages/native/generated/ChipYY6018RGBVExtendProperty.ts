@@ -67,7 +67,7 @@ export const ChipYY6018RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipYY6018RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipYY6018.decompiled.cs:240
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipYY6018.decompiled.cs:242
  */
 export const ChipYY6018RGBVExtendProperty: t.Type<
   ChipYY6018RGBVExtendProperty,

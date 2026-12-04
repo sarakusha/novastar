@@ -38,7 +38,7 @@ export const ChipTLC6983RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipTLC6983RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipTLC6983.decompiled.cs:3206
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipTLC6983.decompiled.cs:3208
  */
 export const ChipTLC6983RGBVExtendProperty: t.Type<
   ChipTLC6983RGBVExtendProperty,

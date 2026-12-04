@@ -1,5 +1,5 @@
 /**
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:75002
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:75003
  */
 enum CommandTimeOut {
   SENDER_SIMPLYCOMMAND_TIMEOUT = 1000, // 0x3E8

@@ -18,7 +18,7 @@ export const ChipMBI5759CustomExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipMBI5759CustomExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMBI5759.decompiled.cs:1375
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMBI5759.decompiled.cs:1376
  */
 export const ChipMBI5759CustomExtendProperty: t.Type<
   ChipMBI5759CustomExtendProperty,

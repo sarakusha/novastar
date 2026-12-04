@@ -46,7 +46,7 @@ export const ChipTBSCommonExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipTBSCommonExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipTBS5266Common.decompiled.cs:3626
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipTBS5266Common.decompiled.cs:3628
  */
 export const ChipTBSCommonExtendProperty: t.Type<
   ChipTBSCommonExtendProperty,

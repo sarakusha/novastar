@@ -8,6 +8,6 @@ export enum PictureShowModeEnum {
 /**
  * Codec for {@link PictureShowModeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.GigabitController.ProgramInnerData.decompiled.cs:873
+ * @see Automatically generated from ../decompiled/Nova.GigabitController.ProgramInnerData.decompiled.cs:875
  */
 export const PictureShowMode = EnumFromString(PictureShowModeEnum, 'PictureShowMode');

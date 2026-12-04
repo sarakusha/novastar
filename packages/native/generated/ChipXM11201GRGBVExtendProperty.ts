@@ -24,7 +24,7 @@ export const ChipXM11201GRGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipXM11201GRGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipXM11201G.decompiled.cs:948
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipXM11201G.decompiled.cs:950
  */
 export const ChipXM11201GRGBVExtendProperty: t.Type<
   ChipXM11201GRGBVExtendProperty,

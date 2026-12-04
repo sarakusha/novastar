@@ -8,6 +8,6 @@ export enum SubPixLightNumEnum {
 /**
  * Codec for {@link SubPixLightNumEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.CorrectionProtocol.decompiled.cs:1278
+ * @see Automatically generated from ../decompiled/Nova.LCT.CorrectionProtocol.decompiled.cs:1279
  */
 export const SubPixLightNum = EnumFromString(SubPixLightNumEnum, 'SubPixLightNum');

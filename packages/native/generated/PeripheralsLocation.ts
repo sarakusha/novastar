@@ -4,7 +4,7 @@ import { PeripheralsType, PeripheralsTypeEnum } from './PeripheralsType'; // imp
 /**
  * Codec for interface {@link PeripheralsLocation}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:72921
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:72922
  */
 export const PeripheralsLocation = t.partial(
   {

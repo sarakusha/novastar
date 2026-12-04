@@ -35,7 +35,7 @@ export const ChipCX5721ExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipCX5721ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCX5721.decompiled.cs:41
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCX5721.decompiled.cs:43
  */
 export const ChipCX5721ExtendProperty: t.Type<
   ChipCX5721ExtendProperty,

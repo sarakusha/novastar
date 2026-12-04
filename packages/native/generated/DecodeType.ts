@@ -63,6 +63,6 @@ export enum DecodeTypeEnum {
 /**
  * Codec for {@link DecodeTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:1727
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:1729
  */
 export const DecodeType = EnumFromString(DecodeTypeEnum, 'DecodeType');

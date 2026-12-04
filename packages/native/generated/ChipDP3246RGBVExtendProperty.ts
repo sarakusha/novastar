@@ -46,7 +46,7 @@ export const ChipDP3246RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipDP3246RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipDP3246.decompiled.cs:4738
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipDP3246.decompiled.cs:4740
  */
 export const ChipDP3246RGBVExtendProperty: t.Type<
   ChipDP3246RGBVExtendProperty,

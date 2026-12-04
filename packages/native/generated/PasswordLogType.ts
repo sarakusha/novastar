@@ -8,6 +8,6 @@ export enum PasswordLogTypeEnum {
 /**
  * Codec for {@link PasswordLogTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:74173
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:74174
  */
 export const PasswordLogType = EnumFromString(PasswordLogTypeEnum, 'PasswordLogType');

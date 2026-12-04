@@ -55,7 +55,7 @@ export const Chip5253BRGBExtendPropetyBase: t.Type<
 /**
  * Codec for {@link Chip5253BRGBExtendPropety}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:46713
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:46714
  */
 export const Chip5253BRGBExtendPropety: t.Type<
   Chip5253BRGBExtendPropety,

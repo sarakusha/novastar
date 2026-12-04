@@ -23,7 +23,7 @@ export const Chip2028RGBVExtendPropeyBase: t.Type<
 /**
  * Codec for {@link Chip2028RGBVExtendPropey}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:62755
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:62756
  */
 export const Chip2028RGBVExtendPropey: t.Type<
   Chip2028RGBVExtendPropey,

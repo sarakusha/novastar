@@ -23,7 +23,7 @@ export const ChipTA5013DecodeParamBase: t.Type<
 /**
  * Codec for {@link ChipTA5013DecodeParam}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DecodeChip_TA5013.decompiled.cs:34
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DecodeChip_TA5013.decompiled.cs:37
  */
 export const ChipTA5013DecodeParam: t.Type<
   ChipTA5013DecodeParam,

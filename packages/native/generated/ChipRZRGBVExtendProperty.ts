@@ -50,7 +50,7 @@ export const ChipRZRGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipRZRGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipRZ.decompiled.cs:831
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipRZ.decompiled.cs:833
  */
 export const ChipRZRGBVExtendProperty: t.Type<
   ChipRZRGBVExtendProperty,

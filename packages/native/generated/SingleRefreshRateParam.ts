@@ -5,7 +5,7 @@ import { ChipBaseExtendPropey } from './unions/ChipBaseExtendPropey'; // import
 /**
  * Codec for interface {@link SingleRefreshRateParam}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:30345
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:30348
  */
 export const SingleRefreshRateParam = t.partial(
   {

@@ -42,7 +42,7 @@ export const ChipFM6373ExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipFM6373ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipFM6373.decompiled.cs:977
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipFM6373.decompiled.cs:979
  */
 export const ChipFM6373ExtendProperty: t.Type<
   ChipFM6373ExtendProperty,

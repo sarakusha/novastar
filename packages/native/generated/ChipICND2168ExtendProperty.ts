@@ -53,7 +53,7 @@ export const ChipICND2168ExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipICND2168ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND2168.decompiled.cs:239
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND2168.decompiled.cs:241
  */
 export const ChipICND2168ExtendProperty: t.Type<
   ChipICND2168ExtendProperty,

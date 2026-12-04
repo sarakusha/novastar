@@ -7,6 +7,6 @@ export enum MonitorEditionEnum {
 /**
  * Codec for {@link MonitorEditionEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.GigabitController.ProgramInnerData.decompiled.cs:48
+ * @see Automatically generated from ../decompiled/Nova.GigabitController.ProgramInnerData.decompiled.cs:49
  */
 export const MonitorEdition = EnumFromString(MonitorEditionEnum, 'MonitorEdition');

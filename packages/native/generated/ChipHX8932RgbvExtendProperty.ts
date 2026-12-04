@@ -39,7 +39,7 @@ export const ChipHX8932RgbvExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipHX8932RgbvExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipHX8932.decompiled.cs:2910
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipHX8932.decompiled.cs:2912
  */
 export const ChipHX8932RgbvExtendProperty: t.Type<
   ChipHX8932RgbvExtendProperty,

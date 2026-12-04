@@ -96,7 +96,7 @@ export const ChipICN2065ExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipICN2065ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:51280
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:51281
  */
 export const ChipICN2065ExtendProperty: t.Type<
   ChipICN2065ExtendProperty,

@@ -31,7 +31,7 @@ export const ChipRT5965ExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipRT5965ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipRT5965.decompiled.cs:986
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipRT5965.decompiled.cs:987
  */
 export const ChipRT5965ExtendProperty: t.Type<
   ChipRT5965ExtendProperty,

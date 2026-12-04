@@ -17,7 +17,7 @@ export const Chip2020ExtendPropertyBase: t.Type<
 /**
  * Codec for {@link Chip2020ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:55730
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:55731
  */
 export const Chip2020ExtendProperty: t.Type<
   Chip2020ExtendProperty,

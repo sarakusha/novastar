@@ -42,7 +42,7 @@ export const ChipHX8128ExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipHX8128ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipHX8128.decompiled.cs:2796
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipHX8128.decompiled.cs:2798
  */
 export const ChipHX8128ExtendProperty: t.Type<
   ChipHX8128ExtendProperty,

@@ -13,7 +13,7 @@ export enum SubpixelLightPointModeEnum {
 /**
  * Codec for {@link SubpixelLightPointModeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.CorrectionProtocol.decompiled.cs:1284
+ * @see Automatically generated from ../decompiled/Nova.LCT.CorrectionProtocol.decompiled.cs:1286
  */
 export const SubpixelLightPointMode = EnumFromString(
   SubpixelLightPointModeEnum,

@@ -62,7 +62,7 @@ export const Chip2163ExtendPropetyBase: t.Type<
 /**
  * Codec for {@link Chip2163ExtendPropety}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:65413
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:65414
  */
 export const Chip2163ExtendPropety: t.Type<
   Chip2163ExtendPropety,

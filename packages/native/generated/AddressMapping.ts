@@ -1,5 +1,5 @@
 /**
- * @see Automatically generated from ../decompiled/Nova.Equipment.Protocol.TGProtocol.decompiled.cs:31
+ * @see Automatically generated from ../decompiled/Nova.Equipment.Protocol.TGProtocol.decompiled.cs:32
  */
 
 enum AddressMapping {

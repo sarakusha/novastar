@@ -13,7 +13,7 @@ export enum SenderFunctionListEnumEnum {
 /**
  * Codec for {@link SenderFunctionListEnumEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2452
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2453
  */
 export const SenderFunctionListEnum = EnumFromString(
   SenderFunctionListEnumEnum,

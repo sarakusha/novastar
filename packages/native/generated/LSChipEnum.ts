@@ -29,6 +29,6 @@ export enum LSChipEnumEnum {
 /**
  * Codec for {@link LSChipEnumEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipLSBase.decompiled.cs:1405
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipLSBase.decompiled.cs:1406
  */
 export const LSChipEnum = EnumFromString(LSChipEnumEnum, 'LSChipEnum');

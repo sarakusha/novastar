@@ -82,7 +82,7 @@ export const ChipICND2270ExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipICND2270ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICN2270.decompiled.cs:3506
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICN2270.decompiled.cs:3508
  */
 export const ChipICND2270ExtendProperty: t.Type<
   ChipICND2270ExtendProperty,

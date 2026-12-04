@@ -36,7 +36,7 @@ export const ChipDP3265ExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipDP3265ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipDP3265.decompiled.cs:4078
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipDP3265.decompiled.cs:4080
  */
 export const ChipDP3265ExtendProperty: t.Type<
   ChipDP3265ExtendProperty,

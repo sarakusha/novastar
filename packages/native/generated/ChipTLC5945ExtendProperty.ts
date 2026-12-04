@@ -8,7 +8,7 @@ export const ChipTLC5945ExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipTLC5945ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipTLC5945.decompiled.cs:912
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipTLC5945.decompiled.cs:914
  */
 export const ChipTLC5945ExtendProperty: t.Type<
   ChipTLC5945ExtendProperty,

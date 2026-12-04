@@ -1,7 +1,7 @@
 // noinspection JSUnusedGlobalSymbols
 /* eslint-disable camelcase,no-bitwise,class-methods-use-this,no-nested-ternary */
 /**
- * @see Automatically generated from ../decompiled/Nova.Equipment.Protocol.TGProtocol.decompiled.cs:3437
+ * @see Automatically generated from ../decompiled/Nova.Equipment.Protocol.TGProtocol.decompiled.cs:3438
  */
 import { Buffer } from 'buffer';
 import { Duplex } from 'stream';

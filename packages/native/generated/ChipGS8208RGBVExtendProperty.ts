@@ -50,7 +50,7 @@ export const ChipGS8208RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipGS8208RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipGS8208.decompiled.cs:44
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipGS8208.decompiled.cs:46
  */
 export const ChipGS8208RGBVExtendProperty: t.Type<
   ChipGS8208RGBVExtendProperty,

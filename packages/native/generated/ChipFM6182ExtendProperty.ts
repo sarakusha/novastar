@@ -31,7 +31,7 @@ export const ChipFM6182ExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipFM6182ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:57457
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:57458
  */
 export const ChipFM6182ExtendProperty: t.Type<
   ChipFM6182ExtendProperty,

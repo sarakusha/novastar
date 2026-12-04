@@ -57,7 +57,7 @@ export enum ScannerFunctionListEnumEnum {
 /**
  * Codec for {@link ScannerFunctionListEnumEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2396
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2398
  */
 export const ScannerFunctionListEnum = EnumFromString(
   ScannerFunctionListEnumEnum,

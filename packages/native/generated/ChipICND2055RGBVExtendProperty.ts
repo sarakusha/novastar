@@ -23,7 +23,7 @@ export const ChipICND2055RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipICND2055RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:48324
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:48325
  */
 export const ChipICND2055RGBVExtendProperty: t.Type<
   ChipICND2055RGBVExtendProperty,

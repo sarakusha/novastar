@@ -29,7 +29,7 @@ export const ChipMBI5988DecodeParamBase: t.Type<
 /**
  * Codec for {@link ChipMBI5988DecodeParam}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DecodeChip_MBI5988.decompiled.cs:683
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DecodeChip_MBI5988.decompiled.cs:686
  */
 export const ChipMBI5988DecodeParam: t.Type<
   ChipMBI5988DecodeParam,

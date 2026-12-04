@@ -53,7 +53,7 @@ export const ChipCS2066RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipCS2066RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCS2066.decompiled.cs:6416
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCS2066.decompiled.cs:6418
  */
 export const ChipCS2066RGBVExtendProperty: t.Type<
   ChipCS2066RGBVExtendProperty,

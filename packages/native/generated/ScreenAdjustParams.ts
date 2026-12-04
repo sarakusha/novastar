@@ -4,7 +4,7 @@ import { ZoomType, ZoomTypeEnum } from './ZoomType'; // import
 /**
  * Codec for interface {@link ScreenAdjustParams}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:71511
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:71512
  */
 export const ScreenAdjustParams = t.intersection(
   [

@@ -3,7 +3,7 @@ import { CIEValue } from './CIEValue'; // import
 /**
  * Codec for interface {@link RGBCIE}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:72128
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:72130
  */
 export const RGBCIE = t.partial(
   {

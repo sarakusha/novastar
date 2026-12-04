@@ -52,7 +52,7 @@ export const ChipDP3364SExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipDP3364SExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipDP3364S.decompiled.cs:4189
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipDP3364S.decompiled.cs:4191
  */
 export const ChipDP3364SExtendProperty: t.Type<
   ChipDP3364SExtendProperty,

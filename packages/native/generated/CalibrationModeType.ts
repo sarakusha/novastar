@@ -8,6 +8,6 @@ export enum CalibrationModeTypeEnum {
 /**
  * Codec for {@link CalibrationModeTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:562
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:564
  */
 export const CalibrationModeType = EnumFromString(CalibrationModeTypeEnum, 'CalibrationModeType');

@@ -30,7 +30,7 @@ export const ChipCS2017RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipCS2017RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCS2017.decompiled.cs:180
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCS2017.decompiled.cs:182
  */
 export const ChipCS2017RGBVExtendProperty: t.Type<
   ChipCS2017RGBVExtendProperty,

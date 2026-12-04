@@ -9,6 +9,6 @@ export enum DisplayModeTypeEnum {
 /**
  * Codec for {@link DisplayModeTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2014
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2016
  */
 export const DisplayModeType = EnumFromString(DisplayModeTypeEnum, 'DisplayModeType');

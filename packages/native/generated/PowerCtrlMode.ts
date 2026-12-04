@@ -7,6 +7,6 @@ export enum PowerCtrlModeEnum {
 /**
  * Codec for {@link PowerCtrlModeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2048
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2050
  */
 export const PowerCtrlMode = EnumFromString(PowerCtrlModeEnum, 'PowerCtrlMode');

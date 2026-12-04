@@ -19,7 +19,7 @@ export const ChipRT5958DecodeParamBase: t.Type<
 /**
  * Codec for {@link ChipRT5958DecodeParam}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DecodeChip_RT5958.decompiled.cs:35
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DecodeChip_RT5958.decompiled.cs:38
  */
 export const ChipRT5958DecodeParam: t.Type<
   ChipRT5958DecodeParam,

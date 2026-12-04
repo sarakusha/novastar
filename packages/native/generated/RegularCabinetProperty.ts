@@ -6,7 +6,7 @@ import { ModuleCascadeDiretion, ModuleCascadeDiretionEnum } from './ModuleCascad
 /**
  * Codec for interface {@link RegularCabinetProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:38441
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:38443
  */
 export const RegularCabinetProperty = t.intersection(
   [

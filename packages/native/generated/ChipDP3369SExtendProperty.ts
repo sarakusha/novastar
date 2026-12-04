@@ -53,7 +53,7 @@ export const ChipDP3369SExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipDP3369SExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipDP3369S.decompiled.cs:4239
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipDP3369S.decompiled.cs:4241
  */
 export const ChipDP3369SExtendProperty: t.Type<
   ChipDP3369SExtendProperty,

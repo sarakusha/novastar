@@ -8,6 +8,6 @@ export enum ScreenOperationModeEnum {
 /**
  * Codec for {@link ScreenOperationModeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.CorrectionProtocol.decompiled.cs:1632
+ * @see Automatically generated from ../decompiled/Nova.LCT.CorrectionProtocol.decompiled.cs:1633
  */
 export const ScreenOperationMode = EnumFromString(ScreenOperationModeEnum, 'ScreenOperationMode');

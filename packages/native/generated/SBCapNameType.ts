@@ -30,6 +30,6 @@ export enum SBCapNameTypeEnum {
 /**
  * Codec for {@link SBCapNameTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.ChipCommonUI.decompiled.cs:9057
+ * @see Automatically generated from ../decompiled/Nova.LCT.ChipCommonUI.decompiled.cs:9058
  */
 export const SBCapNameType = EnumFromString(SBCapNameTypeEnum, 'SBCapNameType');

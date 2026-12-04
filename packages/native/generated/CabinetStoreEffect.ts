@@ -7,6 +7,6 @@ export enum CabinetStoreEffectEnum {
 /**
  * Codec for {@link CabinetStoreEffectEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.GigabitController.ProgramInnerData.decompiled.cs:867
+ * @see Automatically generated from ../decompiled/Nova.GigabitController.ProgramInnerData.decompiled.cs:869
  */
 export const CabinetStoreEffect = EnumFromString(CabinetStoreEffectEnum, 'CabinetStoreEffect');

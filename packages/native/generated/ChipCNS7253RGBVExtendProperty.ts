@@ -41,7 +41,7 @@ export const ChipCNS7253RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipCNS7253RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCNS7253.decompiled.cs:327
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCNS7253.decompiled.cs:329
  */
 export const ChipCNS7253RGBVExtendProperty: t.Type<
   ChipCNS7253RGBVExtendProperty,

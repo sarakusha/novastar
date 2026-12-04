@@ -11,6 +11,6 @@ export enum MultiplierGradeEnum {
 /**
  * Codec for {@link MultiplierGradeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipSM16259.decompiled.cs:48
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipSM16259.decompiled.cs:49
  */
 export const MultiplierGrade = EnumFromString(MultiplierGradeEnum, 'MultiplierGrade');

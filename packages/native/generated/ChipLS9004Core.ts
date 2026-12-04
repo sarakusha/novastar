@@ -1,5 +1,5 @@
 /**
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipLS9004.decompiled.cs:46
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipLS9004.decompiled.cs:47
  */
 enum ChipLS9004Core {
   Dll6619Id = 16, // 0x10

@@ -20,7 +20,7 @@ export const ChipMBI5166ExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipMBI5166ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:62643
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:62644
  */
 export const ChipMBI5166ExtendProperty: t.Type<
   ChipMBI5166ExtendProperty,

@@ -7,6 +7,6 @@ export enum RequestTypeEnum {
 /**
  * Codec for {@link RequestTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.CorrectionProtocol.decompiled.cs:214
+ * @see Automatically generated from ../decompiled/Nova.LCT.CorrectionProtocol.decompiled.cs:215
  */
 export const RequestType = EnumFromString(RequestTypeEnum, 'RequestType');

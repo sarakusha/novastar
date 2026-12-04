@@ -25,7 +25,7 @@ export const Chip5353ExtendPropertyBase: t.Type<
 /**
  * Codec for {@link Chip5353ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:55494
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:55495
  */
 export const Chip5353ExtendProperty: t.Type<
   Chip5353ExtendProperty,

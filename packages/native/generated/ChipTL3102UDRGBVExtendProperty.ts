@@ -36,7 +36,7 @@ export const ChipTL3102UDRGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipTL3102UDRGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipTL3102UD.decompiled.cs:97
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipTL3102UD.decompiled.cs:99
  */
 export const ChipTL3102UDRGBVExtendProperty: t.Type<
   ChipTL3102UDRGBVExtendProperty,

@@ -41,7 +41,7 @@ export const ChipHX8964ExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipHX8964ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipHX8964.decompiled.cs:2882
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipHX8964.decompiled.cs:2884
  */
 export const ChipHX8964ExtendProperty: t.Type<
   ChipHX8964ExtendProperty,

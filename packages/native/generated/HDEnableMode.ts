@@ -8,6 +8,6 @@ export enum HDEnableModeEnum {
 /**
  * Codec for {@link HDEnableModeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2207
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2208
  */
 export const HDEnableMode = EnumFromString(HDEnableModeEnum, 'HDEnableMode');

@@ -24,7 +24,7 @@ export const ChipLD1074ExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipLD1074ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipLD1074.decompiled.cs:46
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipLD1074.decompiled.cs:48
  */
 export const ChipLD1074ExtendProperty: t.Type<
   ChipLD1074ExtendProperty,

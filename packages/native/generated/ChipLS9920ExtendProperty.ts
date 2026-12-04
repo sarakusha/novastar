@@ -8,7 +8,7 @@ export const ChipLS9920ExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipLS9920ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipLS9920.decompiled.cs:41
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipLS9920.decompiled.cs:43
  */
 export const ChipLS9920ExtendProperty: t.Type<
   ChipLS9920ExtendProperty,

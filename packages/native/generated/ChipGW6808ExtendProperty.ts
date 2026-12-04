@@ -55,7 +55,7 @@ export const ChipGW6808ExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipGW6808ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:61674
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:61676
  */
 export const ChipGW6808ExtendProperty: t.Type<
   ChipGW6808ExtendProperty,

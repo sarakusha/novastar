@@ -65,7 +65,7 @@ export const ChipMBI5762AExtendPropertyDaoBase: t.Type<
 /**
  * Codec for {@link ChipMBI5762AExtendPropertyDao}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMBI5762C.decompiled.cs:3641
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMBI5762C.decompiled.cs:3643
  */
 export const ChipMBI5762AExtendPropertyDao: t.Type<
   ChipMBI5762AExtendPropertyDao,

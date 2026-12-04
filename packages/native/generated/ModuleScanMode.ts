@@ -8,6 +8,6 @@ export enum ModuleScanModeEnum {
 /**
  * Codec for {@link ModuleScanModeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2318
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2320
  */
 export const ModuleScanMode = EnumFromString(ModuleScanModeEnum, 'ModuleScanMode');

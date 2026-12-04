@@ -29,7 +29,7 @@ export const ChipSM16259RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipSM16259RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipSM16259.decompiled.cs:393
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipSM16259.decompiled.cs:395
  */
 export const ChipSM16259RGBVExtendProperty: t.Type<
   ChipSM16259RGBVExtendProperty,

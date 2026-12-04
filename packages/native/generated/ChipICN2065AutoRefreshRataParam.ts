@@ -26,7 +26,7 @@ export const ChipICN2065AutoRefreshRataParamBase: t.Type<
 /**
  * Codec for {@link ChipICN2065AutoRefreshRataParam}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND2065.decompiled.cs:46
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND2065.decompiled.cs:48
  */
 export const ChipICN2065AutoRefreshRataParam: t.Type<
   ChipICN2065AutoRefreshRataParam,

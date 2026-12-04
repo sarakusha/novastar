@@ -21,7 +21,7 @@ export const ChipCNS7153ExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipCNS7153ExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCNS7153.decompiled.cs:1579
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCNS7153.decompiled.cs:1581
  */
 export const ChipCNS7153ExtendProperty: t.Type<
   ChipCNS7153ExtendProperty,

@@ -21,6 +21,6 @@ export enum CardTypeEnum {
 /**
  * Codec for {@link CardTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:1922
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:1924
  */
 export const CardType = EnumFromString(CardTypeEnum, 'CardType');

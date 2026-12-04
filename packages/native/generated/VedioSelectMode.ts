@@ -7,6 +7,6 @@ export enum VedioSelectModeEnum {
 /**
  * Codec for {@link VedioSelectModeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2247
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:2248
  */
 export const VedioSelectMode = EnumFromString(VedioSelectModeEnum, 'VedioSelectMode');

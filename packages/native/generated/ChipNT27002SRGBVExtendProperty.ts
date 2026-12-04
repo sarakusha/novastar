@@ -86,7 +86,7 @@ export const ChipNT27002SRGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipNT27002SRGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipNT27002S.decompiled.cs:976
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipNT27002S.decompiled.cs:978
  */
 export const ChipNT27002SRGBVExtendProperty: t.Type<
   ChipNT27002SRGBVExtendProperty,

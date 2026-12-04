@@ -32,7 +32,7 @@ export const ChipFM6565RGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipFM6565RGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipFM6565.decompiled.cs:1259
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipFM6565.decompiled.cs:1261
  */
 export const ChipFM6565RGBVExtendProperty: t.Type<
   ChipFM6565RGBVExtendProperty,

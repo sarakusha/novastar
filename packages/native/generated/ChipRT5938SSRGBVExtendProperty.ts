@@ -31,7 +31,7 @@ export const ChipRT5938SSRGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipRT5938SSRGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipRT5938SS.decompiled.cs:4811
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipRT5938SS.decompiled.cs:4813
  */
 export const ChipRT5938SSRGBVExtendProperty: t.Type<
   ChipRT5938SSRGBVExtendProperty,

@@ -65,7 +65,7 @@ export const ChipMY9758ARGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipMY9758ARGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMY9758A.decompiled.cs:4851
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMY9758A.decompiled.cs:4853
  */
 export const ChipMY9758ARGBVExtendProperty: t.Type<
   ChipMY9758ARGBVExtendProperty,

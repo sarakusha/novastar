@@ -64,7 +64,7 @@ export const ChipMBI5759BGRGBExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipMBI5759BGRGBExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMBI5759B.decompiled.cs:45
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMBI5759B.decompiled.cs:47
  */
 export const ChipMBI5759BGRGBExtendProperty: t.Type<
   ChipMBI5759BGRGBExtendProperty,

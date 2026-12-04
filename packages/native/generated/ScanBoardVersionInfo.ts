@@ -2,7 +2,7 @@ import * as t from 'io-ts';
 /**
  * Codec for interface {@link ScanBoardVersionInfo}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:38567
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:38569
  */
 export const ScanBoardVersionInfo = t.partial(
   {

@@ -9,6 +9,6 @@ export enum GammaSourceEnum {
 /**
  * Codec for {@link GammaSourceEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:575
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:576
  */
 export const GammaSource = EnumFromString(GammaSourceEnum, 'GammaSource');

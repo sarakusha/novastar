@@ -45,7 +45,7 @@ export const ChipSM16389SFExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipSM16389SFExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipSM16389SF.decompiled.cs:44
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipSM16389SF.decompiled.cs:46
  */
 export const ChipSM16389SFExtendProperty: t.Type<
   ChipSM16389SFExtendProperty,

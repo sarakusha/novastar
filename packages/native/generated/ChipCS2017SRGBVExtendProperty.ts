@@ -30,7 +30,7 @@ export const ChipCS2017SRGBVExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipCS2017SRGBVExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCS2017S.decompiled.cs:183
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCS2017S.decompiled.cs:185
  */
 export const ChipCS2017SRGBVExtendProperty: t.Type<
   ChipCS2017SRGBVExtendProperty,

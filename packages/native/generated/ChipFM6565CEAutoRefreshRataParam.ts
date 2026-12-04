@@ -26,7 +26,7 @@ export const ChipFM6565CEAutoRefreshRataParamBase: t.Type<
 /**
  * Codec for {@link ChipFM6565CEAutoRefreshRataParam}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipFM6565CE.decompiled.cs:1224
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipFM6565CE.decompiled.cs:1226
  */
 export const ChipFM6565CEAutoRefreshRataParam: t.Type<
   ChipFM6565CEAutoRefreshRataParam,

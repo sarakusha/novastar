@@ -8,6 +8,6 @@ export enum PeripheralsTypeEnum {
 /**
  * Codec for {@link PeripheralsTypeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:72915
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:72916
  */
 export const PeripheralsType = EnumFromString(PeripheralsTypeEnum, 'PeripheralsType');

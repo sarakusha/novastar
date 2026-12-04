@@ -23,7 +23,7 @@ export const ChipMBI5038RGBExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipMBI5038RGBExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:56724
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:56725
  */
 export const ChipMBI5038RGBExtendProperty: t.Type<
   ChipMBI5038RGBExtendProperty,

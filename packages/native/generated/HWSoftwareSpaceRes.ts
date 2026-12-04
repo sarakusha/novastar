@@ -12,6 +12,6 @@ export enum HWSoftwareSpaceResEnum {
 /**
  * Codec for {@link HWSoftwareSpaceResEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.CommonInfoAccessor.decompiled.cs:83
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.CommonInfoAccessor.decompiled.cs:84
  */
 export const HWSoftwareSpaceRes = EnumFromString(HWSoftwareSpaceResEnum, 'HWSoftwareSpaceRes');

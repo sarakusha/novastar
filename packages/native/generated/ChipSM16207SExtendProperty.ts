@@ -35,7 +35,7 @@ export const ChipSM16207SExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipSM16207SExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:59495
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:59496
  */
 export const ChipSM16207SExtendProperty: t.Type<
   ChipSM16207SExtendProperty,

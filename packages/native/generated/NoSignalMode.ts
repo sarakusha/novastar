@@ -8,6 +8,6 @@ export enum NoSignalModeEnum {
 /**
  * Codec for {@link NoSignalModeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.GigabitController.ProgramInnerData.decompiled.cs:880
+ * @see Automatically generated from ../decompiled/Nova.GigabitController.ProgramInnerData.decompiled.cs:882
  */
 export const NoSignalMode = EnumFromString(NoSignalModeEnum, 'NoSignalMode');

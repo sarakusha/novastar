@@ -18,7 +18,7 @@ export const ChipDP5125HExtendPropertyBase: t.Type<
 /**
  * Codec for {@link ChipDP5125HExtendProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipDP5125H.decompiled.cs:48
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipDP5125H.decompiled.cs:50
  */
 export const ChipDP5125HExtendProperty: t.Type<
   ChipDP5125HExtendProperty,

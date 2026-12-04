@@ -8,7 +8,7 @@ import { VedioSelectMode, VedioSelectModeEnum } from './VedioSelectMode'; // imp
 /**
  * Codec for interface {@link SenderProperty}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:67906
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:67908
  */
 export const SenderProperty = t.intersection(
   [

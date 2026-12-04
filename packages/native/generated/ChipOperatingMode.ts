@@ -8,6 +8,6 @@ export enum ChipOperatingModeEnum {
 /**
  * Codec for {@link ChipOperatingModeEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:1703
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:1705
  */
 export const ChipOperatingMode = EnumFromString(ChipOperatingModeEnum, 'ChipOperatingMode');

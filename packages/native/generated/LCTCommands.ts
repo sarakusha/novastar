@@ -122,6 +122,6 @@ export enum LCTCommandsEnum {
 /**
  * Codec for {@link LCTCommandsEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.CorrectionProtocol.decompiled.cs:44
+ * @see Automatically generated from ../decompiled/Nova.LCT.CorrectionProtocol.decompiled.cs:45
  */
 export const LCTCommands = EnumFromString(LCTCommandsEnum, 'LCTCommands');

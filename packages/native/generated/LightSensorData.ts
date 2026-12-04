@@ -4,7 +4,7 @@ import { EnLightSensorSite, EnLightSensorSiteEnum } from './EnLightSensorSite'; 
 /**
  * Codec for interface {@link LightSensorData}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:464
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ProtocolEnum.decompiled.cs:465
  */
 export const LightSensorData = t.intersection(
   [

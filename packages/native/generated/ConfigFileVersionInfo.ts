@@ -4,7 +4,7 @@ import { ScanBoardVersionInfo } from './ScanBoardVersionInfo'; // import
 /**
  * Codec for interface {@link ConfigFileVersionInfo}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:38596
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:38599
  */
 export const ConfigFileVersionInfo = t.intersection(
   [

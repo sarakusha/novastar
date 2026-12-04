@@ -9,7 +9,7 @@ export enum GetSenderFunctionInfoResEnum {
 /**
  * Codec for {@link GetSenderFunctionInfoResEnum}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:29928
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:29929
  */
 export const GetSenderFunctionInfoRes = EnumFromString(
   GetSenderFunctionInfoResEnum,

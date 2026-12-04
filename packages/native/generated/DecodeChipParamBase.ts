@@ -4,7 +4,7 @@ import { DecodeType, DecodeTypeEnum } from './DecodeType'; // import
 /**
  * Codec for interface {@link DecodeChipParamBase}
  * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:31753
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:31775
  */
 export const DecodeChipParamBase: t.Type<DecodeChipParamBase, DecodeChipParamBaseEncoded, unknown> =
   t.partial(
