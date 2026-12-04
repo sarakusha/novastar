@@ -1,11 +1,13 @@
 import { COMPUTER, IO, Packet } from '@novastar/codec';
 import { Buffer } from 'buffer';
+import { once } from 'events';
 import * as fs from 'fs';
+import { createConnection, Socket } from 'net';
 import os from 'os';
 import path from 'path';
-import { net, findNetDevices, NetSession } from './net';
+import { NetBinding, TCP_PORT } from './net';
 
-afterAll(() => net.release());
+jest.mock('net', () => ({ ...jest.requireActual('net'), createConnection: jest.fn() }));
 
 // Wireshark parser
 type DumpPacket = {
@@ -20,18 +22,32 @@ type DumpPacket = {
 };
 
 describe('LAN', () => {
-  const sessionPromise = new Promise<NetSession>((resolve, reject) => {
-    findNetDevices().then(([host]) => {
-      if (host) {
-        resolve(net.open(host));
-      } else {
-        reject(new Error('Novastar device not found'));
-      }
-    });
+  test('opens the session when TCP connects and reuses it until close', async () => {
+    const socket = new Socket();
+    jest.mocked(createConnection).mockReturnValueOnce(socket);
+    const binding = new NetBinding();
+    const opened = jest.fn();
+    binding.on('open', opened);
+    const session = binding.open('localhost');
+    expect(session.isConnected).toBe(false);
+    expect(createConnection).toHaveBeenCalledWith(TCP_PORT, 'localhost');
+
+    socket.emit('connect');
+    expect(session.isConnected).toBe(true);
+    expect(opened).toHaveBeenCalledWith(`localhost:${TCP_PORT}`);
+    expect(binding.open(`localhost:${TCP_PORT}`)).toBe(session);
+    expect(createConnection).toHaveBeenCalledTimes(1);
+
+    const closed = once(binding, 'close');
+    expect(binding.close('localhost')).toBe(true);
+    await expect(closed).resolves.toEqual([`localhost:${TCP_PORT}`]);
+    expect(session.isConnected).toBe(false);
+    expect(binding.close('localhost')).toBe(false);
   });
 
-  test('decode dump', async () => {
-    const dumpPath = path.join(os.homedir(), 'Documents/dump1.json');
+  const dumpPath = path.join(os.homedir(), 'Documents/dump1.json');
+  const testDump = fs.existsSync(dumpPath) ? test : test.skip;
+  testDump('decode local Wireshark dump', async () => {
     const buffer = await fs.promises.readFile(dumpPath);
     const dump = JSON.parse(buffer.toString()) as DumpPacket[];
     const packets = dump

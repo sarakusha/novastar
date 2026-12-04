@@ -134,7 +134,7 @@ export class NetBinding extends TypedEmitter<NetBindingEvents> {
     const fullAddress = `${host}:${port}`;
     if (this.sessions[fullAddress]) return this.sessions[fullAddress];
     const socket = createConnection(port, host);
-    const connection = new Connection(socket, false, TCP_TIMEOUT);
+    const connection = new Connection(socket, { open: false, timeout: TCP_TIMEOUT });
     socket.on('connect', () => {
       connection.open();
     });
