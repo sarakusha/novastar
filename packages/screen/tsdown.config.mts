@@ -5,7 +5,7 @@ export default defineConfig({
   platform: 'node',
   entry: ['src/index.ts', 'src/getScreenLocation.ts', 'src/common.ts'],
   clean: true,
-  dts: true,
+  dts: { sideEffects: true },
   format: ['cjs', 'esm'],
   minify: false,
   target: 'es2022',

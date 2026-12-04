@@ -295,8 +295,7 @@ export default class ScreenConfigurator {
   constructor(session: SessionAPI);
 
   constructor(arg: SessionAPI | Connection<Duplex>) {
-    this.session = (arg instanceof Connection ? new Session(arg) : arg) as SessionAPI;
-    // this.session.Distribute_SetRebootAppFpgaProgram(0,0,0,true,0);
+    this.session = arg instanceof Connection ? new Session(arg) : arg;
   }
 
   get devices(): ReadonlyArray<Readonly<DeviceInfo>> {

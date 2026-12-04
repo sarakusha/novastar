@@ -57,6 +57,7 @@
     "fix:lint": "pnpm exec eslint src --fix",
     "ts-check": "tsc -p tsconfig.json --noEmit --diagnostics",
     "test": "run-s build test:*",
+    "test:consumer": "tsc -p tests/tsconfig.esm.json && tsc -p tests/tsconfig.cjs.json && node --test tests/mixed-loaders-check.cjs tests/mixed-loaders-check.mjs",
     "test:lint": "pnpm exec eslint src",
     "test:prettier": "prettier \"src/**/*.ts\" --list-different",
     "test:spelling": "cspell \"{README.md,.github/*.md,src/**/*.ts}\"",

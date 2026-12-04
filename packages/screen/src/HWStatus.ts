@@ -1,6 +1,6 @@
 /* eslint-disable no-bitwise */
 import AddressMapping from '@novastar/native/AddressMapping';
-import { ExtractType, Struct } from 'typed-struct';
+import { Struct } from 'typed-struct';
 
 const TempInfo = new Struct('TempInfo')
   .Bits8({ IsValid: [0, 1] })
@@ -76,4 +76,4 @@ export const HWStatus = new Struct('HWStatus')
   .Buffer('moduleStatusHigh', moduleStatusHigh.length) // 66
   .compile(); // 82
 
-export type HWStatus = ExtractType<typeof HWStatus, false>;
+export type HWStatus = InstanceType<typeof HWStatus>;

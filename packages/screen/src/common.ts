@@ -133,11 +133,9 @@ type ExcludeUndefined<T> = {
   [P in keyof T]-?: Exclude<T[P], undefined>;
 };
 
-type MakeRequired<T, K extends keyof T> = Id<T & ExcludeUndefined<Pick<T, K>>>;
-
 export const hasProps =
   <K extends string>(...props: K[]) =>
-  <T extends Partial<Record<K, unknown>>>(y: T): y is MakeRequired<T, K> =>
+  <T extends Partial<Record<K, unknown>>>(y: T): y is T & ExcludeUndefined<Pick<T, K>> =>
     notEmpty(y) && props.reduce((acc: boolean, name: keyof T) => acc && notEmpty(y[name]), true);
 
 const zipProps =

@@ -1,4 +1,4 @@
-import { ExtractType, Struct } from 'typed-struct';
+import { Struct } from 'typed-struct';
 
 export const ScanBdRecordNoSendParams = new Struct('ScanBdRecordNoSendParams')
   .UInt32LE('size')
@@ -12,7 +12,7 @@ export const ScanBdRecordNoSendParams = new Struct('ScanBdRecordNoSendParams')
   .Buffer('data')
   .compile();
 
-export type ScanBdRecordNoSendParams = ExtractType<typeof ScanBdRecordNoSendParams, false>;
+export type ScanBdRecordNoSendParams = InstanceType<typeof ScanBdRecordNoSendParams>;
 
 export type SendParam = Pick<
   ScanBdRecordNoSendParams,

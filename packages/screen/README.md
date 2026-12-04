@@ -92,24 +92,20 @@ firmware is present, `decodeNcpConfig` validates its receiving-card model ID and
 exposes both the original ZIP data and parsed metadata as `cabinet.firmware`. Applying that archive
 to hardware remains the transport client's responsibility.
 
-## Usage:
+## Usage
+
+`ScreenConfigurator` is a named export. Loading it registers the screen methods
+on sessions created by `@novastar/codec`, `@novastar/net`, and `@novastar/serial`.
+In CommonJS, use `const { ScreenConfigurator } = require('@novastar/screen')`.
 
 ```ts
-import ScreenConfigurator from '@novastar/screen';
-// const ScreenConfigurator = require('@novastar/screen').default
-
+import { ScreenConfigurator } from '@novastar/screen';
 import { findNetDevices, net } from '@novastar/net';
-import { findSendingCards, serial } from '@novastar/serial';
 
 async function main() {
-  // net
   const [address] = await findNetDevices();
   if (!address) return;
   const session = net.open(address);
-
-  // serial
-  const [port] = await findSendingCards();
-  const session = await serial.open(port.path);
 
   const ctrl = new ScreenConfigurator(session);
   await ctrl.reload();
@@ -117,10 +113,36 @@ async function main() {
   const hasDVISignalIn = await ctrl.ReadHasDVISignalIn();
   // Request the brightness of the first receiving card on the screen.
   const firstCardBrightness = await ctrl.ReadFirstBrightness();
-  for await (let brightness of ctrl.ReadBrightness()) {
-    // Request the brightness of all reseiving cards on the screen using a generator.
+  for await (const brightness of ctrl.ReadBrightness()) {
+    // Read the brightness of each receiving card on the screen.
   }
   // Write the specified brightness value to all receiving cards.
   await ctrl.WriteBrightness(80);
 }
+```
+
+For a serial connection, pass the session returned by `serial.open` to the configurator.
+
+```ts
+import { ScreenConfigurator } from '@novastar/screen';
+import { findSendingCards, serial } from '@novastar/serial';
+
+const [port] = await findSendingCards();
+if (port) {
+  const session = await serial.open({ path: port.path, baudRate: 115200 });
+  const ctrl = new ScreenConfigurator(session);
+  await ctrl.reload();
+}
+```
+
+When using the session directly, load the registration code once in your entry
+point. TypeScript erases `import type` from the emitted JavaScript.
+
+```ts
+import '@novastar/screen';
+import type { SessionAPI } from '@novastar/screen';
+import { net } from '@novastar/net';
+
+const session: SessionAPI = net.open('192.168.1.40');
+const gamma = await session.ReadGamma(0, 0, 0);
 ```
