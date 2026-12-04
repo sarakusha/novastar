@@ -1,5 +1,26 @@
 # Repository Instructions
 
+## Porting NovaLCT behavior
+
+- Use the request factories, session methods, codecs and named constants in
+  `@novastar/native` when implementing NovaLCT functionality. Match register
+  addresses by device, operation and meaning. If the vendor uses a literal and
+  there is no suitable native symbol, name it locally and cite the source method.
+  Keep independently verified wire values in protocol tests.
+- Verify file layouts and device operations against the relevant NovaLCT version.
+  Keep the TypeScript API idiomatic. Reproduce observable behavior and document
+  deliberate differences, especially write scope, acknowledgements and persistence.
+- Document new and existing public methods in the area being changed. Include
+  defaults, units, targets, return values and effects on hardware where relevant.
+  Use JSDoc and package examples. Where possible, give the exact DLL, C# class
+  and method name, and link to a tracked source file or assembly.
+- Apply equivalent type cleanups across packages. Use `InstanceType<typeof T>`
+  for compiled `typed-struct` instances. Preserve the existing field types for
+  APIs that expose plain data and check the emitted declarations.
+- When a generated method is retained for compatibility, put the decision in
+  the generator inputs or compatibility layer, mark it `@deprecated` and verify
+  that regeneration produces the public method.
+
 ## Internal package dependencies
 
 Use ordinary semver ranges such as `^2.5.1` for dependencies between published
@@ -15,6 +36,9 @@ registry checks pass.
 ## Commit messages
 
 Use Conventional Commits for all commit messages.
+
+Commit each completed, verified logical change separately when implementation
+is requested, unless the user asks to hold commits.
 
 Choose the type by the main purpose of the change. Use `fix` when you can name the specific bug the commit corrects. These entries appear under **Bug Fixes** in the changelog. Use `feat` for new or intentionally enhanced user-facing behavior, including improvements to existing screens.
 
