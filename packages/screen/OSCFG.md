@@ -1,5 +1,7 @@
 # NovaLCT OSCFG backups
 
+<!-- cspell:ignore OSCFG Oscfg Configurator Exportor scrgxmap selfloader -->
+
 An OSCFG file from NovaLCT 5.9.4 is a ZIP of screen topology, sender metadata, receiving-card files and optional monitor data. `loadOscfg` and `decodeOscfg` read its configuration in memory. `saveOscfg` writes a replacement file after encoding and validation succeed. Files under `backup/` use the NovaLCT names and XML schema, including `screen.scr`, `sender.cfg`, `version.cfg`, `selfloader.rcfgx` and `scrgxmap.map`. Monitor files survive a decode and encode cycle. NovaLCT exports can also contain monitoring and cloud-registration data. Supply a `selfloader` file explicitly if the backup should include the editor's current, unassigned RCFGX.
 
 ### Capture and save
@@ -43,3 +45,5 @@ The standalone forms are `exportOscfg(controller, options?)`, `preflightOscfgRes
 Persistence runs only when requested, after all active writes succeed. `persist.receivingCards` sends the acknowledged SPI save to each selected card. `persist.topology` prepares the sender's software-space image during preflight and writes it after the active transfer. `ScreenConfigurator` provides this preparation step, and custom controller wrappers can implement `prepareTopologyPersistence`. A transport error can leave earlier writes active. An acknowledgement confirms the save command. Retention through a device power cycle remains unverified.
 
 The archive structure follows `Nova.LCT.GigabitSystem.LEDScreenConfig.dll` `DataExportor.SaveBackupFiles` and `SaveScreenParams`, and `Nova.Xml.Serialization.XmlSerializableObject.dll` `SerializableDictionary<TKey,TValue>.WriteXml`. Restore follows the addressed BIN workflow in `Nova.LCT.GigabitSystem.LEDScreenConfig.dll` `UCScanBoardPingBoss.btnSaveToHW_Click`. NovaLCT offers optional SPI storage in `SaveToHW2`. This API limits SPI storage to the chosen card addresses.
+
+The original .NET serializers read the generated `sender.cfg` and `scrgxmap.map` in compatibility checks. The TypeScript decoder also read those files as written by the original serializers. The hardware transport tests use simulated replies.

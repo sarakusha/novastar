@@ -60,7 +60,7 @@
     "test:consumer": "tsc -p tests/tsconfig.esm.json && tsc -p tests/tsconfig.cjs.json && node --test tests/mixed-loaders-check.cjs tests/mixed-loaders-check.mjs",
     "test:lint": "pnpm exec eslint src",
     "test:prettier": "prettier \"src/**/*.ts\" --list-different",
-    "test:spelling": "cspell \"{README.md,.github/*.md,src/**/*.ts}\"",
+    "test:spelling": "cspell \"{README.md,OSCFG.md,.github/*.md,src/**/*.ts}\"",
     "test:unit": "jest src",
     "total-check": "rimraf check.log && run-for-every-file --src 'src/**.ts' --not-file 'src/*.test.ts' --run 'echo {{src-file}} >> check.log && tsc --noEmit --diagnostics --ignoreConfig --skipLibCheck --types node,jest --esModuleInterop --target es2021 --module nodenext --moduleResolution nodenext {{src-file}} >> check.log' ",
     "yalc:push": "yalc push",

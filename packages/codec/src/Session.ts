@@ -12,7 +12,7 @@ export interface Session<S extends Duplex = Duplex> {
   readonly connection: Connection<S>;
 
   /**
-   * Is current [connection]{@link Session.connection} active
+   * Whether the session's current connection is active.
    */
   readonly isConnected: boolean;
 

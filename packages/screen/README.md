@@ -175,12 +175,22 @@ UUID and supplies default graphics input dimensions of 1440 × 900. On NSSD cont
 reader also queries the virtual-mode settings. A failure to decode a required section rejects
 the read.
 
+Controller recognition, storage of the complex-screen flag and port counts follow
+NovaLCT 5.9.4's `CustomTransform`. For example, discovery reports 16 ports for
+MCTRL1600 and 20 for MCTRL2000. For AL fiber output, discovery uses the default
+logical-port count of 40. [Controller capability definitions](../native/dll/Nova.LCT.GigabitSystem.DataClass.dll)
+
 `applyTopology(layout)` uses the senders discovered by `readTopology()` or `reload()`.
 It validates the screens, connections and supported routing modes before submitting native
 DVI, port, cabinet and recalculation requests. Each targeted write requires an acknowledgement.
 After success, the configurator's `screens` represent the applied layout. A transport failure
 can leave earlier writes active. Distributor routing and unsupported controller-specific
 modes are rejected before the first write.
+
+For senders with separate video inputs, geometry is calculated per input. On supported
+stereo senders, the live video-source setting selects the horizontal or vertical offset
+for the right eye. NovaLCT reads this setting in `Sender3DService.Get3DModel` in
+`Nova.LCT.GigabitSystem.LEDScreenConfig.dll`.
 
 `persistTopology(layout)` writes cabinet descriptions to sender software space. As with
 `save()`, the library prepares every target image before writing and preserves unrelated NSSD

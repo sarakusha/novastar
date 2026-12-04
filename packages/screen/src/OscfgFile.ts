@@ -40,7 +40,7 @@ const versionFields = [
   'ScanBDType',
   'ScanBDName',
   'ZipFileName',
-] as const;
+] as const satisfies readonly (keyof OscfgVersion)[];
 
 /** Sender metadata in NovaLCT `sender.cfg`. The REDU fields use the vendor's one-based indices. */
 export interface OscfgSenderConfig {
@@ -52,8 +52,21 @@ export interface OscfgSenderConfig {
   redundancy: ReadonlyArray<Readonly<Required<SenderRedundancyInfo>>>;
 }
 
-/** Optional NovaLCT and receiving-card firmware strings from `version.cfg`. */
-export type OscfgVersion = Partial<Record<(typeof versionFields)[number], string>>;
+/** Optional strings recorded by NovaLCT in the backup's version.cfg. */
+export type OscfgVersion = {
+  /** NovaLCT software version used to create the backup. */
+  LCTVersion?: string;
+  /** Receiving-card firmware version. */
+  ScanBDVersion?: string;
+  /** Receiving-card firmware remarks. */
+  ScanBDRemark?: string;
+  /** Receiving-card type recorded by the exporter. */
+  ScanBDType?: string;
+  /** Receiving-card name recorded by the exporter. */
+  ScanBDName?: string;
+  /** ZIP filename recorded by the exporter. */
+  ZipFileName?: string;
+};
 
 /** One validated RCFGX file and the zero-based card addresses assigned to it in `scrgxmap.map`. */
 export interface OscfgReceivingCardGroup {

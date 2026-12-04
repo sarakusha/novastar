@@ -103,6 +103,12 @@ For example, `Chip2200ExtendProperty.RegisterList` decodes to a `Uint8Array`
 and encodes to a base64 string. The generated `Chip2200ExtendPropertyEncoded`
 type describes the encoded form.
 
+`LEDModuleProperty` and `LEDModulePropertyThin` decode the actual lengths of
+`PointTableData` and `ChannelData`. The C# field initializers supply defaults for a
+new module. A loaded module can contain shorter tables. Base64 encoding also supports
+large register tables, including the point map captured from an irregular cabinet.
+[Original receiving-card models](dll/Nova.LCT.GigabitSystem.DataClass.dll)
+
 The full code can be viewed at the [link](https://github.com/sarakusha/novastar/blob/main/packages/screen/src/configs.ts)
 
 ```ts
@@ -151,11 +157,11 @@ export const loadSystemConfig = (pathname: string): SystemParameterConfig => {
 
 ## Troubleshooting
 
-Not all APIs have been automatically converted from decompiled code. In addition,
-the resulting code may contain errors. There is also no description of API,
-and we can only guess about its purpose based on its name.
-Unfortunately, many names may contain syntax and semantic errors (original names are preserved).
-Refer to the decompiled code if in doubt.
+The generator reports unsupported methods during conversion. Search the decompiled
+assembly for the exact method name to check a packet's address, data and overload.
+The published factories retain NovaLCT's original spellings. The screen package
+documents which requests it sends for each configuration operation and identifies the
+corresponding NovaLCT assemblies and methods. [Screen configuration reference](../screen/README.md)
 
 ## Important note
 
