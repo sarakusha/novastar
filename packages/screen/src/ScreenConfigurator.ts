@@ -334,7 +334,7 @@ export default class ScreenConfigurator {
     SlaveSenderIndex?: number;
     SlavePortIndex?: number;
   }[] {
-    if (!toRead && (screen === -1 || this.screens.length === 0))
+    if (!toRead && screen === -1)
       return [
         {
           SenderIndex: AllSenders,
@@ -342,7 +342,7 @@ export default class ScreenConfigurator {
           ScanIndex: AllScanBoards,
         },
       ];
-    if (this.screens.length === 0) return [];
+    if (toRead && this.screens.length === 0) return [];
     const scr = this.screens[screen];
     if (!scr) throw new TypeError(`Invalid screen index: ${screen}`);
     const list = GetScreenPortAddrInfo(scr).flatMap(
@@ -378,16 +378,6 @@ export default class ScreenConfigurator {
   ): Promise<null | boolean> {
     const addresses = this.GetScreenAllPort(screen);
     const value = Buffer.from([overall, red, green, blue, vRed]);
-    if (addresses.length === 0) {
-      const req = new Request(value, true);
-      req.address = AddressMapping.AllBrightnessInfoAddr;
-      req.deviceType = DeviceType.ReceivingCard;
-      req.destination = AllSenders;
-      req.port = AllPorts;
-      req.rcvIndex = AllScanBoards;
-      await this.session.connection.send(req);
-      return true;
-    }
     const results = await series(addresses, async (address) => {
       const req = new Request(value);
       req.address = AddressMapping.AllBrightnessInfoAddr;
