@@ -100,6 +100,15 @@ preserved so it can be found directly in ILSpy.
 | Apply a selected card's BIN | `Nova.LCT.GigabitSystem.LEDScreenConfig.dll` and `Nova.LCT.GigabitSystem.LEDConfigAccessor.dll` | `BINScannerDataSender.SendScannerData` calls `ScanBoradParamAccessor.SendConfigArray`. The overload taking a sender byte, port byte and card index implements the selected address. |
 | Packet layout and legacy screen operations | [Nova.Equipment.Protocol.TGProtocol.dll](../native/dll/Nova.Equipment.Protocol.TGProtocol.dll) | Search `TGProtocolParser` for the native method named in the JSDoc, for example `ReadAllStatus`, `ReadGlobalBrightness`, `SetGamma` or `SetReturnFactoryValues`. |
 
+The edited repository fixtures were also read with the installed Windows assemblies
+from NovaLCT 5.9.4. `SoftWareSpaceAnalyser.ArrayToDviScreenInfo` returned a DVI width
+of 1664, 15 cards, the name `Lab 594` and a width of 68 for the edited receiver.
+`SystemParameterConfigXmlSerializer.Get().Deserialize` read the SCFG frame rate of 48.
+For the XML-only RCFGX, the BIN contained `00 00` and
+`CustomTransform.LoadScanProFileBySuffix` read the XML as a 200-pixel-wide card with
+brightness 42 and chip properties of type `Chip2053ExtendPropety`.
+[Receiving-card model and XML reader](../native/dll/Nova.LCT.GigabitSystem.DataClass.dll)
+
 ### NCP cabinet packages
 
 `@novastar/screen` can inspect and decode current NovaLCT cabinet (`.ncp`)
