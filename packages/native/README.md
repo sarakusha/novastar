@@ -149,6 +149,12 @@ the original binary libraries. All useful content is automatically generated fro
 code of binary libraries in `generated` folder.
 A description of the generated API is also available [here](https://sarakusha.github.io/novastar/modules/_novastar_native.html).
 
+The checked-in DLLs come from NovaLCT V5.9.4. The assemblies at the root of
+`dll/` come from the application's `Bin/` directory, including `TGDataManager.dll`,
+which defines addresses and register lengths for receiving cards. `dll/ChipLib/`
+contains the DLLs directly under `Bin/ChipLib/`. Some companion tools ship their own
+copies of these assemblies under different paths.
+
 ## Development
 
 From the repository root, select Node.js 26 LTS, install the workspace dependencies and build the codec used by the generator.
