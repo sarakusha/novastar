@@ -2,8 +2,8 @@ import { LEDDisplyTypeEnum } from '@novastar/native/LEDDisplyType';
 import { SimpleLEDDisplayInfo } from '@novastar/native/SimpleLEDDisplayInfo';
 import { VirtualModeTypeEnum } from '@novastar/native/VirtualModeType';
 import debugFactory from 'debug';
-import { isLeft } from 'fp-ts/Either';
-import { PathReporter } from 'io-ts/PathReporter';
+import { isLeft } from 'fp-ts/lib/Either.js';
+import { PathReporter } from 'io-ts/lib/PathReporter.js';
 import { ExtractType, Struct, typed } from 'typed-struct';
 
 import { PortInfo } from './PortInfo';

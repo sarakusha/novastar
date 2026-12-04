@@ -1,6 +1,6 @@
 import { ScreenPortAddrInfo } from '@novastar/native/ScreenPortAddrInfo';
 import { makeStruct } from '@novastar/native/common';
-import sumBy from 'lodash/sumBy';
+import sumBy from 'lodash/sumBy.js';
 
 import GetScreenPortAddrInfo from './GetScreenPortAddrInfo';
 import { groupByProps, hasProps, LEDDisplayInfo } from './common';

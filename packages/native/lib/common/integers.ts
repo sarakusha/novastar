@@ -2,9 +2,9 @@
 
 // import { Buffer } from 'buffer';
 
-import { Chain, isLeft } from 'fp-ts/Either';
+import { Chain, isLeft } from 'fp-ts/lib/Either.js';
 import * as t from 'io-ts';
-import { PathReporter } from 'io-ts/PathReporter';
+import { PathReporter } from 'io-ts/lib/PathReporter.js';
 import {
   BigIntFromString,
   BooleanFromString,

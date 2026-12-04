@@ -1,6 +1,6 @@
 import { LEDDisplyTypeEnum } from '@novastar/native/LEDDisplyType';
 import { ScreenDataInSoftSpace } from '@novastar/native/ScreenDataInSoftSpace';
-import sortBy from 'lodash/sortBy';
+import sortBy from 'lodash/sortBy.js';
 
 /**
  * Nova.LCT.GigabitSystem.CommonInfoAccessor.dll

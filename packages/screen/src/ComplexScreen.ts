@@ -1,8 +1,8 @@
 import { ComplexLEDDisplayInfo } from '@novastar/native/ComplexLEDDisplayInfo';
 import { LEDDisplyTypeEnum } from '@novastar/native/LEDDisplyType';
 import { VirtualModeTypeEnum } from '@novastar/native/VirtualModeType';
-import { isLeft } from 'fp-ts/Either';
-import { PathReporter } from 'io-ts/PathReporter';
+import { isLeft } from 'fp-ts/lib/Either.js';
+import { PathReporter } from 'io-ts/lib/PathReporter.js';
 import { ExtractType, Struct, typed } from 'typed-struct';
 
 import { ComplexRegionInfo } from './ComplexRegionInfo';

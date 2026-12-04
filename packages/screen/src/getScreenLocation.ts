@@ -1,6 +1,6 @@
 import type { Point } from '@novastar/native/common';
-import last from 'lodash/last';
-import sortBy from 'lodash/sortBy';
+import last from 'lodash/last.js';
+import sortBy from 'lodash/sortBy.js';
 
 import { hasProps, isSimpleScreen, isStandardScreen, LEDDisplayInfo } from './common';
 

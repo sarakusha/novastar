@@ -25,10 +25,10 @@ import { TestModeEnum } from '@novastar/native/TestMode';
 import { VirtualModeTypeEnum } from '@novastar/native/VirtualModeType';
 import { makeStruct, UInt16 } from '@novastar/native/common';
 import debugFactory from 'debug';
-import { isLeft } from 'fp-ts/Either';
+import { isLeft } from 'fp-ts/lib/Either.js';
 import * as t from 'io-ts';
-import { PathReporter } from 'io-ts/PathReporter';
-import range from 'lodash/range';
+import { PathReporter } from 'io-ts/lib/PathReporter.js';
+import range from 'lodash/range.js';
 
 import { isValidScanBdProp, isValidStandardLedModuleProp } from './CommonCalculator';
 import ConfigurationError from './ConfigurationError';

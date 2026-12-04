@@ -1,6 +1,6 @@
 import { ScreenPortAddrInfo } from '@novastar/native/ScreenPortAddrInfo';
 import { makeStruct } from '@novastar/native/common';
-import range from 'lodash/range';
+import range from 'lodash/range.js';
 
 import {
   groupByProps,

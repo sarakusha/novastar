@@ -6,7 +6,7 @@ import { SystemParameterConfig } from '@novastar/native/SystemParameterConfig';
 import Zip from 'adm-zip';
 import debugFactory from 'debug';
 import { type X2jOptions, XMLParser } from 'fast-xml-parser';
-import { isLeft } from 'fp-ts/Either';
+import { isLeft } from 'fp-ts/lib/Either.js';
 import * as t from 'io-ts';
 
 import { decodeGraphicsDVIPortInfo } from './DVIInfo';

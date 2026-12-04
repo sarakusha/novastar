@@ -2,10 +2,7 @@
   "extends": "../../tsconfig-settings.json",
   "compilerOptions": {
     "sourceMap": true,
-    "inlineSourceMap": false,
-    "paths": {
-      "fp-ts/Either": ["../../no"]
-    }
+    "inlineSourceMap": false
   },
   "include": ["generated/**/*.ts", "lib/common/**/*.ts"],
   "exclude": ["node_modules/**", "decompiled/**", "obj/**", "bin/**", "dll/**", "src/**", "generated/Session.ts"],

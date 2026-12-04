@@ -5,7 +5,7 @@ import { LEDDisplyTypeEnum } from '@novastar/native/LEDDisplyType';
 import { ScanBoardConnectTypeEnum } from '@novastar/native/ScanBoardConnectType';
 import { SimpleLEDDisplayInfo } from '@novastar/native/SimpleLEDDisplayInfo';
 import { StandardLEDDisplayInfo } from '@novastar/native/StandardLEDDisplayInfo';
-import groupBy from 'lodash/groupBy';
+import groupBy from 'lodash/groupBy.js';
 
 /**
  * 'Not Empty' type guard
