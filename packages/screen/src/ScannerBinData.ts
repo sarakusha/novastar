@@ -6,6 +6,7 @@ import { crc16 } from './common';
 import findKnownAddresses from './findKnownAddresses';
 
 export const ScannerBinDataFlag = 'RCCB';
+const scannerBinSignature = Buffer.from(ScannerBinDataFlag, 'ascii');
 
 /**
  * RCCB
@@ -22,8 +23,11 @@ export const ScannerBinData = new Struct('ScannerBinData')
 export type ScannerBinData = ExtractType<typeof ScannerBinData, false>;
 
 export const decodeScannerBinData = (buffer: Buffer): SendParam[] => {
-  const { header, crc: binCrc, length, data } = new ScannerBinData(buffer);
-  if (header !== ScannerBinDataFlag) throw new Error('Invalid ScannerBinData header');
+  // typed-struct initializes string decoding asynchronously.
+  if (!buffer.subarray(0, scannerBinSignature.length).equals(scannerBinSignature)) {
+    throw new Error('Invalid ScannerBinData header');
+  }
+  const { crc: binCrc, length, data } = new ScannerBinData(buffer);
   if (length !== buffer.length) throw new Error('Invalid ScannerBinData length');
   if (crc16(data, 0x5555) !== binCrc) throw new Error('Invalid ScannerBinData CRC');
   const params: SendParam[] = [];
