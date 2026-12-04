@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const test = require('node:test');
 const t = require('io-ts');
 
-const { Base64, withDefault, xmlSubtypeUnion } = require('@novastar/native/common');
+const { Base64, XMLArray, withDefault, xmlSubtypeUnion } = require('@novastar/native/common');
 
 const tag = '@_xsi:type';
 const base = t.exact(t.type({ enabled: withDefault(t.boolean, false) }));
@@ -73,4 +73,20 @@ test('encoding a nested subtype transforms its bytes and keeps the untagged base
   );
   assert.ok(container.is(decoded.right));
   assert.deepEqual(container.encode(decoded.right), input);
+});
+
+
+test('exposes the XML element name and selected codec without changing validation or encoding', () => {
+  const list = XMLArray(t.number, 'int');
+  const subtype = t.intersection([base, t.type({ list })]);
+  const union = xmlSubtypeUnion('ChipBase', base, { ChipA: subtype });
+  assert.equal(union.selectXmlSubtype(undefined), base);
+  assert.equal(union.selectXmlSubtype('ChipBase'), base);
+  assert.equal(union.selectXmlSubtype('ChipA'), subtype);
+  assert.equal(union.selectXmlSubtype('__proto__'), undefined);
+  assert.equal(union.selectXmlSubtype('ChipA').types[1].props.list.xmlItemName, 'int');
+  const input = { [tag]: 'ChipA', enabled: false, list: { int: [1, 2] } };
+  const value = { [tag]: 'ChipA', enabled: false, list: [1, 2] };
+  assert.deepEqual(union.decode(input), t.success(value));
+  assert.deepEqual(union.encode(value), value);
 });

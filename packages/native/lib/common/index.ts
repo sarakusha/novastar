@@ -39,28 +39,35 @@ const toArray = <T>(value: T | T[]): T[] => (Array.isArray(value) ? value : [val
 const capitalizeFirstLetter = <T extends string>(str: T): Capitalize<T> =>
   `${str.charAt(0).toUpperCase()}${str.slice(1)}` as Capitalize<T>;
 
-export const XMLArray = <C extends t.Mixed>(item: C, itemTypeName: string): t.ArrayC<C> =>
-  new t.ArrayType(
-    `${capitalizeFirstLetter(itemTypeName)}Array`,
-    (u): u is Array<t.TypeOf<C>> => t.UnknownArray.is(u) && u.every(item.is),
-    (u, c) =>
-      !u
-        ? t.success([])
-        : pipe(
-            t
-              .array(item)
-              .validate(
-                toArray(
-                  Object.prototype.hasOwnProperty.call(u, itemTypeName)
-                    ? (u as Record<string, unknown>)[itemTypeName]
-                    : u
+/** Decode the elements of a .NET XML array and expose the item tag for XML serialization. */
+export const XMLArray = <C extends t.Mixed>(
+  item: C,
+  itemTypeName: string
+): t.ArrayC<C> & { readonly xmlItemName: string } =>
+  Object.assign(
+    new t.ArrayType(
+      `${capitalizeFirstLetter(itemTypeName)}Array`,
+      (u): u is Array<t.TypeOf<C>> => t.UnknownArray.is(u) && u.every(item.is),
+      (u, c) =>
+        !u
+          ? t.success([])
+          : pipe(
+              t
+                .array(item)
+                .validate(
+                  toArray(
+                    Object.prototype.hasOwnProperty.call(u, itemTypeName)
+                      ? (u as Record<string, unknown>)[itemTypeName]
+                      : u
+                  ),
+                  c
                 ),
-                c
-              ),
-            chain(a => t.success(a))
-          ),
-    item.encode === t.identity ? t.identity : a => a.map(item.encode),
-    item
+              chain(a => t.success(a))
+            ),
+      item.encode === t.identity ? t.identity : a => a.map(item.encode),
+      item
+    ),
+    { xmlItemName: itemTypeName }
   );
 type Mix<A, B> = {
   [P in keyof (A | B)]: A[P] | B[P];

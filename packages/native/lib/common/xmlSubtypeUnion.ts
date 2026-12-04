@@ -21,6 +21,11 @@ export type XMLSubtypeOutput<
       [Tag in keyof Variants & string]: t.OutputOf<Variants[Tag]> & { [xmlType]: Tag };
     }[keyof Variants & string];
 
+type XmlSubtypeCodec<Value, Output> = t.Type<Value, Output> & {
+  /** Resolve the base or registered .NET XML subtype used by this codec. */
+  selectXmlSubtype(tag: unknown): t.Mixed | undefined;
+};
+
 // Keep the discriminator even when an exact codec strips attributes it does not declare.
 function preserveTag(value: Record<string, unknown>, tag: unknown) {
   return value[xmlType] === tag ? value : { ...value, [xmlType]: tag };
@@ -34,7 +39,7 @@ export function xmlSubtypeUnion<
   name: Name,
   base: Base,
   variants: Variants,
-): t.Type<XMLSubtype<Name, Base, Variants>, XMLSubtypeOutput<Name, Base, Variants>> {
+): XmlSubtypeCodec<XMLSubtype<Name, Base, Variants>, XMLSubtypeOutput<Name, Base, Variants>> {
   type Value = XMLSubtype<Name, Base, Variants>;
   type Output = XMLSubtypeOutput<Name, Base, Variants>;
   const selectCodec = (tag: unknown): t.Mixed | undefined => {
@@ -47,7 +52,7 @@ export function xmlSubtypeUnion<
       ? `Unknown xsi:type ${JSON.stringify(tag)} for ${name}`
       : `Invalid xsi:type for ${name}`;
 
-  return new t.Type<Value, Output>(
+  const codec = new t.Type<Value, Output>(
     name,
     (value): value is Value =>
       t.UnknownRecord.is(value) && selectCodec(value[xmlType])?.is(value) === true,
@@ -70,4 +75,5 @@ export function xmlSubtypeUnion<
       return preserveTag(codec.encode(value), tag) as Output;
     },
   );
+  return Object.assign(codec, { selectXmlSubtype: selectCodec });
 }
