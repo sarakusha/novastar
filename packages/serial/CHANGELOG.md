@@ -1,5 +1,16 @@
 # Change Log
 
+## 3.0.0
+
+### Major Changes
+
+- The configuration store now uses `conf@16`, which requires Node.js 22 or later. CommonJS consumers need a Node.js release with synchronous `require(esm)` enabled by default, such as 22.12.0 or later in the 22.x series.
+
+### Patch Changes
+
+- Updated dependencies [f6e78cc]
+  - @novastar/codec@3.0.0
+
 ## 2.2.1
 
 ### Patch Changes

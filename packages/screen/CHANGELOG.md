@@ -1,5 +1,37 @@
 # Change Log
 
+## 3.0.0
+
+### Major Changes
+
+- The SCR decoder returns a list of DVI extensions when the file contains them. Code that reads `ScrConfig.dviExtends` should handle an array. The encoder also accepts a single extension.
+
+### Minor Changes
+
+- 9b65316: Show or hide cabinet Ethernet port and chain-position labels using NovaLCT Mapping.
+- 586f994: Read one receiving card into a NovaLCT RCFGX, including its live register data and
+  the XML properties recognized by the library. Support the NovaLCT 5.9.4 driver
+  catalog and native buffer requests for port coordinate tables. Read and apply screen
+  topologies, export OSCFG backups, and restore selected compatible sections with
+  explicit persistence.
+- 7514ed3: Inspect the configured calibration source and module flash on one receiving card. Restore normal brightness and chroma coefficients from its LED modules into RAM, with optional persistence to the receiving card.
+- f45ad1a: Diagnose individual sender and receiving-card addresses and compare a running
+  card's configuration with an RCFGX. Compile and send supported ICN2053 brightness
+  edits using the original register data from a file or a card capture.
+- 51f939e: Read and write NovaLCT SCFG, SCR and RCFGX files, and apply an unchanged RCFGX binary
+  to an explicitly addressed receiving card. Preserve other sender software-space sections
+  when saving topology. Unknown screen write targets now reject before sending a request.
+
+### Patch Changes
+
+- Updated dependencies [586f994]
+- Updated dependencies [b6ee9e6]
+- Updated dependencies [f6e78cc]
+  - @novastar/native@3.0.0
+  - @novastar/codec@3.0.0
+  - @novastar/net@3.0.0
+  - @novastar/serial@3.0.0
+
 ## 2.5.2
 
 ### Patch Changes

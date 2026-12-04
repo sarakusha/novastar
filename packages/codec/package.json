@@ -1,6 +1,6 @@
 {
   "name": "@novastar/codec",
-  "version": "2.2.3",
+  "version": "3.0.0",
   "description": "Core API for communication with devices using NovaStar protocol",
   "author": "Andrei Sarakeev <sarakusha@gmail.com>",
   "main": "dist/index.cjs",
@@ -82,6 +82,5 @@
   "sideEffects": false,
   "publishConfig": {
     "access": "public"
-  },
-  "gitHead": "f13c5bd88cc8c87c92f904541e5cdcbefa81b773"
+  }
 }

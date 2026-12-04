@@ -1,5 +1,13 @@
 # Change Log
 
+## 3.0.0
+
+### Patch Changes
+
+- Open the session when the TCP connection is established and reuse it until close.
+- Updated dependencies [f6e78cc]
+  - @novastar/codec@3.0.0
+
 ## 2.2.3
 
 ### Patch Changes

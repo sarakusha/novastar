@@ -1,6 +1,6 @@
 {
   "name": "@novastar/serial",
-  "version": "2.2.1",
+  "version": "3.0.0",
   "description": "Serial binding for @novastar/codec",
   "license": "MIT",
   "author": "Andrei Sarakeev <sarakusha@gmail.com>",
@@ -27,7 +27,7 @@
     "directory": "packages/serial"
   },
   "dependencies": {
-    "@novastar/codec": "^2.2.1",
+    "@novastar/codec": "^3.0.0",
     "@serialport/bindings-cpp": "^13.0.1",
     "conf": "^16.0.0",
     "serialport": "^13.0.0",
@@ -70,6 +70,5 @@
   "sideEffects": false,
   "publishConfig": {
     "access": "public"
-  },
-  "gitHead": "f13c5bd88cc8c87c92f904541e5cdcbefa81b773"
+  }
 }

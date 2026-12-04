@@ -292,7 +292,7 @@ importers:
   packages/native:
     dependencies:
       '@novastar/codec':
-        specifier: ^2.2.1
+        specifier: ^3.0.0
         version: link:../codec
       fp-ts:
         specifier: ^2.16.11
@@ -320,7 +320,7 @@ importers:
   packages/net:
     dependencies:
       '@novastar/codec':
-        specifier: ^2.2.3
+        specifier: ^3.0.0
         version: link:../codec
       debug:
         specifier: ^4.3.3
@@ -332,16 +332,16 @@ importers:
   packages/screen:
     dependencies:
       '@novastar/codec':
-        specifier: ^2.2.1
+        specifier: ^3.0.0
         version: link:../codec
       '@novastar/native':
-        specifier: ^2.5.1
+        specifier: ^3.0.0
         version: link:../native
       '@novastar/net':
-        specifier: ^2.2.1
+        specifier: ^3.0.0
         version: link:../net
       '@novastar/serial':
-        specifier: ^2.2.1
+        specifier: ^3.0.0
         version: link:../serial
       '@sarakusha/lzma':
         specifier: ^2.3.4
@@ -387,7 +387,7 @@ importers:
   packages/serial:
     dependencies:
       '@novastar/codec':
-        specifier: ^2.2.1
+        specifier: ^3.0.0
         version: link:../codec
       '@serialport/bindings-cpp':
         specifier: ^13.0.1
@@ -408,7 +408,7 @@ importers:
   packages/taurus:
     dependencies:
       '@novastar/codec':
-        specifier: ^2.2.3
+        specifier: ^3.0.0
         version: link:../codec
       typed-struct:
         specifier: ^2.7.3

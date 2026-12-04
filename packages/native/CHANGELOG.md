@@ -1,5 +1,29 @@
 # Change Log
 
+## 3.0.0
+
+### Major Changes
+
+- b6ee9e6: Generate request factories and chip configuration codecs from NovaLCT 5.9.4.
+  Keep the legacy brightness, resolution and hardware-function requests available
+  as deprecated methods. NovaLCT now uses `NSCardTypeEnum.T10_O` and `T20_O` for
+  the previous T10 and T20 hardware IDs. The names `T10` and `T20` refer to the
+  newer IDs. In `AutoSetStepTypeEnum`, `New_ChannelChoice` now occupies ID 12,
+  shifting the steps from `New_RGBMapping` through `None` to IDs 13–19.
+
+### Minor Changes
+
+- 586f994: Read one receiving card into a NovaLCT RCFGX, including its live register data and
+  the XML properties recognized by the library. Support the NovaLCT 5.9.4 driver
+  catalog and native buffer requests for port coordinate tables. Read and apply screen
+  topologies, export OSCFG backups, and restore selected compatible sections with
+  explicit persistence.
+
+### Patch Changes
+
+- Updated dependencies [f6e78cc]
+  - @novastar/codec@3.0.0
+
 ## 2.5.1
 
 ### Patch Changes

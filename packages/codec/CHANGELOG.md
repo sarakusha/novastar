@@ -1,5 +1,13 @@
 # Change Log
 
+## 3.0.0
+
+### Patch Changes
+
+- Share session and connection constructors across CommonJS and ES modules so both loaders see the same session extensions.
+- f6e78cc: Preserve the first response header byte when a serial or TCP stream splits
+  the header between reads. This prevents a valid reply from timing out.
+
 ## 2.2.3
 
 ### Patch Changes

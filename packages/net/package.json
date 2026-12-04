@@ -1,6 +1,6 @@
 {
   "name": "@novastar/net",
-  "version": "2.2.3",
+  "version": "3.0.0",
   "description": "Network binding for @novastar/codec",
   "main": "dist/net.cjs",
   "types": "dist/net.d.mts",
@@ -62,11 +62,10 @@
     "access": "public"
   },
   "dependencies": {
-    "@novastar/codec": "^2.2.3",
+    "@novastar/codec": "^3.0.0",
     "tiny-typed-emitter": "^2.1.0"
   },
   "peerDependencies": {
     "debug": "^4.3.3"
-  },
-  "gitHead": "f13c5bd88cc8c87c92f904541e5cdcbefa81b773"
+  }
 }

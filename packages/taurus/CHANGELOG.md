@@ -1,5 +1,12 @@
 # @novastar/taurus
 
+## 0.4.2
+
+### Patch Changes
+
+- Updated dependencies [f6e78cc]
+  - @novastar/codec@3.0.0
+
 ## 0.4.1
 
 ### Patch Changes
