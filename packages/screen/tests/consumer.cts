@@ -12,3 +12,9 @@ const tryRead: Promise<codec.Packet | null> = configurator.session.tryReadIsHasD
 
 // @ts-expect-error This native method is outside the subset selected by screen.
 session.ReadMGCoefData(0, 0, 0);
+
+const target: screen.ReceivingCardTarget = { sender: 0, port: 1, receivingCard: 2 };
+const config = screen.loadReceivingCardConfig('receiver.rcfgx');
+const applied: Promise<void> = configurator.applyReceivingCardConfig(target, config);
+const direct: Promise<void> = screen.applyReceivingCardConfig(session, target, config);
+const topology: Buffer = screen.encodeScreenConfig(screen.loadScreenConfig('screen.scr'));

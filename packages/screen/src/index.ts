@@ -83,3 +83,6 @@ export { getNcpDataGroupMapping, reorderNcpDataGroupBlocks } from './NcpDataGrou
 export type { NcpDataGroupBlock, NcpDataGroupMapping } from './NcpDataGroupMapping';
 export { sendNcpCabinetConfig } from './NcpSender';
 export type { NcpSendOptions, NcpSendProgress, NcpTarget } from './NcpSender';
+
+export { applyReceivingCardConfig } from './RcfgxSender';
+export type { ReceivingCardTarget } from './RcfgxSender';

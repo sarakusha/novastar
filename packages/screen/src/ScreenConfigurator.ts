@@ -47,6 +47,8 @@ import {
   ReduFlag,
   RedundancyInfo,
 } from './RedundancyInfo';
+import { applyReceivingCardConfig, type ReceivingCardTarget } from './RcfgxSender';
+import type { ReceivingCardConfig } from './ReceivingCardConfig';
 import { ScreenConfigInfo } from './ScreenConfigInfo';
 import Session, { SessionAPI } from './Session';
 import { prepareScreenSoftSpace, readSoftSpaceScreens } from './ScreenSoftSpace';
@@ -61,7 +63,7 @@ import {
   LEDDisplayInfo,
   minimax,
 } from './common';
-import { decodeScreenConfig } from './configs';
+import { decodeScreenConfig } from './screenConfigFile';
 import convertLEDDisplayInfoToScreenDataInSoftSpace from './convertLEDDisplayInfoToScreenDataInSoftSpace';
 import convertScreenDataInSoftSpaceToLEDDisplayInfo from './convertScreenDataInSoftSpaceToLEDDisplayInfo';
 import enumerateDevices from './enumerator';
@@ -156,6 +158,17 @@ export default class ScreenConfigurator {
    * Save screen configurations to devices.
    */
   save: () => Promise<void> = this.queue(this.saveImpl);
+
+  /**
+   * Apply the original RCFGX BIN to one physical card, waiting for each native write.
+   * Sender, port and receivingCard must be explicit, zero-based indices.
+   * A device error stops the sequence. Earlier writes may already be active.
+   * @see Nova.LCT.GigabitSystem.LEDConfigAccessor.dll — ScanBoradParamAccessor.SendConfigArray
+   */
+  applyReceivingCardConfig = this.queue(
+    (target: ReceivingCardTarget, config: ReceivingCardConfig) =>
+      applyReceivingCardConfig(this.session, target, config),
+  );
 
   ReadHWStatus: ScreenReadAsyncGenerator<ReturnType<HWStatus['toJSON']>> = this.createReadGenerator(
     'ReadAllStatus',
@@ -448,15 +461,17 @@ export default class ScreenConfigurator {
     }[name].bind(this);
   }
 
-  protected queue<A, R>(
-    func: (this: ScreenConfigurator, ...args: A[]) => Promise<R>,
-  ): (...args: A[]) => Promise<R> {
-    return (...args) =>
-      new Promise((resolve, reject) => {
-        this.#ready = this.#ready
-          .finally()
-          .then(() => func.apply(this, args).then(resolve, reject));
-      });
+  protected queue<Args extends unknown[], R>(
+    func: (this: ScreenConfigurator, ...args: Args) => Promise<R>,
+  ): (...args: Args) => Promise<R> {
+    return (...args) => {
+      const result = this.#ready.then(() => func.apply(this, args));
+      this.#ready = result.then(
+        () => undefined,
+        () => undefined,
+      );
+      return result;
+    };
   }
 
   /**

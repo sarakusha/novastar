@@ -12,3 +12,16 @@ const tryRead: Promise<Packet | null> = configurator.session.tryReadIsHasDVI(0);
 
 // @ts-expect-error This native method is outside the subset selected by screen.
 session.ReadMGCoefData(0, 0, 0);
+
+import {
+  applyReceivingCardConfig,
+  loadReceivingCardConfig,
+  loadScreenConfig,
+  encodeScreenConfig,
+  type ReceivingCardTarget,
+} from '@novastar/screen';
+const target: ReceivingCardTarget = { sender: 0, port: 1, receivingCard: 2 };
+const config = loadReceivingCardConfig('receiver.rcfgx');
+const applied: Promise<void> = configurator.applyReceivingCardConfig(target, config);
+const direct: Promise<void> = applyReceivingCardConfig(session, target, config);
+const topology: Buffer = encodeScreenConfig(loadScreenConfig('screen.scr'));
