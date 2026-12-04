@@ -7,6 +7,7 @@ import { ScanBoardProperty } from '@novastar/native/ScanBoardProperty';
 import Zip from 'adm-zip';
 
 import { ConfigXml, encodeNewConfigXml, encodeObservedConfigXml } from './ConfigXml';
+import { compileRcfgxEdits, isBrightnessField } from './RcfgxCompiler';
 import type { ReceivingCardReadbackProperty } from './ReceivingCardPropertyReadback';
 import type { SendParam } from './ScanBdRecordNoSendParams';
 import { decodeScannerBinData } from './ScannerBinData';
@@ -29,7 +30,7 @@ export interface ReceivingCardConfigSaveOptions {
  * @see `Nova.LCT.GigabitSystem.LEDScreenConfig.dll`, `RcfgxOperation.GetScanBordInfo`.
  */
 export class ReceivingCardConfig {
-  /** Native receiving-card properties. These can be edited in place for XML-only export. */
+  /** Editable native model. A paired ICN2053 RCCB can compile six byte-valued brightness settings. */
   readonly property: ScanBoardProperty;
   readonly #bytes: Buffer;
   readonly #xmlEntry: string;
@@ -52,11 +53,14 @@ export class ReceivingCardConfig {
     this.#rccb = rccb;
   }
 
-  /** A defensive RCCB copy, available only while its paired XML properties are unchanged. */
+  /**
+   * Fresh sendable RCCB bytes, including supported edits. Returns undefined for XML-only files.
+   * Unsupported edits to a paired configuration throw before any hardware access.
+   */
   get binary(): Buffer | undefined {
     if (!this.#rccb) return undefined;
-    this.#assertUnchanged();
-    return Buffer.from(this.#rccb);
+    if (!this.#xml.hasChanged(this.property)) return Buffer.from(this.#rccb);
+    return compileRcfgxEdits(this.#xml.originalValue(), this.property, this.#rccb);
   }
 
   /**
@@ -128,43 +132,67 @@ export class ReceivingCardConfig {
   }
 
   /**
-   * Encode the archive, rejecting an edited XML and stale RCCB pair by default.
+   * Encode the original or edited RCFGX archive. With a paired ICN2053 RCCB, supported changes
+   * to Brightness, RedBright, GreenBright, BlueBright, VRedBright and RealBrightnessOf2053 are
+   * compiled into the BIN. Each accepts an integer from 0 to 255. Unchanged files round-trip
+   * byte for byte. Set discardBinary to export any valid native XML model with the XML-only marker.
    * @see `Nova.LCT.GigabitSystem.LEDScreenConfig.dll`, `BackUpFileSaver.SaveScanProToFile`.
    * @see `Nova.LCT.GigabitSystem.LEDScreenConfig.dll`, `RcfgxOperation.SaveScanProToFile` for XML-only export.
    */
   encode({ discardBinary = false }: ReceivingCardConfigSaveOptions = {}): Buffer {
-    const edited = this.#xml.hasChanged(this.property);
-    if (edited && this.#rccb && !discardBinary) {
-      throw new TypeError(
-        'Receiving-card properties changed; use discardBinary for XML-only export',
-      );
-    }
-    if (!edited && (!discardBinary || !this.#rccb)) return Buffer.from(this.#bytes);
+    if (!this.#xml.hasChanged(this.property) && (!discardBinary || !this.#rccb))
+      return Buffer.from(this.#bytes);
+    return this.#encodeArchive(discardBinary ? noRccb : (this.binary ?? noRccb));
+  }
 
+  #encodeArchive(binary: Buffer): Buffer {
     const zip = new Zip(Buffer.from(this.#bytes), { noSort: true });
-    if (edited) zip.updateFile(this.#xmlEntry, this.#xml.encode(this.property));
-    if (discardBinary && this.#binEntry) zip.updateFile(this.#binEntry, noRccb);
-    if (!this.#binEntry) {
+    if (this.#xml.hasChanged(this.property))
+      zip.updateFile(this.#xmlEntry, this.#xml.encode(this.property));
+    if (this.#binEntry) zip.updateFile(this.#binEntry, binary);
+    else {
       const xmlEntry = path.posix.parse(this.#xmlEntry);
-      zip.addFile(path.posix.join(xmlEntry.dir, `${xmlEntry.name}.bin`), noRccb);
+      zip.addFile(path.posix.join(xmlEntry.dir, `${xmlEntry.name}.bin`), binary);
     }
     return zip.toBuffer();
   }
 
-  #assertUnchanged(): void {
-    if (this.#xml.hasChanged(this.property)) {
-      throw new TypeError('Receiving-card properties changed; the original RCCB cannot be applied');
+  /**
+   * Create an independent sendable configuration from this file and its current model.
+   * Paired files use their own RCCB. XML-only files require their unchanged original ICN2053
+   * configuration as baseline. Source XML outside the six supported brightness settings must
+   * match, including vendor extensions. The returned archive retains this file's additional
+   * entries and XML representation. Performs no hardware I/O and leaves both inputs untouched.
+   * @see Nova.LCT.GigabitSystem.LEDConfigAccessor.dll — ScannerPropertyWriterNew.SendParametersToAllScanBd
+   * @see Nova.LCT.GigabitSystem.LEDScreenConfig.dll — ScannerRcfgxDataSaver.GetScannerBinData
+   */
+  compile(baseline?: ReceivingCardConfig): ReceivingCardConfig {
+    let encoded: Buffer;
+    if (this.#rccb) {
+      if (baseline && baseline !== this) throw new TypeError('Paired RCFGX already has a baseline');
+      encoded = this.encode();
+    } else {
+      if (!baseline || !baseline.#rccb || baseline.#xml.hasChanged(baseline.property))
+        throw new TypeError('XML-only RCFGX compilation requires an unchanged paired baseline');
+      if (!this.#xml.matchesSourceExcept(baseline.#xml, isBrightnessField))
+        throw new TypeError('XML-only RCFGX does not match the baseline source XML');
+      const binary = compileRcfgxEdits(baseline.property, this.property, baseline.#rccb);
+      encoded = this.#encodeArchive(binary);
     }
+    const result = ReceivingCardConfig.decode(encoded);
+    result.getParameters();
+    return result;
   }
 
   /**
-   * Return fresh register data for unchanged XML paired with a validated RCCB.
+   * Return independent RCCB records in hardware send order. A paired ICN2053 file can compile
+   * supported brightness edits. XML-only files require compilation with a matching paired baseline.
    * @see `Nova.LCT.GigabitSystem.LEDConfigAccessor.dll`, `ScanBoradParamAccessor.SendConfigArray`.
    */
   getParameters(): SendParam[] {
-    this.#assertUnchanged();
-    if (!this.#rccb) throw new TypeError('RCFGX does not contain sendable RCCB data');
-    const parameters = decodeScannerBinData(this.#rccb);
+    const binary = this.binary;
+    if (!binary) throw new TypeError('RCFGX does not contain sendable RCCB data');
+    const parameters = decodeScannerBinData(binary);
     if (!parameters.some(({ data }) => data.length)) {
       throw new TypeError('RCFGX does not contain sendable RCCB data');
     }
@@ -208,7 +236,17 @@ export const saveReceivingCardConfig = (
 };
 
 /**
- * Extract validated RCCB records. Files without RCCB or with edits to their XML cannot be sent.
+ * Compile the current model into an independent sendable RCFGX. A paired file uses its own
+ * records. An XML-only file requires its unchanged original paired ICN2053 baseline. Performs no I/O.
+ * @see ReceivingCardConfig.compile
+ */
+export const compileReceivingCardConfig = (
+  config: ReceivingCardConfig,
+  baseline?: ReceivingCardConfig,
+): ReceivingCardConfig => config.compile(baseline);
+
+/**
+ * Extract validated RCCB records, including compiled brightness edits in paired ICN2053 files.
  * @see `Nova.LCT.GigabitSystem.LEDConfigAccessor.dll`, `ScanBoradParamAccessor.SendConfigArray`.
  */
 export const getReceivingCardParameters = (config: ReceivingCardConfig): SendParam[] =>

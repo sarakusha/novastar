@@ -58,6 +58,7 @@ export {
 export type { SystemParameterConfig } from '@novastar/native/SystemParameterConfig';
 export {
   ReceivingCardConfig,
+  compileReceivingCardConfig,
   decodeReceivingCardConfig,
   loadReceivingCardConfig,
   encodeReceivingCardConfig,

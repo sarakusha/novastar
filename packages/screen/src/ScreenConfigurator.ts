@@ -66,11 +66,11 @@ import {
   withOscfgAccess,
 } from './Oscfg';
 import type { OscfgConfig } from './OscfgFile';
-import { applyReceivingCardConfig } from './RcfgxSender';
+import { applyReceivingCardParameters } from './RcfgxSender';
 import { assertReceivingCardTarget, type ReceivingCardTarget } from './ReceivingCardTarget';
-import { verifyReceivingCardParameters, type ReceivingCardVerification } from './RcfgxVerifier';
+import { type ReceivingCardVerification, verifyReceivingCardParameters } from './RcfgxVerifier';
 import type { SendParam } from './ScanBdRecordNoSendParams';
-import type { ReceivingCardConfig } from './ReceivingCardConfig';
+import { getReceivingCardParameters, type ReceivingCardConfig } from './ReceivingCardConfig';
 import { ScreenConfigInfo } from './ScreenConfigInfo';
 import { diagnoseScreen, type ScreenDiagnosticsOptions } from './ScreenDiagnostics';
 import Session, { SessionAPI } from './Session';
@@ -299,18 +299,23 @@ export default class ScreenConfigurator {
   }
 
   /**
-   * Apply the original RCFGX BIN to one physical card, waiting for each native write.
+   * Apply the RCFGX BIN, including supported edits, to one physical card using native writes.
+   * The target and compiled records are captured before the transfer enters the queue.
    * Sender, port and receivingCard must be explicit, zero-based indices.
    * A device error stops the sequence. Earlier writes may already be active.
    * @see Nova.LCT.GigabitSystem.LEDConfigAccessor.dll — ScanBoradParamAccessor.SendConfigArray
    */
-  applyReceivingCardConfig = (
+  applyReceivingCardConfig = async (
     target: ReceivingCardTarget,
     config: ReceivingCardConfig,
-  ): Promise<void> => this.#applyToCard({ ...target }, config);
+  ): Promise<void> => {
+    const selected = { ...target };
+    assertReceivingCardTarget(selected);
+    return this.#applyToCard(selected, getReceivingCardParameters(config));
+  };
 
-  #applyToCard = this.queue((target: ReceivingCardTarget, config: ReceivingCardConfig) =>
-    applyReceivingCardConfig(this.session, target, config),
+  #applyToCard = this.queue((target: ReceivingCardTarget, records: SendParam[]) =>
+    applyReceivingCardParameters(this.session, target, records),
   );
 
   /**

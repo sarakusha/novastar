@@ -15,6 +15,7 @@ session.ReadMGCoefData(0, 0, 0);
 
 import {
   applyReceivingCardConfig,
+  compileReceivingCardConfig,
   verifyReceivingCardConfig,
   type ReceivingCardVerification,
   loadReceivingCardConfig,
@@ -24,6 +25,9 @@ import {
 } from '@novastar/screen';
 const target: ReceivingCardTarget = { sender: 0, port: 1, receivingCard: 2 };
 const config = loadReceivingCardConfig('receiver.rcfgx');
+config.property.Brightness = 128;
+const compiled = compileReceivingCardConfig(config);
+const compiledBytes: Buffer = compiled.encode();
 const applied: Promise<void> = configurator.applyReceivingCardConfig(target, config);
 const direct: Promise<void> = applyReceivingCardConfig(session, target, config);
 const verification: ReceivingCardVerification = await verifyReceivingCardConfig(session, target, config);

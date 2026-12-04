@@ -270,6 +270,32 @@ export class ConfigXml<C extends t.Mixed> {
     return !isDeepStrictEqual(this.#original, config);
   }
 
+  /** Independent model as decoded before any edits. Used to compile differences into the paired RCCB. */
+  originalValue(): t.TypeOf<C> {
+    return cloneConfigValue(this.#original);
+  }
+
+  /** Compare both source XML trees, including unknown elements and attributes. Only values of explicitly
+   * allowed top-level scalar fields may differ. The XML declaration describes file encoding.
+   */
+  matchesSourceExcept(other: ConfigXml<C>, allowedScalar: (key: string) => boolean): boolean {
+    const sourceTree = (xml: ConfigXml<C>) => {
+      const text = withoutBom(readText(xml.#source, xml.#encoding));
+      const nodes = orderedParser.parse(text) as XmlNode[];
+      const root = nodes.find((node) => Object.hasOwn(node, this.codec.name))!;
+      root[this.codec.name] = childNodes(root, this.codec.name).flatMap((node) => {
+        const name = Object.keys(node).find(allowedScalar);
+        if (!name) return [node];
+        // Preserve attributes, comments and nested extension elements, including their values.
+        const opaque = childNodes(node, name).filter((child) => !('#text' in child));
+        if (opaque.length || node[':@']) return [{ ...node, [name]: opaque }];
+        return [];
+      });
+      return nodes.filter((node) => !('?xml' in node));
+    };
+    return isDeepStrictEqual(sourceTree(this), sourceTree(other));
+  }
+
   encode(config: t.TypeOf<C>): Buffer {
     if (!this.hasChanged(config)) return Buffer.from(this.#source);
     const source = readText(this.#source, this.#encoding);

@@ -61,6 +61,7 @@ describe('verifyReceivingCardConfig', () => {
         expect.objectContaining({ field: 'Height', expected: 320, actual: 320 }),
         expect.objectContaining({ field: 'Brightness', expected: 255 }),
         expect.objectContaining({ field: 'DriverType', expected: 81 }),
+        expect.objectContaining({ field: 'RealBrightnessOf2053', actual: 255, expected: 255 }),
         expect.objectContaining({ field: 'ModulePointTable', length: 320, differentBytes: 0 }),
       ]),
     );
@@ -208,6 +209,58 @@ describe('verifyReceivingCardConfig', () => {
     const ncp = transport([bytes(0x0200022e, [16])]);
     await expect(verifyReceivingCardConfig(ncp.session, target, original)).rejects.toThrow(
       'only supports NCP',
+    );
+  });
+
+  it('observes an edited byte change on the selected card after applying the compiled archive', async () => {
+    const edits = loadReceivingCardConfig(fixture);
+    edits.property.Brightness = 42;
+    edits.property.RealBrightnessOf2053 = 37;
+    const writes: ReturnType<typeof bytes>[] = [];
+    const { session } = transport([], (request) => {
+      if (request.io === IO.Write) {
+        expect([request.destination, request.port, request.rcvIndex]).toEqual([
+          target.sender,
+          target.port,
+          target.receivingCard,
+        ]);
+        writes.push(bytes(request.address, [...request.data]));
+        return Buffer.alloc(0);
+      }
+      if (!writes.length) return undefined;
+      const data = Buffer.alloc(request.length);
+      for (const write of writes) {
+        const start = Math.max(request.address, write.address);
+        const end = Math.min(request.address + data.length, write.address + write.data.length);
+        if (start < end)
+          write.data.copy(
+            data,
+            start - request.address,
+            start - write.address,
+            end - write.address,
+          );
+      }
+      return data;
+    });
+    const screen = new ScreenConfigurator(session);
+    const before = await screen.verifyReceivingCardConfig(target, edits);
+    expect(before.status).toBe('mismatch');
+    jest.useFakeTimers({ doNotFake: ['Date'] });
+    try {
+      const applying = screen.applyReceivingCardConfig(target, edits);
+      await jest.runAllTimersAsync();
+      await applying;
+    } finally {
+      jest.useRealTimers();
+    }
+    const after = await screen.verifyReceivingCardConfig(target, edits);
+    expect(after.status).toBe('incomplete');
+    expect(after.comparisons.every((item) => item.status === 'match')).toBe(true);
+    expect(after.comparisons).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ field: 'Brightness', actual: 42, expected: 42 }),
+        expect.objectContaining({ field: 'RealBrightnessOf2053', actual: 37, expected: 37 }),
+      ]),
     );
   });
 

@@ -18,7 +18,7 @@ for (const item of report.comparisons.filter(item => item.status === 'mismatch')
 console.log(report.status, report.skipped);
 ```
 
-The expected values come from the RCCB records that the sender would apply. Later overlapping writes replace earlier bytes. Gaps in the writes stay outside the comparison. Supply a sendable RCFGX with compiled records. XML-only properties and editor metadata have no register values of their own in this report.
+The expected values come from the RCCB records that the sender would apply. Later overlapping writes replace earlier bytes. Gaps in the writes stay outside the comparison. Supply a sendable RCFGX with compiled records. Supported edits to a paired ICN2053 configuration are compiled before comparison. [Editing an RCFGX](./EDIT-RCFGX.md) XML-only properties and editor metadata have no register values of their own in this report.
 
 | Status | Meaning |
 | --- | --- |
@@ -28,7 +28,7 @@ The expected values come from the RCCB records that the sender would apply. Late
 
 ## Coverage
 
-The report compares cabinet dimensions in pixels, module dimensions and counts, five brightness bytes (0–255), driver and decoder register codes, group counts and routing, active module and irregular cabinet point data, and the three 512-byte RGB gamma tables. It reports the native driver type decoded from the live card in `observedDriverChipType` when recognized. `DriverType`, `DriverAndDecoderSubtypes` and `ExtendedDriverType` in the comparisons are register values. Extended driver data is compared when the live main code selects it.
+The report compares cabinet dimensions in pixels, module dimensions and counts, five common brightness bytes (0–255), the ICN2053-specific brightness byte, driver and decoder register codes, group counts and routing, active module and irregular cabinet point data, and the three 512-byte RGB gamma tables. It reports the native driver type decoded from the live card in `observedDriverChipType` when recognized. `DriverType`, `DriverAndDecoderSubtypes` and `ExtendedDriverType` in the comparisons are register values. Extended driver data is compared when the live main code selects it.
 
 A complete integer includes expected and actual numeric values. For tables and partially written integers the report gives the starting register address, offset within the field, span length and count of differing bytes. On a difference, it also gives the first differing address and the two byte values there. Each contiguous span of a sparse table is reported separately.
 

@@ -1,7 +1,7 @@
 // cspell:ignore Borad Pority Fucntion Readback Lenth
 import Address from '@novastar/native/AddressMapping';
 import Scanner from '@novastar/native/AddressMappingScanner';
-import type { ChipTypeEnum } from '@novastar/native/ChipType';
+import { ChipTypeEnum } from '@novastar/native/ChipType';
 
 import { formatPainterRanges } from './FormatPainterRegisters';
 import { readRcfgxCapabilities, readRegister } from './RcfgxReader';
@@ -110,6 +110,9 @@ function verificationFields(capabilities: Buffer, main: Buffer): Field[] {
     table('GreenGammaTable', Address.GreenGammaTableAddr, Address.GreenGammaTableOccupancy),
     table('BlueGammaTable', Address.BlueGammaTableAddr, Address.BlueGammaTableOccupancy),
   ];
+  if (readbackChipType(main) === ChipTypeEnum.Chip_ICN2053) {
+    fields.push(integer('RealBrightnessOf2053', Address.GlobalBrightnessOf2053Addr));
+  }
   if (main[Address.DriverTypeAddr - Scanner.Scanner_ParamAddr] === 255) {
     fields.push(
       integer('ExtendedDriverType', Address.DriverTypeAddr2Byte, Address.DriverTypeOccupancy2Byte),

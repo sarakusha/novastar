@@ -28,6 +28,7 @@ describe('readbackProperty', () => {
       'Width',
       'Height',
       'Brightness',
+      'RealBrightnessOf2053',
       'GammaValue',
       'GrayDepth',
       'ModuleCols',

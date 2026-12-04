@@ -51,10 +51,11 @@ if (system.SacnBdProp) {
 }
 ```
 
-`ReceivingCardConfig.fromProperty` creates an XML-only archive. A loaded RCFGX with
-a compiled BIN can also be edited. After changing `config.property`, pass
-`{ discardBinary: true }` to `saveReceivingCardConfig` or `encodeReceivingCardConfig`.
-This replaces the stale register data with NovaLCT's two-byte XML-only marker.
+`ReceivingCardConfig.fromProperty` creates an XML-only archive. With a paired ICN2053
+RCCB, changes to the six supported brightness properties can be saved and sent directly.
+Use `{ discardBinary: true }` to save other edits for the NovaLCT editor. This writes
+the vendor's two-byte XML-only marker. [Editing and compiling an RCFGX](./EDIT-RCFGX.md)
+
 Saving an unchanged archive preserves its original bytes. `loadScanBoardConfig(path)`
 provides the older tuple form `[property, records]`, with an empty list for XML-only files.
 
@@ -75,7 +76,7 @@ The example targets the third card on the second port of the first sender. The p
 address is sufficient, so `reload()` is optional. The standalone form is
 `applyReceivingCardConfig(session, target, config)`. `getReceivingCardParameters(config)`
 returns a fresh copy of the validated RCCB records for inspection. An absent BIN,
-edits to its matching XML, or a wildcard address cause the operation to reject
+an unsupported edit, or a wildcard address cause the operation to reject
 before the first write.
 
 The transfer follows the regular addressed BIN path in NovaLCT 5.9.4. It sends kill
@@ -104,6 +105,7 @@ The reader requests the live registers from that address, including capability-d
 point tables, gamma and driver RAM. It requires no topology discovery. `snapshot.registers`
 contains the original register buffers. `snapshot.observed` contains the fields decoded
 into XML, including the supported driver, dimensions, brightness, and applicable tables.
+For ICN2053, this includes the driver-specific brightness byte `RealBrightnessOf2053`.
 The ordinary `snapshot.property` also includes the defaults supplied by the native XML model.
 Chip-specific XML decoding includes ICN2053 and ICN2050. The base timing fields come from the
 parameter table. Some vendor chip plug-ins further adjust them for display in the editor. Other recognized
@@ -134,6 +136,7 @@ preserved so it can be found directly in ILSpy.
 | Active screen geometry | `Nova.LCT.GigabitSystem.LEDConfigAccessor.dll` | `ScreenCofigAccessorNew.SendScreenInfoToHW` and `ScannerPositionFileCreator.WriteScannerPositionFile`; see the [native XY table request](../native/generated/api/SetEthernetPortScannerXYBuffer.ts). |
 | Sender topology | [Nova.LCT.GigabitSystem.CommonInfoAccessor.dll](../native/dll/Nova.LCT.GigabitSystem.CommonInfoAccessor.dll) | `ScreenInfoAccessor.LoadDviScreenInfoFromHW` / `SaveDviScreenInfoToHW`, `NewScreenDataConvertor.GetDeviceScreenData`, `NewSoftSpaceBasicAccessor.CompressFile` / `ConstructSpaceHeader` |
 | SCFG | `NovaLCT.exe` and `Nova.LCT.GigabitSystem.LEDScreenConfig.dll` | `FrmSysConfigMode.DeserializeSysConfigFile`, `Form_LEDScreenConfig.SaveSystemConfig`, `SystemParameterConfigXmlSerializer.Get` |
+| Compile ICN2053 brightness edits | [Nova.LCT.GigabitSystem.DataClass.dll](../native/dll/Nova.LCT.GigabitSystem.DataClass.dll) and `Nova.LCT.GigabitSystem.LEDConfigAccessor.dll` | `ScanBoardProperty.ToArray`, `ScannerPropertyDataProcess.GetDataSendData`, `ScannerPropertyWriterNew.SendParametersToAllScanBd`. [Supported edits and reference fixture](./EDIT-RCFGX.md) |
 | RCFGX archive and RCCB | `Nova.LCT.GigabitSystem.LEDScreenConfig.dll` | `RcfgxOperation.GetScanBordInfo` / `SaveScanProToFile`, `BackUpFileSaver.GetScannerBinData` |
 | Read one card and construct RCCB | `ScanBoardFormatPainter.dll` | `FormatPainter.InitRegisterAddr`, `ReadFormatPainterData`, `GetScanBoardPropertyByData`, `AdditionalRegisterAddr` and `ScannerReaderOperate.SetBinData` / `GetScannerBinData`. The UI entry is `UC_ScanBoard.crystalButton_loadFromScanBoard_Click` in `Nova.LCT.GigabitSystem.LEDScreenConfig.dll`. |
 | Decode live XML fields | [Nova.LCT.GigabitSystem.DataClass.dll](../native/dll/Nova.LCT.GigabitSystem.DataClass.dll) | `ScanBoardProperty.FromArray`, `CustomTransform.HWChipTypeToRealChipType`, `ChipICN2053RegistorConfig.FromBytes` |
@@ -357,7 +360,7 @@ screen index in a loaded topology raises a `TypeError`.
 | --- | --- |
 | `await readReceivingCardConfig(target)` | Captures one physical card's active registers as a saveable RCFGX. The result also exposes `observed` and `registers`. |
 | `await verifyReceivingCardConfig(target, config)` | Compares the effective RCCB writes with active parameters on one card. Reports differences, failed reads and skipped ranges. [Verification guide](./VERIFY-RCFGX.md) |
-| `await applyReceivingCardConfig(target, config)` | Sends the compiled records in an RCFGX to one addressed card. Each write requires an acknowledgement. |
+| `await applyReceivingCardConfig(target, config)` | Compiles supported ICN2053 edits and sends the RCFGX records to one addressed card. Each write requires an acknowledgement. |
 | `await persistReceivingCardConfig(target)` | Requests storage of the card's current parameters in SPI flash and waits for acknowledgement. |
 
 These three methods also have standalone forms taking `session` first. The standalone

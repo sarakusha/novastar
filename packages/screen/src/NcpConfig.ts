@@ -5,11 +5,8 @@ import { Uint8ArrayReader, Uint8ArrayWriter, ZipReader, ZipWriter } from '@zip.j
 import Zip from 'adm-zip';
 import { XMLParser } from 'fast-xml-parser';
 
-import { decodeScannerBinData } from './ScannerBinData';
-import { ScannerBinData } from './ScannerBinData';
-import { ScanBdRecordNoSendParams } from './ScanBdRecordNoSendParams';
+import { decodeScannerBinData, editScannerBinData } from './ScannerBinData';
 import type { SendParam } from './ScanBdRecordNoSendParams';
-import { crc16 } from './common';
 import { reorderNcpDataGroupBlocks } from './NcpDataGroupMapping';
 
 // cspell:ignore RCCB
@@ -290,35 +287,22 @@ const rewriteScannerDataGroupOrder = (
 ): Buffer => {
   const reordered = reorderNcpDataGroupBlocks(cabinet, order);
 
-  const result = Buffer.from(binary);
-  const dataLength = result.length - ScannerBinData.baseSize;
   let parameterIndex = 0;
-  for (let offset = 0; offset < dataLength;) {
-    const recordOffset = ScannerBinData.baseSize + offset;
-    const record = new ScanBdRecordNoSendParams(result.subarray(recordOffset));
-    if (
-      record.size !== ScanBdRecordNoSendParams.baseSize + record.length ||
-      offset + record.size > dataLength
-    ) {
-      throw new TypeError('Invalid ScannerBinData record');
-    }
+  const result = editScannerBinData(binary, (address, payload) => {
     const original = cabinet.parameters[parameterIndex];
     const replacement = reordered.parameters[parameterIndex];
-    if (!original || !replacement || record.address !== original.address) {
+    if (!original || !replacement || address !== original.address) {
       throw new TypeError('NCP ScannerBinData parameters do not match the decoded cabinet');
     }
-    if (record.length !== replacement.data.length) {
+    if (payload.length !== replacement.data.length) {
       throw new TypeError('NCP ScannerBinData parameter length changed unexpectedly');
     }
-    replacement.data.copy(result, recordOffset + ScanBdRecordNoSendParams.baseSize);
+    replacement.data.copy(payload);
     parameterIndex += 1;
-    offset += record.size;
-  }
+  });
   if (parameterIndex !== cabinet.parameters.length) {
     throw new TypeError('NCP ScannerBinData parameter record is missing');
   }
-  result.writeUInt16LE(crc16(result.subarray(ScannerBinData.baseSize), 0x5555), 8);
-  decodeScannerBinData(result);
   return result;
 };
 

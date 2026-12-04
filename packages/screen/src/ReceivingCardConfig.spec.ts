@@ -51,6 +51,7 @@ describe('ReceivingCardConfig', () => {
     const config = decodeReceivingCardConfig(data);
     expect(encodeReceivingCardConfig(config)).toEqual(data);
     config.property.Brightness = 42;
+    config.property.Width = 201;
     expect(() => getReceivingCardParameters(config)).toThrow('properties changed');
     expect(() => config.binary).toThrow('properties changed');
     expect(() => encodeReceivingCardConfig(config)).toThrow('discardBinary');

@@ -6,10 +6,11 @@ import createWriteCorrectionDataToScan from '@novastar/native/api/WriteCorrectio
 
 import { getReceivingCardParameters, type ReceivingCardConfig } from './ReceivingCardConfig';
 import { assertReceivingCardTarget, type ReceivingCardTarget } from './ReceivingCardTarget';
+import type { SendParam } from './ScanBdRecordNoSendParams';
 import type { SessionAPI } from './Session';
 
 /**
- * Apply the original RCCB records to one explicitly addressed card using the regular
+ * Compile supported edits and apply the RCCB records to one explicitly addressed card using the regular
  * NovaLCT RCFGX BIN transfer. Wait for each write acknowledgement and its recorded delay. A failed
  * write rejects the promise and stops the transfer. Earlier writes may already be active.
  * The file determines its own register writes. The sender adds no flash-save operation.
@@ -21,9 +22,18 @@ export const applyReceivingCardConfig = async (
   target: ReceivingCardTarget,
   config: ReceivingCardConfig,
 ): Promise<void> => {
-  assertReceivingCardTarget(target);
-  const { sender, port, receivingCard } = target;
-  const records = getReceivingCardParameters(config).filter(
+  const selected = { ...target };
+  assertReceivingCardTarget(selected);
+  return applyReceivingCardParameters(session, selected, getReceivingCardParameters(config));
+};
+
+/** Send records captured for an already validated physical address. */
+export const applyReceivingCardParameters = async (
+  session: SessionAPI,
+  { sender, port, receivingCard }: ReceivingCardTarget,
+  parameters: readonly SendParam[],
+): Promise<void> => {
+  const records = parameters.filter(
     ({ address, data }) =>
       data.length > 0 &&
       address !== AddressMapping.ScanCardFunctionAddr &&

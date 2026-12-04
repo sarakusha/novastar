@@ -290,6 +290,8 @@ export function readbackProperty(
     CurrentPosition: (data[363] >>> 2) & 3,
     CurrentPhase: data[363] & 3,
   };
+  if (module.DriverChipType === Chip.Chip_ICN2053)
+    result.RealBrightnessOf2053 = table.RealBrightnessOf2053;
   if (module.DriverChipType === Chip.Chip_ICN2053 || module.DriverChipType === Chip.Chip_ICN2050) {
     Object.assign(result, readChip2053(data));
   }

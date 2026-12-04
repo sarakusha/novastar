@@ -34,7 +34,7 @@ describe('applyReceivingCardConfig', () => {
     const config = configs.loadReceivingCardConfig(fixture);
     const records = configs.getReceivingCardParameters(config);
     const { send, session } = transport();
-    jest.useFakeTimers();
+    jest.useFakeTimers({ doNotFake: ['Date'] });
     const sending = new ScreenConfigurator(session).applyReceivingCardConfig(target, config);
     await jest.runAllTimersAsync();
     await sending;
@@ -58,17 +58,28 @@ describe('applyReceivingCardConfig', () => {
     }
   });
 
-  it('keeps the card address selected when a transfer was queued', async () => {
+  it('keeps the selected address and compiled brightness when a transfer was queued', async () => {
     const config = configs.loadReceivingCardConfig(fixture);
     const { send, session } = transport();
     const selected = { ...target };
     const controller = new ScreenConfigurator(session);
-    jest.useFakeTimers();
+    jest.useFakeTimers({ doNotFake: ['Date'] });
+    config.property.Brightness = 47;
     const sending = controller.applyReceivingCardConfig(selected, config);
+    config.property.Brightness = 82;
     selected.receivingCard += 1;
     await jest.runAllTimersAsync();
     await sending;
-    expect(send.mock.calls.length).toBeGreaterThan(0);
+    const parameterWrite = send.mock.calls
+      .map(([r]) => r)
+      .find(
+        (r) =>
+          r.address <= AddressMapping.GlobalBrightnessAddr &&
+          r.address + r.data.length > AddressMapping.GlobalBrightnessAddr,
+      );
+    expect(parameterWrite?.data[AddressMapping.GlobalBrightnessAddr - parameterWrite.address]).toBe(
+      47,
+    );
     expect(send.mock.calls.every(([request]) => request.rcvIndex === target.receivingCard)).toBe(
       true,
     );
@@ -86,7 +97,7 @@ describe('applyReceivingCardConfig', () => {
         register(AddressMapping.Scanner_CloseThermalCompensationSwitchAddr, [7]),
       ]);
     const { send, session } = transport();
-    jest.useFakeTimers();
+    jest.useFakeTimers({ doNotFake: ['Date'] });
     const sending = applyReceivingCardConfig(session, target, config);
     await jest.advanceTimersByTimeAsync(99);
     expect(send).toHaveBeenCalledTimes(1);
@@ -114,7 +125,7 @@ describe('applyReceivingCardConfig', () => {
           ).rejects.toThrow(RangeError),
       ),
     );
-    config.property.Brightness = config.property.Brightness === 17 ? 18 : 17;
+    config.property.Width = 201;
     await expect(applyReceivingCardConfig(session, target, config)).rejects.toThrow(
       'properties changed',
     );
@@ -132,7 +143,7 @@ describe('applyReceivingCardConfig', () => {
     const { send, session } = transport();
     const error = new Error('device rejected the write');
     send.mockResolvedValueOnce(undefined).mockRejectedValueOnce(error);
-    jest.useFakeTimers();
+    jest.useFakeTimers({ doNotFake: ['Date'] });
     const failure = expect(applyReceivingCardConfig(session, target, config)).rejects.toBe(error);
     await jest.runAllTimersAsync();
     await failure;
