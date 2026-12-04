@@ -50,10 +50,19 @@ export default function createSetEthernetPortScannerXYBuffer<B extends boolean>(
   return req;
 }
 
-Session.prototype.SetEthernetPortScannerXYBuffer = async function (sender, broadcast, port, data) {
+Session.prototype.SetEthernetPortScannerXYBuffer = async function (
+  sender: number,
+  broadcast: boolean,
+  port: number,
+  data: Buffer,
+) {
   await this.connection.send(createSetEthernetPortScannerXYBuffer(sender, broadcast, port, data));
 };
-Session.prototype.trySetEthernetPortScannerXYBuffer = async function (sender, port, data) {
+Session.prototype.trySetEthernetPortScannerXYBuffer = async function (
+  sender: number,
+  port: number,
+  data: Buffer,
+) {
   try {
     const response = await this.connection.send(
       createSetEthernetPortScannerXYBuffer(sender, false, port, data),
