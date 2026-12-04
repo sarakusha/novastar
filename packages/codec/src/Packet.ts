@@ -1,6 +1,6 @@
 // noinspection JSUnusedGlobalSymbols
 
-import { ExtractType, Struct, typed } from 'typed-struct';
+import { Struct, typed } from 'typed-struct';
 
 /**
  * Destination device type
@@ -111,7 +111,7 @@ export const Packet = new Struct('Packet')
  * @property crc - cyclic redundancy check
  */
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type
-export interface Packet extends ExtractType<typeof Packet, false> {}
+export interface Packet extends InstanceType<typeof Packet> {}
 
 /**
  * [[Packet]] type guard

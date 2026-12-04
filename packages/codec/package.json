@@ -4,13 +4,13 @@
   "description": "Core API for communication with devices using NovaStar protocol",
   "author": "Andrei Sarakeev <sarakusha@gmail.com>",
   "main": "dist/index.cjs",
-  "types": "dist/index.d.mts",
+  "types": "dist/index.d.cts",
   "module": "dist/index.mjs",
   "exports": {
     ".": {
+      "types": "./dist/index.d.cts",
       "require": "./dist/index.cjs",
-      "import": "./dist/index.mjs",
-      "types": "./dist/index.d.mts"
+      "import": "./dist/index.mjs"
     },
     "./package.json": "./package.json"
   },
@@ -33,6 +33,7 @@
     "fix:prettier": "prettier \"src/**/*.ts\" --write",
     "fix:lint": "pnpm exec eslint src --fix",
     "test": "run-s build test:*",
+    "test:exports": "node --test tests/check-exports.mjs",
     "test:lint": "pnpm exec eslint src",
     "test:prettier": "prettier \"src/**/*.ts\" --list-different",
     "test:spelling": "cspell \"{README.md,.github/*.md,src/**/*.ts}\"",
