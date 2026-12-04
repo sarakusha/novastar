@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipSCL8060ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipSCL8060ExtendPropertyBase: t.Type<
+  ChipSCL8060ExtendPropertyBase,
+  ChipSCL8060ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -32,11 +36,37 @@ export const ChipSCL8060ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:60654
  */
-export const ChipSCL8060ExtendProperty = t.intersection(
+export const ChipSCL8060ExtendProperty: t.Type<
+  ChipSCL8060ExtendProperty,
+  ChipSCL8060ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipSCL8060ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipSCL8060ExtendProperty') }),
   ],
   'ChipSCL8060ExtendProperty',
 );
-export interface ChipSCL8060ExtendProperty extends t.TypeOf<typeof ChipSCL8060ExtendProperty> {}
+export interface ChipSCL8060ExtendPropertyBase extends ChipBaseExtendPropey {
+  RedDtVoltage?: boolean;
+  GreenDtVoltage?: boolean;
+  BlueDtVoltage?: boolean;
+  AnodeSideFastCharge?: number;
+  DeadTimeGCLKVsync?: number;
+  EnLEDOpenShortDet: number;
+  SLowFrame?: boolean;
+  OutPutCurRange?: boolean;
+  F50_25Hz?: boolean;
+  Dtbig?: boolean;
+  GclkSkewValue?: number;
+  EnLEDShortProtect?: boolean;
+  GclkE1A0A2Source?: boolean;
+  LongWaitB: boolean;
+  EnOverTemprDect?: boolean;
+  GrayScaleMode?: boolean;
+}
+export type ChipSCL8060ExtendPropertyBaseEncoded = ChipSCL8060ExtendPropertyBase;
+export interface ChipSCL8060ExtendProperty extends ChipSCL8060ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipSCL8060ExtendProperty';
+}
+export type ChipSCL8060ExtendPropertyEncoded = ChipSCL8060ExtendProperty;

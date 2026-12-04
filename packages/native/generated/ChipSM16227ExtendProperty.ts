@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipSM16227ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipSM16227ExtendPropertyBase: t.Type<
+  ChipSM16227ExtendPropertyBase,
+  ChipSM16227ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.partial({
@@ -31,11 +35,38 @@ export const ChipSM16227ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:58771
  */
-export const ChipSM16227ExtendProperty = t.intersection(
+export const ChipSM16227ExtendProperty: t.Type<
+  ChipSM16227ExtendProperty,
+  ChipSM16227ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipSM16227ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipSM16227ExtendProperty') }),
   ],
   'ChipSM16227ExtendProperty',
 );
-export interface ChipSM16227ExtendProperty extends t.TypeOf<typeof ChipSM16227ExtendProperty> {}
+export interface ChipSM16227ExtendPropertyBase extends ChipBaseExtendPropey {
+  RUnderEliminateGhostOne?: number;
+  GUnderEliminateGhostOne?: number;
+  BUnderEliminateGhostOne?: number;
+  RUnderEliminateGhostTwo?: number;
+  GUnderEliminateGhostTwo?: number;
+  BUnderEliminateGhostTwo?: number;
+  ROffsetCompsation?: number;
+  GOffsetCompsation?: number;
+  BOffsetCompsation?: number;
+  RFirstCompsation?: number;
+  GFirstCompsation?: number;
+  BFirstCompsation?: number;
+  IsAdvancedMode?: boolean;
+  RedRegValueConfigFirst?: number;
+  GreenRegValueConfigFirst?: number;
+  BlueRegValueConfigFirst?: number;
+  VRedRegValueConfigFirst?: number;
+}
+export type ChipSM16227ExtendPropertyBaseEncoded = ChipSM16227ExtendPropertyBase;
+export interface ChipSM16227ExtendProperty extends ChipSM16227ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipSM16227ExtendProperty';
+}
+export type ChipSM16227ExtendPropertyEncoded = ChipSM16227ExtendProperty;

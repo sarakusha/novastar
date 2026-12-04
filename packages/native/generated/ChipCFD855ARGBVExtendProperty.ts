@@ -1,9 +1,16 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipCFD855AExtendProperty } from './ChipCFD855AExtendProperty'; // import
+import {
+  ChipCFD855AExtendProperty,
+  ChipCFD855AExtendPropertyEncoded,
+} from './ChipCFD855AExtendProperty'; // import
 import { PointDetectParameter } from './PointDetectParameter'; // import
-export const ChipCFD855ARGBVExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipCFD855ARGBVExtendPropertyBase: t.Type<
+  ChipCFD855ARGBVExtendPropertyBase,
+  ChipCFD855ARGBVExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.partial({
@@ -27,19 +34,46 @@ export const ChipCFD855ARGBVExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCFD855A.decompiled.cs:3585
  */
-export const ChipCFD855ARGBVExtendProperty = t.intersection(
+export const ChipCFD855ARGBVExtendProperty: t.Type<
+  ChipCFD855ARGBVExtendProperty,
+  ChipCFD855ARGBVExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipCFD855ARGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipCFD855ARGBVExtendProperty') }),
   ],
   'ChipCFD855ARGBVExtendProperty',
 );
-export interface ChipCFD855ARGBVExtendProperty extends t.TypeOf<
-  typeof ChipCFD855ARGBVExtendProperty
-> {
+export interface ChipCFD855ARGBVExtendPropertyBase extends ChipBaseExtendPropey {
   RedProperty?: ChipCFD855AExtendProperty;
   GreenProperty?: ChipCFD855AExtendProperty;
   BlueProperty?: ChipCFD855AExtendProperty;
   VRedProperty?: ChipCFD855AExtendProperty;
+  SubField?: number;
+  GrayDepth?: number;
+  IsAdvancedMode?: boolean;
+  IsUseNewModule?: boolean;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
   PointDetectParameter?: PointDetectParameter;
+}
+export interface ChipCFD855ARGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RedProperty?: ChipCFD855AExtendPropertyEncoded;
+  GreenProperty?: ChipCFD855AExtendPropertyEncoded;
+  BlueProperty?: ChipCFD855AExtendPropertyEncoded;
+  VRedProperty?: ChipCFD855AExtendPropertyEncoded;
+  SubField?: number;
+  GrayDepth?: number;
+  IsAdvancedMode?: boolean;
+  IsUseNewModule?: boolean;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+  PointDetectParameter?: t.OutputOf<typeof PointDetectParameter>;
+}
+export interface ChipCFD855ARGBVExtendProperty extends ChipCFD855ARGBVExtendPropertyBase {
+  '@_xsi:type'?: 'ChipCFD855ARGBVExtendProperty';
+}
+export interface ChipCFD855ARGBVExtendPropertyEncoded extends ChipCFD855ARGBVExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipCFD855ARGBVExtendProperty';
 }

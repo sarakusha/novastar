@@ -1,9 +1,13 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
 import { ChipLS9735DecodeRegistor } from './ChipLS9735DecodeRegistor'; // import
-import { DecodeChipParamBase } from './DecodeChipParamBase'; // import
 import { DecodeType, DecodeTypeEnum } from './DecodeType'; // import
-export const ChipLS9735DecodeParamBase = t.intersection(
+import { DecodeChipParamBase, DecodeChipParamBaseEncoded } from './DecodeChipParamBase';
+export const ChipLS9735DecodeParamBase: t.Type<
+  ChipLS9735DecodeParamBase,
+  ChipLS9735DecodeParamBaseEncoded,
+  unknown
+> = t.intersection(
   [
     DecodeChipParamBase,
     t.type({
@@ -27,10 +31,39 @@ export const ChipLS9735DecodeParamBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DecodeChip_LS9735.decompiled.cs:682
  */
-export const ChipLS9735DecodeParam = t.intersection(
+export const ChipLS9735DecodeParam: t.Type<
+  ChipLS9735DecodeParam,
+  ChipLS9735DecodeParamEncoded,
+  unknown
+> = t.intersection(
   [ChipLS9735DecodeParamBase, t.partial({ '@_xsi:type': t.literal('ChipLS9735DecodeParam') })],
   'ChipLS9735DecodeParam',
 );
-export interface ChipLS9735DecodeParam extends t.TypeOf<typeof ChipLS9735DecodeParam> {
+export interface ChipLS9735DecodeParamBase extends DecodeChipParamBase {
+  REG_LEN: number;
   DecodeChipType?: DecodeTypeEnum;
+  IsNewDecodeType?: boolean;
+  RegistorList: ChipLS9735DecodeRegistor[];
+  EliminationVoltage?: number;
+  LineBlankingClamp?: number;
+  LineBlankingPotential?: number;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+}
+export interface ChipLS9735DecodeParamBaseEncoded extends DecodeChipParamBaseEncoded {
+  REG_LEN: number;
+  DecodeChipType?: keyof typeof DecodeTypeEnum;
+  IsNewDecodeType?: boolean;
+  RegistorList: t.OutputOf<typeof ChipLS9735DecodeRegistor>[];
+  EliminationVoltage?: number;
+  LineBlankingClamp?: number;
+  LineBlankingPotential?: number;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+}
+export interface ChipLS9735DecodeParam extends ChipLS9735DecodeParamBase {
+  '@_xsi:type'?: 'ChipLS9735DecodeParam';
+}
+export interface ChipLS9735DecodeParamEncoded extends ChipLS9735DecodeParamBaseEncoded {
+  '@_xsi:type'?: 'ChipLS9735DecodeParam';
 }

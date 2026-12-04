@@ -1,8 +1,15 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipMBI5762AExtendPropertyDao } from './ChipMBI5762AExtendPropertyDao'; // import
-export const ChipMBI5762ARGBVExtendPropertyDaoBase = t.intersection(
+import {
+  ChipMBI5762AExtendPropertyDao,
+  ChipMBI5762AExtendPropertyDaoEncoded,
+} from './ChipMBI5762AExtendPropertyDao'; // import
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipMBI5762ARGBVExtendPropertyDaoBase: t.Type<
+  ChipMBI5762ARGBVExtendPropertyDaoBase,
+  ChipMBI5762ARGBVExtendPropertyDaoBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -62,18 +69,114 @@ export const ChipMBI5762ARGBVExtendPropertyDaoBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMBI5762C.decompiled.cs:4305
  */
-export const ChipMBI5762ARGBVExtendPropertyDao = t.intersection(
+export const ChipMBI5762ARGBVExtendPropertyDao: t.Type<
+  ChipMBI5762ARGBVExtendPropertyDao,
+  ChipMBI5762ARGBVExtendPropertyDaoEncoded,
+  unknown
+> = t.intersection(
   [
     ChipMBI5762ARGBVExtendPropertyDaoBase,
     t.partial({ '@_xsi:type': t.literal('ChipMBI5762ARGBVExtendPropertyDao') }),
   ],
   'ChipMBI5762ARGBVExtendPropertyDao',
 );
-export interface ChipMBI5762ARGBVExtendPropertyDao extends t.TypeOf<
-  typeof ChipMBI5762ARGBVExtendPropertyDao
-> {
+export interface ChipMBI5762ARGBVExtendPropertyDaoBase extends ChipBaseExtendPropey {
+  REG_LENGTH: number;
   RedProperty?: ChipMBI5762AExtendPropertyDao;
   GreenProperty?: ChipMBI5762AExtendPropertyDao;
   BlueProperty?: ChipMBI5762AExtendPropertyDao;
   VRedProperty?: ChipMBI5762AExtendPropertyDao;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  ScanType?: number;
+  GrayDepth?: number;
+  SubField?: number;
+  LowGrayHomogeneityEnhance?: number;
+  LineScanSynchronization?: boolean;
+  HighGrayMissTimeOne?: number;
+  BlankingTime?: number;
+  GrayScaleEnhanceMode?: boolean;
+  RemoveBadPointsEnable?: boolean;
+  DIV?: number;
+  GradientTransitionOptimizationTime?: number;
+  CoefficientM?: number;
+  GetCoefficientMValue?: number;
+  DLLRange?: boolean;
+  DCLKReset?: boolean;
+  DigitalReset?: boolean;
+  DLLFunction?: number;
+  EnhanceDynamicPlusPowerSaving?: boolean;
+  PowerSavingMode?: boolean;
+  PerFrameOriginWaitTime?: number;
+  DLLReset?: boolean;
+  AdvanceLowGrayscaleColorShiftCompensationOne?: number;
+  AdvanceLowGrayscaleUniformityOptimization?: number;
+  GradientCompensation?: boolean;
+  NTimesRefreshFun?: boolean;
+  NTimesRefreshNumber?: number;
+  LowGrayColorCompensationThreeR?: number;
+  LowGrayColorCompensationThreeG?: number;
+  LowGrayColorCompensationThreeB?: number;
+  LowGrayColorCompensationFourR?: number;
+  LowGrayColorCompensationFourG?: number;
+  LowGrayColorCompensationFourB?: number;
+  LowGrayColorCompensationFiveR?: number;
+  LowGrayColorCompensationFiveG?: number;
+  LowGrayColorCompensationFiveB?: number;
+  IsAdvancedMode?: boolean;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+}
+export interface ChipMBI5762ARGBVExtendPropertyDaoBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  REG_LENGTH: number;
+  RedProperty?: ChipMBI5762AExtendPropertyDaoEncoded;
+  GreenProperty?: ChipMBI5762AExtendPropertyDaoEncoded;
+  BlueProperty?: ChipMBI5762AExtendPropertyDaoEncoded;
+  VRedProperty?: ChipMBI5762AExtendPropertyDaoEncoded;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  ScanType?: number;
+  GrayDepth?: number;
+  SubField?: number;
+  LowGrayHomogeneityEnhance?: number;
+  LineScanSynchronization?: boolean;
+  HighGrayMissTimeOne?: number;
+  BlankingTime?: number;
+  GrayScaleEnhanceMode?: boolean;
+  RemoveBadPointsEnable?: boolean;
+  DIV?: number;
+  GradientTransitionOptimizationTime?: number;
+  CoefficientM?: number;
+  GetCoefficientMValue?: number;
+  DLLRange?: boolean;
+  DCLKReset?: boolean;
+  DigitalReset?: boolean;
+  DLLFunction?: number;
+  EnhanceDynamicPlusPowerSaving?: boolean;
+  PowerSavingMode?: boolean;
+  PerFrameOriginWaitTime?: number;
+  DLLReset?: boolean;
+  AdvanceLowGrayscaleColorShiftCompensationOne?: number;
+  AdvanceLowGrayscaleUniformityOptimization?: number;
+  GradientCompensation?: boolean;
+  NTimesRefreshFun?: boolean;
+  NTimesRefreshNumber?: number;
+  LowGrayColorCompensationThreeR?: number;
+  LowGrayColorCompensationThreeG?: number;
+  LowGrayColorCompensationThreeB?: number;
+  LowGrayColorCompensationFourR?: number;
+  LowGrayColorCompensationFourG?: number;
+  LowGrayColorCompensationFourB?: number;
+  LowGrayColorCompensationFiveR?: number;
+  LowGrayColorCompensationFiveG?: number;
+  LowGrayColorCompensationFiveB?: number;
+  IsAdvancedMode?: boolean;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+}
+export interface ChipMBI5762ARGBVExtendPropertyDao extends ChipMBI5762ARGBVExtendPropertyDaoBase {
+  '@_xsi:type'?: 'ChipMBI5762ARGBVExtendPropertyDao';
+}
+export interface ChipMBI5762ARGBVExtendPropertyDaoEncoded extends ChipMBI5762ARGBVExtendPropertyDaoBaseEncoded {
+  '@_xsi:type'?: 'ChipMBI5762ARGBVExtendPropertyDao';
 }

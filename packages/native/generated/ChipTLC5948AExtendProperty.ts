@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipTLC5948AExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipTLC5948AExtendPropertyBase: t.Type<
+  ChipTLC5948AExtendPropertyBase,
+  ChipTLC5948AExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -38,11 +42,43 @@ export const ChipTLC5948AExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:58393
  */
-export const ChipTLC5948AExtendProperty = t.intersection(
+export const ChipTLC5948AExtendProperty: t.Type<
+  ChipTLC5948AExtendProperty,
+  ChipTLC5948AExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipTLC5948AExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipTLC5948AExtendProperty') }),
   ],
   'ChipTLC5948AExtendProperty',
 );
-export interface ChipTLC5948AExtendProperty extends t.TypeOf<typeof ChipTLC5948AExtendProperty> {}
+export interface ChipTLC5948AExtendPropertyBase extends ChipBaseExtendPropey {
+  IsAdvancedMode?: boolean;
+  RepeatDisplayMode: boolean;
+  PWMDisplayMode: number;
+  OpenCheckVoltageRed?: number;
+  OpenCheckVoltageGreen?: number;
+  OpenCheckVoltageBlue?: number;
+  ShortCheckVoltageRed?: number;
+  ShortCheckVoltageGreen?: number;
+  ShortCheckVoltageBlue?: number;
+  HiddenCheck?: number;
+  CheckLostGain?: number;
+  GlobalBrightRed?: number;
+  GlobalBrightGreen?: number;
+  GlobalBrightBlue?: number;
+  RedRegValueConfigFirst?: number;
+  GreenRegValueConfigFirst?: number;
+  BlueRegValueConfigFirst?: number;
+  VRedRegValueConfigFirst?: number;
+  RedRegValueConfigSecond?: number;
+  GreenRegValueConfigSecond?: number;
+  BlueRegValueConfigSecond?: number;
+  VRedRegValueConfigSecond?: number;
+}
+export type ChipTLC5948AExtendPropertyBaseEncoded = ChipTLC5948AExtendPropertyBase;
+export interface ChipTLC5948AExtendProperty extends ChipTLC5948AExtendPropertyBase {
+  '@_xsi:type'?: 'ChipTLC5948AExtendProperty';
+}
+export type ChipTLC5948AExtendPropertyEncoded = ChipTLC5948AExtendProperty;

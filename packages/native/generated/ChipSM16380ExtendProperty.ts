@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipSM16380ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipSM16380ExtendPropertyBase: t.Type<
+  ChipSM16380ExtendPropertyBase,
+  ChipSM16380ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -29,11 +33,34 @@ export const ChipSM16380ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipSM16380.decompiled.cs:998
  */
-export const ChipSM16380ExtendProperty = t.intersection(
+export const ChipSM16380ExtendProperty: t.Type<
+  ChipSM16380ExtendProperty,
+  ChipSM16380ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipSM16380ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipSM16380ExtendProperty') }),
   ],
   'ChipSM16380ExtendProperty',
 );
-export interface ChipSM16380ExtendProperty extends t.TypeOf<typeof ChipSM16380ExtendProperty> {}
+export interface ChipSM16380ExtendPropertyBase extends ChipBaseExtendPropey {
+  RegisterArray: number[];
+  FirstRegValue?: number;
+  SecondRegValue?: number;
+  ShadowEliminationLevel?: number;
+  ShadowEliminationTime?: number;
+  ShadowEliminationEnable?: boolean;
+  FirstLineDarkCompensationLevel?: number;
+  LowGrayCompsention?: number;
+  CrossEliminationLevel?: number;
+  GrayScaleUniformity?: number;
+  CouplingOptimization?: number;
+  EnergySavingMode?: number;
+  EnergySavingEnable?: boolean;
+}
+export type ChipSM16380ExtendPropertyBaseEncoded = ChipSM16380ExtendPropertyBase;
+export interface ChipSM16380ExtendProperty extends ChipSM16380ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipSM16380ExtendProperty';
+}
+export type ChipSM16380ExtendPropertyEncoded = ChipSM16380ExtendProperty;

@@ -5,6 +5,7 @@ import { PathReporter } from 'io-ts/lib/PathReporter.js';
 
 export * from './integers';
 export * from './types';
+export * from './xmlSubtypeUnion';
 
 const Point = t.type({
   x: t.number,

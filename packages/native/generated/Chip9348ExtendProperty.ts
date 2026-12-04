@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const Chip9348ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const Chip9348ExtendPropertyBase: t.Type<
+  Chip9348ExtendPropertyBase,
+  Chip9348ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.partial({
@@ -23,8 +27,27 @@ export const Chip9348ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:54495
  */
-export const Chip9348ExtendProperty = t.intersection(
+export const Chip9348ExtendProperty: t.Type<
+  Chip9348ExtendProperty,
+  Chip9348ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [Chip9348ExtendPropertyBase, t.partial({ '@_xsi:type': t.literal('Chip9348ExtendProperty') })],
   'Chip9348ExtendProperty',
 );
-export interface Chip9348ExtendProperty extends t.TypeOf<typeof Chip9348ExtendProperty> {}
+export interface Chip9348ExtendPropertyBase extends ChipBaseExtendPropey {
+  CurrentSet1?: number;
+  CurrentSet2?: number;
+  CurrentGain?: number;
+  LowGrayscaleCompensation?: number;
+  FirstScanCompensation?: number;
+  CompensationMode?: number;
+  CurrentSet3?: number;
+  NextGhostAbatement?: number;
+  Adjustment?: number;
+}
+export type Chip9348ExtendPropertyBaseEncoded = Chip9348ExtendPropertyBase;
+export interface Chip9348ExtendProperty extends Chip9348ExtendPropertyBase {
+  '@_xsi:type'?: 'Chip9348ExtendProperty';
+}
+export type Chip9348ExtendPropertyEncoded = Chip9348ExtendProperty;

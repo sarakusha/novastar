@@ -1,9 +1,13 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
 import { DecodeType, DecodeTypeEnum } from './DecodeType'; // import
 import { ScanType, ScanTypeEnum } from './ScanType'; // import
-export const ChipICND2165ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipICND2165ExtendPropertyBase: t.Type<
+  ChipICND2165ExtendPropertyBase,
+  ChipICND2165ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -55,14 +59,98 @@ export const ChipICND2165ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND2165.decompiled.cs:4680
  */
-export const ChipICND2165ExtendProperty = t.intersection(
+export const ChipICND2165ExtendProperty: t.Type<
+  ChipICND2165ExtendProperty,
+  ChipICND2165ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipICND2165ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipICND2165ExtendProperty') }),
   ],
   'ChipICND2165ExtendProperty',
 );
-export interface ChipICND2165ExtendProperty extends t.TypeOf<typeof ChipICND2165ExtendProperty> {
+export interface ChipICND2165ExtendPropertyBase extends ChipBaseExtendPropey {
+  RegLength: number;
+  RegValue: number[];
+  TheFirstLineDarkCompensationStep?: number;
+  SlowSpeedOpen?: number;
+  LowGrayColorCompensation?: number;
+  ShadowEliminationLevel?: number;
+  ShadowEliminationTime?: number;
+  TheFirstSweepDarkCompensation?: number;
+  TheFirstLine?: boolean;
+  TheFirstLineSlantsDarkCompensationTuning?: number;
+  TheFirstLineSlantsDarkCompensationTime?: number;
+  LowAshColorCompensation?: number;
+  LowAshColor?: boolean;
+  CouplingToAdjust?: number;
+  EnableCouplingToAdjust?: boolean;
+  EnableCoupling?: boolean;
+  Gradientoptimization?: boolean;
+  GradientoptimizationPro?: boolean;
+  CouplingEnhancedMode?: boolean;
+  SlowOpen?: number;
+  CrossCouplingToAdjust?: number;
+  KneeVoltage?: number;
+  Gain?: number;
   ScanType?: ScanTypeEnum;
+  LowAshUniformity?: number;
+  RefreshTheNumberOfClusters?: number;
+  SubFields?: number;
+  GclkNumber?: number;
+  DisplayMode?: number;
+  EnergySavingMode?: number;
+  EnableToRemoveBadPoints?: boolean;
+  GclkFreqP?: number;
+  GclkFreqM?: number;
+  GclkFreqN?: number;
+  TestGainEn?: boolean;
+  ChipMemberIndex?: number;
   CurrentDecode?: DecodeTypeEnum;
+}
+export interface ChipICND2165ExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RegLength: number;
+  RegValue: number[];
+  TheFirstLineDarkCompensationStep?: number;
+  SlowSpeedOpen?: number;
+  LowGrayColorCompensation?: number;
+  ShadowEliminationLevel?: number;
+  ShadowEliminationTime?: number;
+  TheFirstSweepDarkCompensation?: number;
+  TheFirstLine?: boolean;
+  TheFirstLineSlantsDarkCompensationTuning?: number;
+  TheFirstLineSlantsDarkCompensationTime?: number;
+  LowAshColorCompensation?: number;
+  LowAshColor?: boolean;
+  CouplingToAdjust?: number;
+  EnableCouplingToAdjust?: boolean;
+  EnableCoupling?: boolean;
+  Gradientoptimization?: boolean;
+  GradientoptimizationPro?: boolean;
+  CouplingEnhancedMode?: boolean;
+  SlowOpen?: number;
+  CrossCouplingToAdjust?: number;
+  KneeVoltage?: number;
+  Gain?: number;
+  ScanType?: keyof typeof ScanTypeEnum;
+  LowAshUniformity?: number;
+  RefreshTheNumberOfClusters?: number;
+  SubFields?: number;
+  GclkNumber?: number;
+  DisplayMode?: number;
+  EnergySavingMode?: number;
+  EnableToRemoveBadPoints?: boolean;
+  GclkFreqP?: number;
+  GclkFreqM?: number;
+  GclkFreqN?: number;
+  TestGainEn?: boolean;
+  ChipMemberIndex?: number;
+  CurrentDecode?: keyof typeof DecodeTypeEnum;
+}
+export interface ChipICND2165ExtendProperty extends ChipICND2165ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipICND2165ExtendProperty';
+}
+export interface ChipICND2165ExtendPropertyEncoded extends ChipICND2165ExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipICND2165ExtendProperty';
 }

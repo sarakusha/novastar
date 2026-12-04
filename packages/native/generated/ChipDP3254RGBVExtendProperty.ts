@@ -1,8 +1,15 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipDP3254ExtendProperty } from './ChipDP3254ExtendProperty'; // import
-export const ChipDP3254RGBVExtendPropertyBase = t.intersection(
+import {
+  ChipDP3254ExtendProperty,
+  ChipDP3254ExtendPropertyEncoded,
+} from './ChipDP3254ExtendProperty'; // import
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipDP3254RGBVExtendPropertyBase: t.Type<
+  ChipDP3254RGBVExtendPropertyBase,
+  ChipDP3254RGBVExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -52,18 +59,94 @@ export const ChipDP3254RGBVExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipDP3254.decompiled.cs:4296
  */
-export const ChipDP3254RGBVExtendProperty = t.intersection(
+export const ChipDP3254RGBVExtendProperty: t.Type<
+  ChipDP3254RGBVExtendProperty,
+  ChipDP3254RGBVExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipDP3254RGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipDP3254RGBVExtendProperty') }),
   ],
   'ChipDP3254RGBVExtendProperty',
 );
-export interface ChipDP3254RGBVExtendProperty extends t.TypeOf<
-  typeof ChipDP3254RGBVExtendProperty
-> {
+export interface ChipDP3254RGBVExtendPropertyBase extends ChipBaseExtendPropey {
   RedProperty?: ChipDP3254ExtendProperty;
   GreenProperty?: ChipDP3254ExtendProperty;
   BlueProperty?: ChipDP3254ExtendProperty;
   VRedProperty?: ChipDP3254ExtendProperty;
+  RegValue300: number[];
+  SpecialRegisterAddr?: number;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  ScanType?: number;
+  DisplayRefreshRate?: number;
+  AsynchronousRefresh: number;
+  AsynchronousMaxRefresh: number;
+  LineGraydepth?: number;
+  GclkFrequencyCoefficient?: number;
+  HighGrayIndependentRefresh?: number;
+  BlackScreenDynamicConserveEnergy?: number;
+  IsExternalResistor?: number;
+  RemoveBadPoints?: boolean;
+  IsGammaDllMode?: boolean;
+  GammaStepSize: number;
+  GammaMaxRatio: number;
+  IsAdvancedMode?: boolean;
+  IsOpenNoRes?: boolean;
+  WithourResistantRedGainOne?: number;
+  WithourResistantGreenGainOne?: number;
+  WithourResistantBlueGainOne?: number;
+  FourthDataLen?: number;
+  FourthStartIndex?: number;
+  FourthRegisterAddr?: number;
+  SpecialDataLen?: number;
+  SepcialRegisterAddr?: number;
+  RomoveBadPointsRedGain?: number;
+  RomoveBadPointsGreenGain?: number;
+  RomoveBadPointsBlueGain?: number;
+  RomoveBadPointsVRedGain?: number;
+}
+export interface ChipDP3254RGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RedProperty?: ChipDP3254ExtendPropertyEncoded;
+  GreenProperty?: ChipDP3254ExtendPropertyEncoded;
+  BlueProperty?: ChipDP3254ExtendPropertyEncoded;
+  VRedProperty?: ChipDP3254ExtendPropertyEncoded;
+  RegValue300: number[];
+  SpecialRegisterAddr?: number;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  ScanType?: number;
+  DisplayRefreshRate?: number;
+  AsynchronousRefresh: number;
+  AsynchronousMaxRefresh: number;
+  LineGraydepth?: number;
+  GclkFrequencyCoefficient?: number;
+  HighGrayIndependentRefresh?: number;
+  BlackScreenDynamicConserveEnergy?: number;
+  IsExternalResistor?: number;
+  RemoveBadPoints?: boolean;
+  IsGammaDllMode?: boolean;
+  GammaStepSize: number;
+  GammaMaxRatio: number;
+  IsAdvancedMode?: boolean;
+  IsOpenNoRes?: boolean;
+  WithourResistantRedGainOne?: number;
+  WithourResistantGreenGainOne?: number;
+  WithourResistantBlueGainOne?: number;
+  FourthDataLen?: number;
+  FourthStartIndex?: number;
+  FourthRegisterAddr?: number;
+  SpecialDataLen?: number;
+  SepcialRegisterAddr?: number;
+  RomoveBadPointsRedGain?: number;
+  RomoveBadPointsGreenGain?: number;
+  RomoveBadPointsBlueGain?: number;
+  RomoveBadPointsVRedGain?: number;
+}
+export interface ChipDP3254RGBVExtendProperty extends ChipDP3254RGBVExtendPropertyBase {
+  '@_xsi:type'?: 'ChipDP3254RGBVExtendProperty';
+}
+export interface ChipDP3254RGBVExtendPropertyEncoded extends ChipDP3254RGBVExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipDP3254RGBVExtendProperty';
 }

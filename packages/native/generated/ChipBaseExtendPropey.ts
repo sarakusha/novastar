@@ -5,10 +5,17 @@ import * as common from '../lib/common';
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:30382
  */
-export const ChipBaseExtendPropey = t.partial(
+export const ChipBaseExtendPropey: t.Type<
+  ChipBaseExtendPropey,
+  ChipBaseExtendPropeyEncoded,
+  unknown
+> = t.partial(
   {
     IsSetLowEffectGamma: common.Bool, // #30472
   },
   'ChipBaseExtendPropey',
 );
-export interface ChipBaseExtendPropey extends t.TypeOf<typeof ChipBaseExtendPropey> {}
+export interface ChipBaseExtendPropey {
+  IsSetLowEffectGamma?: boolean;
+}
+export type ChipBaseExtendPropeyEncoded = ChipBaseExtendPropey;

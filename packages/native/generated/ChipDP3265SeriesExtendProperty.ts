@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipDP3265SeriesExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipDP3265SeriesExtendPropertyBase: t.Type<
+  ChipDP3265SeriesExtendPropertyBase,
+  ChipDP3265SeriesExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -41,13 +45,46 @@ export const ChipDP3265SeriesExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipDP3265Series.decompiled.cs:4955
  */
-export const ChipDP3265SeriesExtendProperty = t.intersection(
+export const ChipDP3265SeriesExtendProperty: t.Type<
+  ChipDP3265SeriesExtendProperty,
+  ChipDP3265SeriesExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipDP3265SeriesExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipDP3265SeriesExtendProperty') }),
   ],
   'ChipDP3265SeriesExtendProperty',
 );
-export interface ChipDP3265SeriesExtendProperty extends t.TypeOf<
-  typeof ChipDP3265SeriesExtendProperty
-> {}
+export interface ChipDP3265SeriesExtendPropertyBase extends ChipBaseExtendPropey {
+  RegValue: number[];
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  EliminateShadowMoment?: number;
+  EliminateShadowTime?: number;
+  CouplingOptimizationCoefficient?: string;
+  GammaSmooth?: number;
+  CurrentGain?: number;
+  CouplingOptimizationOne?: number;
+  CouplingOptimizationEnhance?: boolean;
+  EliminateShadowLevelEnable?: boolean;
+  CouplingOptimizationEnable?: boolean;
+  LowGrayPittingOptimization?: number;
+  LowGrayDisplayEffectEnhance?: boolean;
+  ConstantCurrentOutputInflectPointLevel?: number;
+  EliminateShadowLevel?: number;
+  HighGrayIndependentRefresh?: number;
+  RemoveBadPoints?: boolean;
+  CouplingOptimizationLevel?: number;
+  CouplingOptimizationTwoEnable?: boolean;
+  CouplingOptimizationTwo?: number;
+  CurrentGainTwo?: number;
+  CentralizeDisplayEnable?: boolean;
+  CentralizeDisplay?: number;
+  LowGrayDisplayEffectEnhanceThree?: number;
+}
+export type ChipDP3265SeriesExtendPropertyBaseEncoded = ChipDP3265SeriesExtendPropertyBase;
+export interface ChipDP3265SeriesExtendProperty extends ChipDP3265SeriesExtendPropertyBase {
+  '@_xsi:type'?: 'ChipDP3265SeriesExtendProperty';
+}
+export type ChipDP3265SeriesExtendPropertyEncoded = ChipDP3265SeriesExtendProperty;

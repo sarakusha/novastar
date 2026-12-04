@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipSUM2017TDExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipSUM2017TDExtendPropertyBase: t.Type<
+  ChipSUM2017TDExtendPropertyBase,
+  ChipSUM2017TDExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -21,11 +25,26 @@ export const ChipSUM2017TDExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:65073
  */
-export const ChipSUM2017TDExtendProperty = t.intersection(
+export const ChipSUM2017TDExtendProperty: t.Type<
+  ChipSUM2017TDExtendProperty,
+  ChipSUM2017TDExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipSUM2017TDExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipSUM2017TDExtendProperty') }),
   ],
   'ChipSUM2017TDExtendProperty',
 );
-export interface ChipSUM2017TDExtendProperty extends t.TypeOf<typeof ChipSUM2017TDExtendProperty> {}
+export interface ChipSUM2017TDExtendPropertyBase extends ChipBaseExtendPropey {
+  IsAdvancedMode?: boolean;
+  RedRegValueConfigFirst: number;
+  GreenRegValueConfigFirst: number;
+  BlueRegValueConfigFirst: number;
+  VRedRegValueConfigFirst?: number;
+}
+export type ChipSUM2017TDExtendPropertyBaseEncoded = ChipSUM2017TDExtendPropertyBase;
+export interface ChipSUM2017TDExtendProperty extends ChipSUM2017TDExtendPropertyBase {
+  '@_xsi:type'?: 'ChipSUM2017TDExtendProperty';
+}
+export type ChipSUM2017TDExtendPropertyEncoded = ChipSUM2017TDExtendProperty;

@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipFM6518ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipFM6518ExtendPropertyBase: t.Type<
+  ChipFM6518ExtendPropertyBase,
+  ChipFM6518ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.partial({
@@ -38,11 +42,45 @@ export const ChipFM6518ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipFM6518.decompiled.cs:2788
  */
-export const ChipFM6518ExtendProperty = t.intersection(
+export const ChipFM6518ExtendProperty: t.Type<
+  ChipFM6518ExtendProperty,
+  ChipFM6518ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipFM6518ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipFM6518ExtendProperty') }),
   ],
   'ChipFM6518ExtendProperty',
 );
-export interface ChipFM6518ExtendProperty extends t.TypeOf<typeof ChipFM6518ExtendProperty> {}
+export interface ChipFM6518ExtendPropertyBase extends ChipBaseExtendPropey {
+  RegFirst?: number;
+  RegSecond?: number;
+  RegThird?: number;
+  RegFourth?: number;
+  RegFifth?: number;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  LowGrayAdjustGrade?: number;
+  IsLowGrayAdjust?: boolean;
+  IsElimateShadow?: boolean;
+  IsLowGrayCompensate?: boolean;
+  LowGrayCompensateGrade?: number;
+  LowAshEnhanceUniformity?: number;
+  IsFirstLineSlantsDark?: boolean;
+  FirstLineSlantsDarkOptimization?: number;
+  IsAberrationOptimize?: boolean;
+  ChannelStaggering?: number;
+  IsCouplingOptimize?: boolean;
+  CouplingOptimize?: number;
+  IsClampEnhancement?: boolean;
+  IsShadowingEnhancement?: boolean;
+  ChannelOpeningSpeed?: number;
+  ChannelClosingSpeed?: number;
+  Gain?: number;
+}
+export type ChipFM6518ExtendPropertyBaseEncoded = ChipFM6518ExtendPropertyBase;
+export interface ChipFM6518ExtendProperty extends ChipFM6518ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipFM6518ExtendProperty';
+}
+export type ChipFM6518ExtendPropertyEncoded = ChipFM6518ExtendProperty;

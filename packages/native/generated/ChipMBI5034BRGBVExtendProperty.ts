@@ -1,9 +1,16 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipMBI5034BExtendProperty } from './ChipMBI5034BExtendProperty'; // import
+import {
+  ChipMBI5034BExtendProperty,
+  ChipMBI5034BExtendPropertyEncoded,
+} from './ChipMBI5034BExtendProperty'; // import
 import { PointDetectParameter } from './PointDetectParameter'; // import
-export const ChipMBI5034BRGBVExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipMBI5034BRGBVExtendPropertyBase: t.Type<
+  ChipMBI5034BRGBVExtendPropertyBase,
+  ChipMBI5034BRGBVExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.partial({
@@ -28,19 +35,48 @@ export const ChipMBI5034BRGBVExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMBI5034B.decompiled.cs:1268
  */
-export const ChipMBI5034BRGBVExtendProperty = t.intersection(
+export const ChipMBI5034BRGBVExtendProperty: t.Type<
+  ChipMBI5034BRGBVExtendProperty,
+  ChipMBI5034BRGBVExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipMBI5034BRGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipMBI5034BRGBVExtendProperty') }),
   ],
   'ChipMBI5034BRGBVExtendProperty',
 );
-export interface ChipMBI5034BRGBVExtendProperty extends t.TypeOf<
-  typeof ChipMBI5034BRGBVExtendProperty
-> {
+export interface ChipMBI5034BRGBVExtendPropertyBase extends ChipBaseExtendPropey {
   RedProperty?: ChipMBI5034BExtendProperty;
   GreenProperty?: ChipMBI5034BExtendProperty;
   BlueProperty?: ChipMBI5034BExtendProperty;
   VRedProperty?: ChipMBI5034BExtendProperty;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  IsAdvancedMode?: boolean;
+  PointDetectType?: number;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  FirstRegisterAddr?: number;
   PointDetectParameter?: PointDetectParameter;
+}
+export interface ChipMBI5034BRGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RedProperty?: ChipMBI5034BExtendPropertyEncoded;
+  GreenProperty?: ChipMBI5034BExtendPropertyEncoded;
+  BlueProperty?: ChipMBI5034BExtendPropertyEncoded;
+  VRedProperty?: ChipMBI5034BExtendPropertyEncoded;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  IsAdvancedMode?: boolean;
+  PointDetectType?: number;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  FirstRegisterAddr?: number;
+  PointDetectParameter?: t.OutputOf<typeof PointDetectParameter>;
+}
+export interface ChipMBI5034BRGBVExtendProperty extends ChipMBI5034BRGBVExtendPropertyBase {
+  '@_xsi:type'?: 'ChipMBI5034BRGBVExtendProperty';
+}
+export interface ChipMBI5034BRGBVExtendPropertyEncoded extends ChipMBI5034BRGBVExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipMBI5034BRGBVExtendProperty';
 }

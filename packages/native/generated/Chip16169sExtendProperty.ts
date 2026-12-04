@@ -1,8 +1,12 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
 import { ScanType, ScanTypeEnum } from './ScanType'; // import
-export const Chip16169sExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const Chip16169sExtendPropertyBase: t.Type<
+  Chip16169sExtendPropertyBase,
+  Chip16169sExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -29,13 +33,48 @@ export const Chip16169sExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:66402
  */
-export const Chip16169sExtendProperty = t.intersection(
+export const Chip16169sExtendProperty: t.Type<
+  Chip16169sExtendProperty,
+  Chip16169sExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     Chip16169sExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('Chip16169sExtendProperty') }),
   ],
   'Chip16169sExtendProperty',
 );
-export interface Chip16169sExtendProperty extends t.TypeOf<typeof Chip16169sExtendProperty> {
+export interface Chip16169sExtendPropertyBase extends ChipBaseExtendPropey {
+  GrayHorizontalStripesEliminateLow?: boolean;
+  LowGayCompensation?: number;
+  FailureLEDElimination?: boolean;
+  OpenTestGrade?: number;
+  ShadowVoltage?: number;
+  IsClearGhostEnable?: boolean;
+  SubFields?: number;
   ScanType?: ScanTypeEnum;
+  GrayDepth?: number;
+  LowGayCompensationEnhance?: boolean;
+  Gain?: number;
+  FailureLEDEliminationGainLevel: number;
+}
+export interface Chip16169sExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  GrayHorizontalStripesEliminateLow?: boolean;
+  LowGayCompensation?: number;
+  FailureLEDElimination?: boolean;
+  OpenTestGrade?: number;
+  ShadowVoltage?: number;
+  IsClearGhostEnable?: boolean;
+  SubFields?: number;
+  ScanType?: keyof typeof ScanTypeEnum;
+  GrayDepth?: number;
+  LowGayCompensationEnhance?: boolean;
+  Gain?: number;
+  FailureLEDEliminationGainLevel: number;
+}
+export interface Chip16169sExtendProperty extends Chip16169sExtendPropertyBase {
+  '@_xsi:type'?: 'Chip16169sExtendProperty';
+}
+export interface Chip16169sExtendPropertyEncoded extends Chip16169sExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'Chip16169sExtendProperty';
 }

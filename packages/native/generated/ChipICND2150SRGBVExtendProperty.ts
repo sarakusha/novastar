@@ -1,8 +1,15 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipICND2150SExtendProperty } from './ChipICND2150SExtendProperty'; // import
-export const ChipICND2150SRGBVExtendPropertyBase = t.intersection(
+import {
+  ChipICND2150SExtendProperty,
+  ChipICND2150SExtendPropertyEncoded,
+} from './ChipICND2150SExtendProperty'; // import
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipICND2150SRGBVExtendPropertyBase: t.Type<
+  ChipICND2150SRGBVExtendPropertyBase,
+  ChipICND2150SRGBVExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.partial({
@@ -37,18 +44,68 @@ export const ChipICND2150SRGBVExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND2150S.decompiled.cs:2563
  */
-export const ChipICND2150SRGBVExtendProperty = t.intersection(
+export const ChipICND2150SRGBVExtendProperty: t.Type<
+  ChipICND2150SRGBVExtendProperty,
+  ChipICND2150SRGBVExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipICND2150SRGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipICND2150SRGBVExtendProperty') }),
   ],
   'ChipICND2150SRGBVExtendProperty',
 );
-export interface ChipICND2150SRGBVExtendProperty extends t.TypeOf<
-  typeof ChipICND2150SRGBVExtendProperty
-> {
+export interface ChipICND2150SRGBVExtendPropertyBase extends ChipBaseExtendPropey {
   RedProperty?: ChipICND2150SExtendProperty;
   GreenProperty?: ChipICND2150SExtendProperty;
   BlueProperty?: ChipICND2150SExtendProperty;
   VRedProperty?: ChipICND2150SExtendProperty;
+  IsUseNewModule?: boolean;
+  PartNumRef?: number;
+  IsAdvancedMode?: boolean;
+  IsRemoveBad?: boolean;
+  IsRemoveBadEnhancedMode?: boolean;
+  EnhancedModeGrade?: number;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  FirstRegisterAddr?: number;
+  SecondDataLen?: number;
+  SecondStartIndex?: number;
+  SecondRegisterAddr?: number;
+  ThirdDataLen?: number;
+  ThirdDataStartIndex?: number;
+  ThirdRegisterAddr?: number;
+  FourthDataLen?: number;
+  FourthStartIndex?: number;
+  FourthRegisterAddr?: number;
+}
+export interface ChipICND2150SRGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RedProperty?: ChipICND2150SExtendPropertyEncoded;
+  GreenProperty?: ChipICND2150SExtendPropertyEncoded;
+  BlueProperty?: ChipICND2150SExtendPropertyEncoded;
+  VRedProperty?: ChipICND2150SExtendPropertyEncoded;
+  IsUseNewModule?: boolean;
+  PartNumRef?: number;
+  IsAdvancedMode?: boolean;
+  IsRemoveBad?: boolean;
+  IsRemoveBadEnhancedMode?: boolean;
+  EnhancedModeGrade?: number;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  FirstRegisterAddr?: number;
+  SecondDataLen?: number;
+  SecondStartIndex?: number;
+  SecondRegisterAddr?: number;
+  ThirdDataLen?: number;
+  ThirdDataStartIndex?: number;
+  ThirdRegisterAddr?: number;
+  FourthDataLen?: number;
+  FourthStartIndex?: number;
+  FourthRegisterAddr?: number;
+}
+export interface ChipICND2150SRGBVExtendProperty extends ChipICND2150SRGBVExtendPropertyBase {
+  '@_xsi:type'?: 'ChipICND2150SRGBVExtendProperty';
+}
+export interface ChipICND2150SRGBVExtendPropertyEncoded extends ChipICND2150SRGBVExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipICND2150SRGBVExtendProperty';
 }

@@ -1,8 +1,15 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipSM16318ExtendProperty } from './ChipSM16318ExtendProperty'; // import
-export const ChipSM16318RGBVExtendPropertyBase = t.intersection(
+import {
+  ChipSM16318ExtendProperty,
+  ChipSM16318ExtendPropertyEncoded,
+} from './ChipSM16318ExtendProperty'; // import
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipSM16318RGBVExtendPropertyBase: t.Type<
+  ChipSM16318RGBVExtendPropertyBase,
+  ChipSM16318RGBVExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -50,18 +57,90 @@ export const ChipSM16318RGBVExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipSM16318.decompiled.cs:1979
  */
-export const ChipSM16318RGBVExtendProperty = t.intersection(
+export const ChipSM16318RGBVExtendProperty: t.Type<
+  ChipSM16318RGBVExtendProperty,
+  ChipSM16318RGBVExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipSM16318RGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipSM16318RGBVExtendProperty') }),
   ],
   'ChipSM16318RGBVExtendProperty',
 );
-export interface ChipSM16318RGBVExtendProperty extends t.TypeOf<
-  typeof ChipSM16318RGBVExtendProperty
-> {
+export interface ChipSM16318RGBVExtendPropertyBase extends ChipBaseExtendPropey {
+  REG_LENGTH: number;
   RedProperty?: ChipSM16318ExtendProperty;
   GreenProperty?: ChipSM16318ExtendProperty;
   BlueProperty?: ChipSM16318ExtendProperty;
   VRedProperty?: ChipSM16318ExtendProperty;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  IsAdvancedMode?: boolean;
+  SMICNumber: number;
+  GainStep?: number;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+  ScanType?: number;
+  GrayDepthEn?: boolean;
+  SubFields?: number;
+  ShadowEliminationLevelR?: number;
+  ShadowEliminationLevelG?: number;
+  ShadowEliminationLevelB?: number;
+  ShadowEhancedModeEnR?: boolean;
+  ShadowEhancedModeEnG?: boolean;
+  ShadowEhancedModeEnB?: boolean;
+  FirstLineDarkCompensationLevelR?: number;
+  FirstLineDarkCompensationLevelG?: number;
+  FirstLineDarkCompensationLevelB?: number;
+  LowGrayscaleCompensationR?: number;
+  LowGrayscaleCompensationG?: number;
+  LowGrayscaleCompensationB?: number;
+  GrayHomogeneity?: number;
+  EliminateOpenCrossGradeR?: number;
+  EliminateOpenCrossGradeG?: number;
+  EliminateOpenCrossGradeB?: number;
+  SetBadPointEn?: boolean;
+  EnergySaving?: boolean;
+}
+export interface ChipSM16318RGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  REG_LENGTH: number;
+  RedProperty?: ChipSM16318ExtendPropertyEncoded;
+  GreenProperty?: ChipSM16318ExtendPropertyEncoded;
+  BlueProperty?: ChipSM16318ExtendPropertyEncoded;
+  VRedProperty?: ChipSM16318ExtendPropertyEncoded;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  IsAdvancedMode?: boolean;
+  SMICNumber: number;
+  GainStep?: number;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+  ScanType?: number;
+  GrayDepthEn?: boolean;
+  SubFields?: number;
+  ShadowEliminationLevelR?: number;
+  ShadowEliminationLevelG?: number;
+  ShadowEliminationLevelB?: number;
+  ShadowEhancedModeEnR?: boolean;
+  ShadowEhancedModeEnG?: boolean;
+  ShadowEhancedModeEnB?: boolean;
+  FirstLineDarkCompensationLevelR?: number;
+  FirstLineDarkCompensationLevelG?: number;
+  FirstLineDarkCompensationLevelB?: number;
+  LowGrayscaleCompensationR?: number;
+  LowGrayscaleCompensationG?: number;
+  LowGrayscaleCompensationB?: number;
+  GrayHomogeneity?: number;
+  EliminateOpenCrossGradeR?: number;
+  EliminateOpenCrossGradeG?: number;
+  EliminateOpenCrossGradeB?: number;
+  SetBadPointEn?: boolean;
+  EnergySaving?: boolean;
+}
+export interface ChipSM16318RGBVExtendProperty extends ChipSM16318RGBVExtendPropertyBase {
+  '@_xsi:type'?: 'ChipSM16318RGBVExtendProperty';
+}
+export interface ChipSM16318RGBVExtendPropertyEncoded extends ChipSM16318RGBVExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipSM16318RGBVExtendProperty';
 }

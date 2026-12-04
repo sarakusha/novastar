@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipFM6182ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipFM6182ExtendPropertyBase: t.Type<
+  ChipFM6182ExtendPropertyBase,
+  ChipFM6182ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -29,11 +33,34 @@ export const ChipFM6182ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:57457
  */
-export const ChipFM6182ExtendProperty = t.intersection(
+export const ChipFM6182ExtendProperty: t.Type<
+  ChipFM6182ExtendProperty,
+  ChipFM6182ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipFM6182ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipFM6182ExtendProperty') }),
   ],
   'ChipFM6182ExtendProperty',
 );
-export interface ChipFM6182ExtendProperty extends t.TypeOf<typeof ChipFM6182ExtendProperty> {}
+export interface ChipFM6182ExtendPropertyBase extends ChipBaseExtendPropey {
+  RegValueConfigFirst: number;
+  RegValueConfigSecond: number;
+  CurrentLowCompsention?: number;
+  LowCompsention?: number;
+  FirstCompsentionOne?: number;
+  ErrorDetection?: number;
+  GhostElimination?: number;
+  DetectionEable?: number;
+  FirstCompsentionTwo?: number;
+  CurrentPoint?: number;
+  OpenUpTime?: number;
+  PDMOpenTime?: number;
+  ParityTimeSet?: number;
+}
+export type ChipFM6182ExtendPropertyBaseEncoded = ChipFM6182ExtendPropertyBase;
+export interface ChipFM6182ExtendProperty extends ChipFM6182ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipFM6182ExtendProperty';
+}
+export type ChipFM6182ExtendPropertyEncoded = ChipFM6182ExtendProperty;

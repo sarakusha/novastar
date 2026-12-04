@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const Chip5353ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const Chip5353ExtendPropertyBase: t.Type<
+  Chip5353ExtendPropertyBase,
+  Chip5353ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.partial({
@@ -23,8 +27,27 @@ export const Chip5353ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:55494
  */
-export const Chip5353ExtendProperty = t.intersection(
+export const Chip5353ExtendProperty: t.Type<
+  Chip5353ExtendProperty,
+  Chip5353ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [Chip5353ExtendPropertyBase, t.partial({ '@_xsi:type': t.literal('Chip5353ExtendProperty') })],
   'Chip5353ExtendProperty',
 );
-export interface Chip5353ExtendProperty extends t.TypeOf<typeof Chip5353ExtendProperty> {}
+export interface Chip5353ExtendPropertyBase extends ChipBaseExtendPropey {
+  DeGhostLevel?: number;
+  FirstSweepEliminateFirst?: number;
+  FirstSweepEliminateTwo?: number;
+  LowAshImprovementFirst?: number;
+  LowAshImprovementTwo?: number;
+  LowAshImprovementThrid?: boolean;
+  EnhancedMode?: boolean;
+  LowAshdimLineConpensentionY?: boolean;
+  OpenDetectPower?: number;
+}
+export type Chip5353ExtendPropertyBaseEncoded = Chip5353ExtendPropertyBase;
+export interface Chip5353ExtendProperty extends Chip5353ExtendPropertyBase {
+  '@_xsi:type'?: 'Chip5353ExtendProperty';
+}
+export type Chip5353ExtendPropertyEncoded = Chip5353ExtendProperty;

@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipTBS2218ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipTBS2218ExtendPropertyBase: t.Type<
+  ChipTBS2218ExtendPropertyBase,
+  ChipTBS2218ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -39,11 +43,44 @@ export const ChipTBS2218ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipTBS2218.decompiled.cs:3381
  */
-export const ChipTBS2218ExtendProperty = t.intersection(
+export const ChipTBS2218ExtendProperty: t.Type<
+  ChipTBS2218ExtendProperty,
+  ChipTBS2218ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipTBS2218ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipTBS2218ExtendProperty') }),
   ],
   'ChipTBS2218ExtendProperty',
 );
-export interface ChipTBS2218ExtendProperty extends t.TypeOf<typeof ChipTBS2218ExtendProperty> {}
+export interface ChipTBS2218ExtendPropertyBase extends ChipBaseExtendPropey {
+  REGLENTH: number;
+  REMOVEBADPOINTSREGLENGTH: number;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  RegValue: number[];
+  RemoveBadPointsRegValue: number[];
+  BlankingOneLevel?: number;
+  BlankingTwoTime?: number;
+  LowGrayCompensationOne?: number;
+  LowGrayCompensationTwo?: number;
+  LowGrayTransverseStriationImprove?: number;
+  CouplingOptimizationOne?: number;
+  CurrentGain?: number;
+  LowgrayDeviationCompensation3?: number;
+  LowgrayBrightCompensationTime?: number;
+  LowgrayBrightCompensationTimeEn?: boolean;
+  LowgrayBrightCompensation1?: number;
+  KneeVoltage?: number;
+  CurrentGear?: number;
+  CouplingOptimizationMode?: number;
+  GradualTransitionOptimization2?: number;
+  GradualTransitionOptimization3?: number;
+  OpenDetectionVoltage?: number;
+}
+export type ChipTBS2218ExtendPropertyBaseEncoded = ChipTBS2218ExtendPropertyBase;
+export interface ChipTBS2218ExtendProperty extends ChipTBS2218ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipTBS2218ExtendProperty';
+}
+export type ChipTBS2218ExtendPropertyEncoded = ChipTBS2218ExtendProperty;

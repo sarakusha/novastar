@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipHS3257ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipHS3257ExtendPropertyBase: t.Type<
+  ChipHS3257ExtendPropertyBase,
+  ChipHS3257ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.partial({
@@ -20,11 +24,27 @@ export const ChipHS3257ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipHS3257.decompiled.cs:793
  */
-export const ChipHS3257ExtendProperty = t.intersection(
+export const ChipHS3257ExtendProperty: t.Type<
+  ChipHS3257ExtendProperty,
+  ChipHS3257ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipHS3257ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipHS3257ExtendProperty') }),
   ],
   'ChipHS3257ExtendProperty',
 );
-export interface ChipHS3257ExtendProperty extends t.TypeOf<typeof ChipHS3257ExtendProperty> {}
+export interface ChipHS3257ExtendPropertyBase extends ChipBaseExtendPropey {
+  RegFirst?: number;
+  RegSecond?: number;
+  RegThird?: number;
+  RegFourth?: number;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+}
+export type ChipHS3257ExtendPropertyBaseEncoded = ChipHS3257ExtendPropertyBase;
+export interface ChipHS3257ExtendProperty extends ChipHS3257ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipHS3257ExtendProperty';
+}
+export type ChipHS3257ExtendPropertyEncoded = ChipHS3257ExtendProperty;

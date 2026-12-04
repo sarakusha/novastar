@@ -1,9 +1,16 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipCFD435AExtendProperty } from './ChipCFD435AExtendProperty'; // import
+import {
+  ChipCFD435AExtendProperty,
+  ChipCFD435AExtendPropertyEncoded,
+} from './ChipCFD435AExtendProperty'; // import
 import { PointDetectParameter } from './PointDetectParameter'; // import
-export const ChipCFD435ARGBVExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipCFD435ARGBVExtendPropertyBase: t.Type<
+  ChipCFD435ARGBVExtendPropertyBase,
+  ChipCFD435ARGBVExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.partial({
@@ -38,19 +45,68 @@ export const ChipCFD435ARGBVExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCFD435A.decompiled.cs:4164
  */
-export const ChipCFD435ARGBVExtendProperty = t.intersection(
+export const ChipCFD435ARGBVExtendProperty: t.Type<
+  ChipCFD435ARGBVExtendProperty,
+  ChipCFD435ARGBVExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipCFD435ARGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipCFD435ARGBVExtendProperty') }),
   ],
   'ChipCFD435ARGBVExtendProperty',
 );
-export interface ChipCFD435ARGBVExtendProperty extends t.TypeOf<
-  typeof ChipCFD435ARGBVExtendProperty
-> {
+export interface ChipCFD435ARGBVExtendPropertyBase extends ChipBaseExtendPropey {
   RedProperty?: ChipCFD435AExtendProperty;
   GreenProperty?: ChipCFD435AExtendProperty;
   BlueProperty?: ChipCFD435AExtendProperty;
   VRedProperty?: ChipCFD435AExtendProperty;
+  EnGCLKMutiRate?: boolean;
+  SubField?: number;
+  GrayDepth?: number;
+  IsAdvancedMode?: boolean;
+  IsUseNewModule?: boolean;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  FirstRegisterAddr?: number;
+  SecondDataLen?: number;
+  SecondStartIndex?: number;
+  SecondRegisterAddr?: number;
+  ThirdDataLen?: number;
+  ThirdDataStartIndex?: number;
+  ThirdRegisterAddr?: number;
+  FourthDataLen?: number;
+  FourthStartIndex?: number;
+  FourthRegisterAddr?: number;
   PointDetectParameter?: PointDetectParameter;
+}
+export interface ChipCFD435ARGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RedProperty?: ChipCFD435AExtendPropertyEncoded;
+  GreenProperty?: ChipCFD435AExtendPropertyEncoded;
+  BlueProperty?: ChipCFD435AExtendPropertyEncoded;
+  VRedProperty?: ChipCFD435AExtendPropertyEncoded;
+  EnGCLKMutiRate?: boolean;
+  SubField?: number;
+  GrayDepth?: number;
+  IsAdvancedMode?: boolean;
+  IsUseNewModule?: boolean;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  FirstRegisterAddr?: number;
+  SecondDataLen?: number;
+  SecondStartIndex?: number;
+  SecondRegisterAddr?: number;
+  ThirdDataLen?: number;
+  ThirdDataStartIndex?: number;
+  ThirdRegisterAddr?: number;
+  FourthDataLen?: number;
+  FourthStartIndex?: number;
+  FourthRegisterAddr?: number;
+  PointDetectParameter?: t.OutputOf<typeof PointDetectParameter>;
+}
+export interface ChipCFD435ARGBVExtendProperty extends ChipCFD435ARGBVExtendPropertyBase {
+  '@_xsi:type'?: 'ChipCFD435ARGBVExtendProperty';
+}
+export interface ChipCFD435ARGBVExtendPropertyEncoded extends ChipCFD435ARGBVExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipCFD435ARGBVExtendProperty';
 }

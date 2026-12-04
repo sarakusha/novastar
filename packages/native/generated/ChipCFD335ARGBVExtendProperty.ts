@@ -1,8 +1,15 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipCFD335AExtendProperty } from './ChipCFD335AExtendProperty'; // import
-export const ChipCFD335ARGBVExtendPropertyBase = t.intersection(
+import {
+  ChipCFD335AExtendProperty,
+  ChipCFD335AExtendPropertyEncoded,
+} from './ChipCFD335AExtendProperty'; // import
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipCFD335ARGBVExtendPropertyBase: t.Type<
+  ChipCFD335ARGBVExtendPropertyBase,
+  ChipCFD335ARGBVExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.partial({
@@ -36,18 +43,66 @@ export const ChipCFD335ARGBVExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCFD335A.decompiled.cs:3312
  */
-export const ChipCFD335ARGBVExtendProperty = t.intersection(
+export const ChipCFD335ARGBVExtendProperty: t.Type<
+  ChipCFD335ARGBVExtendProperty,
+  ChipCFD335ARGBVExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipCFD335ARGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipCFD335ARGBVExtendProperty') }),
   ],
   'ChipCFD335ARGBVExtendProperty',
 );
-export interface ChipCFD335ARGBVExtendProperty extends t.TypeOf<
-  typeof ChipCFD335ARGBVExtendProperty
-> {
+export interface ChipCFD335ARGBVExtendPropertyBase extends ChipBaseExtendPropey {
   RedProperty?: ChipCFD335AExtendProperty;
   GreenProperty?: ChipCFD335AExtendProperty;
   BlueProperty?: ChipCFD335AExtendProperty;
   VRedProperty?: ChipCFD335AExtendProperty;
+  EnGCLKMutiRate?: boolean;
+  SubField?: number;
+  GrayDepth?: number;
+  IsAdvancedMode?: boolean;
+  IsUseNewModule?: boolean;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  FirstRegisterAddr?: number;
+  SecondDataLen?: number;
+  SecondStartIndex?: number;
+  SecondRegisterAddr?: number;
+  ThirdDataLen?: number;
+  ThirdDataStartIndex?: number;
+  ThirdRegisterAddr?: number;
+  FourthDataLen?: number;
+  FourthStartIndex?: number;
+  FourthRegisterAddr?: number;
+}
+export interface ChipCFD335ARGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RedProperty?: ChipCFD335AExtendPropertyEncoded;
+  GreenProperty?: ChipCFD335AExtendPropertyEncoded;
+  BlueProperty?: ChipCFD335AExtendPropertyEncoded;
+  VRedProperty?: ChipCFD335AExtendPropertyEncoded;
+  EnGCLKMutiRate?: boolean;
+  SubField?: number;
+  GrayDepth?: number;
+  IsAdvancedMode?: boolean;
+  IsUseNewModule?: boolean;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  FirstRegisterAddr?: number;
+  SecondDataLen?: number;
+  SecondStartIndex?: number;
+  SecondRegisterAddr?: number;
+  ThirdDataLen?: number;
+  ThirdDataStartIndex?: number;
+  ThirdRegisterAddr?: number;
+  FourthDataLen?: number;
+  FourthStartIndex?: number;
+  FourthRegisterAddr?: number;
+}
+export interface ChipCFD335ARGBVExtendProperty extends ChipCFD335ARGBVExtendPropertyBase {
+  '@_xsi:type'?: 'ChipCFD335ARGBVExtendProperty';
+}
+export interface ChipCFD335ARGBVExtendPropertyEncoded extends ChipCFD335ARGBVExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipCFD335ARGBVExtendProperty';
 }

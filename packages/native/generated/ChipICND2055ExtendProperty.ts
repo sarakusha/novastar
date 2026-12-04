@@ -1,8 +1,12 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
 import { ScanType, ScanTypeEnum } from './ScanType'; // import
-export const ChipICND2055ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipICND2055ExtendPropertyBase: t.Type<
+  ChipICND2055ExtendPropertyBase,
+  ChipICND2055ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -94,13 +98,178 @@ export const ChipICND2055ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:48519
  */
-export const ChipICND2055ExtendProperty = t.intersection(
+export const ChipICND2055ExtendProperty: t.Type<
+  ChipICND2055ExtendProperty,
+  ChipICND2055ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipICND2055ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipICND2055ExtendProperty') }),
   ],
   'ChipICND2055ExtendProperty',
 );
-export interface ChipICND2055ExtendProperty extends t.TypeOf<typeof ChipICND2055ExtendProperty> {
+export interface ChipICND2055ExtendPropertyBase extends ChipBaseExtendPropey {
   ScanType: ScanTypeEnum;
+  RefreshTheNumberOfClusters: number;
+  SubFields: number;
+  DisplayMode?: number;
+  ShadowEliminationLevel: number;
+  ShadowEliminationTime: number;
+  LowAshUniformity: number;
+  TheFirstSweepDarkCompensation: number;
+  FineTuningTheFirstSweepDarkCompensationEnable?: boolean;
+  FineTuningTheFirstSweepDarkCompensation?: number;
+  TheFirstLineSlantsDarkCompensationTime: number;
+  LowAshColorCompensation?: number;
+  CouplingToAdjust: number;
+  EnableCouplingToAdjust?: boolean;
+  CouplingEnhancedMode?: boolean;
+  CrossCouplingToAdjust: number;
+  CrossCouplingToAdjustN?: number;
+  SlowlyOpening: number;
+  KneeVoltage?: number;
+  DclkNumPerScanRegPart: number;
+  EnergySavingMode?: number;
+  EnableToRemoveBadPoints?: boolean;
+  Gain: number;
+  GclkFreqP: number;
+  GclkFreqM: number;
+  GclkFreqN: number;
+  Group_Num: number;
+  GclkNum: number;
+  RegValue: number[];
+  IsAdvancedMode?: boolean;
+  FirstRegValue: number;
+  SecondRegValue: number;
+  ThreeRegValue: number;
+  FourRegValue: number;
+  FiveRegValue: number;
+  SixRegValue: number;
+  SevenRegValue: number;
+  EightRegValue: number;
+  NineRegValue: number;
+  TenRegValue: number;
+  ElevenRegValue: number;
+  TwelveRegValue: number;
+  ThirteenRegValue: number;
+  ForteenRegValue: number;
+  FifteenRegValue: number;
+  SixteenRegValue: number;
+  SeveteenRegValue: number;
+  EighteenRegValue: number;
+  NineteenRegValue: number;
+  TwentyRegValue: number;
+  TwentyOneRegValue: number;
+  TwentyTwoRegValue: number;
+  TwentyThreeRegValue: number;
+  TwentyFourRegValue: number;
+  TwentyFiveRegValue: number;
+  TwentySixRegValue: number;
+  TwentySevenRegValue: number;
+  TwentyEightRegValue: number;
+  TwentyNineRegValue: number;
+  ThirtyRegValue: number;
+  ThirtyOneRegValue: number;
+  ThirtyTwoRegValue: number;
+  ThirtyThreeRegValue: number;
+  ThirtyFourRegValue: number;
+  ThirtyFiveRegValue: number;
+  ThirtySixRegValue: number;
+  ThirtySevenRegValue: number;
+  ThirtyEightRegValue: number;
+  ThirtyNineRegValue: number;
+  FortyRegValue: number;
+  FortyOneRegValue: number;
+  FortyTwoRegValue: number;
+  FortyThreeRegValue: number;
+  FortyFourRegValue: number;
+  FortyFiveRegValue: number;
+  FortySixRegValue: number;
+  FortySevenRegValue: number;
+}
+export interface ChipICND2055ExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  ScanType: keyof typeof ScanTypeEnum;
+  RefreshTheNumberOfClusters: number;
+  SubFields: number;
+  DisplayMode?: number;
+  ShadowEliminationLevel: number;
+  ShadowEliminationTime: number;
+  LowAshUniformity: number;
+  TheFirstSweepDarkCompensation: number;
+  FineTuningTheFirstSweepDarkCompensationEnable?: boolean;
+  FineTuningTheFirstSweepDarkCompensation?: number;
+  TheFirstLineSlantsDarkCompensationTime: number;
+  LowAshColorCompensation?: number;
+  CouplingToAdjust: number;
+  EnableCouplingToAdjust?: boolean;
+  CouplingEnhancedMode?: boolean;
+  CrossCouplingToAdjust: number;
+  CrossCouplingToAdjustN?: number;
+  SlowlyOpening: number;
+  KneeVoltage?: number;
+  DclkNumPerScanRegPart: number;
+  EnergySavingMode?: number;
+  EnableToRemoveBadPoints?: boolean;
+  Gain: number;
+  GclkFreqP: number;
+  GclkFreqM: number;
+  GclkFreqN: number;
+  Group_Num: number;
+  GclkNum: number;
+  RegValue: number[];
+  IsAdvancedMode?: boolean;
+  FirstRegValue: number;
+  SecondRegValue: number;
+  ThreeRegValue: number;
+  FourRegValue: number;
+  FiveRegValue: number;
+  SixRegValue: number;
+  SevenRegValue: number;
+  EightRegValue: number;
+  NineRegValue: number;
+  TenRegValue: number;
+  ElevenRegValue: number;
+  TwelveRegValue: number;
+  ThirteenRegValue: number;
+  ForteenRegValue: number;
+  FifteenRegValue: number;
+  SixteenRegValue: number;
+  SeveteenRegValue: number;
+  EighteenRegValue: number;
+  NineteenRegValue: number;
+  TwentyRegValue: number;
+  TwentyOneRegValue: number;
+  TwentyTwoRegValue: number;
+  TwentyThreeRegValue: number;
+  TwentyFourRegValue: number;
+  TwentyFiveRegValue: number;
+  TwentySixRegValue: number;
+  TwentySevenRegValue: number;
+  TwentyEightRegValue: number;
+  TwentyNineRegValue: number;
+  ThirtyRegValue: number;
+  ThirtyOneRegValue: number;
+  ThirtyTwoRegValue: number;
+  ThirtyThreeRegValue: number;
+  ThirtyFourRegValue: number;
+  ThirtyFiveRegValue: number;
+  ThirtySixRegValue: number;
+  ThirtySevenRegValue: number;
+  ThirtyEightRegValue: number;
+  ThirtyNineRegValue: number;
+  FortyRegValue: number;
+  FortyOneRegValue: number;
+  FortyTwoRegValue: number;
+  FortyThreeRegValue: number;
+  FortyFourRegValue: number;
+  FortyFiveRegValue: number;
+  FortySixRegValue: number;
+  FortySevenRegValue: number;
+}
+export interface ChipICND2055ExtendProperty extends ChipICND2055ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipICND2055ExtendProperty';
+}
+export interface ChipICND2055ExtendPropertyEncoded extends ChipICND2055ExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipICND2055ExtendProperty';
 }

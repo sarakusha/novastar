@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipRT5938SSExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipRT5938SSExtendPropertyBase: t.Type<
+  ChipRT5938SSExtendPropertyBase,
+  ChipRT5938SSExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -26,11 +30,31 @@ export const ChipRT5938SSExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipRT5938SS.decompiled.cs:4206
  */
-export const ChipRT5938SSExtendProperty = t.intersection(
+export const ChipRT5938SSExtendProperty: t.Type<
+  ChipRT5938SSExtendProperty,
+  ChipRT5938SSExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipRT5938SSExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipRT5938SSExtendProperty') }),
   ],
   'ChipRT5938SSExtendProperty',
 );
-export interface ChipRT5938SSExtendProperty extends t.TypeOf<typeof ChipRT5938SSExtendProperty> {}
+export interface ChipRT5938SSExtendPropertyBase extends ChipBaseExtendPropey {
+  RegisterArray: number[];
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  EliminationLevel?: number;
+  EliminateEnable?: boolean;
+  OpenCircuitLevel?: number;
+  ShortCircuitLevel?: number;
+  SlowOpen?: boolean;
+  PowerSavingModeEn?: boolean;
+  CurrentGain?: number;
+}
+export type ChipRT5938SSExtendPropertyBaseEncoded = ChipRT5938SSExtendPropertyBase;
+export interface ChipRT5938SSExtendProperty extends ChipRT5938SSExtendPropertyBase {
+  '@_xsi:type'?: 'ChipRT5938SSExtendProperty';
+}
+export type ChipRT5938SSExtendPropertyEncoded = ChipRT5938SSExtendProperty;

@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipMBI5253NewBExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipMBI5253NewBExtendPropertyBase: t.Type<
+  ChipMBI5253NewBExtendPropertyBase,
+  ChipMBI5253NewBExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -32,13 +36,37 @@ export const ChipMBI5253NewBExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMBI5253NewB.decompiled.cs:1117
  */
-export const ChipMBI5253NewBExtendProperty = t.intersection(
+export const ChipMBI5253NewBExtendProperty: t.Type<
+  ChipMBI5253NewBExtendProperty,
+  ChipMBI5253NewBExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipMBI5253NewBExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipMBI5253NewBExtendProperty') }),
   ],
   'ChipMBI5253NewBExtendProperty',
 );
-export interface ChipMBI5253NewBExtendProperty extends t.TypeOf<
-  typeof ChipMBI5253NewBExtendProperty
-> {}
+export interface ChipMBI5253NewBExtendPropertyBase extends ChipBaseExtendPropey {
+  REG_LENGTH: number;
+  RegisterArray: number[];
+  DarkBlockCompensationOne?: number;
+  DarkBlockCompensationTwo?: number;
+  DarkBlockCompensationThree?: number;
+  FirstSweepElimination?: number;
+  UnderEliminateGhost?: number;
+  GrayHorizontalStripesEliminateEn?: boolean;
+  LowAshColorCastCompensation?: number;
+  AdvancedRLowAshColorCastCompensation1?: number;
+  AdvancedRLowAshColorCastCompensation2?: number;
+  AdvancedRLowAshColorCastCompensation3?: number;
+  GradientCompensation?: number;
+  GradientCompensation1?: number;
+  DislodgeBadPointsGrade?: number;
+  CurrentGain?: number;
+}
+export type ChipMBI5253NewBExtendPropertyBaseEncoded = ChipMBI5253NewBExtendPropertyBase;
+export interface ChipMBI5253NewBExtendProperty extends ChipMBI5253NewBExtendPropertyBase {
+  '@_xsi:type'?: 'ChipMBI5253NewBExtendProperty';
+}
+export type ChipMBI5253NewBExtendPropertyEncoded = ChipMBI5253NewBExtendProperty;

@@ -1,13 +1,20 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipSUM2033BaseExtendProperty } from './ChipSUM2033BaseExtendProperty'; // import
-/**
- * Codec for interface {@link ChipSUM2033ExtendProperty}
- * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:64298
- */
-export const ChipSUM2033ExtendProperty = t.intersection(
+import {
+  ChipSUM2033BaseExtendProperty,
+  ChipSUM2033BaseExtendPropertyEncoded,
+} from './ChipSUM2033BaseExtendProperty'; // import
+import {
+  Chip5152ExtendPropertyBase,
+  Chip5152ExtendPropertyBaseEncoded,
+} from './Chip5152ExtendProperty';
+export const ChipSUM2033ExtendPropertyBase: t.Type<
+  ChipSUM2033ExtendPropertyBase,
+  ChipSUM2033ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
+    Chip5152ExtendPropertyBase,
     t.type({
       RedVanishingRating: common.UInt8_15, // #64362
       GreenVanishingRating: common.withDefault(common.UInt8, 13), // #64375
@@ -32,11 +39,69 @@ export const ChipSUM2033ExtendProperty = t.intersection(
       VRedRegValueConfigThird: common.UInt16,
     }),
   ],
+  'ChipSUM2033ExtendPropertyBase',
+);
+/**
+ * Codec for {@link ChipSUM2033ExtendProperty}
+ * @category Codecs
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:64298
+ */
+export const ChipSUM2033ExtendProperty: t.Type<
+  ChipSUM2033ExtendProperty,
+  ChipSUM2033ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
+  [
+    ChipSUM2033ExtendPropertyBase,
+    t.partial({ '@_xsi:type': t.literal('ChipSUM2033ExtendProperty') }),
+  ],
   'ChipSUM2033ExtendProperty',
 );
-export interface ChipSUM2033ExtendProperty extends t.TypeOf<typeof ChipSUM2033ExtendProperty> {
+export interface ChipSUM2033ExtendPropertyBase extends Chip5152ExtendPropertyBase {
   RedProperty?: ChipSUM2033BaseExtendProperty;
   GreenProperty?: ChipSUM2033BaseExtendProperty;
   BlueProperty?: ChipSUM2033BaseExtendProperty;
   VRedProperty?: ChipSUM2033BaseExtendProperty;
+  UsingBright?: boolean;
+  UsingSUM2033Gamma?: boolean;
+  RedVanishingRating: number;
+  GreenVanishingRating: number;
+  BlueVanishingRating: number;
+  VRedVanishingRating: number;
+  IsDoubleRate?: boolean;
+  RedRegValueConfigThird?: number;
+  GreenRegValueConfigThird?: number;
+  BlueRegValueConfigThird?: number;
+  VRedRegValueConfigThird?: number;
+  RedRegValueConfigFourth: number;
+  GreenRegValueConfigFourth: number;
+  BlueRegValueConfigFourth: number;
+  VRedRegValueConfigFourth: number;
+}
+export interface ChipSUM2033ExtendPropertyBaseEncoded extends Chip5152ExtendPropertyBaseEncoded {
+  RedProperty?: ChipSUM2033BaseExtendPropertyEncoded;
+  GreenProperty?: ChipSUM2033BaseExtendPropertyEncoded;
+  BlueProperty?: ChipSUM2033BaseExtendPropertyEncoded;
+  VRedProperty?: ChipSUM2033BaseExtendPropertyEncoded;
+  UsingBright?: boolean;
+  UsingSUM2033Gamma?: boolean;
+  RedVanishingRating: number;
+  GreenVanishingRating: number;
+  BlueVanishingRating: number;
+  VRedVanishingRating: number;
+  IsDoubleRate?: boolean;
+  RedRegValueConfigThird?: number;
+  GreenRegValueConfigThird?: number;
+  BlueRegValueConfigThird?: number;
+  VRedRegValueConfigThird?: number;
+  RedRegValueConfigFourth: number;
+  GreenRegValueConfigFourth: number;
+  BlueRegValueConfigFourth: number;
+  VRedRegValueConfigFourth: number;
+}
+export interface ChipSUM2033ExtendProperty extends ChipSUM2033ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipSUM2033ExtendProperty';
+}
+export interface ChipSUM2033ExtendPropertyEncoded extends ChipSUM2033ExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipSUM2033ExtendProperty';
 }

@@ -1,13 +1,17 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { Chip9348ExtendProperty } from './Chip9348ExtendProperty'; // import
-/**
- * Codec for interface {@link Chip9348RGBVExtendPropey}
- * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:54665
- */
-export const Chip9348RGBVExtendPropey = t.intersection(
+import { Chip9348ExtendProperty, Chip9348ExtendPropertyEncoded } from './Chip9348ExtendProperty'; // import
+import {
+  Chip5152ExtendPropertyBase,
+  Chip5152ExtendPropertyBaseEncoded,
+} from './Chip5152ExtendProperty';
+export const Chip9348RGBVExtendPropeyBase: t.Type<
+  Chip9348RGBVExtendPropeyBase,
+  Chip9348RGBVExtendPropeyBaseEncoded,
+  unknown
+> = t.intersection(
   [
+    Chip5152ExtendPropertyBase,
     t.type({
       GrayscaleSelect: common.UInt8_2, // #54727
       LastGhostAbatement2: common.UInt8_2,
@@ -33,11 +37,71 @@ export const Chip9348RGBVExtendPropey = t.intersection(
       VRedRegValueConfigSpecial: common.UInt16,
     }),
   ],
+  'Chip9348RGBVExtendPropeyBase',
+);
+/**
+ * Codec for {@link Chip9348RGBVExtendPropey}
+ * @category Codecs
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:54665
+ */
+export const Chip9348RGBVExtendPropey: t.Type<
+  Chip9348RGBVExtendPropey,
+  Chip9348RGBVExtendPropeyEncoded,
+  unknown
+> = t.intersection(
+  [
+    Chip9348RGBVExtendPropeyBase,
+    t.partial({ '@_xsi:type': t.literal('Chip9348RGBVExtendPropey') }),
+  ],
   'Chip9348RGBVExtendPropey',
 );
-export interface Chip9348RGBVExtendPropey extends t.TypeOf<typeof Chip9348RGBVExtendPropey> {
+export interface Chip9348RGBVExtendPropeyBase extends Chip5152ExtendPropertyBase {
   RedProperty?: Chip9348ExtendProperty;
   GreenProperty?: Chip9348ExtendProperty;
   BlueProperty?: Chip9348ExtendProperty;
   VRedProperty?: Chip9348ExtendProperty;
+  GrayscaleSelect: number;
+  DummyGclkEn?: boolean;
+  LastGhostAbatement1?: number;
+  LastGhostAbatement2: number;
+  FailureLEDElimination?: boolean;
+  RedGain?: number;
+  BlueGain?: number;
+  GreenGain?: number;
+  RedRegValueConfigThird?: number;
+  GreenRegValueConfigThird?: number;
+  BlueRegValueConfigThird?: number;
+  VRedRegValueConfigThird?: number;
+  RedRegValueConfigSpecial?: number;
+  GreenRegValueConfigSpecial?: number;
+  BlueRegValueConfigSpecial?: number;
+  VRedRegValueConfigSpecial?: number;
+}
+export interface Chip9348RGBVExtendPropeyBaseEncoded extends Chip5152ExtendPropertyBaseEncoded {
+  RedProperty?: Chip9348ExtendPropertyEncoded;
+  GreenProperty?: Chip9348ExtendPropertyEncoded;
+  BlueProperty?: Chip9348ExtendPropertyEncoded;
+  VRedProperty?: Chip9348ExtendPropertyEncoded;
+  GrayscaleSelect: number;
+  DummyGclkEn?: boolean;
+  LastGhostAbatement1?: number;
+  LastGhostAbatement2: number;
+  FailureLEDElimination?: boolean;
+  RedGain?: number;
+  BlueGain?: number;
+  GreenGain?: number;
+  RedRegValueConfigThird?: number;
+  GreenRegValueConfigThird?: number;
+  BlueRegValueConfigThird?: number;
+  VRedRegValueConfigThird?: number;
+  RedRegValueConfigSpecial?: number;
+  GreenRegValueConfigSpecial?: number;
+  BlueRegValueConfigSpecial?: number;
+  VRedRegValueConfigSpecial?: number;
+}
+export interface Chip9348RGBVExtendPropey extends Chip9348RGBVExtendPropeyBase {
+  '@_xsi:type'?: 'Chip9348RGBVExtendPropey';
+}
+export interface Chip9348RGBVExtendPropeyEncoded extends Chip9348RGBVExtendPropeyBaseEncoded {
+  '@_xsi:type'?: 'Chip9348RGBVExtendPropey';
 }

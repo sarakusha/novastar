@@ -1,7 +1,14 @@
 import * as t from 'io-ts';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipMBI524ExtendProperty } from './ChipMBI524ExtendProperty'; // import
-export const Chip5124RGBVExtendPropeyBase = t.intersection(
+import {
+  ChipMBI524ExtendProperty,
+  ChipMBI524ExtendPropertyEncoded,
+} from './ChipMBI524ExtendProperty'; // import
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const Chip5124RGBVExtendPropeyBase: t.Type<
+  Chip5124RGBVExtendPropeyBase,
+  Chip5124RGBVExtendPropeyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.partial({
@@ -18,16 +25,32 @@ export const Chip5124RGBVExtendPropeyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:57887
  */
-export const Chip5124RGBVExtendPropey = t.intersection(
+export const Chip5124RGBVExtendPropey: t.Type<
+  Chip5124RGBVExtendPropey,
+  Chip5124RGBVExtendPropeyEncoded,
+  unknown
+> = t.intersection(
   [
     Chip5124RGBVExtendPropeyBase,
     t.partial({ '@_xsi:type': t.literal('Chip5124RGBVExtendPropey') }),
   ],
   'Chip5124RGBVExtendPropey',
 );
-export interface Chip5124RGBVExtendPropey extends t.TypeOf<typeof Chip5124RGBVExtendPropey> {
+export interface Chip5124RGBVExtendPropeyBase extends ChipBaseExtendPropey {
   RedProperty?: ChipMBI524ExtendProperty;
   GreenProperty?: ChipMBI524ExtendProperty;
   BlueProperty?: ChipMBI524ExtendProperty;
   VRedProperty?: ChipMBI524ExtendProperty;
+}
+export interface Chip5124RGBVExtendPropeyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RedProperty?: ChipMBI524ExtendPropertyEncoded;
+  GreenProperty?: ChipMBI524ExtendPropertyEncoded;
+  BlueProperty?: ChipMBI524ExtendPropertyEncoded;
+  VRedProperty?: ChipMBI524ExtendPropertyEncoded;
+}
+export interface Chip5124RGBVExtendPropey extends Chip5124RGBVExtendPropeyBase {
+  '@_xsi:type'?: 'Chip5124RGBVExtendPropey';
+}
+export interface Chip5124RGBVExtendPropeyEncoded extends Chip5124RGBVExtendPropeyBaseEncoded {
+  '@_xsi:type'?: 'Chip5124RGBVExtendPropey';
 }

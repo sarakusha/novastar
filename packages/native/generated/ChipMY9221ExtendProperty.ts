@@ -1,8 +1,12 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
 import { DriverCurrentSpeedType, DriverCurrentSpeedTypeEnum } from './DriverCurrentSpeedType'; // import
-export const ChipMY9221ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipMY9221ExtendPropertyBase: t.Type<
+  ChipMY9221ExtendPropertyBase,
+  ChipMY9221ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -22,13 +26,36 @@ export const ChipMY9221ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:58187
  */
-export const ChipMY9221ExtendProperty = t.intersection(
+export const ChipMY9221ExtendProperty: t.Type<
+  ChipMY9221ExtendProperty,
+  ChipMY9221ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipMY9221ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipMY9221ExtendProperty') }),
   ],
   'ChipMY9221ExtendProperty',
 );
-export interface ChipMY9221ExtendProperty extends t.TypeOf<typeof ChipMY9221ExtendProperty> {
+export interface ChipMY9221ExtendPropertyBase extends ChipBaseExtendPropey {
   DriverSpeed: DriverCurrentSpeedTypeEnum;
+  IsCurrentBreakUp: boolean;
+  IsInternalOscillator: boolean;
+  IsDriverLED: boolean;
+  IsAutoRefreshPicture: boolean;
+  IsPictrueRepeat: boolean;
+}
+export interface ChipMY9221ExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  DriverSpeed: keyof typeof DriverCurrentSpeedTypeEnum;
+  IsCurrentBreakUp: boolean;
+  IsInternalOscillator: boolean;
+  IsDriverLED: boolean;
+  IsAutoRefreshPicture: boolean;
+  IsPictrueRepeat: boolean;
+}
+export interface ChipMY9221ExtendProperty extends ChipMY9221ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipMY9221ExtendProperty';
+}
+export interface ChipMY9221ExtendPropertyEncoded extends ChipMY9221ExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipMY9221ExtendProperty';
 }

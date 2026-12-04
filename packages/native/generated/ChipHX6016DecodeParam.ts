@@ -1,8 +1,12 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { DecodeChipParamBase } from './DecodeChipParamBase'; // import
 import { DecodeType, DecodeTypeEnum } from './DecodeType'; // import
-export const ChipHX6016DecodeParamBase = t.intersection(
+import { DecodeChipParamBase, DecodeChipParamBaseEncoded } from './DecodeChipParamBase';
+export const ChipHX6016DecodeParamBase: t.Type<
+  ChipHX6016DecodeParamBase,
+  ChipHX6016DecodeParamBaseEncoded,
+  unknown
+> = t.intersection(
   [
     DecodeChipParamBase,
     t.type({
@@ -21,10 +25,29 @@ export const ChipHX6016DecodeParamBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DecodeChip_HX6016.decompiled.cs:34
  */
-export const ChipHX6016DecodeParam = t.intersection(
+export const ChipHX6016DecodeParam: t.Type<
+  ChipHX6016DecodeParam,
+  ChipHX6016DecodeParamEncoded,
+  unknown
+> = t.intersection(
   [ChipHX6016DecodeParamBase, t.partial({ '@_xsi:type': t.literal('ChipHX6016DecodeParam') })],
   'ChipHX6016DecodeParam',
 );
-export interface ChipHX6016DecodeParam extends t.TypeOf<typeof ChipHX6016DecodeParam> {
+export interface ChipHX6016DecodeParamBase extends DecodeChipParamBase {
   DecodeChipType?: DecodeTypeEnum;
+  IsNewDecodeType?: boolean;
+  Registor: number;
+  BlankVoltageLevel?: number;
+}
+export interface ChipHX6016DecodeParamBaseEncoded extends DecodeChipParamBaseEncoded {
+  DecodeChipType?: keyof typeof DecodeTypeEnum;
+  IsNewDecodeType?: boolean;
+  Registor: number;
+  BlankVoltageLevel?: number;
+}
+export interface ChipHX6016DecodeParam extends ChipHX6016DecodeParamBase {
+  '@_xsi:type'?: 'ChipHX6016DecodeParam';
+}
+export interface ChipHX6016DecodeParamEncoded extends ChipHX6016DecodeParamBaseEncoded {
+  '@_xsi:type'?: 'ChipHX6016DecodeParam';
 }

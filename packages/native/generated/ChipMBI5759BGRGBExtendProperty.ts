@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipMBI5759BGRGBExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipMBI5759BGRGBExtendPropertyBase: t.Type<
+  ChipMBI5759BGRGBExtendPropertyBase,
+  ChipMBI5759BGRGBExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -62,13 +66,67 @@ export const ChipMBI5759BGRGBExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMBI5759B.decompiled.cs:45
  */
-export const ChipMBI5759BGRGBExtendProperty = t.intersection(
+export const ChipMBI5759BGRGBExtendProperty: t.Type<
+  ChipMBI5759BGRGBExtendProperty,
+  ChipMBI5759BGRGBExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipMBI5759BGRGBExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipMBI5759BGRGBExtendProperty') }),
   ],
   'ChipMBI5759BGRGBExtendProperty',
 );
-export interface ChipMBI5759BGRGBExtendProperty extends t.TypeOf<
-  typeof ChipMBI5759BGRGBExtendProperty
-> {}
+export interface ChipMBI5759BGRGBExtendPropertyBase extends ChipBaseExtendPropey {
+  Global1_Register1: number;
+  Global1_Register2: number;
+  Global1_Register3: number;
+  Global2_Register1: number;
+  Global2_Register2: number;
+  Global2_Register3: number;
+  Global3_Register1: number;
+  Global3_Register2: number;
+  Global3_Register3: number;
+  R1_Register1: number;
+  R1_Register2: number;
+  R1_Register3: number;
+  R2_Register1: number;
+  R2_Register2: number;
+  R2_Register3: number;
+  G1_Register1: number;
+  G1_Register2: number;
+  G1_Register3: number;
+  G2_Register1: number;
+  G2_Register2: number;
+  G2_Register3: number;
+  B1_Register1: number;
+  B1_Register2: number;
+  B1_Register3: number;
+  B2_Register1: number;
+  B2_Register2: number;
+  B2_Register3: number;
+  DLLMode?: number;
+  IsOpenDLLMode: boolean;
+  N?: number;
+  BadPiont?: boolean;
+  BlankingTime?: number;
+  LineTime?: number;
+  GradientTime?: number;
+  RLowGrayCompsentionOne?: number;
+  GLowGrayCompsentionOne?: number;
+  BLowGrayCompsentionOne?: number;
+  RLowGrayCompsentionTwo?: number;
+  GLowGrayCompsentionTwo?: number;
+  BLowGrayCompsentionTwo?: number;
+  RAdvancedLowGrayCompsention?: number;
+  GAdvancedLowGrayCompsention?: number;
+  BAdvancedLowGrayCompsention?: number;
+  RedGain?: number;
+  GreenGain?: number;
+  BlueGain?: number;
+}
+export type ChipMBI5759BGRGBExtendPropertyBaseEncoded = ChipMBI5759BGRGBExtendPropertyBase;
+export interface ChipMBI5759BGRGBExtendProperty extends ChipMBI5759BGRGBExtendPropertyBase {
+  '@_xsi:type'?: 'ChipMBI5759BGRGBExtendProperty';
+}
+export type ChipMBI5759BGRGBExtendPropertyEncoded = ChipMBI5759BGRGBExtendProperty;

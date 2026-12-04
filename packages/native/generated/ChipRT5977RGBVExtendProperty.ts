@@ -1,8 +1,15 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipRT5977ExtendProperty } from './ChipRT5977ExtendProperty'; // import
-export const ChipRT5977RGBVExtendPropertyBase = t.intersection(
+import {
+  ChipRT5977ExtendProperty,
+  ChipRT5977ExtendPropertyEncoded,
+} from './ChipRT5977ExtendProperty'; // import
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipRT5977RGBVExtendPropertyBase: t.Type<
+  ChipRT5977RGBVExtendPropertyBase,
+  ChipRT5977RGBVExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -31,18 +38,52 @@ export const ChipRT5977RGBVExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipRT5977.decompiled.cs:1786
  */
-export const ChipRT5977RGBVExtendProperty = t.intersection(
+export const ChipRT5977RGBVExtendProperty: t.Type<
+  ChipRT5977RGBVExtendProperty,
+  ChipRT5977RGBVExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipRT5977RGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipRT5977RGBVExtendProperty') }),
   ],
   'ChipRT5977RGBVExtendProperty',
 );
-export interface ChipRT5977RGBVExtendProperty extends t.TypeOf<
-  typeof ChipRT5977RGBVExtendProperty
-> {
+export interface ChipRT5977RGBVExtendPropertyBase extends ChipBaseExtendPropey {
+  REG_LENGTH: number;
   RedProperty?: ChipRT5977ExtendProperty;
   GreenProperty?: ChipRT5977ExtendProperty;
   BlueProperty?: ChipRT5977ExtendProperty;
   VRedProperty?: ChipRT5977ExtendProperty;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+  Scramble?: number;
+  GclkTemp?: number;
+  GrayDepth?: number;
+  ScanType?: number;
+  IsAdvancedMode?: boolean;
+}
+export interface ChipRT5977RGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  REG_LENGTH: number;
+  RedProperty?: ChipRT5977ExtendPropertyEncoded;
+  GreenProperty?: ChipRT5977ExtendPropertyEncoded;
+  BlueProperty?: ChipRT5977ExtendPropertyEncoded;
+  VRedProperty?: ChipRT5977ExtendPropertyEncoded;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+  Scramble?: number;
+  GclkTemp?: number;
+  GrayDepth?: number;
+  ScanType?: number;
+  IsAdvancedMode?: boolean;
+}
+export interface ChipRT5977RGBVExtendProperty extends ChipRT5977RGBVExtendPropertyBase {
+  '@_xsi:type'?: 'ChipRT5977RGBVExtendProperty';
+}
+export interface ChipRT5977RGBVExtendPropertyEncoded extends ChipRT5977RGBVExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipRT5977RGBVExtendProperty';
 }

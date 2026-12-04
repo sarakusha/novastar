@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipDP3153ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipDP3153ExtendPropertyBase: t.Type<
+  ChipDP3153ExtendPropertyBase,
+  ChipDP3153ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -43,11 +47,48 @@ export const ChipDP3153ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipDP3153.decompiled.cs:3398
  */
-export const ChipDP3153ExtendProperty = t.intersection(
+export const ChipDP3153ExtendProperty: t.Type<
+  ChipDP3153ExtendProperty,
+  ChipDP3153ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipDP3153ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipDP3153ExtendProperty') }),
   ],
   'ChipDP3153ExtendProperty',
 );
-export interface ChipDP3153ExtendProperty extends t.TypeOf<typeof ChipDP3153ExtendProperty> {}
+export interface ChipDP3153ExtendPropertyBase extends ChipBaseExtendPropey {
+  RegValue: number[];
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  EliminateShadowMoment?: number;
+  EliminateShadowTime?: number;
+  CouplingOptimizationCoefficient?: string;
+  GammaSmooth?: number;
+  CurrentGain?: number;
+  ExternalResistanceOrCurrent?: number;
+  ExternalResistanceRCurrent?: number;
+  ExternalResistanceGCurrent?: number;
+  ExternalResistanceBCurrent?: number;
+  CouplingOptimizationOne?: number;
+  CouplingOptimizationOneEnable?: boolean;
+  CouplingOptimizationEnhance?: boolean;
+  EliminateShadowLevelEnable?: boolean;
+  CouplingOptimizationEnable?: boolean;
+  LowGrayPittingOptimization?: number;
+  LowGrayDisplayEffectEnhance?: boolean;
+  ConstantCurrentOutputInflectPointLevel?: number;
+  EliminateShadowLevel?: number;
+  RemoveBadPoints?: boolean;
+  CouplingOptimizationLevel?: number;
+  CouplingOptimizationTwoEnable?: boolean;
+  CouplingOptimizationTwo?: number;
+  CurrentGainTwo?: number;
+  LowGrayDisplayEffectEnhanceThree?: number;
+}
+export type ChipDP3153ExtendPropertyBaseEncoded = ChipDP3153ExtendPropertyBase;
+export interface ChipDP3153ExtendProperty extends ChipDP3153ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipDP3153ExtendProperty';
+}
+export type ChipDP3153ExtendPropertyEncoded = ChipDP3153ExtendProperty;

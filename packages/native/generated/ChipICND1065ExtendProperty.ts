@@ -1,8 +1,12 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
 import { ScanType, ScanTypeEnum } from './ScanType'; // import
-export const ChipICND1065ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipICND1065ExtendPropertyBase: t.Type<
+  ChipICND1065ExtendPropertyBase,
+  ChipICND1065ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -43,13 +47,76 @@ export const ChipICND1065ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND1065.decompiled.cs:49
  */
-export const ChipICND1065ExtendProperty = t.intersection(
+export const ChipICND1065ExtendProperty: t.Type<
+  ChipICND1065ExtendProperty,
+  ChipICND1065ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipICND1065ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipICND1065ExtendProperty') }),
   ],
   'ChipICND1065ExtendProperty',
 );
-export interface ChipICND1065ExtendProperty extends t.TypeOf<typeof ChipICND1065ExtendProperty> {
+export interface ChipICND1065ExtendPropertyBase extends ChipBaseExtendPropey {
+  RegValue: number[];
+  ShadowEliminationLevel?: number;
+  ShadowEliminationTime?: number;
+  ShadowBeginEliminationTime?: number;
+  LowGary?: number;
+  TheFirstSweepDarkCompensation?: number;
+  TheFirstLineSlantsDarkCompensationTime?: number;
+  LowAshColorCompensation?: number;
+  CouplingToAdjust?: number;
+  EnableCouplingToAdjust?: boolean;
+  CrossCouplingToAdjust?: number;
+  SlowlyOpening?: number;
+  KneeVoltage?: number;
+  BeginTime?: number;
+  Current?: boolean;
+  Gain?: number;
   ScanType?: ScanTypeEnum;
+  ChangeVer?: number;
+  LowAshUniformity?: number;
+  RefreshTheNumberOfClusters?: number;
+  GclkNum?: number;
+  EnergySavingMode?: number;
+  EnableToRemoveBadPoints?: boolean;
+  GclkFreqP?: number;
+  GclkFreqM?: number;
+  GclkFreqN?: number;
+}
+export interface ChipICND1065ExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RegValue: number[];
+  ShadowEliminationLevel?: number;
+  ShadowEliminationTime?: number;
+  ShadowBeginEliminationTime?: number;
+  LowGary?: number;
+  TheFirstSweepDarkCompensation?: number;
+  TheFirstLineSlantsDarkCompensationTime?: number;
+  LowAshColorCompensation?: number;
+  CouplingToAdjust?: number;
+  EnableCouplingToAdjust?: boolean;
+  CrossCouplingToAdjust?: number;
+  SlowlyOpening?: number;
+  KneeVoltage?: number;
+  BeginTime?: number;
+  Current?: boolean;
+  Gain?: number;
+  ScanType?: keyof typeof ScanTypeEnum;
+  ChangeVer?: number;
+  LowAshUniformity?: number;
+  RefreshTheNumberOfClusters?: number;
+  GclkNum?: number;
+  EnergySavingMode?: number;
+  EnableToRemoveBadPoints?: boolean;
+  GclkFreqP?: number;
+  GclkFreqM?: number;
+  GclkFreqN?: number;
+}
+export interface ChipICND1065ExtendProperty extends ChipICND1065ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipICND1065ExtendProperty';
+}
+export interface ChipICND1065ExtendPropertyEncoded extends ChipICND1065ExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipICND1065ExtendProperty';
 }

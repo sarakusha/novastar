@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipCS2033ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipCS2033ExtendPropertyBase: t.Type<
+  ChipCS2033ExtendPropertyBase,
+  ChipCS2033ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -45,11 +49,50 @@ export const ChipCS2033ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCS2033.decompiled.cs:2975
  */
-export const ChipCS2033ExtendProperty = t.intersection(
+export const ChipCS2033ExtendProperty: t.Type<
+  ChipCS2033ExtendProperty,
+  ChipCS2033ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipCS2033ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipCS2033ExtendProperty') }),
   ],
   'ChipCS2033ExtendProperty',
 );
-export interface ChipCS2033ExtendProperty extends t.TypeOf<typeof ChipCS2033ExtendProperty> {}
+export interface ChipCS2033ExtendPropertyBase extends ChipBaseExtendPropey {
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  FirstRegValue: number;
+  SecondRegValue: number;
+  ThirdRegValue: number;
+  FourthRegValue: number;
+  LowAshEnhanceUniformity?: number;
+  LineBlankStrength?: number;
+  LineBlankEnhanceModeEn?: boolean;
+  CouplingStrengthAdjust?: number;
+  OpenTestPointAdjust?: number;
+  CouplingOptimizationEn?: boolean;
+  LowGrayCompsentionTimeSettingMode?: number;
+  CouplingRangeAdjust?: number;
+  PerDriverEnable?: boolean;
+  OpenProtectEnable?: boolean;
+  ScanMode?: number;
+  CurrentGear?: number;
+  LowGrayCompsentionStrength?: number;
+  OpenDynamicTestEnable?: boolean;
+  CurrentCompsentionEnable?: boolean;
+  ConstantCurrentInflectionPoint?: number;
+  DynamicEnergySavingEn?: boolean;
+  LineEliminationLength?: number;
+  OutputResponse?: number;
+  PerDriverMode?: number;
+  PerDriverTimeSetting?: number;
+  OpentestThresholdValue?: number;
+  CurrentCompsentionGear?: number;
+}
+export type ChipCS2033ExtendPropertyBaseEncoded = ChipCS2033ExtendPropertyBase;
+export interface ChipCS2033ExtendProperty extends ChipCS2033ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipCS2033ExtendProperty';
+}
+export type ChipCS2033ExtendPropertyEncoded = ChipCS2033ExtendProperty;

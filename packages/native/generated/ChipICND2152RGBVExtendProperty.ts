@@ -1,8 +1,15 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipICND2152ExtendProperty } from './ChipICND2152ExtendProperty'; // import
-export const ChipICND2152RGBVExtendPropertyBase = t.intersection(
+import {
+  ChipICND2152ExtendProperty,
+  ChipICND2152ExtendPropertyEncoded,
+} from './ChipICND2152ExtendProperty'; // import
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipICND2152RGBVExtendPropertyBase: t.Type<
+  ChipICND2152RGBVExtendPropertyBase,
+  ChipICND2152RGBVExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -36,18 +43,62 @@ export const ChipICND2152RGBVExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND2152.decompiled.cs:212
  */
-export const ChipICND2152RGBVExtendProperty = t.intersection(
+export const ChipICND2152RGBVExtendProperty: t.Type<
+  ChipICND2152RGBVExtendProperty,
+  ChipICND2152RGBVExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipICND2152RGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipICND2152RGBVExtendProperty') }),
   ],
   'ChipICND2152RGBVExtendProperty',
 );
-export interface ChipICND2152RGBVExtendProperty extends t.TypeOf<
-  typeof ChipICND2152RGBVExtendProperty
-> {
+export interface ChipICND2152RGBVExtendPropertyBase extends ChipBaseExtendPropey {
   RedProperty?: ChipICND2152ExtendProperty;
   GreenProperty?: ChipICND2152ExtendProperty;
   BlueProperty?: ChipICND2152ExtendProperty;
   VRedProperty?: ChipICND2152ExtendProperty;
+  REG_LENGTH: number;
+  SpecialRegisterAddr?: number;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  RefNumPerVs?: number;
+  SubField?: number;
+  LowGrayUniformity?: boolean;
+  BlackScreenEnergyConservation?: boolean;
+  IsAdvancedMode?: boolean;
+  RemoveBadPointsRedGain?: number;
+  RemoveBadPointsGreenGain?: number;
+  RemoveBadPointsBlueGain?: number;
+  RemoveBadPointEnable?: boolean;
+  SpecialDataLen?: number;
+  SepcialRegisterAddr?: number;
+}
+export interface ChipICND2152RGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RedProperty?: ChipICND2152ExtendPropertyEncoded;
+  GreenProperty?: ChipICND2152ExtendPropertyEncoded;
+  BlueProperty?: ChipICND2152ExtendPropertyEncoded;
+  VRedProperty?: ChipICND2152ExtendPropertyEncoded;
+  REG_LENGTH: number;
+  SpecialRegisterAddr?: number;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  RefNumPerVs?: number;
+  SubField?: number;
+  LowGrayUniformity?: boolean;
+  BlackScreenEnergyConservation?: boolean;
+  IsAdvancedMode?: boolean;
+  RemoveBadPointsRedGain?: number;
+  RemoveBadPointsGreenGain?: number;
+  RemoveBadPointsBlueGain?: number;
+  RemoveBadPointEnable?: boolean;
+  SpecialDataLen?: number;
+  SepcialRegisterAddr?: number;
+}
+export interface ChipICND2152RGBVExtendProperty extends ChipICND2152RGBVExtendPropertyBase {
+  '@_xsi:type'?: 'ChipICND2152RGBVExtendProperty';
+}
+export interface ChipICND2152RGBVExtendPropertyEncoded extends ChipICND2152RGBVExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipICND2152RGBVExtendProperty';
 }

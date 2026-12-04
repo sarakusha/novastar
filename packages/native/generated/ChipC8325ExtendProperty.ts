@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipC8325ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipC8325ExtendPropertyBase: t.Type<
+  ChipC8325ExtendPropertyBase,
+  ChipC8325ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -32,8 +36,34 @@ export const ChipC8325ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipC8325.decompiled.cs:2436
  */
-export const ChipC8325ExtendProperty = t.intersection(
+export const ChipC8325ExtendProperty: t.Type<
+  ChipC8325ExtendProperty,
+  ChipC8325ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [ChipC8325ExtendPropertyBase, t.partial({ '@_xsi:type': t.literal('ChipC8325ExtendProperty') })],
   'ChipC8325ExtendProperty',
 );
-export interface ChipC8325ExtendProperty extends t.TypeOf<typeof ChipC8325ExtendProperty> {}
+export interface ChipC8325ExtendPropertyBase extends ChipBaseExtendPropey {
+  RegisterArray: number[];
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  RefreshRate?: number;
+  LowAshEnhanceUniformity?: number;
+  ChangeLineBlankingLevel?: number;
+  CouplingBlankingLevel?: number;
+  OpenProtectEnable?: boolean;
+  ColumnBlankingInterval?: number;
+  ParityScanningEnable?: boolean;
+  CurrentGear?: number;
+  ConstantCurrentInflectionPoint?: number;
+  OpenDetectionVoltage?: number;
+  CouplingOptimizationSetting?: number;
+  LowGrayCompsentionStrength?: number;
+  LowGrayCompsentionMode?: number;
+}
+export type ChipC8325ExtendPropertyBaseEncoded = ChipC8325ExtendPropertyBase;
+export interface ChipC8325ExtendProperty extends ChipC8325ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipC8325ExtendProperty';
+}
+export type ChipC8325ExtendPropertyEncoded = ChipC8325ExtendProperty;

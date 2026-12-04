@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipHX8964ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipHX8964ExtendPropertyBase: t.Type<
+  ChipHX8964ExtendPropertyBase,
+  ChipHX8964ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -39,11 +43,44 @@ export const ChipHX8964ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipHX8964.decompiled.cs:2882
  */
-export const ChipHX8964ExtendProperty = t.intersection(
+export const ChipHX8964ExtendProperty: t.Type<
+  ChipHX8964ExtendProperty,
+  ChipHX8964ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipHX8964ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipHX8964ExtendProperty') }),
   ],
   'ChipHX8964ExtendProperty',
 );
-export interface ChipHX8964ExtendProperty extends t.TypeOf<typeof ChipHX8964ExtendProperty> {}
+export interface ChipHX8964ExtendPropertyBase extends ChipBaseExtendPropey {
+  RegisterArray: number[];
+  FirstRegValue?: number;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  LowGreyOrderOpt2?: number;
+  SettingTime?: number;
+  OuAddTime?: number;
+  QianW1?: boolean;
+  QianW2?: boolean;
+  CurrentGain?: number;
+  SavePowerMode?: boolean;
+  ErrorCurrentGain?: number;
+  OutputVolt?: number;
+  FirstLineDark?: number;
+  Reserved?: number;
+  LowGreyColor?: number;
+  CouplingOptimizationEnOne?: number;
+  ShadowLevel?: number;
+  CouplingOptimizationEnTwo?: boolean;
+  CouplingOptimization?: number;
+  CouplingOptimizationEnAdd?: boolean;
+  CouplingOptimizationVo?: number;
+  RemoveBadPoint?: boolean;
+}
+export type ChipHX8964ExtendPropertyBaseEncoded = ChipHX8964ExtendPropertyBase;
+export interface ChipHX8964ExtendProperty extends ChipHX8964ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipHX8964ExtendProperty';
+}
+export type ChipHX8964ExtendPropertyEncoded = ChipHX8964ExtendProperty;

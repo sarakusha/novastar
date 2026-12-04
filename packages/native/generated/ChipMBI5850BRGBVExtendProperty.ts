@@ -1,9 +1,16 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
 import { ChipMBI5850BCustomExtendProperty } from './ChipMBI5850BCustomExtendProperty'; // import
-import { ChipMBI5850BExtendProperty } from './ChipMBI5850BExtendProperty'; // import
-export const ChipMBI5850BRGBVExtendPropertyBase = t.intersection(
+import {
+  ChipMBI5850BExtendProperty,
+  ChipMBI5850BExtendPropertyEncoded,
+} from './ChipMBI5850BExtendProperty'; // import
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipMBI5850BRGBVExtendPropertyBase: t.Type<
+  ChipMBI5850BRGBVExtendPropertyBase,
+  ChipMBI5850BRGBVExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -65,19 +72,118 @@ export const ChipMBI5850BRGBVExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMBI5850B.decompiled.cs:2615
  */
-export const ChipMBI5850BRGBVExtendProperty = t.intersection(
+export const ChipMBI5850BRGBVExtendProperty: t.Type<
+  ChipMBI5850BRGBVExtendProperty,
+  ChipMBI5850BRGBVExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipMBI5850BRGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipMBI5850BRGBVExtendProperty') }),
   ],
   'ChipMBI5850BRGBVExtendProperty',
 );
-export interface ChipMBI5850BRGBVExtendProperty extends t.TypeOf<
-  typeof ChipMBI5850BRGBVExtendProperty
-> {
+export interface ChipMBI5850BRGBVExtendPropertyBase extends ChipBaseExtendPropey {
+  REG_LENGTH: number;
   RedProperty?: ChipMBI5850BExtendProperty;
   GreenProperty?: ChipMBI5850BExtendProperty;
   BlueProperty?: ChipMBI5850BExtendProperty;
   VRedProperty?: ChipMBI5850BExtendProperty;
   ChipMBI5850BCustomExtendProperty?: ChipMBI5850BCustomExtendProperty;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  IsAdvancedMode: boolean;
+  GradualTransitionOptimizationTime?: number;
+  LineBlanking?: number;
+  LineOccation?: number;
+  GrayDepth?: number;
+  M?: number;
+  N?: number;
+  Div?: number;
+  nDiv?: number;
+  EnDoubleRefresh?: boolean;
+  GrayBetter?: boolean;
+  ScanType?: number;
+  EnableToRemoveBadPoints?: boolean;
+  GhostEliminationLevelR?: number;
+  GhostEliminationLevelG?: number;
+  GhostEliminationLevelB?: number;
+  GradualTransitionOptimizationLevelR?: number;
+  GradualTransitionOptimizationLevelG?: number;
+  GradualTransitionOptimizationLevelB?: number;
+  NoGhostElimination1R?: number;
+  NoGhostElimination1G?: number;
+  NoGhostElimination1B?: number;
+  NoGhostElimination2R?: number;
+  NoGhostElimination2G?: number;
+  NoGhostElimination2B?: number;
+  NoGhostElimination3R?: number;
+  NoGhostElimination3G?: number;
+  NoGhostElimination3B?: number;
+  LowAshCompensationR?: number;
+  LowAshCompensationG?: number;
+  LowAshCompensationB?: number;
+  SwapErrorPointR?: number;
+  SwapErrorPointG?: number;
+  SwapErrorPointB?: number;
+  HighContrastInterferenceR?: number;
+  HighContrastInterferenceG?: number;
+  HighContrastInterferenceB?: number;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+}
+export interface ChipMBI5850BRGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  REG_LENGTH: number;
+  RedProperty?: ChipMBI5850BExtendPropertyEncoded;
+  GreenProperty?: ChipMBI5850BExtendPropertyEncoded;
+  BlueProperty?: ChipMBI5850BExtendPropertyEncoded;
+  VRedProperty?: ChipMBI5850BExtendPropertyEncoded;
+  ChipMBI5850BCustomExtendProperty?: t.OutputOf<typeof ChipMBI5850BCustomExtendProperty>;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  IsAdvancedMode: boolean;
+  GradualTransitionOptimizationTime?: number;
+  LineBlanking?: number;
+  LineOccation?: number;
+  GrayDepth?: number;
+  M?: number;
+  N?: number;
+  Div?: number;
+  nDiv?: number;
+  EnDoubleRefresh?: boolean;
+  GrayBetter?: boolean;
+  ScanType?: number;
+  EnableToRemoveBadPoints?: boolean;
+  GhostEliminationLevelR?: number;
+  GhostEliminationLevelG?: number;
+  GhostEliminationLevelB?: number;
+  GradualTransitionOptimizationLevelR?: number;
+  GradualTransitionOptimizationLevelG?: number;
+  GradualTransitionOptimizationLevelB?: number;
+  NoGhostElimination1R?: number;
+  NoGhostElimination1G?: number;
+  NoGhostElimination1B?: number;
+  NoGhostElimination2R?: number;
+  NoGhostElimination2G?: number;
+  NoGhostElimination2B?: number;
+  NoGhostElimination3R?: number;
+  NoGhostElimination3G?: number;
+  NoGhostElimination3B?: number;
+  LowAshCompensationR?: number;
+  LowAshCompensationG?: number;
+  LowAshCompensationB?: number;
+  SwapErrorPointR?: number;
+  SwapErrorPointG?: number;
+  SwapErrorPointB?: number;
+  HighContrastInterferenceR?: number;
+  HighContrastInterferenceG?: number;
+  HighContrastInterferenceB?: number;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+}
+export interface ChipMBI5850BRGBVExtendProperty extends ChipMBI5850BRGBVExtendPropertyBase {
+  '@_xsi:type'?: 'ChipMBI5850BRGBVExtendProperty';
+}
+export interface ChipMBI5850BRGBVExtendPropertyEncoded extends ChipMBI5850BRGBVExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipMBI5850BRGBVExtendProperty';
 }

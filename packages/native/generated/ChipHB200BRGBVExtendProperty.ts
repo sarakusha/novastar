@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipHB200BRGBVExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipHB200BRGBVExtendPropertyBase: t.Type<
+  ChipHB200BRGBVExtendPropertyBase,
+  ChipHB200BRGBVExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.partial({
@@ -54,13 +58,61 @@ export const ChipHB200BRGBVExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipHB200B.decompiled.cs:813
  */
-export const ChipHB200BRGBVExtendProperty = t.intersection(
+export const ChipHB200BRGBVExtendProperty: t.Type<
+  ChipHB200BRGBVExtendProperty,
+  ChipHB200BRGBVExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipHB200BRGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipHB200BRGBVExtendProperty') }),
   ],
   'ChipHB200BRGBVExtendProperty',
 );
-export interface ChipHB200BRGBVExtendProperty extends t.TypeOf<
-  typeof ChipHB200BRGBVExtendProperty
-> {}
+export interface ChipHB200BRGBVExtendPropertyBase extends ChipBaseExtendPropey {
+  RedFirstReg1?: number;
+  GreenFirstReg1?: number;
+  BlueFirstReg1?: number;
+  VRedFirstReg1?: number;
+  RedFirstReg2?: number;
+  GreenFirstReg2?: number;
+  BlueFirstReg2?: number;
+  VRedFirstReg2?: number;
+  RedFirstReg3?: number;
+  GreenFirstReg3?: number;
+  BlueFirstReg3?: number;
+  VRedFirstReg3?: number;
+  RedFirstReg4?: number;
+  GreenFirstReg4?: number;
+  BlueFirstReg4?: number;
+  VRedFirstReg4?: number;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  FirstRegisterAddr?: number;
+  SecondDataLen?: number;
+  SecondStartIndex?: number;
+  SecondRegisterAddr?: number;
+  ThirdDataLen?: number;
+  ThirdDataStartIndex?: number;
+  ThirdRegisterAddr?: number;
+  FourthDataLen?: number;
+  FourthStartIndex?: number;
+  FourthRegisterAddr?: number;
+  RedGian?: number;
+  GreenGian?: number;
+  BlueGian?: number;
+  HB200B_T1H?: number;
+  HB200B_T0H?: number;
+  HB200B_T?: number;
+  ChannelOpenDetectionEn?: boolean;
+  ChannelOpenDetection?: number;
+  WorkingMode?: number;
+  AntiInterferenceEn?: boolean;
+}
+export type ChipHB200BRGBVExtendPropertyBaseEncoded = ChipHB200BRGBVExtendPropertyBase;
+export interface ChipHB200BRGBVExtendProperty extends ChipHB200BRGBVExtendPropertyBase {
+  '@_xsi:type'?: 'ChipHB200BRGBVExtendProperty';
+}
+export type ChipHB200BRGBVExtendPropertyEncoded = ChipHB200BRGBVExtendProperty;

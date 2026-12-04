@@ -1,8 +1,15 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipHX8932ExtendProperty } from './ChipHX8932ExtendProperty'; // import
-export const ChipHX8932RgbvExtendPropertyBase = t.intersection(
+import {
+  ChipHX8932ExtendProperty,
+  ChipHX8932ExtendPropertyEncoded,
+} from './ChipHX8932ExtendProperty'; // import
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipHX8932RgbvExtendPropertyBase: t.Type<
+  ChipHX8932RgbvExtendPropertyBase,
+  ChipHX8932RgbvExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -34,18 +41,58 @@ export const ChipHX8932RgbvExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipHX8932.decompiled.cs:2910
  */
-export const ChipHX8932RgbvExtendProperty = t.intersection(
+export const ChipHX8932RgbvExtendProperty: t.Type<
+  ChipHX8932RgbvExtendProperty,
+  ChipHX8932RgbvExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipHX8932RgbvExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipHX8932RgbvExtendProperty') }),
   ],
   'ChipHX8932RgbvExtendProperty',
 );
-export interface ChipHX8932RgbvExtendProperty extends t.TypeOf<
-  typeof ChipHX8932RgbvExtendProperty
-> {
+export interface ChipHX8932RgbvExtendPropertyBase extends ChipBaseExtendPropey {
+  REG_LENGTH: number;
+  FirstRegData?: Uint8Array;
+  SecondRegData?: Uint8Array;
+  FirstRegisterAddr?: number;
+  SecondRegisterAddr?: number;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  SecondDataLen?: number;
+  SecondStartIndex?: number;
   RedProperty?: ChipHX8932ExtendProperty;
   GreenProperty?: ChipHX8932ExtendProperty;
   BlueProperty?: ChipHX8932ExtendProperty;
   VRedProperty?: ChipHX8932ExtendProperty;
+  IsAdvancedMode?: boolean;
+  IsUseNewModule?: boolean;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+}
+export interface ChipHX8932RgbvExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  REG_LENGTH: number;
+  FirstRegData?: string;
+  SecondRegData?: string;
+  FirstRegisterAddr?: number;
+  SecondRegisterAddr?: number;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  SecondDataLen?: number;
+  SecondStartIndex?: number;
+  RedProperty?: ChipHX8932ExtendPropertyEncoded;
+  GreenProperty?: ChipHX8932ExtendPropertyEncoded;
+  BlueProperty?: ChipHX8932ExtendPropertyEncoded;
+  VRedProperty?: ChipHX8932ExtendPropertyEncoded;
+  IsAdvancedMode?: boolean;
+  IsUseNewModule?: boolean;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+}
+export interface ChipHX8932RgbvExtendProperty extends ChipHX8932RgbvExtendPropertyBase {
+  '@_xsi:type'?: 'ChipHX8932RgbvExtendProperty';
+}
+export interface ChipHX8932RgbvExtendPropertyEncoded extends ChipHX8932RgbvExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipHX8932RgbvExtendProperty';
 }

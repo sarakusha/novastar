@@ -1,9 +1,16 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipICND2168ExtendProperty } from './ChipICND2168ExtendProperty'; // import
+import {
+  ChipICND2168ExtendProperty,
+  ChipICND2168ExtendPropertyEncoded,
+} from './ChipICND2168ExtendProperty'; // import
 import { ScanType, ScanTypeEnum } from './ScanType'; // import
-export const ChipICND2168RGBVExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipICND2168RGBVExtendPropertyBase: t.Type<
+  ChipICND2168RGBVExtendPropertyBase,
+  ChipICND2168RGBVExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -42,19 +49,72 @@ export const ChipICND2168RGBVExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND2168.decompiled.cs:805
  */
-export const ChipICND2168RGBVExtendProperty = t.intersection(
+export const ChipICND2168RGBVExtendProperty: t.Type<
+  ChipICND2168RGBVExtendProperty,
+  ChipICND2168RGBVExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipICND2168RGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipICND2168RGBVExtendProperty') }),
   ],
   'ChipICND2168RGBVExtendProperty',
 );
-export interface ChipICND2168RGBVExtendProperty extends t.TypeOf<
-  typeof ChipICND2168RGBVExtendProperty
-> {
+export interface ChipICND2168RGBVExtendPropertyBase extends ChipBaseExtendPropey {
   RedProperty?: ChipICND2168ExtendProperty;
   BlueProperty?: ChipICND2168ExtendProperty;
   GreenProperty?: ChipICND2168ExtendProperty;
   VRedProperty?: ChipICND2168ExtendProperty;
+  REG_LENGTH: number;
+  RegBadPointLength: number;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  GclkNum?: number;
+  RefNumPerVs?: number;
   ScanType?: ScanTypeEnum;
+  LowGrayUniformity?: number;
+  RemoveBadPointsEnabled?: boolean;
+  RemoveBadPointsMode?: number;
+  CurrentVerifiCationMode?: boolean;
+  GridentOptimization?: boolean;
+  GclkFreqP?: number;
+  GclkFreqM?: number;
+  GclkFreqN?: number;
+  IsAdvancedMode?: boolean;
+  GclkNumberEn?: boolean;
+  FractionalFrequencyProEn?: boolean;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+}
+export interface ChipICND2168RGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RedProperty?: ChipICND2168ExtendPropertyEncoded;
+  BlueProperty?: ChipICND2168ExtendPropertyEncoded;
+  GreenProperty?: ChipICND2168ExtendPropertyEncoded;
+  VRedProperty?: ChipICND2168ExtendPropertyEncoded;
+  REG_LENGTH: number;
+  RegBadPointLength: number;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  GclkNum?: number;
+  RefNumPerVs?: number;
+  ScanType?: keyof typeof ScanTypeEnum;
+  LowGrayUniformity?: number;
+  RemoveBadPointsEnabled?: boolean;
+  RemoveBadPointsMode?: number;
+  CurrentVerifiCationMode?: boolean;
+  GridentOptimization?: boolean;
+  GclkFreqP?: number;
+  GclkFreqM?: number;
+  GclkFreqN?: number;
+  IsAdvancedMode?: boolean;
+  GclkNumberEn?: boolean;
+  FractionalFrequencyProEn?: boolean;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+}
+export interface ChipICND2168RGBVExtendProperty extends ChipICND2168RGBVExtendPropertyBase {
+  '@_xsi:type'?: 'ChipICND2168RGBVExtendProperty';
+}
+export interface ChipICND2168RGBVExtendPropertyEncoded extends ChipICND2168RGBVExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipICND2168RGBVExtendProperty';
 }

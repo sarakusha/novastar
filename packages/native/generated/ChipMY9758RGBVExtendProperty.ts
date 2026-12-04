@@ -1,9 +1,16 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipMY9758ExtendProperty } from './ChipMY9758ExtendProperty'; // import
+import {
+  ChipMY9758ExtendProperty,
+  ChipMY9758ExtendPropertyEncoded,
+} from './ChipMY9758ExtendProperty'; // import
 import { PointDetectParameter } from './PointDetectParameter'; // import
-export const ChipMY9758RGBVExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipMY9758RGBVExtendPropertyBase: t.Type<
+  ChipMY9758RGBVExtendPropertyBase,
+  ChipMY9758RGBVExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -41,19 +48,70 @@ export const ChipMY9758RGBVExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.ChipMY9758.decompiled.cs:1476
  */
-export const ChipMY9758RGBVExtendProperty = t.intersection(
+export const ChipMY9758RGBVExtendProperty: t.Type<
+  ChipMY9758RGBVExtendProperty,
+  ChipMY9758RGBVExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipMY9758RGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipMY9758RGBVExtendProperty') }),
   ],
   'ChipMY9758RGBVExtendProperty',
 );
-export interface ChipMY9758RGBVExtendProperty extends t.TypeOf<
-  typeof ChipMY9758RGBVExtendProperty
-> {
+export interface ChipMY9758RGBVExtendPropertyBase extends ChipBaseExtendPropey {
   RedExtendProperty?: ChipMY9758ExtendProperty;
   GreenExtendProperty?: ChipMY9758ExtendProperty;
   BlueExtendProperty?: ChipMY9758ExtendProperty;
   VRedExtendProperty?: ChipMY9758ExtendProperty;
+  IsUseNewModule?: boolean;
+  IsAdvancedMode: boolean;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+  BadPointMode?: number;
+  SingleAndDoubleSelect?: number;
+  DCLKMode?: number;
+  ScanCount?: number;
+  MutiRate?: number;
+  GrayScaleElevate?: number;
+  CompensationTime?: number;
+  VanishingShadowTime?: number;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  FirstRegisterAddr?: number;
+  SecondDataLen?: number;
+  SecondStartIndex?: number;
+  SecondRegisterAddr?: number;
   PointDetectParameter?: PointDetectParameter;
+}
+export interface ChipMY9758RGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RedExtendProperty?: ChipMY9758ExtendPropertyEncoded;
+  GreenExtendProperty?: ChipMY9758ExtendPropertyEncoded;
+  BlueExtendProperty?: ChipMY9758ExtendPropertyEncoded;
+  VRedExtendProperty?: ChipMY9758ExtendPropertyEncoded;
+  IsUseNewModule?: boolean;
+  IsAdvancedMode: boolean;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+  BadPointMode?: number;
+  SingleAndDoubleSelect?: number;
+  DCLKMode?: number;
+  ScanCount?: number;
+  MutiRate?: number;
+  GrayScaleElevate?: number;
+  CompensationTime?: number;
+  VanishingShadowTime?: number;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  FirstRegisterAddr?: number;
+  SecondDataLen?: number;
+  SecondStartIndex?: number;
+  SecondRegisterAddr?: number;
+  PointDetectParameter?: t.OutputOf<typeof PointDetectParameter>;
+}
+export interface ChipMY9758RGBVExtendProperty extends ChipMY9758RGBVExtendPropertyBase {
+  '@_xsi:type'?: 'ChipMY9758RGBVExtendProperty';
+}
+export interface ChipMY9758RGBVExtendPropertyEncoded extends ChipMY9758RGBVExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipMY9758RGBVExtendProperty';
 }

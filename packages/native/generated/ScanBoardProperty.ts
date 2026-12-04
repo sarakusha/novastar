@@ -2,8 +2,9 @@ import * as t from 'io-ts';
 import { DateFromISOString } from 'io-ts-types';
 import * as common from '../lib/common';
 import { CabinetInfomation } from './CabinetInfomation'; // import
-import { ChipAutoAdjustRefreshRateParamBase } from './ChipAutoAdjustRefreshRateParamBase'; // import
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
+import MaxValue from './MaxValue';
+import { ChipAutoAdjustRefreshRateParamBase } from './unions/ChipAutoAdjustRefreshRateParamBase'; // import
+import { ChipBaseExtendPropey } from './unions/ChipBaseExtendPropey'; // import
 import { ChipCfgCurrentRange, ChipCfgCurrentRangeEnum } from './ChipCfgCurrentRange'; // import
 import { ChipCfgCurrentRisingTime, ChipCfgCurrentRisingTimeEnum } from './ChipCfgCurrentRisingTime'; // import
 import { ChipOperatingMode, ChipOperatingModeEnum } from './ChipOperatingMode'; // import
@@ -15,7 +16,7 @@ import { ControlModeType, ControlModeTypeEnum } from './ControlModeType'; // imp
 import { CorrectType, CorrectTypeEnum } from './CorrectType'; // import
 import { CustomGammaInfo } from './CustomGammaInfo'; // import
 import { DataGroupOutPutMode, DataGroupOutPutModeEnum } from './DataGroupOutPutMode'; // import
-import { DecodeChipParamBase } from './DecodeChipParamBase'; // import
+import { DecodeChipParamBase } from './unions/DecodeChipParamBase'; // import
 import { DriverCurrentSpeedType, DriverCurrentSpeedTypeEnum } from './DriverCurrentSpeedType'; // import
 import { FlashTopology } from './FlashTopology'; // import
 import { GhostRemoveModeType, GhostRemoveModeTypeEnum } from './GhostRemoveModeType'; // import
@@ -36,7 +37,6 @@ import { LS9935Data } from './LS9935Data'; // import
 import { LS9960Data } from './LS9960Data'; // import
 import { LS9961Data } from './LS9961Data'; // import
 import { LowGrayQueryMode, LowGrayQueryModeEnum } from './LowGrayQueryMode'; // import
-import MaxValue from './MaxValue';
 import { ModuleCascadeDiretion, ModuleCascadeDiretionEnum } from './ModuleCascadeDiretion'; // import
 import { PriorityMode, PriorityModeEnum } from './PriorityMode'; // import
 import { RotateAngle, RotateAngleEnum } from './RotateAngle'; // import

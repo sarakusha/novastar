@@ -1,8 +1,15 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipFM6565ExtendProperty } from './ChipFM6565ExtendProperty'; // import
-export const ChipFM6565RGBVExtendPropertyBase = t.intersection(
+import {
+  ChipFM6565ExtendProperty,
+  ChipFM6565ExtendPropertyEncoded,
+} from './ChipFM6565ExtendProperty'; // import
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipFM6565RGBVExtendPropertyBase: t.Type<
+  ChipFM6565RGBVExtendPropertyBase,
+  ChipFM6565RGBVExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -27,18 +34,44 @@ export const ChipFM6565RGBVExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipFM6565.decompiled.cs:1259
  */
-export const ChipFM6565RGBVExtendProperty = t.intersection(
+export const ChipFM6565RGBVExtendProperty: t.Type<
+  ChipFM6565RGBVExtendProperty,
+  ChipFM6565RGBVExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipFM6565RGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipFM6565RGBVExtendProperty') }),
   ],
   'ChipFM6565RGBVExtendProperty',
 );
-export interface ChipFM6565RGBVExtendProperty extends t.TypeOf<
-  typeof ChipFM6565RGBVExtendProperty
-> {
+export interface ChipFM6565RGBVExtendPropertyBase extends ChipBaseExtendPropey {
+  REG_LENGTH: number;
   RedProperty?: ChipFM6565ExtendProperty;
   GreenProperty?: ChipFM6565ExtendProperty;
   BlueProperty?: ChipFM6565ExtendProperty;
   VRedProperty?: ChipFM6565ExtendProperty;
+  IsAdvancedMode?: boolean;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+}
+export interface ChipFM6565RGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  REG_LENGTH: number;
+  RedProperty?: ChipFM6565ExtendPropertyEncoded;
+  GreenProperty?: ChipFM6565ExtendPropertyEncoded;
+  BlueProperty?: ChipFM6565ExtendPropertyEncoded;
+  VRedProperty?: ChipFM6565ExtendPropertyEncoded;
+  IsAdvancedMode?: boolean;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+}
+export interface ChipFM6565RGBVExtendProperty extends ChipFM6565RGBVExtendPropertyBase {
+  '@_xsi:type'?: 'ChipFM6565RGBVExtendProperty';
+}
+export interface ChipFM6565RGBVExtendPropertyEncoded extends ChipFM6565RGBVExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipFM6565RGBVExtendProperty';
 }

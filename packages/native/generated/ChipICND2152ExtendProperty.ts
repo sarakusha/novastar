@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipICND2152ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipICND2152ExtendPropertyBase: t.Type<
+  ChipICND2152ExtendPropertyBase,
+  ChipICND2152ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -27,11 +31,32 @@ export const ChipICND2152ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND2152.decompiled.cs:45
  */
-export const ChipICND2152ExtendProperty = t.intersection(
+export const ChipICND2152ExtendProperty: t.Type<
+  ChipICND2152ExtendProperty,
+  ChipICND2152ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipICND2152ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipICND2152ExtendProperty') }),
   ],
   'ChipICND2152ExtendProperty',
 );
-export interface ChipICND2152ExtendProperty extends t.TypeOf<typeof ChipICND2152ExtendProperty> {}
+export interface ChipICND2152ExtendPropertyBase extends ChipBaseExtendPropey {
+  RegLength: number;
+  RegValue: number[];
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  BlankingLevel?: number;
+  BlankingEnhance?: boolean;
+  CrossBoardCouplingOptimization?: boolean;
+  TheFirstLineDarkCompensation?: number;
+  InflectionPointVoltage?: number;
+  SlowSpeedOpen?: number;
+  CurrentGain?: number;
+}
+export type ChipICND2152ExtendPropertyBaseEncoded = ChipICND2152ExtendPropertyBase;
+export interface ChipICND2152ExtendProperty extends ChipICND2152ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipICND2152ExtendProperty';
+}
+export type ChipICND2152ExtendPropertyEncoded = ChipICND2152ExtendProperty;

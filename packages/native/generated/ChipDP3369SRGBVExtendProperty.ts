@@ -1,8 +1,15 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipDP3369SExtendProperty } from './ChipDP3369SExtendProperty'; // import
-export const ChipDP3369SRGBVExtendPropertyBase = t.intersection(
+import {
+  ChipDP3369SExtendProperty,
+  ChipDP3369SExtendPropertyEncoded,
+} from './ChipDP3369SExtendProperty'; // import
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipDP3369SRGBVExtendPropertyBase: t.Type<
+  ChipDP3369SRGBVExtendPropertyBase,
+  ChipDP3369SRGBVExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -50,18 +57,90 @@ export const ChipDP3369SRGBVExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipDP3369S.decompiled.cs:4661
  */
-export const ChipDP3369SRGBVExtendProperty = t.intersection(
+export const ChipDP3369SRGBVExtendProperty: t.Type<
+  ChipDP3369SRGBVExtendProperty,
+  ChipDP3369SRGBVExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipDP3369SRGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipDP3369SRGBVExtendProperty') }),
   ],
   'ChipDP3369SRGBVExtendProperty',
 );
-export interface ChipDP3369SRGBVExtendProperty extends t.TypeOf<
-  typeof ChipDP3369SRGBVExtendProperty
-> {
+export interface ChipDP3369SRGBVExtendPropertyBase extends ChipBaseExtendPropey {
   RedProperty?: ChipDP3369SExtendProperty;
   GreenProperty?: ChipDP3369SExtendProperty;
   BlueProperty?: ChipDP3369SExtendProperty;
   VRedProperty?: ChipDP3369SExtendProperty;
+  SpecialRegisterAddr?: number;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  ScanType?: number;
+  DisplayRefreshRate?: number;
+  RefunmperEn?: number;
+  AsynchronousRefresh: number;
+  AsynchronousMaxRefresh: number;
+  LineGraydepth?: number;
+  GclkFrequencyCoefficient?: number;
+  HighGrayIndependentRefresh?: number;
+  BlackScreenDynamicConserveEnergy?: number;
+  IsExternalResistor?: number;
+  RemoveBadPoints?: boolean;
+  IsGammaDllMode?: boolean;
+  GammaStepSize: number;
+  GammaMaxRatio: number;
+  IsAdvancedMode?: boolean;
+  IsOpenNoRes?: boolean;
+  WithourResistantRedGainOne?: number;
+  WithourResistantGreenGainOne?: number;
+  WithourResistantBlueGainOne?: number;
+  FourthDataLen?: number;
+  FourthStartIndex?: number;
+  FourthRegisterAddr?: number;
+  SpecialDataLen?: number;
+  RomoveBadPointsRedGain?: number;
+  RomoveBadPointsGreenGain?: number;
+  RomoveBadPointsBlueGain?: number;
+}
+export interface ChipDP3369SRGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RedProperty?: ChipDP3369SExtendPropertyEncoded;
+  GreenProperty?: ChipDP3369SExtendPropertyEncoded;
+  BlueProperty?: ChipDP3369SExtendPropertyEncoded;
+  VRedProperty?: ChipDP3369SExtendPropertyEncoded;
+  SpecialRegisterAddr?: number;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  ScanType?: number;
+  DisplayRefreshRate?: number;
+  RefunmperEn?: number;
+  AsynchronousRefresh: number;
+  AsynchronousMaxRefresh: number;
+  LineGraydepth?: number;
+  GclkFrequencyCoefficient?: number;
+  HighGrayIndependentRefresh?: number;
+  BlackScreenDynamicConserveEnergy?: number;
+  IsExternalResistor?: number;
+  RemoveBadPoints?: boolean;
+  IsGammaDllMode?: boolean;
+  GammaStepSize: number;
+  GammaMaxRatio: number;
+  IsAdvancedMode?: boolean;
+  IsOpenNoRes?: boolean;
+  WithourResistantRedGainOne?: number;
+  WithourResistantGreenGainOne?: number;
+  WithourResistantBlueGainOne?: number;
+  FourthDataLen?: number;
+  FourthStartIndex?: number;
+  FourthRegisterAddr?: number;
+  SpecialDataLen?: number;
+  RomoveBadPointsRedGain?: number;
+  RomoveBadPointsGreenGain?: number;
+  RomoveBadPointsBlueGain?: number;
+}
+export interface ChipDP3369SRGBVExtendProperty extends ChipDP3369SRGBVExtendPropertyBase {
+  '@_xsi:type'?: 'ChipDP3369SRGBVExtendProperty';
+}
+export interface ChipDP3369SRGBVExtendPropertyEncoded extends ChipDP3369SRGBVExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipDP3369SRGBVExtendProperty';
 }

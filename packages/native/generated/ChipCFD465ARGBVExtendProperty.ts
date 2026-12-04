@@ -1,8 +1,15 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipCFD465AExtendProperty } from './ChipCFD465AExtendProperty'; // import
-export const ChipCFD465ARGBVExtendPropertyBase = t.intersection(
+import {
+  ChipCFD465AExtendProperty,
+  ChipCFD465AExtendPropertyEncoded,
+} from './ChipCFD465AExtendProperty'; // import
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipCFD465ARGBVExtendPropertyBase: t.Type<
+  ChipCFD465ARGBVExtendPropertyBase,
+  ChipCFD465ARGBVExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.partial({
@@ -45,18 +52,84 @@ export const ChipCFD465ARGBVExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCFD456A.decompiled.cs:681
  */
-export const ChipCFD465ARGBVExtendProperty = t.intersection(
+export const ChipCFD465ARGBVExtendProperty: t.Type<
+  ChipCFD465ARGBVExtendProperty,
+  ChipCFD465ARGBVExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipCFD465ARGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipCFD465ARGBVExtendProperty') }),
   ],
   'ChipCFD465ARGBVExtendProperty',
 );
-export interface ChipCFD465ARGBVExtendProperty extends t.TypeOf<
-  typeof ChipCFD465ARGBVExtendProperty
-> {
+export interface ChipCFD465ARGBVExtendPropertyBase extends ChipBaseExtendPropey {
   RedProperty?: ChipCFD465AExtendProperty;
   GreenProperty?: ChipCFD465AExtendProperty;
   BlueProperty?: ChipCFD465AExtendProperty;
   VRedProperty?: ChipCFD465AExtendProperty;
+  LineBlankingBeginTime?: number;
+  SoftReset?: boolean;
+  IsAdvancedMode?: boolean;
+  SubField?: number;
+  GrayDepth?: number;
+  EnGCLKMutiRate?: boolean;
+  GclkDoubleLine?: boolean;
+  SRAMSetting?: number;
+  LowAshPaySetting?: number;
+  IsUseNewModule?: boolean;
+  LowAshImport?: number;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  FirstRegisterAddr?: number;
+  SecondDataLen?: number;
+  SecondStartIndex?: number;
+  SecondRegisterAddr?: number;
+  ThirdDataLen?: number;
+  ThirdDataStartIndex?: number;
+  ThirdRegisterAddr?: number;
+  FourthDataLen?: number;
+  FourthStartIndex?: number;
+  FourthRegisterAddr?: number;
+  FifthDataLen?: number;
+  FifthStartIndex?: number;
+  FifthRegisterAddr?: number;
+}
+export interface ChipCFD465ARGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RedProperty?: ChipCFD465AExtendPropertyEncoded;
+  GreenProperty?: ChipCFD465AExtendPropertyEncoded;
+  BlueProperty?: ChipCFD465AExtendPropertyEncoded;
+  VRedProperty?: ChipCFD465AExtendPropertyEncoded;
+  LineBlankingBeginTime?: number;
+  SoftReset?: boolean;
+  IsAdvancedMode?: boolean;
+  SubField?: number;
+  GrayDepth?: number;
+  EnGCLKMutiRate?: boolean;
+  GclkDoubleLine?: boolean;
+  SRAMSetting?: number;
+  LowAshPaySetting?: number;
+  IsUseNewModule?: boolean;
+  LowAshImport?: number;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  FirstRegisterAddr?: number;
+  SecondDataLen?: number;
+  SecondStartIndex?: number;
+  SecondRegisterAddr?: number;
+  ThirdDataLen?: number;
+  ThirdDataStartIndex?: number;
+  ThirdRegisterAddr?: number;
+  FourthDataLen?: number;
+  FourthStartIndex?: number;
+  FourthRegisterAddr?: number;
+  FifthDataLen?: number;
+  FifthStartIndex?: number;
+  FifthRegisterAddr?: number;
+}
+export interface ChipCFD465ARGBVExtendProperty extends ChipCFD465ARGBVExtendPropertyBase {
+  '@_xsi:type'?: 'ChipCFD465ARGBVExtendProperty';
+}
+export interface ChipCFD465ARGBVExtendPropertyEncoded extends ChipCFD465ARGBVExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipCFD465ARGBVExtendProperty';
 }

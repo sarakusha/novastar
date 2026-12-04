@@ -1,8 +1,12 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { DecodeChipParamBase } from './DecodeChipParamBase'; // import
 import { DecodeType, DecodeTypeEnum } from './DecodeType'; // import
-export const ChipMBI5981DecodeParamBase = t.intersection(
+import { DecodeChipParamBase, DecodeChipParamBaseEncoded } from './DecodeChipParamBase';
+export const ChipMBI5981DecodeParamBase: t.Type<
+  ChipMBI5981DecodeParamBase,
+  ChipMBI5981DecodeParamBaseEncoded,
+  unknown
+> = t.intersection(
   [
     DecodeChipParamBase,
     t.type({
@@ -20,10 +24,27 @@ export const ChipMBI5981DecodeParamBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DecodeChip_MBI5981.decompiled.cs:252
  */
-export const ChipMBI5981DecodeParam = t.intersection(
+export const ChipMBI5981DecodeParam: t.Type<
+  ChipMBI5981DecodeParam,
+  ChipMBI5981DecodeParamEncoded,
+  unknown
+> = t.intersection(
   [ChipMBI5981DecodeParamBase, t.partial({ '@_xsi:type': t.literal('ChipMBI5981DecodeParam') })],
   'ChipMBI5981DecodeParam',
 );
-export interface ChipMBI5981DecodeParam extends t.TypeOf<typeof ChipMBI5981DecodeParam> {
+export interface ChipMBI5981DecodeParamBase extends DecodeChipParamBase {
   DecodeChipType?: DecodeTypeEnum;
+  IsNewDecodeType?: boolean;
+  GhostEliminationLevel: number;
+}
+export interface ChipMBI5981DecodeParamBaseEncoded extends DecodeChipParamBaseEncoded {
+  DecodeChipType?: keyof typeof DecodeTypeEnum;
+  IsNewDecodeType?: boolean;
+  GhostEliminationLevel: number;
+}
+export interface ChipMBI5981DecodeParam extends ChipMBI5981DecodeParamBase {
+  '@_xsi:type'?: 'ChipMBI5981DecodeParam';
+}
+export interface ChipMBI5981DecodeParamEncoded extends ChipMBI5981DecodeParamBaseEncoded {
+  '@_xsi:type'?: 'ChipMBI5981DecodeParam';
 }

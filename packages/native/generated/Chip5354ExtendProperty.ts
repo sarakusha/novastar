@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const Chip5354ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const Chip5354ExtendPropertyBase: t.Type<
+  Chip5354ExtendPropertyBase,
+  Chip5354ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.partial({
@@ -23,8 +27,27 @@ export const Chip5354ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:56081
  */
-export const Chip5354ExtendProperty = t.intersection(
+export const Chip5354ExtendProperty: t.Type<
+  Chip5354ExtendProperty,
+  Chip5354ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [Chip5354ExtendPropertyBase, t.partial({ '@_xsi:type': t.literal('Chip5354ExtendProperty') })],
   'Chip5354ExtendProperty',
 );
-export interface Chip5354ExtendProperty extends t.TypeOf<typeof Chip5354ExtendProperty> {}
+export interface Chip5354ExtendPropertyBase extends ChipBaseExtendPropey {
+  DeGhostLevel?: number;
+  FirstSweepEliminateFirst?: number;
+  FirstSweepEliminateTwo?: number;
+  LowAshImprovementFirst?: number;
+  LowAshImprovementTwo?: number;
+  LowAshImprovementThrid?: boolean;
+  EnhancedMode?: boolean;
+  LowAshdimLineConpensentionY?: boolean;
+  OpenDetectPower?: number;
+}
+export type Chip5354ExtendPropertyBaseEncoded = Chip5354ExtendPropertyBase;
+export interface Chip5354ExtendProperty extends Chip5354ExtendPropertyBase {
+  '@_xsi:type'?: 'Chip5354ExtendProperty';
+}
+export type Chip5354ExtendPropertyEncoded = Chip5354ExtendProperty;

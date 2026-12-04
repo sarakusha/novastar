@@ -1,8 +1,12 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { DecodeChipParamBase } from './DecodeChipParamBase'; // import
 import { DecodeType, DecodeTypeEnum } from './DecodeType'; // import
-export const ChipDP32129DecodeParamBase = t.intersection(
+import { DecodeChipParamBase, DecodeChipParamBaseEncoded } from './DecodeChipParamBase';
+export const ChipDP32129DecodeParamBase: t.Type<
+  ChipDP32129DecodeParamBase,
+  ChipDP32129DecodeParamBaseEncoded,
+  unknown
+> = t.intersection(
   [
     DecodeChipParamBase,
     t.partial({
@@ -24,10 +28,39 @@ export const ChipDP32129DecodeParamBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DecodeChip_DP32129.decompiled.cs:34
  */
-export const ChipDP32129DecodeParam = t.intersection(
+export const ChipDP32129DecodeParam: t.Type<
+  ChipDP32129DecodeParam,
+  ChipDP32129DecodeParamEncoded,
+  unknown
+> = t.intersection(
   [ChipDP32129DecodeParamBase, t.partial({ '@_xsi:type': t.literal('ChipDP32129DecodeParam') })],
   'ChipDP32129DecodeParam',
 );
-export interface ChipDP32129DecodeParam extends t.TypeOf<typeof ChipDP32129DecodeParam> {
+export interface ChipDP32129DecodeParamBase extends DecodeChipParamBase {
+  RegByteOne?: number;
+  RegByteTwo?: number;
   DecodeChipType?: DecodeTypeEnum;
+  IsNewDecodeType?: boolean;
+  OpenDetectionEnhancedMode?: number;
+  CouplingEnhanceMode?: number;
+  ShadowEliminationConfig?: number;
+  RowScanMode?: number;
+  ArbitrarilyScanNum?: number;
+}
+export interface ChipDP32129DecodeParamBaseEncoded extends DecodeChipParamBaseEncoded {
+  RegByteOne?: number;
+  RegByteTwo?: number;
+  DecodeChipType?: keyof typeof DecodeTypeEnum;
+  IsNewDecodeType?: boolean;
+  OpenDetectionEnhancedMode?: number;
+  CouplingEnhanceMode?: number;
+  ShadowEliminationConfig?: number;
+  RowScanMode?: number;
+  ArbitrarilyScanNum?: number;
+}
+export interface ChipDP32129DecodeParam extends ChipDP32129DecodeParamBase {
+  '@_xsi:type'?: 'ChipDP32129DecodeParam';
+}
+export interface ChipDP32129DecodeParamEncoded extends ChipDP32129DecodeParamBaseEncoded {
+  '@_xsi:type'?: 'ChipDP32129DecodeParam';
 }

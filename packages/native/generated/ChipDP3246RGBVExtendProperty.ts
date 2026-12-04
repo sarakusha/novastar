@@ -1,8 +1,15 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipDP3246ExtendProperty } from './ChipDP3246ExtendProperty'; // import
-export const ChipDP3246RGBVExtendPropertyBase = t.intersection(
+import {
+  ChipDP3246ExtendProperty,
+  ChipDP3246ExtendPropertyEncoded,
+} from './ChipDP3246ExtendProperty'; // import
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipDP3246RGBVExtendPropertyBase: t.Type<
+  ChipDP3246RGBVExtendPropertyBase,
+  ChipDP3246RGBVExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.partial({
@@ -41,18 +48,76 @@ export const ChipDP3246RGBVExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipDP3246.decompiled.cs:4738
  */
-export const ChipDP3246RGBVExtendProperty = t.intersection(
+export const ChipDP3246RGBVExtendProperty: t.Type<
+  ChipDP3246RGBVExtendProperty,
+  ChipDP3246RGBVExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipDP3246RGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipDP3246RGBVExtendProperty') }),
   ],
   'ChipDP3246RGBVExtendProperty',
 );
-export interface ChipDP3246RGBVExtendProperty extends t.TypeOf<
-  typeof ChipDP3246RGBVExtendProperty
-> {
+export interface ChipDP3246RGBVExtendPropertyBase extends ChipBaseExtendPropey {
   RedProperty?: ChipDP3246ExtendProperty;
   GreenProperty?: ChipDP3246ExtendProperty;
   BlueProperty?: ChipDP3246ExtendProperty;
   VRedProperty?: ChipDP3246ExtendProperty;
+  ClkDataTransMode?: number;
+  BlackScreenEnergySaving?: boolean;
+  EnableToRemoveBadPoints?: boolean;
+  IsAdvancedMode?: boolean;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  FirstRegisterAddr?: number;
+  SecondDataLen?: number;
+  SecondStartIndex?: number;
+  SecondRegisterAddr?: number;
+  ThirdDataLen?: number;
+  ThirdDataStartIndex?: number;
+  ThirdRegisterAddr?: number;
+  FourthDataLen?: number;
+  FourthStartIndex?: number;
+  FourthRegisterAddr?: number;
+  ErrRedGain?: number;
+  ErrGreenGain?: number;
+  ErrBlueGain?: number;
+  ErrVRedGain?: number;
+}
+export interface ChipDP3246RGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RedProperty?: ChipDP3246ExtendPropertyEncoded;
+  GreenProperty?: ChipDP3246ExtendPropertyEncoded;
+  BlueProperty?: ChipDP3246ExtendPropertyEncoded;
+  VRedProperty?: ChipDP3246ExtendPropertyEncoded;
+  ClkDataTransMode?: number;
+  BlackScreenEnergySaving?: boolean;
+  EnableToRemoveBadPoints?: boolean;
+  IsAdvancedMode?: boolean;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  FirstRegisterAddr?: number;
+  SecondDataLen?: number;
+  SecondStartIndex?: number;
+  SecondRegisterAddr?: number;
+  ThirdDataLen?: number;
+  ThirdDataStartIndex?: number;
+  ThirdRegisterAddr?: number;
+  FourthDataLen?: number;
+  FourthStartIndex?: number;
+  FourthRegisterAddr?: number;
+  ErrRedGain?: number;
+  ErrGreenGain?: number;
+  ErrBlueGain?: number;
+  ErrVRedGain?: number;
+}
+export interface ChipDP3246RGBVExtendProperty extends ChipDP3246RGBVExtendPropertyBase {
+  '@_xsi:type'?: 'ChipDP3246RGBVExtendProperty';
+}
+export interface ChipDP3246RGBVExtendPropertyEncoded extends ChipDP3246RGBVExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipDP3246RGBVExtendProperty';
 }

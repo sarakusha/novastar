@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipDP3246CommonExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipDP3246CommonExtendPropertyBase: t.Type<
+  ChipDP3246CommonExtendPropertyBase,
+  ChipDP3246CommonExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.partial({
@@ -26,13 +30,33 @@ export const ChipDP3246CommonExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipDP3246Common.decompiled.cs:4184
  */
-export const ChipDP3246CommonExtendProperty = t.intersection(
+export const ChipDP3246CommonExtendProperty: t.Type<
+  ChipDP3246CommonExtendProperty,
+  ChipDP3246CommonExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipDP3246CommonExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipDP3246CommonExtendProperty') }),
   ],
   'ChipDP3246CommonExtendProperty',
 );
-export interface ChipDP3246CommonExtendProperty extends t.TypeOf<
-  typeof ChipDP3246CommonExtendProperty
-> {}
+export interface ChipDP3246CommonExtendPropertyBase extends ChipBaseExtendPropey {
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  FirstRegValue?: number;
+  SecondRegValue?: number;
+  ThirdRegValue?: number;
+  FourthRegValue?: number;
+  GammaSmoothingLevel?: number;
+  CurrentGain?: number;
+  ConstantCurrentOutputInflectionPointGrade?: number;
+  ShadowEliminationLevelEnable?: boolean;
+  ShadowEliminationLevel?: number;
+  ErrorCurrentGain?: number;
+}
+export type ChipDP3246CommonExtendPropertyBaseEncoded = ChipDP3246CommonExtendPropertyBase;
+export interface ChipDP3246CommonExtendProperty extends ChipDP3246CommonExtendPropertyBase {
+  '@_xsi:type'?: 'ChipDP3246CommonExtendProperty';
+}
+export type ChipDP3246CommonExtendPropertyEncoded = ChipDP3246CommonExtendProperty;

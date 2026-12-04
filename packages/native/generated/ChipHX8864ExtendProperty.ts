@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipHX8864ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipHX8864ExtendPropertyBase: t.Type<
+  ChipHX8864ExtendPropertyBase,
+  ChipHX8864ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -41,11 +45,46 @@ export const ChipHX8864ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipHX8864.decompiled.cs:3898
  */
-export const ChipHX8864ExtendProperty = t.intersection(
+export const ChipHX8864ExtendProperty: t.Type<
+  ChipHX8864ExtendProperty,
+  ChipHX8864ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipHX8864ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipHX8864ExtendProperty') }),
   ],
   'ChipHX8864ExtendProperty',
 );
-export interface ChipHX8864ExtendProperty extends t.TypeOf<typeof ChipHX8864ExtendProperty> {}
+export interface ChipHX8864ExtendPropertyBase extends ChipBaseExtendPropey {
+  RegisterArray: number[];
+  FirstRegValue?: number;
+  SecondRegValue?: number;
+  ThirdRegValue?: number;
+  FourthRegValue?: number;
+  FifthRegValue?: number;
+  SixthRegValue?: number;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  LowGreyOrderOptModel?: number;
+  LowGreyOrderOpt2?: number;
+  CouplingStartTime?: number;
+  CurrentGain?: number;
+  ErrorCurrentGain?: number;
+  InflectionPointVoltage?: number;
+  FirstLineCompensationTime?: number;
+  ShadowEliminationTime?: number;
+  FirstLineCompensationLevel?: number;
+  ShadowEliminationLevel?: number;
+  LowGrayColorCompensation?: number;
+  CouplingOptimization1?: number;
+  CouplingOptimization2Enable?: boolean;
+  CouplingOptimization2?: number;
+  CouplingReguEnable?: boolean;
+  CouplingEnhan?: number;
+}
+export type ChipHX8864ExtendPropertyBaseEncoded = ChipHX8864ExtendPropertyBase;
+export interface ChipHX8864ExtendProperty extends ChipHX8864ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipHX8864ExtendProperty';
+}
+export type ChipHX8864ExtendPropertyEncoded = ChipHX8864ExtendProperty;

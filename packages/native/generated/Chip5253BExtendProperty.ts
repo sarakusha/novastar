@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const Chip5253BExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const Chip5253BExtendPropertyBase: t.Type<
+  Chip5253BExtendPropertyBase,
+  Chip5253BExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -32,8 +36,34 @@ export const Chip5253BExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:47214
  */
-export const Chip5253BExtendProperty = t.intersection(
+export const Chip5253BExtendProperty: t.Type<
+  Chip5253BExtendProperty,
+  Chip5253BExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [Chip5253BExtendPropertyBase, t.partial({ '@_xsi:type': t.literal('Chip5253BExtendProperty') })],
   'Chip5253BExtendProperty',
 );
-export interface Chip5253BExtendProperty extends t.TypeOf<typeof Chip5253BExtendProperty> {}
+export interface Chip5253BExtendPropertyBase extends ChipBaseExtendPropey {
+  FirstSweepElimination: number;
+  UnderEliminateGhost: number;
+  UnderEliminateGhostingEnhancedMode: boolean;
+  LowAshEnhanceUniformity: boolean;
+  GrayHorizontalStripesEliminateLow?: boolean;
+  LowAshColorCastCompensation?: number;
+  AdvancedRLowAshColorCastCompensation1: number;
+  AdvancedRLowAshColorCastCompensation2?: number;
+  AdvancedRLowAshColorCastCompensation3: number;
+  DislodgeBadPointsGrade: number;
+  TextGhostElimination: number;
+  CrossCouplingOptimization: number;
+  BrightBlockCouplingOptimization: number;
+  FirstSweepBiasElimination: number;
+  GradientCompensation?: number;
+  GradientCompensationOne?: number;
+}
+export type Chip5253BExtendPropertyBaseEncoded = Chip5253BExtendPropertyBase;
+export interface Chip5253BExtendProperty extends Chip5253BExtendPropertyBase {
+  '@_xsi:type'?: 'Chip5253BExtendProperty';
+}
+export type Chip5253BExtendPropertyEncoded = Chip5253BExtendProperty;

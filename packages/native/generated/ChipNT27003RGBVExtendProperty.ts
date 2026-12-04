@@ -1,8 +1,15 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipNT27003ExtendProperty } from './ChipNT27003ExtendProperty'; // import
-export const ChipNT27003RGBVExtendPropertyBase = t.intersection(
+import {
+  ChipNT27003ExtendProperty,
+  ChipNT27003ExtendPropertyEncoded,
+} from './ChipNT27003ExtendProperty'; // import
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipNT27003RGBVExtendPropertyBase: t.Type<
+  ChipNT27003RGBVExtendPropertyBase,
+  ChipNT27003RGBVExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -79,18 +86,148 @@ export const ChipNT27003RGBVExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipNT27003.decompiled.cs:92
  */
-export const ChipNT27003RGBVExtendProperty = t.intersection(
+export const ChipNT27003RGBVExtendProperty: t.Type<
+  ChipNT27003RGBVExtendProperty,
+  ChipNT27003RGBVExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipNT27003RGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipNT27003RGBVExtendProperty') }),
   ],
   'ChipNT27003RGBVExtendProperty',
 );
-export interface ChipNT27003RGBVExtendProperty extends t.TypeOf<
-  typeof ChipNT27003RGBVExtendProperty
-> {
+export interface ChipNT27003RGBVExtendPropertyBase extends ChipBaseExtendPropey {
+  REG_LENGTH: number;
   RedProperty?: ChipNT27003ExtendProperty;
   GreenProperty?: ChipNT27003ExtendProperty;
   BlueProperty?: ChipNT27003ExtendProperty;
   VRedProperty?: ChipNT27003ExtendProperty;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  IsAdvancedMode?: boolean;
+  ModeSelect?: number;
+  ScanType?: number;
+  RefreshRate?: number;
+  GCKF?: number;
+  GrayDepth?: number;
+  FrameStartTime?: number;
+  ShadowEliminationTime?: number;
+  PrechargeTime?: number;
+  ScanShadowEliminationTime?: number;
+  ScanOpeningDelayTime?: number;
+  ScanCloseingDelayTime?: number;
+  ScanShadowEliminationVoltage?: number;
+  ShadowEliminationVoltageR?: number;
+  ShadowEliminationVoltageG?: number;
+  ShadowEliminationVoltageB?: number;
+  OverTemperatureProtection?: boolean;
+  OverTemperatureProtectionSelect?: number;
+  OpenFillBlackSwitch?: boolean;
+  ErrorDetectMode?: boolean;
+  OpenCircuitDetectVoltageR?: number;
+  OpenCircuitDetectVoltageG?: number;
+  OpenCircuitDetectVoltageB?: number;
+  PrechargeVoltagR?: number;
+  PrechargeVoltagG?: number;
+  PrechargeVoltagB?: number;
+  CurrentRangeSelectR?: number;
+  CurrentRangeSelectG?: number;
+  CurrentRangeSelectB?: number;
+  PWMCompensationR?: number;
+  PWMCompensationG?: number;
+  PWMCompensationB?: number;
+  ColorTemperatureAdjustOneHighR?: number;
+  ColorTemperatureAdjustOneHighG?: number;
+  ColorTemperatureAdjustOneHighB?: number;
+  ColorTemperatureAdjustTwoHighR?: number;
+  ColorTemperatureAdjustTwoHighG?: number;
+  ColorTemperatureAdjustTwoHighB?: number;
+  ColorTemperatureAdjustOneLowR?: number;
+  ColorTemperatureAdjustOneLowG?: number;
+  ColorTemperatureAdjustOneLowB?: number;
+  ColorTemperatureAdjustTwoLowR?: number;
+  ColorTemperatureAdjustTwoLowG?: number;
+  ColorTemperatureAdjustTwoLowB?: number;
+  CurrentGainR?: number;
+  CurrentGainG?: number;
+  CurrentGainB?: number;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  FirstRegisterAddr?: number;
+  SecondDataLen?: number;
+  SecondStartIndex?: number;
+  SecondRegisterAddr?: number;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+}
+export interface ChipNT27003RGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  REG_LENGTH: number;
+  RedProperty?: ChipNT27003ExtendPropertyEncoded;
+  GreenProperty?: ChipNT27003ExtendPropertyEncoded;
+  BlueProperty?: ChipNT27003ExtendPropertyEncoded;
+  VRedProperty?: ChipNT27003ExtendPropertyEncoded;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  IsAdvancedMode?: boolean;
+  ModeSelect?: number;
+  ScanType?: number;
+  RefreshRate?: number;
+  GCKF?: number;
+  GrayDepth?: number;
+  FrameStartTime?: number;
+  ShadowEliminationTime?: number;
+  PrechargeTime?: number;
+  ScanShadowEliminationTime?: number;
+  ScanOpeningDelayTime?: number;
+  ScanCloseingDelayTime?: number;
+  ScanShadowEliminationVoltage?: number;
+  ShadowEliminationVoltageR?: number;
+  ShadowEliminationVoltageG?: number;
+  ShadowEliminationVoltageB?: number;
+  OverTemperatureProtection?: boolean;
+  OverTemperatureProtectionSelect?: number;
+  OpenFillBlackSwitch?: boolean;
+  ErrorDetectMode?: boolean;
+  OpenCircuitDetectVoltageR?: number;
+  OpenCircuitDetectVoltageG?: number;
+  OpenCircuitDetectVoltageB?: number;
+  PrechargeVoltagR?: number;
+  PrechargeVoltagG?: number;
+  PrechargeVoltagB?: number;
+  CurrentRangeSelectR?: number;
+  CurrentRangeSelectG?: number;
+  CurrentRangeSelectB?: number;
+  PWMCompensationR?: number;
+  PWMCompensationG?: number;
+  PWMCompensationB?: number;
+  ColorTemperatureAdjustOneHighR?: number;
+  ColorTemperatureAdjustOneHighG?: number;
+  ColorTemperatureAdjustOneHighB?: number;
+  ColorTemperatureAdjustTwoHighR?: number;
+  ColorTemperatureAdjustTwoHighG?: number;
+  ColorTemperatureAdjustTwoHighB?: number;
+  ColorTemperatureAdjustOneLowR?: number;
+  ColorTemperatureAdjustOneLowG?: number;
+  ColorTemperatureAdjustOneLowB?: number;
+  ColorTemperatureAdjustTwoLowR?: number;
+  ColorTemperatureAdjustTwoLowG?: number;
+  ColorTemperatureAdjustTwoLowB?: number;
+  CurrentGainR?: number;
+  CurrentGainG?: number;
+  CurrentGainB?: number;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  FirstRegisterAddr?: number;
+  SecondDataLen?: number;
+  SecondStartIndex?: number;
+  SecondRegisterAddr?: number;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+}
+export interface ChipNT27003RGBVExtendProperty extends ChipNT27003RGBVExtendPropertyBase {
+  '@_xsi:type'?: 'ChipNT27003RGBVExtendProperty';
+}
+export interface ChipNT27003RGBVExtendPropertyEncoded extends ChipNT27003RGBVExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipNT27003RGBVExtendProperty';
 }

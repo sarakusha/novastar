@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipUCS5603RGBVExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipUCS5603RGBVExtendPropertyBase: t.Type<
+  ChipUCS5603RGBVExtendPropertyBase,
+  ChipUCS5603RGBVExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -26,13 +30,31 @@ export const ChipUCS5603RGBVExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipUCS5603.decompiled.cs:812
  */
-export const ChipUCS5603RGBVExtendProperty = t.intersection(
+export const ChipUCS5603RGBVExtendProperty: t.Type<
+  ChipUCS5603RGBVExtendProperty,
+  ChipUCS5603RGBVExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipUCS5603RGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipUCS5603RGBVExtendProperty') }),
   ],
   'ChipUCS5603RGBVExtendProperty',
 );
-export interface ChipUCS5603RGBVExtendProperty extends t.TypeOf<
-  typeof ChipUCS5603RGBVExtendProperty
-> {}
+export interface ChipUCS5603RGBVExtendPropertyBase extends ChipBaseExtendPropey {
+  RedFirstReg?: number;
+  GreenFirstReg?: number;
+  BlueFirstReg?: number;
+  VRedFirstReg?: number;
+  IsOpenChannelCheck: boolean;
+  IsUseNewModule?: boolean;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  FirstRegisterAddr?: number;
+  SecondDataLen?: number;
+}
+export type ChipUCS5603RGBVExtendPropertyBaseEncoded = ChipUCS5603RGBVExtendPropertyBase;
+export interface ChipUCS5603RGBVExtendProperty extends ChipUCS5603RGBVExtendPropertyBase {
+  '@_xsi:type'?: 'ChipUCS5603RGBVExtendProperty';
+}
+export type ChipUCS5603RGBVExtendPropertyEncoded = ChipUCS5603RGBVExtendProperty;

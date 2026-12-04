@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipCNS7153ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipCNS7153ExtendPropertyBase: t.Type<
+  ChipCNS7153ExtendPropertyBase,
+  ChipCNS7153ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -19,11 +23,25 @@ export const ChipCNS7153ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCNS7153.decompiled.cs:1579
  */
-export const ChipCNS7153ExtendProperty = t.intersection(
+export const ChipCNS7153ExtendProperty: t.Type<
+  ChipCNS7153ExtendProperty,
+  ChipCNS7153ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipCNS7153ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipCNS7153ExtendProperty') }),
   ],
   'ChipCNS7153ExtendProperty',
 );
-export interface ChipCNS7153ExtendProperty extends t.TypeOf<typeof ChipCNS7153ExtendProperty> {}
+export interface ChipCNS7153ExtendPropertyBase extends ChipBaseExtendPropey {
+  RegFirst: number;
+  RegSecond: number;
+  RegThird: number;
+  RegFourth: number;
+}
+export type ChipCNS7153ExtendPropertyBaseEncoded = ChipCNS7153ExtendPropertyBase;
+export interface ChipCNS7153ExtendProperty extends ChipCNS7153ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipCNS7153ExtendProperty';
+}
+export type ChipCNS7153ExtendPropertyEncoded = ChipCNS7153ExtendProperty;

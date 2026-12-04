@@ -1,8 +1,15 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipTBS5266BExtendProperty } from './ChipTBS5266BExtendProperty'; // import
-export const ChipTBS5266BRGBVExtendPropertyBase = t.intersection(
+import {
+  ChipTBS5266BExtendProperty,
+  ChipTBS5266BExtendPropertyEncoded,
+} from './ChipTBS5266BExtendProperty'; // import
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipTBS5266BRGBVExtendPropertyBase: t.Type<
+  ChipTBS5266BRGBVExtendPropertyBase,
+  ChipTBS5266BRGBVExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -58,18 +65,106 @@ export const ChipTBS5266BRGBVExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipTBS5266B.decompiled.cs:3821
  */
-export const ChipTBS5266BRGBVExtendProperty = t.intersection(
+export const ChipTBS5266BRGBVExtendProperty: t.Type<
+  ChipTBS5266BRGBVExtendProperty,
+  ChipTBS5266BRGBVExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipTBS5266BRGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipTBS5266BRGBVExtendProperty') }),
   ],
   'ChipTBS5266BRGBVExtendProperty',
 );
-export interface ChipTBS5266BRGBVExtendProperty extends t.TypeOf<
-  typeof ChipTBS5266BRGBVExtendProperty
-> {
+export interface ChipTBS5266BRGBVExtendPropertyBase extends ChipBaseExtendPropey {
+  REGLENGTH: number;
+  REGREMOVEBADPOINTSLENGTH: number;
+  PWM_LUT_LENGTH: number;
   RedProperty?: ChipTBS5266BExtendProperty;
   GreenProperty?: ChipTBS5266BExtendProperty;
   BlueProperty?: ChipTBS5266BExtendProperty;
   VRedProperty?: ChipTBS5266BExtendProperty;
+  SpecialRegisterAddr?: number;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  GrayPlus?: number;
+  ScanType?: number;
+  RefNumPerVs?: number;
+  Subfield?: number;
+  RegFourteenBitFourteen?: number;
+  RegZeroBitNineToEight?: number;
+  SepTime?: number;
+  ChnDegTime?: number;
+  ChnPreDrv?: number;
+  DisTime?: number;
+  GclkFreqN?: number;
+  GclkFreqM?: number;
+  GclkFreqDIV?: number;
+  GrayDepth?: number;
+  DummyTime?: number;
+  LowPowerMode?: number;
+  PWMBitWidth?: number;
+  PAMBitWidth?: number;
+  BitBase: number;
+  MinPAM?: number;
+  MaxPAM?: number;
+  BitShift?: number;
+  EnableOpenCircuitProtection?: boolean;
+  EnableShortCircuitProtection?: boolean;
+  IsAdvancedMode?: boolean;
+  IsOpenHighLightEffectiveMode?: boolean;
+  MGEnable?: boolean;
+  MG?: number;
+  TestGrade?: number;
+  SpecialDataLen?: number;
+  GradualTransitionOptimization1?: number;
+}
+export interface ChipTBS5266BRGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  REGLENGTH: number;
+  REGREMOVEBADPOINTSLENGTH: number;
+  PWM_LUT_LENGTH: number;
+  RedProperty?: ChipTBS5266BExtendPropertyEncoded;
+  GreenProperty?: ChipTBS5266BExtendPropertyEncoded;
+  BlueProperty?: ChipTBS5266BExtendPropertyEncoded;
+  VRedProperty?: ChipTBS5266BExtendPropertyEncoded;
+  SpecialRegisterAddr?: number;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  GrayPlus?: number;
+  ScanType?: number;
+  RefNumPerVs?: number;
+  Subfield?: number;
+  RegFourteenBitFourteen?: number;
+  RegZeroBitNineToEight?: number;
+  SepTime?: number;
+  ChnDegTime?: number;
+  ChnPreDrv?: number;
+  DisTime?: number;
+  GclkFreqN?: number;
+  GclkFreqM?: number;
+  GclkFreqDIV?: number;
+  GrayDepth?: number;
+  DummyTime?: number;
+  LowPowerMode?: number;
+  PWMBitWidth?: number;
+  PAMBitWidth?: number;
+  BitBase: number;
+  MinPAM?: number;
+  MaxPAM?: number;
+  BitShift?: number;
+  EnableOpenCircuitProtection?: boolean;
+  EnableShortCircuitProtection?: boolean;
+  IsAdvancedMode?: boolean;
+  IsOpenHighLightEffectiveMode?: boolean;
+  MGEnable?: boolean;
+  MG?: number;
+  TestGrade?: number;
+  SpecialDataLen?: number;
+  GradualTransitionOptimization1?: number;
+}
+export interface ChipTBS5266BRGBVExtendProperty extends ChipTBS5266BRGBVExtendPropertyBase {
+  '@_xsi:type'?: 'ChipTBS5266BRGBVExtendProperty';
+}
+export interface ChipTBS5266BRGBVExtendPropertyEncoded extends ChipTBS5266BRGBVExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipTBS5266BRGBVExtendProperty';
 }

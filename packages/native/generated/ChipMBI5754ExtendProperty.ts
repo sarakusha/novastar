@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipMBI5754ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipMBI5754ExtendPropertyBase: t.Type<
+  ChipMBI5754ExtendPropertyBase,
+  ChipMBI5754ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -32,11 +36,37 @@ export const ChipMBI5754ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMBI5754.decompiled.cs:49
  */
-export const ChipMBI5754ExtendProperty = t.intersection(
+export const ChipMBI5754ExtendProperty: t.Type<
+  ChipMBI5754ExtendProperty,
+  ChipMBI5754ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipMBI5754ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipMBI5754ExtendProperty') }),
   ],
   'ChipMBI5754ExtendProperty',
 );
-export interface ChipMBI5754ExtendProperty extends t.TypeOf<typeof ChipMBI5754ExtendProperty> {}
+export interface ChipMBI5754ExtendPropertyBase extends ChipBaseExtendPropey {
+  REG_LENGTH: number;
+  RegisterArray: number[];
+  DarkBlockCompensationOne?: number;
+  DarkBlockCompensationTwo?: number;
+  DarkBlockCompensationThree?: number;
+  FirstSweepElimination?: number;
+  UnderEliminateGhost?: number;
+  GrayHorizontalStripesEliminateEn?: boolean;
+  LowAshColorCastCompensation?: number;
+  AdvancedRLowAshColorCastCompensation1?: number;
+  AdvancedRLowAshColorCastCompensation2?: number;
+  AdvancedRLowAshColorCastCompensation3?: number;
+  GradientCompensation?: number;
+  GradientCompensation1?: number;
+  DislodgeBadPointsGrade?: number;
+  CurrentGain?: number;
+}
+export type ChipMBI5754ExtendPropertyBaseEncoded = ChipMBI5754ExtendPropertyBase;
+export interface ChipMBI5754ExtendProperty extends ChipMBI5754ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipMBI5754ExtendProperty';
+}
+export type ChipMBI5754ExtendPropertyEncoded = ChipMBI5754ExtendProperty;

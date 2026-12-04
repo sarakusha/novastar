@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipCFD855AExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipCFD855AExtendPropertyBase: t.Type<
+  ChipCFD855AExtendPropertyBase,
+  ChipCFD855AExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -42,11 +46,47 @@ export const ChipCFD855AExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCFD855A.decompiled.cs:3228
  */
-export const ChipCFD855AExtendProperty = t.intersection(
+export const ChipCFD855AExtendProperty: t.Type<
+  ChipCFD855AExtendProperty,
+  ChipCFD855AExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipCFD855AExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipCFD855AExtendProperty') }),
   ],
   'ChipCFD855AExtendProperty',
 );
-export interface ChipCFD855AExtendProperty extends t.TypeOf<typeof ChipCFD855AExtendProperty> {}
+export interface ChipCFD855AExtendPropertyBase extends ChipBaseExtendPropey {
+  RegisterArray: number[];
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  LowAshEnhanceUniformity?: number;
+  ChangeLineBlankingLevel?: number;
+  CouplingBlankingLevel?: number;
+  ColumnBlankingInterval?: number;
+  CoupledBlankingMode?: number;
+  LineBreakBlankingMode?: number;
+  OpenProtectEnable?: boolean;
+  OpenCircuitDetectionSuspends?: boolean;
+  CurrentGear?: number;
+  ConstantCurrentInflectionPoint?: number;
+  OpenDetectionVoltage?: number;
+  PreDriverStrength?: number;
+  PreDriverMode?: number;
+  LowGrayCompsentionStrength?: number;
+  LowGrayCompsentionMode?: number;
+  DynamicEnergySavingEn1?: boolean;
+  LineBlankEnhanceModeEn?: boolean;
+  ParityScanningEnable?: boolean;
+  CouplingOptimizationSetting?: number;
+  GclkSelection?: number;
+  OpenCircuitDeteAutoRecoverEnableLevMode?: number;
+  OpenCircuitDeteAutoRecoverEnableLev?: number;
+  GrayScaleEnhancementEnable?: boolean;
+}
+export type ChipCFD855AExtendPropertyBaseEncoded = ChipCFD855AExtendPropertyBase;
+export interface ChipCFD855AExtendProperty extends ChipCFD855AExtendPropertyBase {
+  '@_xsi:type'?: 'ChipCFD855AExtendProperty';
+}
+export type ChipCFD855AExtendPropertyEncoded = ChipCFD855AExtendProperty;

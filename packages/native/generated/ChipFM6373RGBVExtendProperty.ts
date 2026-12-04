@@ -1,9 +1,16 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipFM6373ExtendProperty } from './ChipFM6373ExtendProperty'; // import
+import {
+  ChipFM6373ExtendProperty,
+  ChipFM6373ExtendPropertyEncoded,
+} from './ChipFM6373ExtendProperty'; // import
 import { ScanType, ScanTypeEnum } from './ScanType'; // import
-export const ChipFM6373RGBVExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipFM6373RGBVExtendPropertyBase: t.Type<
+  ChipFM6373RGBVExtendPropertyBase,
+  ChipFM6373RGBVExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -34,19 +41,56 @@ export const ChipFM6373RGBVExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipFM6373.decompiled.cs:1333
  */
-export const ChipFM6373RGBVExtendProperty = t.intersection(
+export const ChipFM6373RGBVExtendProperty: t.Type<
+  ChipFM6373RGBVExtendProperty,
+  ChipFM6373RGBVExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipFM6373RGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipFM6373RGBVExtendProperty') }),
   ],
   'ChipFM6373RGBVExtendProperty',
 );
-export interface ChipFM6373RGBVExtendProperty extends t.TypeOf<
-  typeof ChipFM6373RGBVExtendProperty
-> {
+export interface ChipFM6373RGBVExtendPropertyBase extends ChipBaseExtendPropey {
+  REG_LENGTH: number;
   RedProperty?: ChipFM6373ExtendProperty;
   GreenProperty?: ChipFM6373ExtendProperty;
   BlueProperty?: ChipFM6373ExtendProperty;
   VRedProperty?: ChipFM6373ExtendProperty;
+  RefNumPerVs?: number;
+  SubField?: number;
   ScanType?: ScanTypeEnum;
+  IsAdvancedMode?: boolean;
+  SaveSetSubfieldByMySelfToConfigfile?: boolean;
+  LowGreyPittingOptimization?: number;
+  CouplingEnhancedMode?: boolean;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+}
+export interface ChipFM6373RGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  REG_LENGTH: number;
+  RedProperty?: ChipFM6373ExtendPropertyEncoded;
+  GreenProperty?: ChipFM6373ExtendPropertyEncoded;
+  BlueProperty?: ChipFM6373ExtendPropertyEncoded;
+  VRedProperty?: ChipFM6373ExtendPropertyEncoded;
+  RefNumPerVs?: number;
+  SubField?: number;
+  ScanType?: keyof typeof ScanTypeEnum;
+  IsAdvancedMode?: boolean;
+  SaveSetSubfieldByMySelfToConfigfile?: boolean;
+  LowGreyPittingOptimization?: number;
+  CouplingEnhancedMode?: boolean;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+}
+export interface ChipFM6373RGBVExtendProperty extends ChipFM6373RGBVExtendPropertyBase {
+  '@_xsi:type'?: 'ChipFM6373RGBVExtendProperty';
+}
+export interface ChipFM6373RGBVExtendPropertyEncoded extends ChipFM6373RGBVExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipFM6373RGBVExtendProperty';
 }

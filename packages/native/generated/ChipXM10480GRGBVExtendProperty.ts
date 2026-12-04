@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipXM10480GRGBVExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipXM10480GRGBVExtendPropertyBase: t.Type<
+  ChipXM10480GRGBVExtendPropertyBase,
+  ChipXM10480GRGBVExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -24,13 +28,29 @@ export const ChipXM10480GRGBVExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipXM10480G.decompiled.cs:923
  */
-export const ChipXM10480GRGBVExtendProperty = t.intersection(
+export const ChipXM10480GRGBVExtendProperty: t.Type<
+  ChipXM10480GRGBVExtendProperty,
+  ChipXM10480GRGBVExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipXM10480GRGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipXM10480GRGBVExtendProperty') }),
   ],
   'ChipXM10480GRGBVExtendProperty',
 );
-export interface ChipXM10480GRGBVExtendProperty extends t.TypeOf<
-  typeof ChipXM10480GRGBVExtendProperty
-> {}
+export interface ChipXM10480GRGBVExtendPropertyBase extends ChipBaseExtendPropey {
+  RegisterArray: bigint[];
+  IsUseNewModule?: boolean;
+  GrayCount?: number;
+  ConfigRegisterNum: number;
+  IsAdvancedMode: boolean;
+  RRemovePointDectLevel?: number;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+}
+export type ChipXM10480GRGBVExtendPropertyBaseEncoded = ChipXM10480GRGBVExtendPropertyBase;
+export interface ChipXM10480GRGBVExtendProperty extends ChipXM10480GRGBVExtendPropertyBase {
+  '@_xsi:type'?: 'ChipXM10480GRGBVExtendProperty';
+}
+export type ChipXM10480GRGBVExtendPropertyEncoded = ChipXM10480GRGBVExtendProperty;

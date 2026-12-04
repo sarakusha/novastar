@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipHX8863ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipHX8863ExtendPropertyBase: t.Type<
+  ChipHX8863ExtendPropertyBase,
+  ChipHX8863ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -36,11 +40,41 @@ export const ChipHX8863ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipHX8863.decompiled.cs:2958
  */
-export const ChipHX8863ExtendProperty = t.intersection(
+export const ChipHX8863ExtendProperty: t.Type<
+  ChipHX8863ExtendProperty,
+  ChipHX8863ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipHX8863ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipHX8863ExtendProperty') }),
   ],
   'ChipHX8863ExtendProperty',
 );
-export interface ChipHX8863ExtendProperty extends t.TypeOf<typeof ChipHX8863ExtendProperty> {}
+export interface ChipHX8863ExtendPropertyBase extends ChipBaseExtendPropey {
+  RegisterArray: number[];
+  RegisterAddOneArray: number[];
+  FirstRegValue?: number;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  LowGreyOrderOpt2?: number;
+  SettingTime?: number;
+  CurrentGain?: number;
+  ErrorCurrentGain?: number;
+  OutputVolt?: number;
+  FirstLineDark?: number;
+  Reserved?: number;
+  LowGreyColor?: number;
+  CouplingOptimizationEnOne?: number;
+  SavePowerMode?: boolean;
+  ShadowLevel?: number;
+  CouplingOptimizationEnTwo?: boolean;
+  CouplingOptimization?: number;
+  CouplingOptimizationEnAdd?: boolean;
+  CouplingOptimizationVo?: number;
+}
+export type ChipHX8863ExtendPropertyBaseEncoded = ChipHX8863ExtendPropertyBase;
+export interface ChipHX8863ExtendProperty extends ChipHX8863ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipHX8863ExtendProperty';
+}
+export type ChipHX8863ExtendPropertyEncoded = ChipHX8863ExtendProperty;

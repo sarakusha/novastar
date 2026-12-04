@@ -1,8 +1,15 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipTBS2218ExtendProperty } from './ChipTBS2218ExtendProperty'; // import
-export const ChipTBS2218RGBVExtendPropertyBase = t.intersection(
+import {
+  ChipTBS2218ExtendProperty,
+  ChipTBS2218ExtendPropertyEncoded,
+} from './ChipTBS2218ExtendProperty'; // import
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipTBS2218RGBVExtendPropertyBase: t.Type<
+  ChipTBS2218RGBVExtendPropertyBase,
+  ChipTBS2218RGBVExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -59,18 +66,108 @@ export const ChipTBS2218RGBVExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipTBS2218.decompiled.cs:3655
  */
-export const ChipTBS2218RGBVExtendProperty = t.intersection(
+export const ChipTBS2218RGBVExtendProperty: t.Type<
+  ChipTBS2218RGBVExtendProperty,
+  ChipTBS2218RGBVExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipTBS2218RGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipTBS2218RGBVExtendProperty') }),
   ],
   'ChipTBS2218RGBVExtendProperty',
 );
-export interface ChipTBS2218RGBVExtendProperty extends t.TypeOf<
-  typeof ChipTBS2218RGBVExtendProperty
-> {
+export interface ChipTBS2218RGBVExtendPropertyBase extends ChipBaseExtendPropey {
+  REGLENGTH: number;
+  REGREMOVEBADPOINTSLENGTH: number;
+  PWM_LUT_LENGTH: number;
   RedProperty?: ChipTBS2218ExtendProperty;
   GreenProperty?: ChipTBS2218ExtendProperty;
   BlueProperty?: ChipTBS2218ExtendProperty;
   VRedProperty?: ChipTBS2218ExtendProperty;
+  SpecialRegisterAddr?: number;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  GrayPlus?: number;
+  ScanType?: number;
+  RefNumPerVs?: number;
+  Subfield?: number;
+  SepTime?: number;
+  ChnDegTime?: number;
+  ChnPreDrv?: number;
+  DisTime?: number;
+  GclkFreqN?: number;
+  GclkFreqM?: number;
+  GclkFreqP?: number;
+  GrayTime?: number;
+  GrayDepth?: number;
+  GrayDepthEx?: number;
+  DummyTime?: number;
+  PWMBitWidth?: number;
+  PAMBitWidth?: number;
+  BitBase: number;
+  MinPAM?: number;
+  MaxPAM?: number;
+  BitShift?: number;
+  ScreenEnergySaving?: number;
+  EnableOpenCircuitProtection?: boolean;
+  IsAdvancedMode?: boolean;
+  IsOpenHighLightEffectiveMode?: boolean;
+  MGEnable?: boolean;
+  MG?: number;
+  GradualTransitionOptimization1?: number;
+  CouplingOptimizationTwo?: number;
+  TestGrade?: number;
+  SpecialDataLen?: number;
+  GclkExpect?: number;
+}
+export interface ChipTBS2218RGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  REGLENGTH: number;
+  REGREMOVEBADPOINTSLENGTH: number;
+  PWM_LUT_LENGTH: number;
+  RedProperty?: ChipTBS2218ExtendPropertyEncoded;
+  GreenProperty?: ChipTBS2218ExtendPropertyEncoded;
+  BlueProperty?: ChipTBS2218ExtendPropertyEncoded;
+  VRedProperty?: ChipTBS2218ExtendPropertyEncoded;
+  SpecialRegisterAddr?: number;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  GrayPlus?: number;
+  ScanType?: number;
+  RefNumPerVs?: number;
+  Subfield?: number;
+  SepTime?: number;
+  ChnDegTime?: number;
+  ChnPreDrv?: number;
+  DisTime?: number;
+  GclkFreqN?: number;
+  GclkFreqM?: number;
+  GclkFreqP?: number;
+  GrayTime?: number;
+  GrayDepth?: number;
+  GrayDepthEx?: number;
+  DummyTime?: number;
+  PWMBitWidth?: number;
+  PAMBitWidth?: number;
+  BitBase: number;
+  MinPAM?: number;
+  MaxPAM?: number;
+  BitShift?: number;
+  ScreenEnergySaving?: number;
+  EnableOpenCircuitProtection?: boolean;
+  IsAdvancedMode?: boolean;
+  IsOpenHighLightEffectiveMode?: boolean;
+  MGEnable?: boolean;
+  MG?: number;
+  GradualTransitionOptimization1?: number;
+  CouplingOptimizationTwo?: number;
+  TestGrade?: number;
+  SpecialDataLen?: number;
+  GclkExpect?: number;
+}
+export interface ChipTBS2218RGBVExtendProperty extends ChipTBS2218RGBVExtendPropertyBase {
+  '@_xsi:type'?: 'ChipTBS2218RGBVExtendProperty';
+}
+export interface ChipTBS2218RGBVExtendPropertyEncoded extends ChipTBS2218RGBVExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipTBS2218RGBVExtendProperty';
 }

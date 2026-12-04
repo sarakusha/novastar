@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipCNS7263ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipCNS7263ExtendPropertyBase: t.Type<
+  ChipCNS7263ExtendPropertyBase,
+  ChipCNS7263ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -31,11 +35,36 @@ export const ChipCNS7263ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCNS7263.decompiled.cs:2121
  */
-export const ChipCNS7263ExtendProperty = t.intersection(
+export const ChipCNS7263ExtendProperty: t.Type<
+  ChipCNS7263ExtendProperty,
+  ChipCNS7263ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipCNS7263ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipCNS7263ExtendProperty') }),
   ],
   'ChipCNS7263ExtendProperty',
 );
-export interface ChipCNS7263ExtendProperty extends t.TypeOf<typeof ChipCNS7263ExtendProperty> {}
+export interface ChipCNS7263ExtendPropertyBase extends ChipBaseExtendPropey {
+  REG_LENGTH: number;
+  RegisterArray: number[];
+  OPEN_DET?: boolean;
+  SCAN_LINE?: number;
+  PWM_OPT?: number;
+  PWM_REV?: boolean;
+  ADJ?: number;
+  IGAIN?: number;
+  ADJ_Enable?: boolean;
+  KeenPointVoltage?: number;
+  FirstLineOffsetCompensation?: number;
+  PWM_ALL?: number;
+  PWM_ALL_Enable?: boolean;
+  FirstLineOffsetCompensation_Enable?: boolean;
+  OPEN_RST?: boolean;
+}
+export type ChipCNS7263ExtendPropertyBaseEncoded = ChipCNS7263ExtendPropertyBase;
+export interface ChipCNS7263ExtendProperty extends ChipCNS7263ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipCNS7263ExtendProperty';
+}
+export type ChipCNS7263ExtendPropertyEncoded = ChipCNS7263ExtendProperty;

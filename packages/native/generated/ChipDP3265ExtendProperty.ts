@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipDP3265ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipDP3265ExtendPropertyBase: t.Type<
+  ChipDP3265ExtendPropertyBase,
+  ChipDP3265ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -34,11 +38,39 @@ export const ChipDP3265ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipDP3265.decompiled.cs:4078
  */
-export const ChipDP3265ExtendProperty = t.intersection(
+export const ChipDP3265ExtendProperty: t.Type<
+  ChipDP3265ExtendProperty,
+  ChipDP3265ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipDP3265ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipDP3265ExtendProperty') }),
   ],
   'ChipDP3265ExtendProperty',
 );
-export interface ChipDP3265ExtendProperty extends t.TypeOf<typeof ChipDP3265ExtendProperty> {}
+export interface ChipDP3265ExtendPropertyBase extends ChipBaseExtendPropey {
+  RegisterArray: number[];
+  AddOneRegisterFor3269S: number[];
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  ConstantCurrentOutputInflectionPointGrade?: number;
+  LowGreyPittingOptimization?: number;
+  GammaSmoothingLevel?: number;
+  ShadowEliminationLevelEnable?: boolean;
+  LowGrayDisplayEnhance?: boolean;
+  ShadowEliminationLevel?: number;
+  ShadowEliminationTime?: number;
+  ShadowEliminationMoment?: number;
+  CouplingOptimizationEnable?: boolean;
+  CouplingOptimizationEnhance?: boolean;
+  CouplingOptimizationGrade?: number;
+  CoupledOptimization1?: number;
+  CouplingCoefficient?: number;
+  CurrentGain?: number;
+}
+export type ChipDP3265ExtendPropertyBaseEncoded = ChipDP3265ExtendPropertyBase;
+export interface ChipDP3265ExtendProperty extends ChipDP3265ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipDP3265ExtendProperty';
+}
+export type ChipDP3265ExtendPropertyEncoded = ChipDP3265ExtendProperty;

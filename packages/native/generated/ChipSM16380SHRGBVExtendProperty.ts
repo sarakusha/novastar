@@ -1,8 +1,15 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipSM16380SHExtendProperty } from './ChipSM16380SHExtendProperty'; // import
-export const ChipSM16380SHRGBVExtendPropertyBase = t.intersection(
+import {
+  ChipSM16380SHExtendProperty,
+  ChipSM16380SHExtendPropertyEncoded,
+} from './ChipSM16380SHExtendProperty'; // import
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipSM16380SHRGBVExtendPropertyBase: t.Type<
+  ChipSM16380SHRGBVExtendPropertyBase,
+  ChipSM16380SHRGBVExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.partial({
@@ -34,18 +41,62 @@ export const ChipSM16380SHRGBVExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipSM16380SH.decompiled.cs:2968
  */
-export const ChipSM16380SHRGBVExtendProperty = t.intersection(
+export const ChipSM16380SHRGBVExtendProperty: t.Type<
+  ChipSM16380SHRGBVExtendProperty,
+  ChipSM16380SHRGBVExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipSM16380SHRGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipSM16380SHRGBVExtendProperty') }),
   ],
   'ChipSM16380SHRGBVExtendProperty',
 );
-export interface ChipSM16380SHRGBVExtendProperty extends t.TypeOf<
-  typeof ChipSM16380SHRGBVExtendProperty
-> {
+export interface ChipSM16380SHRGBVExtendPropertyBase extends ChipBaseExtendPropey {
   RProp?: ChipSM16380SHExtendProperty;
   GProp?: ChipSM16380SHExtendProperty;
   BProp?: ChipSM16380SHExtendProperty;
   VProp?: ChipSM16380SHExtendProperty;
+  SpecialRegisterAddr?: number;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  ScanType?: number;
+  RefNumPerVs?: number;
+  FrequencyDivisionFactor?: number;
+  RowScanGrayScale?: number;
+  RowScanGrayScaleReg?: number;
+  DynamicEnergyConservation?: boolean;
+  TakePhotosOptimization?: boolean;
+  RemoveBadPoints?: boolean;
+  StandbyMode?: boolean;
+  CurrentCheckLevel?: number;
+  IsAdvancedMode?: boolean;
+  SpecialDataLen?: number;
+}
+export interface ChipSM16380SHRGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RProp?: ChipSM16380SHExtendPropertyEncoded;
+  GProp?: ChipSM16380SHExtendPropertyEncoded;
+  BProp?: ChipSM16380SHExtendPropertyEncoded;
+  VProp?: ChipSM16380SHExtendPropertyEncoded;
+  SpecialRegisterAddr?: number;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  ScanType?: number;
+  RefNumPerVs?: number;
+  FrequencyDivisionFactor?: number;
+  RowScanGrayScale?: number;
+  RowScanGrayScaleReg?: number;
+  DynamicEnergyConservation?: boolean;
+  TakePhotosOptimization?: boolean;
+  RemoveBadPoints?: boolean;
+  StandbyMode?: boolean;
+  CurrentCheckLevel?: number;
+  IsAdvancedMode?: boolean;
+  SpecialDataLen?: number;
+}
+export interface ChipSM16380SHRGBVExtendProperty extends ChipSM16380SHRGBVExtendPropertyBase {
+  '@_xsi:type'?: 'ChipSM16380SHRGBVExtendProperty';
+}
+export interface ChipSM16380SHRGBVExtendPropertyEncoded extends ChipSM16380SHRGBVExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipSM16380SHRGBVExtendProperty';
 }

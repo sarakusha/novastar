@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipCX5721ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipCX5721ExtendPropertyBase: t.Type<
+  ChipCX5721ExtendPropertyBase,
+  ChipCX5721ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -33,11 +37,38 @@ export const ChipCX5721ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCX5721.decompiled.cs:41
  */
-export const ChipCX5721ExtendProperty = t.intersection(
+export const ChipCX5721ExtendProperty: t.Type<
+  ChipCX5721ExtendProperty,
+  ChipCX5721ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipCX5721ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipCX5721ExtendProperty') }),
   ],
   'ChipCX5721ExtendProperty',
 );
-export interface ChipCX5721ExtendProperty extends t.TypeOf<typeof ChipCX5721ExtendProperty> {}
+export interface ChipCX5721ExtendPropertyBase extends ChipBaseExtendPropey {
+  REG_LENGTH: number;
+  RegisterArray: number[];
+  BrightBlockCouplingLevel?: number;
+  BrightBlockCouplingEn?: boolean;
+  CompensationMode?: number;
+  CompensationLevel?: number;
+  ShadowEliminationLevel?: number;
+  ExtinctionEnhancementEn?: boolean;
+  DarkBlockCouplingLevel?: number;
+  DarkBlockCouplingEn?: boolean;
+  BestEnergySaving?: boolean;
+  BlackScreenEnergySaving?: boolean;
+  DynamicEnergySaving?: boolean;
+  LevelOfPreDecoupling?: number;
+  CurrentGain?: number;
+  IntensityOfDecoupling?: number;
+  LowAshHighBrushLevel?: number;
+}
+export type ChipCX5721ExtendPropertyBaseEncoded = ChipCX5721ExtendPropertyBase;
+export interface ChipCX5721ExtendProperty extends ChipCX5721ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipCX5721ExtendProperty';
+}
+export type ChipCX5721ExtendPropertyEncoded = ChipCX5721ExtendProperty;

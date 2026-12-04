@@ -1,8 +1,15 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipCFD955AExtendProperty } from './ChipCFD955AExtendProperty'; // import
-export const ChipCFD955ARGBVExtendPropertyBase = t.intersection(
+import {
+  ChipCFD955AExtendProperty,
+  ChipCFD955AExtendPropertyEncoded,
+} from './ChipCFD955AExtendProperty'; // import
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipCFD955ARGBVExtendPropertyBase: t.Type<
+  ChipCFD955ARGBVExtendPropertyBase,
+  ChipCFD955ARGBVExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.partial({
@@ -27,18 +34,48 @@ export const ChipCFD955ARGBVExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCFD955A.decompiled.cs:4143
  */
-export const ChipCFD955ARGBVExtendProperty = t.intersection(
+export const ChipCFD955ARGBVExtendProperty: t.Type<
+  ChipCFD955ARGBVExtendProperty,
+  ChipCFD955ARGBVExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipCFD955ARGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipCFD955ARGBVExtendProperty') }),
   ],
   'ChipCFD955ARGBVExtendProperty',
 );
-export interface ChipCFD955ARGBVExtendProperty extends t.TypeOf<
-  typeof ChipCFD955ARGBVExtendProperty
-> {
+export interface ChipCFD955ARGBVExtendPropertyBase extends ChipBaseExtendPropey {
   RedProperty?: ChipCFD955AExtendProperty;
   GreenProperty?: ChipCFD955AExtendProperty;
   BlueProperty?: ChipCFD955AExtendProperty;
   VRedProperty?: ChipCFD955AExtendProperty;
+  SubField?: number;
+  GrayDepth?: number;
+  IsAdvancedMode?: boolean;
+  IsUseNewModule?: boolean;
+  PLLFreqDivision?: number;
+  PLLFreqDoubling?: number;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+}
+export interface ChipCFD955ARGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RedProperty?: ChipCFD955AExtendPropertyEncoded;
+  GreenProperty?: ChipCFD955AExtendPropertyEncoded;
+  BlueProperty?: ChipCFD955AExtendPropertyEncoded;
+  VRedProperty?: ChipCFD955AExtendPropertyEncoded;
+  SubField?: number;
+  GrayDepth?: number;
+  IsAdvancedMode?: boolean;
+  IsUseNewModule?: boolean;
+  PLLFreqDivision?: number;
+  PLLFreqDoubling?: number;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+}
+export interface ChipCFD955ARGBVExtendProperty extends ChipCFD955ARGBVExtendPropertyBase {
+  '@_xsi:type'?: 'ChipCFD955ARGBVExtendProperty';
+}
+export interface ChipCFD955ARGBVExtendPropertyEncoded extends ChipCFD955ARGBVExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipCFD955ARGBVExtendProperty';
 }

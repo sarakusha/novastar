@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipMBI5762AExtendPropertyDaoBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipMBI5762AExtendPropertyDaoBase: t.Type<
+  ChipMBI5762AExtendPropertyDaoBase,
+  ChipMBI5762AExtendPropertyDaoBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -63,13 +67,68 @@ export const ChipMBI5762AExtendPropertyDaoBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMBI5762C.decompiled.cs:3641
  */
-export const ChipMBI5762AExtendPropertyDao = t.intersection(
+export const ChipMBI5762AExtendPropertyDao: t.Type<
+  ChipMBI5762AExtendPropertyDao,
+  ChipMBI5762AExtendPropertyDaoEncoded,
+  unknown
+> = t.intersection(
   [
     ChipMBI5762AExtendPropertyDaoBase,
     t.partial({ '@_xsi:type': t.literal('ChipMBI5762AExtendPropertyDao') }),
   ],
   'ChipMBI5762AExtendPropertyDao',
 );
-export interface ChipMBI5762AExtendPropertyDao extends t.TypeOf<
-  typeof ChipMBI5762AExtendPropertyDao
-> {}
+export interface ChipMBI5762AExtendPropertyDaoBase extends ChipBaseExtendPropey {
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  RegValue: number[];
+  RegValue100: number[];
+  RegValue300: number[];
+  DarkBlockCompensationOneR?: number;
+  DarkBlockCompensationOneG?: number;
+  DarkBlockCompensationOneB?: number;
+  DarkBlockCompensationTwoR?: number;
+  DarkBlockCompensationTwoG?: number;
+  DarkBlockCompensationTwoB?: number;
+  DarkBlockCompensationThreeR?: number;
+  DarkBlockCompensationThreeG?: number;
+  DarkBlockCompensationThreeB?: number;
+  AdvanceHighContrastCompensationR?: number;
+  AdvanceHighContrastCompensationG?: number;
+  AdvanceHighContrastCompensationB?: number;
+  TheFirstScanDarkEliminateR?: number;
+  TheFirstScanDarkEliminateG?: number;
+  TheFirstScanDarkEliminateB?: number;
+  LowGrayColorCompensationOneR?: number;
+  LowGrayColorCompensationOneG?: number;
+  LowGrayColorCompensationOneB?: number;
+  LowGrayColorCompensationTwoR?: number;
+  LowGrayColorCompensationTwoG?: number;
+  LowGrayColorCompensationTwoB?: number;
+  AdvanceHighContrastCompensationTwoR?: number;
+  AdvanceHighContrastCompensationTwoG?: number;
+  AdvanceHighContrastCompensationTwoB?: number;
+  AdvanceLowGrayscaleUniformityOptimizationOneR?: number;
+  AdvanceLowGrayscaleUniformityOptimizationOneG?: number;
+  AdvanceLowGrayscaleUniformityOptimizationOneB?: number;
+  AdvanceLowGrayscaleUniformityOptimizationTwoR?: number;
+  AdvanceLowGrayscaleUniformityOptimizationTwoG?: number;
+  AdvanceLowGrayscaleUniformityOptimizationTwoB?: number;
+  GhostEliminateR?: number;
+  GhostEliminateG?: number;
+  GhostEliminateB?: number;
+  HighGrayMissTimeTwoR?: number;
+  HighGrayMissTimeTwoG?: number;
+  HighGrayMissTimeTwoB?: number;
+  OpenCircuitErrorDetectionVoltageLevelR?: number;
+  OpenCircuitErrorDetectionVoltageLevelG?: number;
+  OpenCircuitErrorDetectionVoltageLevelB?: number;
+  CurrentGainR?: number;
+  CurrentGainG?: number;
+  CurrentGainB?: number;
+}
+export type ChipMBI5762AExtendPropertyDaoBaseEncoded = ChipMBI5762AExtendPropertyDaoBase;
+export interface ChipMBI5762AExtendPropertyDao extends ChipMBI5762AExtendPropertyDaoBase {
+  '@_xsi:type'?: 'ChipMBI5762AExtendPropertyDao';
+}
+export type ChipMBI5762AExtendPropertyDaoEncoded = ChipMBI5762AExtendPropertyDao;

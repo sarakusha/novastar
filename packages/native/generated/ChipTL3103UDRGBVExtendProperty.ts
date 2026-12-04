@@ -1,8 +1,15 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipTL3103UDExtendProperty } from './ChipTL3103UDExtendProperty'; // import
-export const ChipTL3103UDRGBVExtendPropertyBase = t.intersection(
+import {
+  ChipTL3103UDExtendProperty,
+  ChipTL3103UDExtendPropertyEncoded,
+} from './ChipTL3103UDExtendProperty'; // import
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipTL3103UDRGBVExtendPropertyBase: t.Type<
+  ChipTL3103UDRGBVExtendPropertyBase,
+  ChipTL3103UDRGBVExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -39,18 +46,68 @@ export const ChipTL3103UDRGBVExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipTL3103UD.decompiled.cs:1016
  */
-export const ChipTL3103UDRGBVExtendProperty = t.intersection(
+export const ChipTL3103UDRGBVExtendProperty: t.Type<
+  ChipTL3103UDRGBVExtendProperty,
+  ChipTL3103UDRGBVExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipTL3103UDRGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipTL3103UDRGBVExtendProperty') }),
   ],
   'ChipTL3103UDRGBVExtendProperty',
 );
-export interface ChipTL3103UDRGBVExtendProperty extends t.TypeOf<
-  typeof ChipTL3103UDRGBVExtendProperty
-> {
+export interface ChipTL3103UDRGBVExtendPropertyBase extends ChipBaseExtendPropey {
+  REG_LENGTH: number;
   RedProperty?: ChipTL3103UDExtendProperty;
   GreenProperty?: ChipTL3103UDExtendProperty;
   BlueProperty?: ChipTL3103UDExtendProperty;
   VRedProperty?: ChipTL3103UDExtendProperty;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  PatrNumPerRef?: number;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  FirstRegisterAddr?: number;
+  SecondDataLen?: number;
+  SecondStartIndex?: number;
+  SecondRegisterAddr?: number;
+  ThirdDataLen?: number;
+  ThirdDataStartIndex?: number;
+  ThirdRegisterAddr?: number;
+  FourthDataLen?: number;
+  FourthStartIndex?: number;
+  FourthRegisterAddr?: number;
+}
+export interface ChipTL3103UDRGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  REG_LENGTH: number;
+  RedProperty?: ChipTL3103UDExtendPropertyEncoded;
+  GreenProperty?: ChipTL3103UDExtendPropertyEncoded;
+  BlueProperty?: ChipTL3103UDExtendPropertyEncoded;
+  VRedProperty?: ChipTL3103UDExtendPropertyEncoded;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  PatrNumPerRef?: number;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  FirstRegisterAddr?: number;
+  SecondDataLen?: number;
+  SecondStartIndex?: number;
+  SecondRegisterAddr?: number;
+  ThirdDataLen?: number;
+  ThirdDataStartIndex?: number;
+  ThirdRegisterAddr?: number;
+  FourthDataLen?: number;
+  FourthStartIndex?: number;
+  FourthRegisterAddr?: number;
+}
+export interface ChipTL3103UDRGBVExtendProperty extends ChipTL3103UDRGBVExtendPropertyBase {
+  '@_xsi:type'?: 'ChipTL3103UDRGBVExtendProperty';
+}
+export interface ChipTL3103UDRGBVExtendPropertyEncoded extends ChipTL3103UDRGBVExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipTL3103UDRGBVExtendProperty';
 }

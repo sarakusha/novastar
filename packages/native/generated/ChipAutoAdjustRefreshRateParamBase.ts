@@ -7,7 +7,11 @@ import { SingleRefreshRateParam } from './SingleRefreshRateParam'; // import
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:30300
  */
-export const ChipAutoAdjustRefreshRateParamBase = t.intersection(
+export const ChipAutoAdjustRefreshRateParamBase: t.Type<
+  ChipAutoAdjustRefreshRateParamBase,
+  ChipAutoAdjustRefreshRateParamBaseEncoded,
+  unknown
+> = t.intersection(
   [
     t.type({
       ChipAutoRefreshRateParamList: common.XMLArray(
@@ -22,8 +26,13 @@ export const ChipAutoAdjustRefreshRateParamBase = t.intersection(
   ],
   'ChipAutoAdjustRefreshRateParamBase',
 );
-export interface ChipAutoAdjustRefreshRateParamBase extends t.TypeOf<
-  typeof ChipAutoAdjustRefreshRateParamBase
-> {
+export interface ChipAutoAdjustRefreshRateParamBase {
+  ScanCount?: number;
   ConfigMode?: AutoAdjustFreqConfigModeEnum;
+  ChipAutoRefreshRateParamList: SingleRefreshRateParam[];
+}
+export interface ChipAutoAdjustRefreshRateParamBaseEncoded {
+  ScanCount?: number;
+  ConfigMode?: keyof typeof AutoAdjustFreqConfigModeEnum;
+  ChipAutoRefreshRateParamList: t.OutputOf<typeof SingleRefreshRateParam>[];
 }

@@ -80,6 +80,14 @@ Enum types end with `Enum` in their names.
 Each file contains, in addition to the type, a codec that can be used to validate
 and convert input data. See [io-ts](https://www.npmjs.com/package/io-ts) for details.
 
+When decoding `ScanBoardProperty.ChipPropey`, the `@_xsi:type` attribute selects
+the chip codec. A missing attribute or the explicit base-class name selects the
+base codec. An unknown name produces a decoding error. After decoding, testing
+`chip['@_xsi:type']` narrows the TypeScript type to the selected model.
+For example, `Chip2200ExtendProperty.RegisterList` decodes to a `Uint8Array`
+and encodes to a base64 string. The generated `Chip2200ExtendPropertyEncoded`
+type describes the encoded form.
+
 The full code can be viewed at the [link](https://github.com/sarakusha/novastar/blob/main/packages/screen/src/configs.ts)
 
 ```ts

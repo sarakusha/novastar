@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipHX8128ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipHX8128ExtendPropertyBase: t.Type<
+  ChipHX8128ExtendPropertyBase,
+  ChipHX8128ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -40,11 +44,45 @@ export const ChipHX8128ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipHX8128.decompiled.cs:2796
  */
-export const ChipHX8128ExtendProperty = t.intersection(
+export const ChipHX8128ExtendProperty: t.Type<
+  ChipHX8128ExtendProperty,
+  ChipHX8128ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipHX8128ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipHX8128ExtendProperty') }),
   ],
   'ChipHX8128ExtendProperty',
 );
-export interface ChipHX8128ExtendProperty extends t.TypeOf<typeof ChipHX8128ExtendProperty> {}
+export interface ChipHX8128ExtendPropertyBase extends ChipBaseExtendPropey {
+  RegisterArray: number[];
+  RegisterAddOneArray: number[];
+  FirstRegValue?: number;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  ShadowLevel?: number;
+  VaniaBeginTime?: number;
+  FirstLineDarkTime?: number;
+  FirstLineDarkLevel?: number;
+  LowGreyColorOptimize?: number;
+  LowGreyColor?: number;
+  CouplingOptimizationEnOne?: number;
+  CouplingBeginTime?: number;
+  CouplingOptimization?: number;
+  CouplingOptimizationTwoEnAdd?: boolean;
+  CouplingOptimizationVo?: number;
+  CouplingOptimizationEn?: boolean;
+  OutputVolt?: number;
+  LowGrayEn?: boolean;
+  SavePowerMode?: boolean;
+  DataRePelace?: number;
+  CurrentGain?: number;
+  RemoveBadPoint?: boolean;
+  ErrorCurrentGain?: number;
+}
+export type ChipHX8128ExtendPropertyBaseEncoded = ChipHX8128ExtendPropertyBase;
+export interface ChipHX8128ExtendProperty extends ChipHX8128ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipHX8128ExtendProperty';
+}
+export type ChipHX8128ExtendPropertyEncoded = ChipHX8128ExtendProperty;

@@ -1,8 +1,15 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipCFD135AExtendProperty } from './ChipCFD135AExtendProperty'; // import
-export const ChipCFD135ARGBVExtendPropertyBase = t.intersection(
+import {
+  ChipCFD135AExtendProperty,
+  ChipCFD135AExtendPropertyEncoded,
+} from './ChipCFD135AExtendProperty'; // import
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipCFD135ARGBVExtendPropertyBase: t.Type<
+  ChipCFD135ARGBVExtendPropertyBase,
+  ChipCFD135ARGBVExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.partial({
@@ -25,18 +32,44 @@ export const ChipCFD135ARGBVExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCFD135A.decompiled.cs:2326
  */
-export const ChipCFD135ARGBVExtendProperty = t.intersection(
+export const ChipCFD135ARGBVExtendProperty: t.Type<
+  ChipCFD135ARGBVExtendProperty,
+  ChipCFD135ARGBVExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipCFD135ARGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipCFD135ARGBVExtendProperty') }),
   ],
   'ChipCFD135ARGBVExtendProperty',
 );
-export interface ChipCFD135ARGBVExtendProperty extends t.TypeOf<
-  typeof ChipCFD135ARGBVExtendProperty
-> {
+export interface ChipCFD135ARGBVExtendPropertyBase extends ChipBaseExtendPropey {
   RedProperty?: ChipCFD135AExtendProperty;
   GreenProperty?: ChipCFD135AExtendProperty;
   BlueProperty?: ChipCFD135AExtendProperty;
   VRedProperty?: ChipCFD135AExtendProperty;
+  IsAdvancedMode?: boolean;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  FirstRegisterAddr?: number;
+}
+export interface ChipCFD135ARGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RedProperty?: ChipCFD135AExtendPropertyEncoded;
+  GreenProperty?: ChipCFD135AExtendPropertyEncoded;
+  BlueProperty?: ChipCFD135AExtendPropertyEncoded;
+  VRedProperty?: ChipCFD135AExtendPropertyEncoded;
+  IsAdvancedMode?: boolean;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  FirstRegisterAddr?: number;
+}
+export interface ChipCFD135ARGBVExtendProperty extends ChipCFD135ARGBVExtendPropertyBase {
+  '@_xsi:type'?: 'ChipCFD135ARGBVExtendProperty';
+}
+export interface ChipCFD135ARGBVExtendPropertyEncoded extends ChipCFD135ARGBVExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipCFD135ARGBVExtendProperty';
 }

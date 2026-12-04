@@ -1,8 +1,15 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipMBI525ExtendProperty } from './ChipMBI525ExtendProperty'; // import
-export const Chip5125RGBVExtendPropeyBase = t.intersection(
+import {
+  ChipMBI525ExtendProperty,
+  ChipMBI525ExtendPropertyEncoded,
+} from './ChipMBI525ExtendProperty'; // import
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const Chip5125RGBVExtendPropeyBase: t.Type<
+  Chip5125RGBVExtendPropeyBase,
+  Chip5125RGBVExtendPropeyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -26,16 +33,42 @@ export const Chip5125RGBVExtendPropeyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:57758
  */
-export const Chip5125RGBVExtendPropey = t.intersection(
+export const Chip5125RGBVExtendPropey: t.Type<
+  Chip5125RGBVExtendPropey,
+  Chip5125RGBVExtendPropeyEncoded,
+  unknown
+> = t.intersection(
   [
     Chip5125RGBVExtendPropeyBase,
     t.partial({ '@_xsi:type': t.literal('Chip5125RGBVExtendPropey') }),
   ],
   'Chip5125RGBVExtendPropey',
 );
-export interface Chip5125RGBVExtendPropey extends t.TypeOf<typeof Chip5125RGBVExtendPropey> {
+export interface Chip5125RGBVExtendPropeyBase extends ChipBaseExtendPropey {
   RedProperty?: ChipMBI525ExtendProperty;
   GreenProperty?: ChipMBI525ExtendProperty;
   BlueProperty?: ChipMBI525ExtendProperty;
   VRedProperty?: ChipMBI525ExtendProperty;
+  IsAdvancedMode?: boolean;
+  OEPlusWidth: number;
+  HardwareResetOne: boolean;
+  HardwareResetTwo?: number;
+  SoftwareReset?: number;
+}
+export interface Chip5125RGBVExtendPropeyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RedProperty?: ChipMBI525ExtendPropertyEncoded;
+  GreenProperty?: ChipMBI525ExtendPropertyEncoded;
+  BlueProperty?: ChipMBI525ExtendPropertyEncoded;
+  VRedProperty?: ChipMBI525ExtendPropertyEncoded;
+  IsAdvancedMode?: boolean;
+  OEPlusWidth: number;
+  HardwareResetOne: boolean;
+  HardwareResetTwo?: number;
+  SoftwareReset?: number;
+}
+export interface Chip5125RGBVExtendPropey extends Chip5125RGBVExtendPropeyBase {
+  '@_xsi:type'?: 'Chip5125RGBVExtendPropey';
+}
+export interface Chip5125RGBVExtendPropeyEncoded extends Chip5125RGBVExtendPropeyBaseEncoded {
+  '@_xsi:type'?: 'Chip5125RGBVExtendPropey';
 }

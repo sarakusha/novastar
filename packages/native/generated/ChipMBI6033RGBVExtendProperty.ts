@@ -1,8 +1,15 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipMBI6033ExtendProperty } from './ChipMBI6033ExtendProperty'; // import
-export const ChipMBI6033RGBVExtendPropertyBase = t.intersection(
+import {
+  ChipMBI6033ExtendProperty,
+  ChipMBI6033ExtendPropertyEncoded,
+} from './ChipMBI6033ExtendProperty'; // import
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipMBI6033RGBVExtendPropertyBase: t.Type<
+  ChipMBI6033RGBVExtendPropertyBase,
+  ChipMBI6033RGBVExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.partial({
@@ -31,17 +38,56 @@ export const ChipMBI6033RGBVExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMBI6033.decompiled.cs:84
  */
-export const ChipMBI6033RGBVExtendProperty = t.intersection(
+export const ChipMBI6033RGBVExtendProperty: t.Type<
+  ChipMBI6033RGBVExtendProperty,
+  ChipMBI6033RGBVExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipMBI6033RGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipMBI6033RGBVExtendProperty') }),
   ],
   'ChipMBI6033RGBVExtendProperty',
 );
-export interface ChipMBI6033RGBVExtendProperty extends t.TypeOf<
-  typeof ChipMBI6033RGBVExtendProperty
-> {
+export interface ChipMBI6033RGBVExtendPropertyBase extends ChipBaseExtendPropey {
   RedProperty?: ChipMBI6033ExtendProperty;
   GreenProperty?: ChipMBI6033ExtendProperty;
   BlueProperty?: ChipMBI6033ExtendProperty;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  ICNumber?: number;
+  GclkUnitCycle?: number;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  FirstRegisterAddr?: number;
+  SecondDataLen?: number;
+  SecondStartIndex?: number;
+  SecondRegisterAddr?: number;
+  ThirdDataLen?: number;
+  ThirdDataStartIndex?: number;
+  ThirdRegisterAddr?: number;
+}
+export interface ChipMBI6033RGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RedProperty?: ChipMBI6033ExtendPropertyEncoded;
+  GreenProperty?: ChipMBI6033ExtendPropertyEncoded;
+  BlueProperty?: ChipMBI6033ExtendPropertyEncoded;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  ICNumber?: number;
+  GclkUnitCycle?: number;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  FirstRegisterAddr?: number;
+  SecondDataLen?: number;
+  SecondStartIndex?: number;
+  SecondRegisterAddr?: number;
+  ThirdDataLen?: number;
+  ThirdDataStartIndex?: number;
+  ThirdRegisterAddr?: number;
+}
+export interface ChipMBI6033RGBVExtendProperty extends ChipMBI6033RGBVExtendPropertyBase {
+  '@_xsi:type'?: 'ChipMBI6033RGBVExtendProperty';
+}
+export interface ChipMBI6033RGBVExtendPropertyEncoded extends ChipMBI6033RGBVExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipMBI6033RGBVExtendProperty';
 }

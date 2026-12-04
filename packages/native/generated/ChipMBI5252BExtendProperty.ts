@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipMBI5252BExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipMBI5252BExtendPropertyBase: t.Type<
+  ChipMBI5252BExtendPropertyBase,
+  ChipMBI5252BExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -32,11 +36,37 @@ export const ChipMBI5252BExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMBI5252B.decompiled.cs:1142
  */
-export const ChipMBI5252BExtendProperty = t.intersection(
+export const ChipMBI5252BExtendProperty: t.Type<
+  ChipMBI5252BExtendProperty,
+  ChipMBI5252BExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipMBI5252BExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipMBI5252BExtendProperty') }),
   ],
   'ChipMBI5252BExtendProperty',
 );
-export interface ChipMBI5252BExtendProperty extends t.TypeOf<typeof ChipMBI5252BExtendProperty> {}
+export interface ChipMBI5252BExtendPropertyBase extends ChipBaseExtendPropey {
+  REG_LENGTH: number;
+  RegisterArray: number[];
+  DarkBlockCompensationOne?: number;
+  DarkBlockCompensationTwo?: number;
+  DarkBlockCompensationThree?: number;
+  FirstSweepElimination?: number;
+  UnderEliminateGhost?: number;
+  GrayHorizontalStripesEliminateEn?: boolean;
+  LowAshColorCastCompensation?: number;
+  AdvancedRLowAshColorCastCompensation1?: number;
+  AdvancedRLowAshColorCastCompensation2?: number;
+  AdvancedRLowAshColorCastCompensation3?: number;
+  GradientCompensation?: number;
+  GradientCompensation1?: number;
+  DislodgeBadPointsGrade?: number;
+  CurrentGain?: number;
+}
+export type ChipMBI5252BExtendPropertyBaseEncoded = ChipMBI5252BExtendPropertyBase;
+export interface ChipMBI5252BExtendProperty extends ChipMBI5252BExtendPropertyBase {
+  '@_xsi:type'?: 'ChipMBI5252BExtendProperty';
+}
+export type ChipMBI5252BExtendPropertyEncoded = ChipMBI5252BExtendProperty;

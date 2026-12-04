@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipSM16389SFExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipSM16389SFExtendPropertyBase: t.Type<
+  ChipSM16389SFExtendPropertyBase,
+  ChipSM16389SFExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -43,11 +47,48 @@ export const ChipSM16389SFExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipSM16389SF.decompiled.cs:44
  */
-export const ChipSM16389SFExtendProperty = t.intersection(
+export const ChipSM16389SFExtendProperty: t.Type<
+  ChipSM16389SFExtendProperty,
+  ChipSM16389SFExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipSM16389SFExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipSM16389SFExtendProperty') }),
   ],
   'ChipSM16389SFExtendProperty',
 );
-export interface ChipSM16389SFExtendProperty extends t.TypeOf<typeof ChipSM16389SFExtendProperty> {}
+export interface ChipSM16389SFExtendPropertyBase extends ChipBaseExtendPropey {
+  REG_LENGTH: number;
+  RegisterArray: number[];
+  FirstRegValue?: number;
+  CouplingOptimizeEn3?: boolean;
+  CouplingOptimizeLevel3?: number;
+  CouplingOptimizeEn4?: boolean;
+  AwaitMode?: boolean;
+  AutoEnergyPattern?: boolean;
+  LowGrayHomogeneity?: number;
+  CouplingOptimize2?: number;
+  BlankingTime1?: number;
+  FirstLineCompensation?: number;
+  FramesSynchronizationMode?: boolean;
+  LowGrayOptimize2?: number;
+  OpenTest?: boolean;
+  EliminateOpenCrossGrade?: number;
+  CouplingEnhancePattern?: boolean;
+  LowGrayOptimize1?: number;
+  LowGrayAcrossStripeOptimize?: number;
+  CouplingGrade?: number;
+  Gain?: number;
+  BlankingGrade1?: number;
+  FirstLineDarkCompensationGrade?: number;
+  BlankingOpen2?: boolean;
+  BlankingGrade2?: number;
+  BlankingTime2?: number;
+  CouplingOptimize1?: number;
+}
+export type ChipSM16389SFExtendPropertyBaseEncoded = ChipSM16389SFExtendPropertyBase;
+export interface ChipSM16389SFExtendProperty extends ChipSM16389SFExtendPropertyBase {
+  '@_xsi:type'?: 'ChipSM16389SFExtendProperty';
+}
+export type ChipSM16389SFExtendPropertyEncoded = ChipSM16389SFExtendProperty;

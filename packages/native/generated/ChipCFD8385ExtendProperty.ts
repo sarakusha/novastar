@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipCFD8385ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipCFD8385ExtendPropertyBase: t.Type<
+  ChipCFD8385ExtendPropertyBase,
+  ChipCFD8385ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.partial({
@@ -45,11 +49,52 @@ export const ChipCFD8385ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCFD8385.decompiled.cs:3244
  */
-export const ChipCFD8385ExtendProperty = t.intersection(
+export const ChipCFD8385ExtendProperty: t.Type<
+  ChipCFD8385ExtendProperty,
+  ChipCFD8385ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipCFD8385ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipCFD8385ExtendProperty') }),
   ],
   'ChipCFD8385ExtendProperty',
 );
-export interface ChipCFD8385ExtendProperty extends t.TypeOf<typeof ChipCFD8385ExtendProperty> {}
+export interface ChipCFD8385ExtendPropertyBase extends ChipBaseExtendPropey {
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  FirstRegValue?: number;
+  SecondRegValue?: number;
+  ThirdRegValue?: number;
+  FourthRegValue?: number;
+  FifthRegValue?: number;
+  SixthRegValue?: number;
+  LowAshEnhanceUniformity?: number;
+  SubField?: number;
+  CurrentGain?: number;
+  WrapBlankGrade?: number;
+  CoupBlankGrade?: number;
+  LineBlankrange?: number;
+  OpenProtectEnable?: number;
+  OpenCircuitDetectionSuspends?: number;
+  CurrentGear?: number;
+  ConstantCurrentInflectionPoint?: number;
+  OpentestVoltage?: number;
+  CouplingOptimizationMode?: number;
+  CouplingOptimizationStrength?: number;
+  LowGrayCompsentionTime?: number;
+  LowGrayCompsentionStrength?: number;
+  CouplingOptimizationTime?: number;
+  DynamicEnergySavingEn?: boolean;
+  ScanMode?: boolean;
+  CouplingOptimizationEn?: number;
+  CompsentionSetting?: number;
+  CouplingBlankMode?: number;
+  LineFeedBlankMode?: number;
+  GrayStrength?: boolean;
+}
+export type ChipCFD8385ExtendPropertyBaseEncoded = ChipCFD8385ExtendPropertyBase;
+export interface ChipCFD8385ExtendProperty extends ChipCFD8385ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipCFD8385ExtendProperty';
+}
+export type ChipCFD8385ExtendPropertyEncoded = ChipCFD8385ExtendProperty;

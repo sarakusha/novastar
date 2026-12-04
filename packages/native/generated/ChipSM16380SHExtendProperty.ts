@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipSM16380SHExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipSM16380SHExtendPropertyBase: t.Type<
+  ChipSM16380SHExtendPropertyBase,
+  ChipSM16380SHExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -34,11 +38,39 @@ export const ChipSM16380SHExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipSM16380SH.decompiled.cs:2751
  */
-export const ChipSM16380SHExtendProperty = t.intersection(
+export const ChipSM16380SHExtendProperty: t.Type<
+  ChipSM16380SHExtendProperty,
+  ChipSM16380SHExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipSM16380SHExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipSM16380SHExtendProperty') }),
   ],
   'ChipSM16380SHExtendProperty',
 );
-export interface ChipSM16380SHExtendProperty extends t.TypeOf<typeof ChipSM16380SHExtendProperty> {}
+export interface ChipSM16380SHExtendPropertyBase extends ChipBaseExtendPropey {
+  REG_LENGTH: number;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  RegValue: number[];
+  GammaMinValue?: number;
+  EliminateGhostLevel?: number;
+  GammaMinen?: boolean;
+  EliminateCharactersGhostLevel?: number;
+  TheFistScanDarkCompensationLevel?: number;
+  LowGrayUniformity?: number;
+  LowGrayCompensationOne?: number;
+  LowGrayCompensationTwo?: number;
+  LowGrayTransverseStriationImprove?: number;
+  CouplingOptimization?: number;
+  CrossBoardOptimization?: number;
+  EliminateOpenCircuitCrossLevel?: number;
+  CurrentGain?: number;
+  EliminateGhostTimeOne?: number;
+}
+export type ChipSM16380SHExtendPropertyBaseEncoded = ChipSM16380SHExtendPropertyBase;
+export interface ChipSM16380SHExtendProperty extends ChipSM16380SHExtendPropertyBase {
+  '@_xsi:type'?: 'ChipSM16380SHExtendProperty';
+}
+export type ChipSM16380SHExtendPropertyEncoded = ChipSM16380SHExtendProperty;

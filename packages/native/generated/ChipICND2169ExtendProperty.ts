@@ -1,8 +1,12 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
 import { ScanType, ScanTypeEnum } from './ScanType'; // import
-export const ChipICND2169ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipICND2169ExtendPropertyBase: t.Type<
+  ChipICND2169ExtendPropertyBase,
+  ChipICND2169ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -56,13 +60,102 @@ export const ChipICND2169ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND2169.decompiled.cs:5032
  */
-export const ChipICND2169ExtendProperty = t.intersection(
+export const ChipICND2169ExtendProperty: t.Type<
+  ChipICND2169ExtendProperty,
+  ChipICND2169ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipICND2169ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipICND2169ExtendProperty') }),
   ],
   'ChipICND2169ExtendProperty',
 );
-export interface ChipICND2169ExtendProperty extends t.TypeOf<typeof ChipICND2169ExtendProperty> {
+export interface ChipICND2169ExtendPropertyBase extends ChipBaseExtendPropey {
+  RegLength: number;
+  RegValue: number[];
+  IsUseNewModule?: boolean;
+  ShadowEliminationLevel?: number;
+  ShadowEliminationTime?: number;
+  TheFirstSweepDarkCompensation?: number;
+  TheFirstLine?: boolean;
+  TheFirstLineSlantsDarkCompensationTuning?: number;
+  TheFirstLineSlantsDarkCompensationTime?: number;
+  LowAshColorCompensation?: number;
+  CouplingToAdjust?: number;
+  EnableCouplingToAdjust?: boolean;
+  EnableCoupling?: boolean;
+  Gradientoptimization?: boolean;
+  CouplingEnhancedMode?: boolean;
+  CouplingEnhanced?: boolean;
+  SlowOpen?: number;
+  CrossCouplingToAdjust?: number;
+  KneeVoltage?: number;
+  Gain?: number;
   ScanType?: ScanTypeEnum;
+  LowAshUniformity?: number;
+  RefreshTheNumberOfClusters?: number;
+  SubFields?: number;
+  GclkNumber?: number;
+  DisplayMode?: number;
+  Lasbsabled?: boolean;
+  LasbsableEn?: boolean;
+  LevelOne?: number;
+  LevelTwo?: number;
+  LevelThree?: number;
+  EnergySavingMode?: number;
+  EnableToRemoveBadPoints?: boolean;
+  GclkFreqP?: number;
+  GclkFreqM?: number;
+  GclkFreqN?: number;
+  TestGainEn?: boolean;
+  RInterMode?: boolean;
+  InterMode?: number;
+}
+export interface ChipICND2169ExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RegLength: number;
+  RegValue: number[];
+  IsUseNewModule?: boolean;
+  ShadowEliminationLevel?: number;
+  ShadowEliminationTime?: number;
+  TheFirstSweepDarkCompensation?: number;
+  TheFirstLine?: boolean;
+  TheFirstLineSlantsDarkCompensationTuning?: number;
+  TheFirstLineSlantsDarkCompensationTime?: number;
+  LowAshColorCompensation?: number;
+  CouplingToAdjust?: number;
+  EnableCouplingToAdjust?: boolean;
+  EnableCoupling?: boolean;
+  Gradientoptimization?: boolean;
+  CouplingEnhancedMode?: boolean;
+  CouplingEnhanced?: boolean;
+  SlowOpen?: number;
+  CrossCouplingToAdjust?: number;
+  KneeVoltage?: number;
+  Gain?: number;
+  ScanType?: keyof typeof ScanTypeEnum;
+  LowAshUniformity?: number;
+  RefreshTheNumberOfClusters?: number;
+  SubFields?: number;
+  GclkNumber?: number;
+  DisplayMode?: number;
+  Lasbsabled?: boolean;
+  LasbsableEn?: boolean;
+  LevelOne?: number;
+  LevelTwo?: number;
+  LevelThree?: number;
+  EnergySavingMode?: number;
+  EnableToRemoveBadPoints?: boolean;
+  GclkFreqP?: number;
+  GclkFreqM?: number;
+  GclkFreqN?: number;
+  TestGainEn?: boolean;
+  RInterMode?: boolean;
+  InterMode?: number;
+}
+export interface ChipICND2169ExtendProperty extends ChipICND2169ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipICND2169ExtendProperty';
+}
+export interface ChipICND2169ExtendPropertyEncoded extends ChipICND2169ExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipICND2169ExtendProperty';
 }

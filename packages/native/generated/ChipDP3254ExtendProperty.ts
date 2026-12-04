@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipDP3254ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipDP3254ExtendPropertyBase: t.Type<
+  ChipDP3254ExtendPropertyBase,
+  ChipDP3254ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -40,11 +44,45 @@ export const ChipDP3254ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipDP3254.decompiled.cs:3995
  */
-export const ChipDP3254ExtendProperty = t.intersection(
+export const ChipDP3254ExtendProperty: t.Type<
+  ChipDP3254ExtendProperty,
+  ChipDP3254ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipDP3254ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipDP3254ExtendProperty') }),
   ],
   'ChipDP3254ExtendProperty',
 );
-export interface ChipDP3254ExtendProperty extends t.TypeOf<typeof ChipDP3254ExtendProperty> {}
+export interface ChipDP3254ExtendPropertyBase extends ChipBaseExtendPropey {
+  RegValue: number[];
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  EliminateShadowMoment?: number;
+  EliminateShadowTime?: number;
+  CouplingOptimizationCoefficient?: string;
+  GammaSmooth?: number;
+  CurrentGain?: number;
+  CurrentGainNo?: number;
+  CouplingOptimizationOne?: number;
+  CouplingOptimizationOneEnable?: boolean;
+  CouplingOptimizationEnhance?: boolean;
+  EliminateShadowLevelEnable?: boolean;
+  CouplingOptimizationEnable?: boolean;
+  LowGrayPittingOptimization?: number;
+  LowGrayDisplayEffectEnhance?: boolean;
+  ConstantCurrentOutputInflectPointLevel?: number;
+  EliminateShadowLevel?: number;
+  RemoveBadPoints?: boolean;
+  CouplingOptimizationLevel?: number;
+  CouplingOptimizationTwoEnable?: boolean;
+  CouplingOptimizationTwo?: number;
+  CurrentGainTwo?: number;
+  LowGrayDisplayEffectEnhanceThree?: number;
+}
+export type ChipDP3254ExtendPropertyBaseEncoded = ChipDP3254ExtendPropertyBase;
+export interface ChipDP3254ExtendProperty extends ChipDP3254ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipDP3254ExtendProperty';
+}
+export type ChipDP3254ExtendPropertyEncoded = ChipDP3254ExtendProperty;

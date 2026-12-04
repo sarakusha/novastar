@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipRZRGBVExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipRZRGBVExtendPropertyBase: t.Type<
+  ChipRZRGBVExtendPropertyBase,
+  ChipRZRGBVExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -48,11 +52,53 @@ export const ChipRZRGBVExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipRZ.decompiled.cs:831
  */
-export const ChipRZRGBVExtendProperty = t.intersection(
+export const ChipRZRGBVExtendProperty: t.Type<
+  ChipRZRGBVExtendProperty,
+  ChipRZRGBVExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipRZRGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipRZRGBVExtendProperty') }),
   ],
   'ChipRZRGBVExtendProperty',
 );
-export interface ChipRZRGBVExtendProperty extends t.TypeOf<typeof ChipRZRGBVExtendProperty> {}
+export interface ChipRZRGBVExtendPropertyBase extends ChipBaseExtendPropey {
+  RedFirstReg1?: number;
+  GreenFirstReg1?: number;
+  BlueFirstReg1?: number;
+  VRedFirstReg1?: number;
+  RedFirstReg2?: number;
+  GreenFirstReg2?: number;
+  BlueFirstReg2?: number;
+  VRedFirstReg2?: number;
+  RedFirstReg3?: number;
+  GreenFirstReg3?: number;
+  BlueFirstReg3?: number;
+  VRedFirstReg3?: number;
+  IsOpenChannelCheck: boolean;
+  IsUseNewModule?: boolean;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  FirstRegisterAddr?: number;
+  SecondDataLen?: number;
+  SecondStartIndex?: number;
+  SecondRegisterAddr?: number;
+  ThirdDataLen?: number;
+  ThirdDataStartIndex?: number;
+  ThirdRegisterAddr?: number;
+  IsAdvancedMode?: boolean;
+  RedGian?: number;
+  GreenGian?: number;
+  BlueGian?: number;
+  BitLevel?: number;
+  OpenGain?: boolean;
+  RZ_T1L?: number;
+  RZ_T0L?: number;
+  RZ_T?: number;
+}
+export type ChipRZRGBVExtendPropertyBaseEncoded = ChipRZRGBVExtendPropertyBase;
+export interface ChipRZRGBVExtendProperty extends ChipRZRGBVExtendPropertyBase {
+  '@_xsi:type'?: 'ChipRZRGBVExtendProperty';
+}
+export type ChipRZRGBVExtendPropertyEncoded = ChipRZRGBVExtendProperty;

@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipSM16237ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipSM16237ExtendPropertyBase: t.Type<
+  ChipSM16237ExtendPropertyBase,
+  ChipSM16237ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -41,11 +45,46 @@ export const ChipSM16237ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:59069
  */
-export const ChipSM16237ExtendProperty = t.intersection(
+export const ChipSM16237ExtendProperty: t.Type<
+  ChipSM16237ExtendProperty,
+  ChipSM16237ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipSM16237ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipSM16237ExtendProperty') }),
   ],
   'ChipSM16237ExtendProperty',
 );
-export interface ChipSM16237ExtendProperty extends t.TypeOf<typeof ChipSM16237ExtendProperty> {}
+export interface ChipSM16237ExtendPropertyBase extends ChipBaseExtendPropey {
+  RUnderEliminateGhostOne: number;
+  GUnderEliminateGhostOne: number;
+  BUnderEliminateGhostOne: number;
+  RUnderEliminateGhostTwo: number;
+  GUnderEliminateGhostTwo: number;
+  BUnderEliminateGhostTwo: number;
+  ROffsetCompsation?: number;
+  GOffsetCompsation: number;
+  BOffsetCompsation: number;
+  RFirstCompsation?: number;
+  GFirstCompsation: number;
+  BFirstCompsation: number;
+  SwapErrorPoint: number;
+  RSwapErrorPoint: number;
+  GSwapErrorPoint: number;
+  BSwapErrorPoint: number;
+  IsAdvancedMode?: boolean;
+  RedRegValueConfigFirst?: number;
+  GreenRegValueConfigFirst?: number;
+  BlueRegValueConfigFirst?: number;
+  VRedRegValueConfigFirst?: number;
+  RedRegValueConfigSecond?: number;
+  GreenRegValueConfigSecond?: number;
+  BlueRegValueConfigSecond?: number;
+  VRedRegValueConfigSecond?: number;
+}
+export type ChipSM16237ExtendPropertyBaseEncoded = ChipSM16237ExtendPropertyBase;
+export interface ChipSM16237ExtendProperty extends ChipSM16237ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipSM16237ExtendProperty';
+}
+export type ChipSM16237ExtendPropertyEncoded = ChipSM16237ExtendProperty;

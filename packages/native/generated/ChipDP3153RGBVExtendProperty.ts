@@ -1,8 +1,15 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipDP3153ExtendProperty } from './ChipDP3153ExtendProperty'; // import
-export const ChipDP3153RGBVExtendPropertyBase = t.intersection(
+import {
+  ChipDP3153ExtendProperty,
+  ChipDP3153ExtendPropertyEncoded,
+} from './ChipDP3153ExtendProperty'; // import
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipDP3153RGBVExtendPropertyBase: t.Type<
+  ChipDP3153RGBVExtendPropertyBase,
+  ChipDP3153RGBVExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -46,18 +53,82 @@ export const ChipDP3153RGBVExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipDP3153.decompiled.cs:3735
  */
-export const ChipDP3153RGBVExtendProperty = t.intersection(
+export const ChipDP3153RGBVExtendProperty: t.Type<
+  ChipDP3153RGBVExtendProperty,
+  ChipDP3153RGBVExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipDP3153RGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipDP3153RGBVExtendProperty') }),
   ],
   'ChipDP3153RGBVExtendProperty',
 );
-export interface ChipDP3153RGBVExtendProperty extends t.TypeOf<
-  typeof ChipDP3153RGBVExtendProperty
-> {
+export interface ChipDP3153RGBVExtendPropertyBase extends ChipBaseExtendPropey {
   RedProperty?: ChipDP3153ExtendProperty;
   GreenProperty?: ChipDP3153ExtendProperty;
   BlueProperty?: ChipDP3153ExtendProperty;
   VRedProperty?: ChipDP3153ExtendProperty;
+  SpecialRegisterAddr?: number;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  ScanType?: number;
+  DisplayRefreshRate?: number;
+  AsynchronousMaxRefresh: number;
+  LineGraydepth?: number;
+  GclkFrequencyCoefficient?: number;
+  HighGrayIndependentRefresh?: number;
+  BlackScreenDynamicConserveEnergy?: number;
+  IsExternalResistor?: number;
+  RemoveBadPoints?: boolean;
+  IsGammaDllMode?: boolean;
+  GammaStepSize: number;
+  GammaMaxRatio: number;
+  IsAdvancedMode?: boolean;
+  FourthDataLen?: number;
+  FourthStartIndex?: number;
+  FourthRegisterAddr?: number;
+  SpecialDataLen?: number;
+  SepcialRegisterAddr?: number;
+  RomoveBadPointsRedGain?: number;
+  RomoveBadPointsGreenGain?: number;
+  RomoveBadPointsBlueGain?: number;
+  RomoveBadPointsVRedGain?: number;
+}
+export interface ChipDP3153RGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RedProperty?: ChipDP3153ExtendPropertyEncoded;
+  GreenProperty?: ChipDP3153ExtendPropertyEncoded;
+  BlueProperty?: ChipDP3153ExtendPropertyEncoded;
+  VRedProperty?: ChipDP3153ExtendPropertyEncoded;
+  SpecialRegisterAddr?: number;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  ScanType?: number;
+  DisplayRefreshRate?: number;
+  AsynchronousMaxRefresh: number;
+  LineGraydepth?: number;
+  GclkFrequencyCoefficient?: number;
+  HighGrayIndependentRefresh?: number;
+  BlackScreenDynamicConserveEnergy?: number;
+  IsExternalResistor?: number;
+  RemoveBadPoints?: boolean;
+  IsGammaDllMode?: boolean;
+  GammaStepSize: number;
+  GammaMaxRatio: number;
+  IsAdvancedMode?: boolean;
+  FourthDataLen?: number;
+  FourthStartIndex?: number;
+  FourthRegisterAddr?: number;
+  SpecialDataLen?: number;
+  SepcialRegisterAddr?: number;
+  RomoveBadPointsRedGain?: number;
+  RomoveBadPointsGreenGain?: number;
+  RomoveBadPointsBlueGain?: number;
+  RomoveBadPointsVRedGain?: number;
+}
+export interface ChipDP3153RGBVExtendProperty extends ChipDP3153RGBVExtendPropertyBase {
+  '@_xsi:type'?: 'ChipDP3153RGBVExtendProperty';
+}
+export interface ChipDP3153RGBVExtendPropertyEncoded extends ChipDP3153RGBVExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipDP3153RGBVExtendProperty';
 }

@@ -1,12 +1,15 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-/**
- * Codec for interface {@link ChipSUM2032ExtendProperty}
- * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:63203
- */
-export const ChipSUM2032ExtendProperty = t.intersection(
+import {
+  ChipSUM2030ExtendPropertyBase,
+} from './ChipSUM2030ExtendProperty';
+export const ChipSUM2032ExtendPropertyBase: t.Type<
+  ChipSUM2032ExtendPropertyBase,
+  ChipSUM2032ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
+    ChipSUM2030ExtendPropertyBase,
     t.type({
       RColumnGhostCancelingMode: common.UInt8_56, // #63237
       GColumnGhostCancelingMode: common.UInt8_56, // #63250
@@ -27,6 +30,44 @@ export const ChipSUM2032ExtendProperty = t.intersection(
     }),
     t.partial({}),
   ],
+  'ChipSUM2032ExtendPropertyBase',
+);
+/**
+ * Codec for {@link ChipSUM2032ExtendProperty}
+ * @category Codecs
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:63203
+ */
+export const ChipSUM2032ExtendProperty: t.Type<
+  ChipSUM2032ExtendProperty,
+  ChipSUM2032ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
+  [
+    ChipSUM2032ExtendPropertyBase,
+    t.partial({ '@_xsi:type': t.literal('ChipSUM2032ExtendProperty') }),
+  ],
   'ChipSUM2032ExtendProperty',
 );
-export interface ChipSUM2032ExtendProperty extends t.TypeOf<typeof ChipSUM2032ExtendProperty> {}
+export interface ChipSUM2032ExtendPropertyBase extends ChipSUM2030ExtendPropertyBase {
+  RColumnGhostCancelingMode: number;
+  GColumnGhostCancelingMode: number;
+  BColumnGhostCancelingMode: number;
+  VRColumnGhostCancelingMode: number;
+  RColumnGhostCanceling: number;
+  GColumnGhostCanceling: number;
+  BColumnGhostCanceling: number;
+  VRColumnGhostCanceling: number;
+  RLowGrayMode: number;
+  GLowGrayMode: number;
+  BLowGrayMode: number;
+  VRLowGrayMode: number;
+  RLowGrayCompensation: number;
+  GLowGrayCompensation: number;
+  BLowGrayCompensation: number;
+  VRLowGrayCompensation: number;
+}
+export type ChipSUM2032ExtendPropertyBaseEncoded = ChipSUM2032ExtendPropertyBase;
+export interface ChipSUM2032ExtendProperty extends ChipSUM2032ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipSUM2032ExtendProperty';
+}
+export type ChipSUM2032ExtendPropertyEncoded = ChipSUM2032ExtendProperty;

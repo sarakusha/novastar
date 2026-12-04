@@ -1,8 +1,15 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipCS2066ExtendProperty } from './ChipCS2066ExtendProperty'; // import
-export const ChipCS2066RGBVExtendPropertyBase = t.intersection(
+import {
+  ChipCS2066ExtendProperty,
+  ChipCS2066ExtendPropertyEncoded,
+} from './ChipCS2066ExtendProperty'; // import
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipCS2066RGBVExtendPropertyBase: t.Type<
+  ChipCS2066RGBVExtendPropertyBase,
+  ChipCS2066RGBVExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.partial({
@@ -48,18 +55,90 @@ export const ChipCS2066RGBVExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCS2066.decompiled.cs:6416
  */
-export const ChipCS2066RGBVExtendProperty = t.intersection(
+export const ChipCS2066RGBVExtendProperty: t.Type<
+  ChipCS2066RGBVExtendProperty,
+  ChipCS2066RGBVExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipCS2066RGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipCS2066RGBVExtendProperty') }),
   ],
   'ChipCS2066RGBVExtendProperty',
 );
-export interface ChipCS2066RGBVExtendProperty extends t.TypeOf<
-  typeof ChipCS2066RGBVExtendProperty
-> {
+export interface ChipCS2066RGBVExtendPropertyBase extends ChipBaseExtendPropey {
   RedProperty?: ChipCS2066ExtendProperty;
   GreenProperty?: ChipCS2066ExtendProperty;
   BlueProperty?: ChipCS2066ExtendProperty;
   VRedProperty?: ChipCS2066ExtendProperty;
+  SubField?: number;
+  GrayDepth?: number;
+  IsAdvancedMode?: boolean;
+  IsUseNewModule?: boolean;
+  PLLFreqDivision?: number;
+  PLLFreqDoubling?: number;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  FirstRegisterAddr?: number;
+  SecondDataLen?: number;
+  SecondStartIndex?: number;
+  SecondRegisterAddr?: number;
+  ThirdDataLen?: number;
+  ThirdDataStartIndex?: number;
+  ThirdRegisterAddr?: number;
+  FourthDataLen?: number;
+  FourthStartIndex?: number;
+  FourthRegisterAddr?: number;
+  FifthDataLen?: number;
+  FifthStartIndex?: number;
+  FifthRegisterAddr?: number;
+  SixthDataLen?: number;
+  SixthStartIndex?: number;
+  SixthRegisterAddr?: number;
+  SeventhDataLen?: number;
+  SeventhStartIndex?: number;
+  SeventhRegisterAddr?: number;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+}
+export interface ChipCS2066RGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RedProperty?: ChipCS2066ExtendPropertyEncoded;
+  GreenProperty?: ChipCS2066ExtendPropertyEncoded;
+  BlueProperty?: ChipCS2066ExtendPropertyEncoded;
+  VRedProperty?: ChipCS2066ExtendPropertyEncoded;
+  SubField?: number;
+  GrayDepth?: number;
+  IsAdvancedMode?: boolean;
+  IsUseNewModule?: boolean;
+  PLLFreqDivision?: number;
+  PLLFreqDoubling?: number;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  FirstRegisterAddr?: number;
+  SecondDataLen?: number;
+  SecondStartIndex?: number;
+  SecondRegisterAddr?: number;
+  ThirdDataLen?: number;
+  ThirdDataStartIndex?: number;
+  ThirdRegisterAddr?: number;
+  FourthDataLen?: number;
+  FourthStartIndex?: number;
+  FourthRegisterAddr?: number;
+  FifthDataLen?: number;
+  FifthStartIndex?: number;
+  FifthRegisterAddr?: number;
+  SixthDataLen?: number;
+  SixthStartIndex?: number;
+  SixthRegisterAddr?: number;
+  SeventhDataLen?: number;
+  SeventhStartIndex?: number;
+  SeventhRegisterAddr?: number;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+}
+export interface ChipCS2066RGBVExtendProperty extends ChipCS2066RGBVExtendPropertyBase {
+  '@_xsi:type'?: 'ChipCS2066RGBVExtendProperty';
+}
+export interface ChipCS2066RGBVExtendPropertyEncoded extends ChipCS2066RGBVExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipCS2066RGBVExtendProperty';
 }

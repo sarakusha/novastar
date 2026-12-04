@@ -1,8 +1,15 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipHS3257ExtendProperty } from './ChipHS3257ExtendProperty'; // import
-export const ChipHS3257RGBVExtendPropertyBase = t.intersection(
+import {
+  ChipHS3257ExtendProperty,
+  ChipHS3257ExtendPropertyEncoded,
+} from './ChipHS3257ExtendProperty'; // import
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipHS3257RGBVExtendPropertyBase: t.Type<
+  ChipHS3257RGBVExtendPropertyBase,
+  ChipHS3257RGBVExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -31,18 +38,52 @@ export const ChipHS3257RGBVExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipHS3257.decompiled.cs:984
  */
-export const ChipHS3257RGBVExtendProperty = t.intersection(
+export const ChipHS3257RGBVExtendProperty: t.Type<
+  ChipHS3257RGBVExtendProperty,
+  ChipHS3257RGBVExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipHS3257RGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipHS3257RGBVExtendProperty') }),
   ],
   'ChipHS3257RGBVExtendProperty',
 );
-export interface ChipHS3257RGBVExtendProperty extends t.TypeOf<
-  typeof ChipHS3257RGBVExtendProperty
-> {
+export interface ChipHS3257RGBVExtendPropertyBase extends ChipBaseExtendPropey {
   RedProperty?: ChipHS3257ExtendProperty;
   GreenProperty?: ChipHS3257ExtendProperty;
   BlueProperty?: ChipHS3257ExtendProperty;
   VRedProperty?: ChipHS3257ExtendProperty;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  ModeSelect: number;
+  IsAdvancedMode?: boolean;
+  ThirdDataLen?: number;
+  ThirdDataStartIndex?: number;
+  ThirdRegisterAddr?: number;
+  FourthDataLen?: number;
+  FourthStartIndex?: number;
+  FourthRegisterAddr?: number;
+}
+export interface ChipHS3257RGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RedProperty?: ChipHS3257ExtendPropertyEncoded;
+  GreenProperty?: ChipHS3257ExtendPropertyEncoded;
+  BlueProperty?: ChipHS3257ExtendPropertyEncoded;
+  VRedProperty?: ChipHS3257ExtendPropertyEncoded;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  ModeSelect: number;
+  IsAdvancedMode?: boolean;
+  ThirdDataLen?: number;
+  ThirdDataStartIndex?: number;
+  ThirdRegisterAddr?: number;
+  FourthDataLen?: number;
+  FourthStartIndex?: number;
+  FourthRegisterAddr?: number;
+}
+export interface ChipHS3257RGBVExtendProperty extends ChipHS3257RGBVExtendPropertyBase {
+  '@_xsi:type'?: 'ChipHS3257RGBVExtendProperty';
+}
+export interface ChipHS3257RGBVExtendPropertyEncoded extends ChipHS3257RGBVExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipHS3257RGBVExtendProperty';
 }

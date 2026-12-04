@@ -1,8 +1,15 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipCFD8385ExtendProperty } from './ChipCFD8385ExtendProperty'; // import
-export const ChipCFD8385RGBVExtendPropertyBase = t.intersection(
+import {
+  ChipCFD8385ExtendProperty,
+  ChipCFD8385ExtendPropertyEncoded,
+} from './ChipCFD8385ExtendProperty'; // import
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipCFD8385RGBVExtendPropertyBase: t.Type<
+  ChipCFD8385RGBVExtendPropertyBase,
+  ChipCFD8385RGBVExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.partial({
@@ -52,18 +59,98 @@ export const ChipCFD8385RGBVExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCFD8385.decompiled.cs:3579
  */
-export const ChipCFD8385RGBVExtendProperty = t.intersection(
+export const ChipCFD8385RGBVExtendProperty: t.Type<
+  ChipCFD8385RGBVExtendProperty,
+  ChipCFD8385RGBVExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipCFD8385RGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipCFD8385RGBVExtendProperty') }),
   ],
   'ChipCFD8385RGBVExtendProperty',
 );
-export interface ChipCFD8385RGBVExtendProperty extends t.TypeOf<
-  typeof ChipCFD8385RGBVExtendProperty
-> {
+export interface ChipCFD8385RGBVExtendPropertyBase extends ChipBaseExtendPropey {
   RedProperty?: ChipCFD8385ExtendProperty;
   GreenProperty?: ChipCFD8385ExtendProperty;
   BlueProperty?: ChipCFD8385ExtendProperty;
   VRedProperty?: ChipCFD8385ExtendProperty;
+  GclkToDclkNum?: number;
+  IsOverflowValue?: boolean;
+  SubField?: number;
+  GrayDepth?: number;
+  IsAdvancedMode?: boolean;
+  DataBit?: number;
+  TrueGrayDepth?: number;
+  CFDSpecialShift?: number;
+  IsUseNewModule?: boolean;
+  PLLFreqDivision?: number;
+  PLLFreqDoubling?: number;
+  GrayClkSelect?: number;
+  DataByteSys?: number;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  FirstRegisterAddr?: number;
+  SecondDataLen?: number;
+  SecondStartIndex?: number;
+  SecondRegisterAddr?: number;
+  ThirdDataLen?: number;
+  ThirdDataStartIndex?: number;
+  ThirdRegisterAddr?: number;
+  FourthDataLen?: number;
+  FourthStartIndex?: number;
+  FourthRegisterAddr?: number;
+  FifthDataLen?: number;
+  FifthStartIndex?: number;
+  FifthRegisterAddr?: number;
+  SixthDataLen?: number;
+  SixthStartIndex?: number;
+  SixthRegisterAddr?: number;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+}
+export interface ChipCFD8385RGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RedProperty?: ChipCFD8385ExtendPropertyEncoded;
+  GreenProperty?: ChipCFD8385ExtendPropertyEncoded;
+  BlueProperty?: ChipCFD8385ExtendPropertyEncoded;
+  VRedProperty?: ChipCFD8385ExtendPropertyEncoded;
+  GclkToDclkNum?: number;
+  IsOverflowValue?: boolean;
+  SubField?: number;
+  GrayDepth?: number;
+  IsAdvancedMode?: boolean;
+  DataBit?: number;
+  TrueGrayDepth?: number;
+  CFDSpecialShift?: number;
+  IsUseNewModule?: boolean;
+  PLLFreqDivision?: number;
+  PLLFreqDoubling?: number;
+  GrayClkSelect?: number;
+  DataByteSys?: number;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  FirstRegisterAddr?: number;
+  SecondDataLen?: number;
+  SecondStartIndex?: number;
+  SecondRegisterAddr?: number;
+  ThirdDataLen?: number;
+  ThirdDataStartIndex?: number;
+  ThirdRegisterAddr?: number;
+  FourthDataLen?: number;
+  FourthStartIndex?: number;
+  FourthRegisterAddr?: number;
+  FifthDataLen?: number;
+  FifthStartIndex?: number;
+  FifthRegisterAddr?: number;
+  SixthDataLen?: number;
+  SixthStartIndex?: number;
+  SixthRegisterAddr?: number;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+}
+export interface ChipCFD8385RGBVExtendProperty extends ChipCFD8385RGBVExtendPropertyBase {
+  '@_xsi:type'?: 'ChipCFD8385RGBVExtendProperty';
+}
+export interface ChipCFD8385RGBVExtendPropertyEncoded extends ChipCFD8385RGBVExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipCFD8385RGBVExtendProperty';
 }

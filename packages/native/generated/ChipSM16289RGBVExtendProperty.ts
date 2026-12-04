@@ -1,9 +1,16 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipSM16289ExtendProperty } from './ChipSM16289ExtendProperty'; // import
+import {
+  ChipSM16289ExtendProperty,
+  ChipSM16289ExtendPropertyEncoded,
+} from './ChipSM16289ExtendProperty'; // import
 import { PointDetectParameter } from './PointDetectParameter'; // import
-export const ChipSM16289RGBVExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipSM16289RGBVExtendPropertyBase: t.Type<
+  ChipSM16289RGBVExtendPropertyBase,
+  ChipSM16289RGBVExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -49,19 +56,86 @@ export const ChipSM16289RGBVExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipSM16289.decompiled.cs:4034
  */
-export const ChipSM16289RGBVExtendProperty = t.intersection(
+export const ChipSM16289RGBVExtendProperty: t.Type<
+  ChipSM16289RGBVExtendProperty,
+  ChipSM16289RGBVExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipSM16289RGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipSM16289RGBVExtendProperty') }),
   ],
   'ChipSM16289RGBVExtendProperty',
 );
-export interface ChipSM16289RGBVExtendProperty extends t.TypeOf<
-  typeof ChipSM16289RGBVExtendProperty
-> {
+export interface ChipSM16289RGBVExtendPropertyBase extends ChipBaseExtendPropey {
   RedProperty?: ChipSM16289ExtendProperty;
   GreenProperty?: ChipSM16289ExtendProperty;
   BlueProperty?: ChipSM16289ExtendProperty;
   VRedProperty?: ChipSM16289ExtendProperty;
+  REGLENGTH: number;
+  REGREMOVEBADPOINTSLENGTH: number;
+  SpecialRegisterAddr?: number;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  ScanType?: number;
+  RefNumPerVs?: number;
+  Subfield?: number;
+  SubfieldEn?: boolean;
+  LowGrayHigh?: number;
+  LowGrayHighEn?: boolean;
+  SmartValue?: number;
+  BlackScreenMode?: boolean;
+  WisdomEnergyConservation?: boolean;
+  StandbyMode?: boolean;
+  TakePhotosOptimization?: boolean;
+  OpenCircuitCheckEnable?: boolean;
+  GammaMinValue?: number;
+  GammaMinen?: boolean;
+  GclkFreqP1?: number;
+  GclkFreqP2?: number;
+  GclkFreqP3?: number;
+  CurrentCheckLevel?: number;
+  CustomCoefficient?: boolean;
+  IsAdvancedMode?: boolean;
+  SpecialDataLen?: number;
   PointDetectParameter?: PointDetectParameter;
+}
+export interface ChipSM16289RGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RedProperty?: ChipSM16289ExtendPropertyEncoded;
+  GreenProperty?: ChipSM16289ExtendPropertyEncoded;
+  BlueProperty?: ChipSM16289ExtendPropertyEncoded;
+  VRedProperty?: ChipSM16289ExtendPropertyEncoded;
+  REGLENGTH: number;
+  REGREMOVEBADPOINTSLENGTH: number;
+  SpecialRegisterAddr?: number;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  ScanType?: number;
+  RefNumPerVs?: number;
+  Subfield?: number;
+  SubfieldEn?: boolean;
+  LowGrayHigh?: number;
+  LowGrayHighEn?: boolean;
+  SmartValue?: number;
+  BlackScreenMode?: boolean;
+  WisdomEnergyConservation?: boolean;
+  StandbyMode?: boolean;
+  TakePhotosOptimization?: boolean;
+  OpenCircuitCheckEnable?: boolean;
+  GammaMinValue?: number;
+  GammaMinen?: boolean;
+  GclkFreqP1?: number;
+  GclkFreqP2?: number;
+  GclkFreqP3?: number;
+  CurrentCheckLevel?: number;
+  CustomCoefficient?: boolean;
+  IsAdvancedMode?: boolean;
+  SpecialDataLen?: number;
+  PointDetectParameter?: t.OutputOf<typeof PointDetectParameter>;
+}
+export interface ChipSM16289RGBVExtendProperty extends ChipSM16289RGBVExtendPropertyBase {
+  '@_xsi:type'?: 'ChipSM16289RGBVExtendProperty';
+}
+export interface ChipSM16289RGBVExtendPropertyEncoded extends ChipSM16289RGBVExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipSM16289RGBVExtendProperty';
 }

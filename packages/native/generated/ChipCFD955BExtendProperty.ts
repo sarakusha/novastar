@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipCFD955BExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipCFD955BExtendPropertyBase: t.Type<
+  ChipCFD955BExtendPropertyBase,
+  ChipCFD955BExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.partial({
@@ -46,11 +50,53 @@ export const ChipCFD955BExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCFD955B.decompiled.cs:3271
  */
-export const ChipCFD955BExtendProperty = t.intersection(
+export const ChipCFD955BExtendProperty: t.Type<
+  ChipCFD955BExtendProperty,
+  ChipCFD955BExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipCFD955BExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipCFD955BExtendProperty') }),
   ],
   'ChipCFD955BExtendProperty',
 );
-export interface ChipCFD955BExtendProperty extends t.TypeOf<typeof ChipCFD955BExtendProperty> {}
+export interface ChipCFD955BExtendPropertyBase extends ChipBaseExtendPropey {
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  FirstRegValue?: number;
+  SecondRegValue?: number;
+  ThirdRegValue?: number;
+  FourthRegValue?: number;
+  FifthRegValue?: number;
+  SixthRegValue?: number;
+  LowAshEnhanceUniformity?: number;
+  SubField?: number;
+  CurrentGain?: number;
+  WrapBlankGrade?: number;
+  CoupBlankGrade?: number;
+  LineBlankrange?: number;
+  CoupBlankMode?: number;
+  WrapBlankMode?: number;
+  CurrentGear?: number;
+  ConstantCurrentInflectionPoint?: number;
+  OpentestVoltage?: number;
+  PerDriverStrength?: number;
+  PerDriverModeSet?: number;
+  LowGrayCompsentionMode?: number;
+  LowGrayCompsentionStrength?: number;
+  DynamicEnergySavingEn?: boolean;
+  WrapBlankStrengthMode?: boolean;
+  ScanMode?: boolean;
+  CouplingOptimizationEn?: number;
+  CompsentionSetting?: number;
+  GrayClkSelect?: number;
+  BlankStrengthModeSet?: number;
+  BlankStrengthGradeSet?: number;
+  GrayStrength?: boolean;
+}
+export type ChipCFD955BExtendPropertyBaseEncoded = ChipCFD955BExtendPropertyBase;
+export interface ChipCFD955BExtendProperty extends ChipCFD955BExtendPropertyBase {
+  '@_xsi:type'?: 'ChipCFD955BExtendProperty';
+}
+export type ChipCFD955BExtendPropertyEncoded = ChipCFD955BExtendProperty;

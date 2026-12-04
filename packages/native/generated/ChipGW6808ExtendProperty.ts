@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipGW6808ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipGW6808ExtendPropertyBase: t.Type<
+  ChipGW6808ExtendPropertyBase,
+  ChipGW6808ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -53,11 +57,98 @@ export const ChipGW6808ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:61674
  */
-export const ChipGW6808ExtendProperty = t.intersection(
+export const ChipGW6808ExtendProperty: t.Type<
+  ChipGW6808ExtendProperty,
+  ChipGW6808ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipGW6808ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipGW6808ExtendProperty') }),
   ],
   'ChipGW6808ExtendProperty',
 );
-export interface ChipGW6808ExtendProperty extends t.TypeOf<typeof ChipGW6808ExtendProperty> {}
+export interface ChipGW6808ExtendPropertyBase extends ChipBaseExtendPropey {
+  IsAdvancedMode?: boolean;
+  ConfigArray?: Uint8Array;
+  ConfigValue1?: number;
+  ConfigValue2?: number;
+  ConfigValue3?: number;
+  ConfigValue4?: number;
+  ConfigValue5?: number;
+  ConfigValue6?: number;
+  ConfigValue7: number;
+  ConfigValue8: number;
+  ConfigValue9: number;
+  ConfigValue10?: number;
+  ConfigValue11?: number;
+  ConfigValue12?: number;
+  ConfigValue13?: number;
+  ConfigValue14?: number;
+  ConfigValue15?: number;
+  ConfigValue16?: number;
+  ConfigValue17: number;
+  ConfigValue18: number;
+  ConfigValue19: number;
+  ConfigValue20: number;
+  ConfigValue21: number;
+  ConfigValue22: number;
+  ConfigValue23: number;
+  ConfigValue24: number;
+  ConfigValue25: number;
+  ConfigValue26: number;
+  ConfigValue27: number;
+  ConfigValue28: number;
+  ConfigValue29: number;
+  ConfigValue30: number;
+  ConfigValue31: number;
+  ConfigValue32: number;
+  RedResistanceValue: number;
+  GreenResistanceValue: number;
+  BlueResistanceValue: number;
+}
+export interface ChipGW6808ExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  IsAdvancedMode?: boolean;
+  ConfigArray?: string;
+  ConfigValue1?: number;
+  ConfigValue2?: number;
+  ConfigValue3?: number;
+  ConfigValue4?: number;
+  ConfigValue5?: number;
+  ConfigValue6?: number;
+  ConfigValue7: number;
+  ConfigValue8: number;
+  ConfigValue9: number;
+  ConfigValue10?: number;
+  ConfigValue11?: number;
+  ConfigValue12?: number;
+  ConfigValue13?: number;
+  ConfigValue14?: number;
+  ConfigValue15?: number;
+  ConfigValue16?: number;
+  ConfigValue17: number;
+  ConfigValue18: number;
+  ConfigValue19: number;
+  ConfigValue20: number;
+  ConfigValue21: number;
+  ConfigValue22: number;
+  ConfigValue23: number;
+  ConfigValue24: number;
+  ConfigValue25: number;
+  ConfigValue26: number;
+  ConfigValue27: number;
+  ConfigValue28: number;
+  ConfigValue29: number;
+  ConfigValue30: number;
+  ConfigValue31: number;
+  ConfigValue32: number;
+  RedResistanceValue: number;
+  GreenResistanceValue: number;
+  BlueResistanceValue: number;
+}
+export interface ChipGW6808ExtendProperty extends ChipGW6808ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipGW6808ExtendProperty';
+}
+export interface ChipGW6808ExtendPropertyEncoded extends ChipGW6808ExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipGW6808ExtendProperty';
+}

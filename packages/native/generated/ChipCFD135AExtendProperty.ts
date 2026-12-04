@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipCFD135AExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipCFD135AExtendPropertyBase: t.Type<
+  ChipCFD135AExtendPropertyBase,
+  ChipCFD135AExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.partial({
@@ -23,11 +27,30 @@ export const ChipCFD135AExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCFD135A.decompiled.cs:2215
  */
-export const ChipCFD135AExtendProperty = t.intersection(
+export const ChipCFD135AExtendProperty: t.Type<
+  ChipCFD135AExtendProperty,
+  ChipCFD135AExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipCFD135AExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipCFD135AExtendProperty') }),
   ],
   'ChipCFD135AExtendProperty',
 );
-export interface ChipCFD135AExtendProperty extends t.TypeOf<typeof ChipCFD135AExtendProperty> {}
+export interface ChipCFD135AExtendPropertyBase extends ChipBaseExtendPropey {
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  FirstRegValue?: number;
+  CurrentGain?: number;
+  ConstantCurrentPointSetting?: number;
+  ConstantCurrentLevelSetting?: number;
+  ResponseSetting?: boolean;
+  BlankLineStrength?: number;
+  DoutMode?: boolean;
+}
+export type ChipCFD135AExtendPropertyBaseEncoded = ChipCFD135AExtendPropertyBase;
+export interface ChipCFD135AExtendProperty extends ChipCFD135AExtendPropertyBase {
+  '@_xsi:type'?: 'ChipCFD135AExtendProperty';
+}
+export type ChipCFD135AExtendPropertyEncoded = ChipCFD135AExtendProperty;

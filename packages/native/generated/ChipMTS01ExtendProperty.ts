@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipMTS01ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipMTS01ExtendPropertyBase: t.Type<
+  ChipMTS01ExtendPropertyBase,
+  ChipMTS01ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -30,8 +34,32 @@ export const ChipMTS01ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMTS01.decompiled.cs:2834
  */
-export const ChipMTS01ExtendProperty = t.intersection(
+export const ChipMTS01ExtendProperty: t.Type<
+  ChipMTS01ExtendProperty,
+  ChipMTS01ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [ChipMTS01ExtendPropertyBase, t.partial({ '@_xsi:type': t.literal('ChipMTS01ExtendProperty') })],
   'ChipMTS01ExtendProperty',
 );
-export interface ChipMTS01ExtendProperty extends t.TypeOf<typeof ChipMTS01ExtendProperty> {}
+export interface ChipMTS01ExtendPropertyBase extends ChipBaseExtendPropey {
+  REG_LENGTH: number;
+  RegisterArray: number[];
+  OpenTestLevel?: number;
+  ShortTestLevel?: number;
+  CurrentGain?: number;
+  ImprovementPlanEn?: boolean;
+  FrontToBackEn?: boolean;
+  DischargeLevel?: number;
+  PrechargeLevel?: number;
+  FirstSweepEliminationEn?: number;
+  FirstSweepEliminationPclk?: number;
+  LowGrayTimePclk?: number;
+  LowGrayTimePclkList?: number;
+  GainElimination?: number;
+}
+export type ChipMTS01ExtendPropertyBaseEncoded = ChipMTS01ExtendPropertyBase;
+export interface ChipMTS01ExtendProperty extends ChipMTS01ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipMTS01ExtendProperty';
+}
+export type ChipMTS01ExtendPropertyEncoded = ChipMTS01ExtendProperty;

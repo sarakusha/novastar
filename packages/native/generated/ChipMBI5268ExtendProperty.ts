@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipMBI5268ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipMBI5268ExtendPropertyBase: t.Type<
+  ChipMBI5268ExtendPropertyBase,
+  ChipMBI5268ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -37,11 +41,42 @@ export const ChipMBI5268ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMBI5268.decompiled.cs:4834
  */
-export const ChipMBI5268ExtendProperty = t.intersection(
+export const ChipMBI5268ExtendProperty: t.Type<
+  ChipMBI5268ExtendProperty,
+  ChipMBI5268ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipMBI5268ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipMBI5268ExtendProperty') }),
   ],
   'ChipMBI5268ExtendProperty',
 );
-export interface ChipMBI5268ExtendProperty extends t.TypeOf<typeof ChipMBI5268ExtendProperty> {}
+export interface ChipMBI5268ExtendPropertyBase extends ChipBaseExtendPropey {
+  REG_LENGTH: number;
+  RegisterArray: number[];
+  G?: number;
+  DarkBlockCompensationOneEn?: boolean;
+  DarkBlockCompensationOne?: number;
+  DarkBlockCompensationTwo?: number;
+  DarkBlockCompensationThree?: number;
+  FirstSweepEliminationEn?: boolean;
+  FirstSweepElimination?: number;
+  UnderEliminateGhost?: number;
+  GrayHorizontalStripesEliminateEn?: boolean;
+  LowAshColorCastCompensation?: number;
+  AdvancedRLowAshColorCastCompensation1?: number;
+  AdvancedRLowAshColorCastCompensation2?: number;
+  AdvancedRLowAshColorCastCompensation3?: number;
+  GradientCompensationEnable?: boolean;
+  LowAshUniformityImproved1?: number;
+  LowAshUniformityImproved2?: number;
+  DislodgeBadPointsGrade?: number;
+  CurrentGain?: number;
+  VrextVoltageEnable?: boolean;
+}
+export type ChipMBI5268ExtendPropertyBaseEncoded = ChipMBI5268ExtendPropertyBase;
+export interface ChipMBI5268ExtendProperty extends ChipMBI5268ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipMBI5268ExtendProperty';
+}
+export type ChipMBI5268ExtendPropertyEncoded = ChipMBI5268ExtendProperty;

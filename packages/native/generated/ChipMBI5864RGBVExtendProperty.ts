@@ -1,8 +1,15 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipMBI5864ExtendProperty } from './ChipMBI5864ExtendProperty'; // import
-export const ChipMBI5864RGBVExtendPropertyBase = t.intersection(
+import {
+  ChipMBI5864ExtendProperty,
+  ChipMBI5864ExtendPropertyEncoded,
+} from './ChipMBI5864ExtendProperty'; // import
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipMBI5864RGBVExtendPropertyBase: t.Type<
+  ChipMBI5864RGBVExtendPropertyBase,
+  ChipMBI5864RGBVExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -61,17 +68,112 @@ export const ChipMBI5864RGBVExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMBI5864.decompiled.cs:228
  */
-export const ChipMBI5864RGBVExtendProperty = t.intersection(
+export const ChipMBI5864RGBVExtendProperty: t.Type<
+  ChipMBI5864RGBVExtendProperty,
+  ChipMBI5864RGBVExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipMBI5864RGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipMBI5864RGBVExtendProperty') }),
   ],
   'ChipMBI5864RGBVExtendProperty',
 );
-export interface ChipMBI5864RGBVExtendProperty extends t.TypeOf<
-  typeof ChipMBI5864RGBVExtendProperty
-> {
+export interface ChipMBI5864RGBVExtendPropertyBase extends ChipBaseExtendPropey {
+  REG_LENGTH: number;
   RedProperty?: ChipMBI5864ExtendProperty;
   GreenProperty?: ChipMBI5864ExtendProperty;
   BlueProperty?: ChipMBI5864ExtendProperty;
+  GlobalRegisterArray: number[];
+  PINRegisterArray: number[];
+  OrderRegisterArray: number[];
+  GLOBAL: string;
+  R: string;
+  G: string;
+  B: string;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  ScanCount?: number;
+  GrayDepth?: number;
+  SubField?: number;
+  FailureLEDElimination?: boolean;
+  CompsentionTime?: number;
+  GradientTransitionOptimizationTime?: number;
+  P?: number;
+  M?: number;
+  N?: number;
+  Div?: number;
+  IsAdvancedMode?: boolean;
+  VsyncDead?: number;
+  AllExtraGclk?: number;
+  ExtraGclkDummy?: number;
+  LowGray?: number;
+  LineScanMode?: boolean;
+  WaiteTime: number;
+  CapabilityWaiteTime: number;
+  Tvsync_dead: number;
+  Tgclktotal: number;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+  SecondDataLen?: number;
+  SecondStartIndex?: number;
+  SecondRegisterAddr?: number;
+  ThirdDataLen?: number;
+  ThirdDataStartIndex?: number;
+  ThirdRegisterAddr?: number;
+  FourthDataLen?: number;
+  FourthStartIndex?: number;
+  FourthRegisterAddr?: number;
+}
+export interface ChipMBI5864RGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  REG_LENGTH: number;
+  RedProperty?: ChipMBI5864ExtendPropertyEncoded;
+  GreenProperty?: ChipMBI5864ExtendPropertyEncoded;
+  BlueProperty?: ChipMBI5864ExtendPropertyEncoded;
+  GlobalRegisterArray: number[];
+  PINRegisterArray: number[];
+  OrderRegisterArray: number[];
+  GLOBAL: string;
+  R: string;
+  G: string;
+  B: string;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  ScanCount?: number;
+  GrayDepth?: number;
+  SubField?: number;
+  FailureLEDElimination?: boolean;
+  CompsentionTime?: number;
+  GradientTransitionOptimizationTime?: number;
+  P?: number;
+  M?: number;
+  N?: number;
+  Div?: number;
+  IsAdvancedMode?: boolean;
+  VsyncDead?: number;
+  AllExtraGclk?: number;
+  ExtraGclkDummy?: number;
+  LowGray?: number;
+  LineScanMode?: boolean;
+  WaiteTime: number;
+  CapabilityWaiteTime: number;
+  Tvsync_dead: number;
+  Tgclktotal: number;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+  SecondDataLen?: number;
+  SecondStartIndex?: number;
+  SecondRegisterAddr?: number;
+  ThirdDataLen?: number;
+  ThirdDataStartIndex?: number;
+  ThirdRegisterAddr?: number;
+  FourthDataLen?: number;
+  FourthStartIndex?: number;
+  FourthRegisterAddr?: number;
+}
+export interface ChipMBI5864RGBVExtendProperty extends ChipMBI5864RGBVExtendPropertyBase {
+  '@_xsi:type'?: 'ChipMBI5864RGBVExtendProperty';
+}
+export interface ChipMBI5864RGBVExtendPropertyEncoded extends ChipMBI5864RGBVExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipMBI5864RGBVExtendProperty';
 }

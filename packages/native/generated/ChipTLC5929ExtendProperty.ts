@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipTLC5929ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipTLC5929ExtendPropertyBase: t.Type<
+  ChipTLC5929ExtendPropertyBase,
+  ChipTLC5929ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -20,11 +24,25 @@ export const ChipTLC5929ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:60564
  */
-export const ChipTLC5929ExtendProperty = t.intersection(
+export const ChipTLC5929ExtendProperty: t.Type<
+  ChipTLC5929ExtendProperty,
+  ChipTLC5929ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipTLC5929ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipTLC5929ExtendProperty') }),
   ],
   'ChipTLC5929ExtendProperty',
 );
-export interface ChipTLC5929ExtendProperty extends t.TypeOf<typeof ChipTLC5929ExtendProperty> {}
+export interface ChipTLC5929ExtendPropertyBase extends ChipBaseExtendPropey {
+  IsPowerMode?: boolean;
+  IDMWorkCurrent?: number;
+  IDMWorkTime: number;
+  InspectionType?: number;
+}
+export type ChipTLC5929ExtendPropertyBaseEncoded = ChipTLC5929ExtendPropertyBase;
+export interface ChipTLC5929ExtendProperty extends ChipTLC5929ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipTLC5929ExtendProperty';
+}
+export type ChipTLC5929ExtendPropertyEncoded = ChipTLC5929ExtendProperty;

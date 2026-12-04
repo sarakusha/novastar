@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipSUM2030ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipSUM2030ExtendPropertyBase: t.Type<
+  ChipSUM2030ExtendPropertyBase,
+  ChipSUM2030ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -26,11 +30,31 @@ export const ChipSUM2030ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:62330
  */
-export const ChipSUM2030ExtendProperty = t.intersection(
+export const ChipSUM2030ExtendProperty: t.Type<
+  ChipSUM2030ExtendProperty,
+  ChipSUM2030ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipSUM2030ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipSUM2030ExtendProperty') }),
   ],
   'ChipSUM2030ExtendProperty',
 );
-export interface ChipSUM2030ExtendProperty extends t.TypeOf<typeof ChipSUM2030ExtendProperty> {}
+export interface ChipSUM2030ExtendPropertyBase extends ChipBaseExtendPropey {
+  IsCustomSecondChipReg?: boolean;
+  RedRegLowValue?: number;
+  RedRegHighValue?: number;
+  GreenRegLowValue?: number;
+  GreenRegHighValue?: number;
+  BlueRegLowValue?: number;
+  BlueRegHighValue?: number;
+  VRedRegLowValue?: number;
+  VRedRegHighValue?: number;
+  IsOpenCircuitProtection: boolean;
+}
+export type ChipSUM2030ExtendPropertyBaseEncoded = ChipSUM2030ExtendPropertyBase;
+export interface ChipSUM2030ExtendProperty extends ChipSUM2030ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipSUM2030ExtendProperty';
+}
+export type ChipSUM2030ExtendPropertyEncoded = ChipSUM2030ExtendProperty;

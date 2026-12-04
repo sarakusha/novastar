@@ -1,8 +1,15 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipNT27052ExtendProperty } from './ChipNT27052ExtendProperty'; // import
-export const ChipNT27052RGBVExtendPropertyBase = t.intersection(
+import {
+  ChipNT27052ExtendProperty,
+  ChipNT27052ExtendPropertyEncoded,
+} from './ChipNT27052ExtendProperty'; // import
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipNT27052RGBVExtendPropertyBase: t.Type<
+  ChipNT27052RGBVExtendPropertyBase,
+  ChipNT27052RGBVExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -37,18 +44,64 @@ export const ChipNT27052RGBVExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.Chip_NT27052.decompiled.cs:3440
  */
-export const ChipNT27052RGBVExtendProperty = t.intersection(
+export const ChipNT27052RGBVExtendProperty: t.Type<
+  ChipNT27052RGBVExtendProperty,
+  ChipNT27052RGBVExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipNT27052RGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipNT27052RGBVExtendProperty') }),
   ],
   'ChipNT27052RGBVExtendProperty',
 );
-export interface ChipNT27052RGBVExtendProperty extends t.TypeOf<
-  typeof ChipNT27052RGBVExtendProperty
-> {
+export interface ChipNT27052RGBVExtendPropertyBase extends ChipBaseExtendPropey {
   RedProperty?: ChipNT27052ExtendProperty;
   GreenProperty?: ChipNT27052ExtendProperty;
   BlueProperty?: ChipNT27052ExtendProperty;
   VRedProperty?: ChipNT27052ExtendProperty;
+  REGLENGTH: number;
+  REGREMOVEBADPOINTSLENGTH: number;
+  SpecialRegisterAddr?: number;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  ScanType?: number;
+  Subfiled?: number;
+  Pll_N?: number;
+  Pll_P?: number;
+  Pll_M?: number;
+  GrayScale?: number;
+  IsAdvancedMode?: boolean;
+  DisplayTime?: number;
+  GCLK_ADD?: number;
+  SUB_ADD?: number;
+  SpecialDataLen?: number;
+}
+export interface ChipNT27052RGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RedProperty?: ChipNT27052ExtendPropertyEncoded;
+  GreenProperty?: ChipNT27052ExtendPropertyEncoded;
+  BlueProperty?: ChipNT27052ExtendPropertyEncoded;
+  VRedProperty?: ChipNT27052ExtendPropertyEncoded;
+  REGLENGTH: number;
+  REGREMOVEBADPOINTSLENGTH: number;
+  SpecialRegisterAddr?: number;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  ScanType?: number;
+  Subfiled?: number;
+  Pll_N?: number;
+  Pll_P?: number;
+  Pll_M?: number;
+  GrayScale?: number;
+  IsAdvancedMode?: boolean;
+  DisplayTime?: number;
+  GCLK_ADD?: number;
+  SUB_ADD?: number;
+  SpecialDataLen?: number;
+}
+export interface ChipNT27052RGBVExtendProperty extends ChipNT27052RGBVExtendPropertyBase {
+  '@_xsi:type'?: 'ChipNT27052RGBVExtendProperty';
+}
+export interface ChipNT27052RGBVExtendPropertyEncoded extends ChipNT27052RGBVExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipNT27052RGBVExtendProperty';
 }

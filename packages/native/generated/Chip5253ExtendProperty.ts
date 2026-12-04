@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const Chip5253ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const Chip5253ExtendPropertyBase: t.Type<
+  Chip5253ExtendPropertyBase,
+  Chip5253ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.partial({
@@ -15,8 +19,19 @@ export const Chip5253ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:46672
  */
-export const Chip5253ExtendProperty = t.intersection(
+export const Chip5253ExtendProperty: t.Type<
+  Chip5253ExtendProperty,
+  Chip5253ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [Chip5253ExtendPropertyBase, t.partial({ '@_xsi:type': t.literal('Chip5253ExtendProperty') })],
   'Chip5253ExtendProperty',
 );
-export interface Chip5253ExtendProperty extends t.TypeOf<typeof Chip5253ExtendProperty> {}
+export interface Chip5253ExtendPropertyBase extends ChipBaseExtendPropey {
+  FirstSweepElimination?: number;
+}
+export type Chip5253ExtendPropertyBaseEncoded = Chip5253ExtendPropertyBase;
+export interface Chip5253ExtendProperty extends Chip5253ExtendPropertyBase {
+  '@_xsi:type'?: 'Chip5253ExtendProperty';
+}
+export type Chip5253ExtendPropertyEncoded = Chip5253ExtendProperty;

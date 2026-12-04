@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipICND2270ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipICND2270ExtendPropertyBase: t.Type<
+  ChipICND2270ExtendPropertyBase,
+  ChipICND2270ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -80,11 +84,85 @@ export const ChipICND2270ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICN2270.decompiled.cs:3506
  */
-export const ChipICND2270ExtendProperty = t.intersection(
+export const ChipICND2270ExtendProperty: t.Type<
+  ChipICND2270ExtendProperty,
+  ChipICND2270ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipICND2270ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipICND2270ExtendProperty') }),
   ],
   'ChipICND2270ExtendProperty',
 );
-export interface ChipICND2270ExtendProperty extends t.TypeOf<typeof ChipICND2270ExtendProperty> {}
+export interface ChipICND2270ExtendPropertyBase extends ChipBaseExtendPropey {
+  REG_LENGTH: number;
+  RegisterArray: number[];
+  FirstRegArray: number[];
+  FirstRegValue?: number;
+  LowGrayHomogeneity?: number;
+  BlankingLevR?: number;
+  BlankingLevG?: number;
+  BlankingLevB?: number;
+  BlankingLev2R?: number;
+  BlankingLev2G?: number;
+  BlankingLev2B?: number;
+  LowGrayWideR?: number;
+  LowGrayWideG?: number;
+  LowGrayWideB?: number;
+  LowGrayOptimizeR?: number;
+  LowGrayOptimizeG?: number;
+  LowGrayOptimizeB?: number;
+  LowGrayLev?: number;
+  LowGrayLevR?: number;
+  LowGrayLevG?: number;
+  LowGrayLevB?: number;
+  FirstLineDarkCompensationMode?: number;
+  FirstLineDarkCompensationR?: number;
+  FirstLineDarkCompensationG?: number;
+  FirstLineDarkCompensationB?: number;
+  FirstLineDarkCompensationTimeR?: number;
+  FirstLineDarkCompensationTimeG?: number;
+  FirstLineDarkCompensationTimeB?: number;
+  CouplingOptimizationR?: number;
+  CouplingOptimizationG?: number;
+  CouplingOptimizationB?: number;
+  CouplingOptimizationENR?: boolean;
+  CouplingOptimizationENG?: boolean;
+  CouplingOptimizationENB?: boolean;
+  CouplingOptimizationTimeR?: number;
+  CouplingOptimizationTimeG?: number;
+  CouplingOptimizationTimeB?: number;
+  LineBlankLevel?: number;
+  BlackEconmic?: boolean;
+  SleepMode?: boolean;
+  HighGrayMode?: boolean;
+  IREFR?: number;
+  LgainR?: number;
+  Color_adjR?: number;
+  IREFG?: number;
+  LgainG?: number;
+  Color_adjG?: number;
+  IREFB?: number;
+  LgainB?: number;
+  Color_adjB?: number;
+  RemoveBadEn?: boolean;
+  RemoveBadEnMode?: boolean;
+  IntervalOptimization?: number;
+  IntervalOptimizationEn?: boolean;
+  Agent?: number;
+  AgentHigh?: number;
+  LowGary?: number;
+  LowGrayCorrectionOpen?: number;
+  Line_len?: number;
+  Line_len2?: number;
+  ScanNumIC1?: number;
+  ScanNumIC2?: number;
+  ScanNumIC3?: number;
+  ExtendMode?: boolean;
+}
+export type ChipICND2270ExtendPropertyBaseEncoded = ChipICND2270ExtendPropertyBase;
+export interface ChipICND2270ExtendProperty extends ChipICND2270ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipICND2270ExtendProperty';
+}
+export type ChipICND2270ExtendPropertyEncoded = ChipICND2270ExtendProperty;

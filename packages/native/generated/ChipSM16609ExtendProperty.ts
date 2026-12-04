@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipSM16609ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipSM16609ExtendPropertyBase: t.Type<
+  ChipSM16609ExtendPropertyBase,
+  ChipSM16609ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -42,11 +46,47 @@ export const ChipSM16609ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipSM16609.decompiled.cs:3007
  */
-export const ChipSM16609ExtendProperty = t.intersection(
+export const ChipSM16609ExtendProperty: t.Type<
+  ChipSM16609ExtendProperty,
+  ChipSM16609ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipSM16609ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipSM16609ExtendProperty') }),
   ],
   'ChipSM16609ExtendProperty',
 );
-export interface ChipSM16609ExtendProperty extends t.TypeOf<typeof ChipSM16609ExtendProperty> {}
+export interface ChipSM16609ExtendPropertyBase extends ChipBaseExtendPropey {
+  REGLENTH: number;
+  RegValue: number[];
+  REMOVEBADPOINTSREGLENGTH: number;
+  RemoveBadPointsRegValue: number[];
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  BlankingOneLevel?: number;
+  BlankingTwoLevelEnable?: boolean;
+  BlankingTwoLevel?: number;
+  BlankingTwoTime?: number;
+  BlankingThreeLevelEnable?: boolean;
+  BlankingThreeLevel?: number;
+  TheFistScanDarkCompensationLevel?: number;
+  TheFistScanDarkCompensationTime?: number;
+  LowGrayCompensationOne?: number;
+  LowGrayCompensationTwo?: number;
+  LowGrayTransverseStriationImprove?: number;
+  CouplingEnhanceMode?: boolean;
+  CouplingLevel?: number;
+  CouplingOptimizationOne?: number;
+  CouplingOptimizationTwo?: number;
+  CouplingOptimizationThreeEnable?: boolean;
+  CouplingOptimizationThree?: number;
+  CouplingOptimizationFour?: boolean;
+  EliminateOpenCircuitCrossLevel?: number;
+  CurrentGain?: number;
+}
+export type ChipSM16609ExtendPropertyBaseEncoded = ChipSM16609ExtendPropertyBase;
+export interface ChipSM16609ExtendProperty extends ChipSM16609ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipSM16609ExtendProperty';
+}
+export type ChipSM16609ExtendPropertyEncoded = ChipSM16609ExtendProperty;

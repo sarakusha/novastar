@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipTL3103UDExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipTL3103UDExtendPropertyBase: t.Type<
+  ChipTL3103UDExtendPropertyBase,
+  ChipTL3103UDExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -17,11 +21,23 @@ export const ChipTL3103UDExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipTL3103UD.decompiled.cs:966
  */
-export const ChipTL3103UDExtendProperty = t.intersection(
+export const ChipTL3103UDExtendProperty: t.Type<
+  ChipTL3103UDExtendProperty,
+  ChipTL3103UDExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipTL3103UDExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipTL3103UDExtendProperty') }),
   ],
   'ChipTL3103UDExtendProperty',
 );
-export interface ChipTL3103UDExtendProperty extends t.TypeOf<typeof ChipTL3103UDExtendProperty> {}
+export interface ChipTL3103UDExtendPropertyBase extends ChipBaseExtendPropey {
+  REG_LENGTH: number;
+  RegisterArray: number[];
+}
+export type ChipTL3103UDExtendPropertyBaseEncoded = ChipTL3103UDExtendPropertyBase;
+export interface ChipTL3103UDExtendProperty extends ChipTL3103UDExtendPropertyBase {
+  '@_xsi:type'?: 'ChipTL3103UDExtendProperty';
+}
+export type ChipTL3103UDExtendPropertyEncoded = ChipTL3103UDExtendProperty;

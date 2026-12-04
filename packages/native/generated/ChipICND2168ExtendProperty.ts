@@ -1,8 +1,12 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
 import { ScanType, ScanTypeEnum } from './ScanType'; // import
-export const ChipICND2168ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipICND2168ExtendPropertyBase: t.Type<
+  ChipICND2168ExtendPropertyBase,
+  ChipICND2168ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -51,13 +55,92 @@ export const ChipICND2168ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND2168.decompiled.cs:239
  */
-export const ChipICND2168ExtendProperty = t.intersection(
+export const ChipICND2168ExtendProperty: t.Type<
+  ChipICND2168ExtendProperty,
+  ChipICND2168ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipICND2168ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipICND2168ExtendProperty') }),
   ],
   'ChipICND2168ExtendProperty',
 );
-export interface ChipICND2168ExtendProperty extends t.TypeOf<typeof ChipICND2168ExtendProperty> {
+export interface ChipICND2168ExtendPropertyBase extends ChipBaseExtendPropey {
+  RegLength: number;
+  RegBadPointLength: number;
+  RegValue: number[];
+  RegBadPoint: number[];
+  BlankingGrade?: number;
+  BlankingTime?: number;
+  LowGrayOptimization?: number;
+  TheFirstDarkCompensation?: number;
+  TheFirstLineDarkCompensationAdjust?: number;
+  TheFirstLineDarkCompensationTime?: number;
+  TheFirstLineDarkEnhanceOneEnabled?: boolean;
+  TheFirstLineDarkEnhanceOne?: number;
+  TheFirstLineDarkEnhanceEnabledTwo?: boolean;
+  TheFirstLineDarkEnhanceTwo?: number;
+  TheFirstLineDarkEnhanceTwoAdjust?: number;
+  LowGrayColorCompensation?: number;
+  CouplingEnhance?: boolean;
+  CouplingOptimizationOne?: number;
+  CouplingOptimizationTwoEnabled?: boolean;
+  CouplingOptimizationTwo?: number;
+  CouplingOptimizationTowAdjustEnabled?: boolean;
+  CouplingOptimizationTwoAdjust?: number;
+  SlowSpeedOpen?: number;
+  InflectionPointVoltage?: number;
+  GridentOptimization?: boolean;
+  Gain?: number;
+  CurrentVerifiCationMode?: boolean;
+  BlackScreenEnergyConservation?: number;
   ScanType?: ScanTypeEnum;
+  RefreshTheNumberOfClusters?: number;
+  GclkNumber?: number;
+  GclkFreqP?: number;
+  GclkFreqM?: number;
+  GclkFreqN?: number;
+}
+export interface ChipICND2168ExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RegLength: number;
+  RegBadPointLength: number;
+  RegValue: number[];
+  RegBadPoint: number[];
+  BlankingGrade?: number;
+  BlankingTime?: number;
+  LowGrayOptimization?: number;
+  TheFirstDarkCompensation?: number;
+  TheFirstLineDarkCompensationAdjust?: number;
+  TheFirstLineDarkCompensationTime?: number;
+  TheFirstLineDarkEnhanceOneEnabled?: boolean;
+  TheFirstLineDarkEnhanceOne?: number;
+  TheFirstLineDarkEnhanceEnabledTwo?: boolean;
+  TheFirstLineDarkEnhanceTwo?: number;
+  TheFirstLineDarkEnhanceTwoAdjust?: number;
+  LowGrayColorCompensation?: number;
+  CouplingEnhance?: boolean;
+  CouplingOptimizationOne?: number;
+  CouplingOptimizationTwoEnabled?: boolean;
+  CouplingOptimizationTwo?: number;
+  CouplingOptimizationTowAdjustEnabled?: boolean;
+  CouplingOptimizationTwoAdjust?: number;
+  SlowSpeedOpen?: number;
+  InflectionPointVoltage?: number;
+  GridentOptimization?: boolean;
+  Gain?: number;
+  CurrentVerifiCationMode?: boolean;
+  BlackScreenEnergyConservation?: number;
+  ScanType?: keyof typeof ScanTypeEnum;
+  RefreshTheNumberOfClusters?: number;
+  GclkNumber?: number;
+  GclkFreqP?: number;
+  GclkFreqM?: number;
+  GclkFreqN?: number;
+}
+export interface ChipICND2168ExtendProperty extends ChipICND2168ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipICND2168ExtendProperty';
+}
+export interface ChipICND2168ExtendPropertyEncoded extends ChipICND2168ExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipICND2168ExtendProperty';
 }

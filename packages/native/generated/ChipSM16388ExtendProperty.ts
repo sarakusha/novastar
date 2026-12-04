@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipSM16388ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipSM16388ExtendPropertyBase: t.Type<
+  ChipSM16388ExtendPropertyBase,
+  ChipSM16388ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -34,11 +38,39 @@ export const ChipSM16388ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipSM16388.decompiled.cs:3292
  */
-export const ChipSM16388ExtendProperty = t.intersection(
+export const ChipSM16388ExtendProperty: t.Type<
+  ChipSM16388ExtendProperty,
+  ChipSM16388ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipSM16388ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipSM16388ExtendProperty') }),
   ],
   'ChipSM16388ExtendProperty',
 );
-export interface ChipSM16388ExtendProperty extends t.TypeOf<typeof ChipSM16388ExtendProperty> {}
+export interface ChipSM16388ExtendPropertyBase extends ChipBaseExtendPropey {
+  RegisterArray: number[];
+  ShadowEliminationLevel_1?: number;
+  ShadowEliminationTime_1?: number;
+  ShadowEliminationEnable_2?: boolean;
+  ShadowEliminationLevel_2?: number;
+  ShadowEliminationEnable_3?: boolean;
+  ShadowEliminationLevel_3?: number;
+  FirstLineDarkCompensationLevel?: number;
+  FirstLineDarkCompensationTime?: number;
+  LowGrayCompsention1?: number;
+  LowGrayCompsention2?: number;
+  LowGrayHorizontalStripesImproved?: number;
+  CoupledEnhancementModeEn?: boolean;
+  CouplingOptimization_1?: number;
+  CouplingOptimization_2?: number;
+  EnergySavingMode?: number;
+  GrayScaleUniformity?: number;
+  CrossEliminationLevel?: number;
+}
+export type ChipSM16388ExtendPropertyBaseEncoded = ChipSM16388ExtendPropertyBase;
+export interface ChipSM16388ExtendProperty extends ChipSM16388ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipSM16388ExtendProperty';
+}
+export type ChipSM16388ExtendPropertyEncoded = ChipSM16388ExtendProperty;

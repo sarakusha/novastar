@@ -1,8 +1,15 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipCX5720ExtendProperty } from './ChipCX5720ExtendProperty'; // import
-export const ChipCX5720RGBVExtendPropertyBase = t.intersection(
+import {
+  ChipCX5720ExtendProperty,
+  ChipCX5720ExtendPropertyEncoded,
+} from './ChipCX5720ExtendProperty'; // import
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipCX5720RGBVExtendPropertyBase: t.Type<
+  ChipCX5720RGBVExtendPropertyBase,
+  ChipCX5720RGBVExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -35,18 +42,60 @@ export const ChipCX5720RGBVExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCX5720.decompiled.cs:1714
  */
-export const ChipCX5720RGBVExtendProperty = t.intersection(
+export const ChipCX5720RGBVExtendProperty: t.Type<
+  ChipCX5720RGBVExtendProperty,
+  ChipCX5720RGBVExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipCX5720RGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipCX5720RGBVExtendProperty') }),
   ],
   'ChipCX5720RGBVExtendProperty',
 );
-export interface ChipCX5720RGBVExtendProperty extends t.TypeOf<
-  typeof ChipCX5720RGBVExtendProperty
-> {
+export interface ChipCX5720RGBVExtendPropertyBase extends ChipBaseExtendPropey {
+  REG_LENGTH: number;
   RedProperty?: ChipCX5720ExtendProperty;
   GreenProperty?: ChipCX5720ExtendProperty;
   BlueProperty?: ChipCX5720ExtendProperty;
   VRedProperty?: ChipCX5720ExtendProperty;
+  ChannelEnergySaveSettingModel?: boolean;
+  SuperSaveSettingModel?: boolean;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  ScanCount?: number;
+  GrayScaleEnhancementEn?: boolean;
+  SpwmGrayMode?: boolean;
+  GCLK_MultiFrequent?: boolean;
+  DoubleMultiRefresh?: boolean;
+  IsAdvancedMode?: boolean;
+  TestGain?: number;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+}
+export interface ChipCX5720RGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  REG_LENGTH: number;
+  RedProperty?: ChipCX5720ExtendPropertyEncoded;
+  GreenProperty?: ChipCX5720ExtendPropertyEncoded;
+  BlueProperty?: ChipCX5720ExtendPropertyEncoded;
+  VRedProperty?: ChipCX5720ExtendPropertyEncoded;
+  ChannelEnergySaveSettingModel?: boolean;
+  SuperSaveSettingModel?: boolean;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  ScanCount?: number;
+  GrayScaleEnhancementEn?: boolean;
+  SpwmGrayMode?: boolean;
+  GCLK_MultiFrequent?: boolean;
+  DoubleMultiRefresh?: boolean;
+  IsAdvancedMode?: boolean;
+  TestGain?: number;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+}
+export interface ChipCX5720RGBVExtendProperty extends ChipCX5720RGBVExtendPropertyBase {
+  '@_xsi:type'?: 'ChipCX5720RGBVExtendProperty';
+}
+export interface ChipCX5720RGBVExtendPropertyEncoded extends ChipCX5720RGBVExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipCX5720RGBVExtendProperty';
 }

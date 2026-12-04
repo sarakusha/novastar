@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipCFD955AExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipCFD955AExtendPropertyBase: t.Type<
+  ChipCFD955AExtendPropertyBase,
+  ChipCFD955AExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.partial({
@@ -56,11 +60,63 @@ export const ChipCFD955AExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCFD955A.decompiled.cs:3656
  */
-export const ChipCFD955AExtendProperty = t.intersection(
+export const ChipCFD955AExtendProperty: t.Type<
+  ChipCFD955AExtendProperty,
+  ChipCFD955AExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipCFD955AExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipCFD955AExtendProperty') }),
   ],
   'ChipCFD955AExtendProperty',
 );
-export interface ChipCFD955AExtendProperty extends t.TypeOf<typeof ChipCFD955AExtendProperty> {}
+export interface ChipCFD955AExtendPropertyBase extends ChipBaseExtendPropey {
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  FirstRegValue?: number;
+  SecondRegValue?: number;
+  ThirdRegValue?: number;
+  FourthRegValue?: number;
+  FifthRegValue?: number;
+  SixthRegValue?: number;
+  SeventhRegValue?: number;
+  RefreshRate?: number;
+  ScanNumSetting?: number;
+  CurrentGain?: number;
+  LowAshEnhanceUniformity?: number;
+  LineBlankStrength?: number;
+  OutputResponse?: number;
+  PerDriverCycleNumSetting?: number;
+  LineBlankEnhanceModeEn?: boolean;
+  CoupledOutputShift?: number;
+  OpenTestPointAdjust?: number;
+  CouplingOptimizationEn?: boolean;
+  LowGrayCompsentionTimeSettingMode?: number;
+  CouplingRangeAdjust?: number;
+  PerDriverEnable?: boolean;
+  PWMGraySetting?: number;
+  OpenProtectEnable?: boolean;
+  ScanMode?: number;
+  LowGrayPulseWidthCompensation?: number;
+  PLLFreqDivision?: number;
+  PLLFreqDoubling?: number;
+  CurrentGear?: number;
+  LowGrayCompsentionStrength?: number;
+  OpenDynamicTestEnable?: boolean;
+  CurrentCompsentionEnable?: boolean;
+  ConstantCurrentInflectionPoint?: number;
+  DynamicEnergySavingEn?: boolean;
+  LineEliminationLength?: number;
+  PerDriverMode?: number;
+  PerDriverTimeSetting?: number;
+  OpentestThresholdValue?: number;
+  CurrentCompsentionGear?: number;
+  SRAMSelectClock?: number;
+  WakeUpSettings?: number;
+}
+export type ChipCFD955AExtendPropertyBaseEncoded = ChipCFD955AExtendPropertyBase;
+export interface ChipCFD955AExtendProperty extends ChipCFD955AExtendPropertyBase {
+  '@_xsi:type'?: 'ChipCFD955AExtendProperty';
+}
+export type ChipCFD955AExtendPropertyEncoded = ChipCFD955AExtendProperty;

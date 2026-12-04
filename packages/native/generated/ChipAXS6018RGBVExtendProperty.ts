@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipAXS6018RGBVExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipAXS6018RGBVExtendPropertyBase: t.Type<
+  ChipAXS6018RGBVExtendPropertyBase,
+  ChipAXS6018RGBVExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -66,13 +70,124 @@ export const ChipAXS6018RGBVExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipAXS6018.decompiled.cs:2075
  */
-export const ChipAXS6018RGBVExtendProperty = t.intersection(
+export const ChipAXS6018RGBVExtendProperty: t.Type<
+  ChipAXS6018RGBVExtendProperty,
+  ChipAXS6018RGBVExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipAXS6018RGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipAXS6018RGBVExtendProperty') }),
   ],
   'ChipAXS6018RGBVExtendProperty',
 );
-export interface ChipAXS6018RGBVExtendProperty extends t.TypeOf<
-  typeof ChipAXS6018RGBVExtendProperty
-> {}
+export interface ChipAXS6018RGBVExtendPropertyBase extends ChipBaseExtendPropey {
+  FirstRegData?: Uint8Array;
+  SecondRegData?: Uint8Array;
+  ThirdRegData?: Uint8Array;
+  FourthRegData?: Uint8Array;
+  FifthRegData?: Uint8Array;
+  SixthRegData?: Uint8Array;
+  FirstRegisterAddr?: number;
+  SecondRegisterAddr?: number;
+  ThirdRegisterAddr?: number;
+  FourthRegisterAddr?: number;
+  FifthRegisterAddr?: number;
+  SixthRegisterAddr?: number;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  SecondDataLen?: number;
+  SecondStartIndex?: number;
+  ThirdDataLen?: number;
+  ThirdDataStartIndex?: number;
+  FourthDataLen?: number;
+  FourthStartIndex?: number;
+  FifthDataLen?: number;
+  FifthStartIndex?: number;
+  SixthDataLen?: number;
+  SixthStartIndex?: number;
+  IsUseNewModule?: boolean;
+  FirstLineDark?: number;
+  ChargingOften?: number;
+  LineShadowTime?: number;
+  ShadowChargingMode?: number;
+  AdditionalField?: number;
+  HighGrayGain?: number;
+  MultilevelCurrent?: boolean;
+  BlackLine?: number;
+  DischargeTime?: number;
+  DischargeR?: boolean;
+  DischargeG?: boolean;
+  DischargeB?: boolean;
+  RextR?: number;
+  RextG?: number;
+  RextB?: number;
+  TubeDischargeEnable?: boolean;
+  LineTubeDischargeEnable?: boolean;
+  Contrast?: number;
+  GammaGloablBright?: number;
+  GammaRBright?: number;
+  GammaGBright?: number;
+  GammaBBright?: number;
+  LineCP?: number;
+  CtrlEndPoint?: number;
+  WeightValueConfig: number[];
+}
+export interface ChipAXS6018RGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  FirstRegData?: string;
+  SecondRegData?: string;
+  ThirdRegData?: string;
+  FourthRegData?: string;
+  FifthRegData?: string;
+  SixthRegData?: string;
+  FirstRegisterAddr?: number;
+  SecondRegisterAddr?: number;
+  ThirdRegisterAddr?: number;
+  FourthRegisterAddr?: number;
+  FifthRegisterAddr?: number;
+  SixthRegisterAddr?: number;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  SecondDataLen?: number;
+  SecondStartIndex?: number;
+  ThirdDataLen?: number;
+  ThirdDataStartIndex?: number;
+  FourthDataLen?: number;
+  FourthStartIndex?: number;
+  FifthDataLen?: number;
+  FifthStartIndex?: number;
+  SixthDataLen?: number;
+  SixthStartIndex?: number;
+  IsUseNewModule?: boolean;
+  FirstLineDark?: number;
+  ChargingOften?: number;
+  LineShadowTime?: number;
+  ShadowChargingMode?: number;
+  AdditionalField?: number;
+  HighGrayGain?: number;
+  MultilevelCurrent?: boolean;
+  BlackLine?: number;
+  DischargeTime?: number;
+  DischargeR?: boolean;
+  DischargeG?: boolean;
+  DischargeB?: boolean;
+  RextR?: number;
+  RextG?: number;
+  RextB?: number;
+  TubeDischargeEnable?: boolean;
+  LineTubeDischargeEnable?: boolean;
+  Contrast?: number;
+  GammaGloablBright?: number;
+  GammaRBright?: number;
+  GammaGBright?: number;
+  GammaBBright?: number;
+  LineCP?: number;
+  CtrlEndPoint?: number;
+  WeightValueConfig: number[];
+}
+export interface ChipAXS6018RGBVExtendProperty extends ChipAXS6018RGBVExtendPropertyBase {
+  '@_xsi:type'?: 'ChipAXS6018RGBVExtendProperty';
+}
+export interface ChipAXS6018RGBVExtendPropertyEncoded extends ChipAXS6018RGBVExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipAXS6018RGBVExtendProperty';
+}

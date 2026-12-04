@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipCFD465AExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipCFD465AExtendPropertyBase: t.Type<
+  ChipCFD465AExtendPropertyBase,
+  ChipCFD465AExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.partial({
@@ -58,11 +62,65 @@ export const ChipCFD465AExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCFD456A.decompiled.cs:111
  */
-export const ChipCFD465AExtendProperty = t.intersection(
+export const ChipCFD465AExtendProperty: t.Type<
+  ChipCFD465AExtendProperty,
+  ChipCFD465AExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipCFD465AExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipCFD465AExtendProperty') }),
   ],
   'ChipCFD465AExtendProperty',
 );
-export interface ChipCFD465AExtendProperty extends t.TypeOf<typeof ChipCFD465AExtendProperty> {}
+export interface ChipCFD465AExtendPropertyBase extends ChipBaseExtendPropey {
+  ChipLibVersion?: number;
+  FirstRegValue?: number;
+  SecondRegValue?: number;
+  ThirdRegValue?: number;
+  FourthRegValue?: number;
+  FifthRegValue?: number;
+  LowAshImport?: number;
+  ScanNumSetting?: number;
+  CurrentGain?: number;
+  LineBlankStrength?: number;
+  LineBlankStrengthModel?: boolean;
+  CouplingStrengthAdjust?: number;
+  OpenTestPointAdjust?: number;
+  CouplingOptimizationEn?: boolean;
+  CouplingOptimizationEnModel?: number;
+  CouplingRangeAdjust?: number;
+  PerDriverEnable?: boolean;
+  SetGrayLevel?: number;
+  OpenProtectEnable?: boolean;
+  ScanMode?: number;
+  DoubleEnableds?: boolean;
+  OpenSpeed?: number;
+  CurrentGear?: number;
+  LowGrayCompsentionStrength?: number;
+  OpenDynamicTestEnable?: boolean;
+  AwakeSetting?: number;
+  KneePointSetting?: number;
+  GCLKInsideDouble?: boolean;
+  DynaEneagry?: boolean;
+  LineBlankTimer?: number;
+  ChoiceRgb?: number;
+  KeepPlaceI?: number;
+  DriverModel?: number;
+  DriverModelTimer?: number;
+  OpenSave?: number;
+  KeepPlaceII?: number;
+  LowAshplay?: number;
+  DynaClock?: boolean;
+  ChoiceRgbAB?: number;
+  LowAshPaySetting?: number;
+  Delay?: number;
+  SRAMSetting?: number;
+  PrintDataSetting?: number;
+  KeepPlaceIV?: number;
+}
+export type ChipCFD465AExtendPropertyBaseEncoded = ChipCFD465AExtendPropertyBase;
+export interface ChipCFD465AExtendProperty extends ChipCFD465AExtendPropertyBase {
+  '@_xsi:type'?: 'ChipCFD465AExtendProperty';
+}
+export type ChipCFD465AExtendPropertyEncoded = ChipCFD465AExtendProperty;

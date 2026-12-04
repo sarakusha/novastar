@@ -1,9 +1,19 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipMBI5759CustomExtendProperty } from './ChipMBI5759CustomExtendProperty'; // import
-import { ChipMBI5759GRGBExtendProperty } from './ChipMBI5759GRGBExtendProperty'; // import
-export const ChipMBI5759ExtendPropertyBase = t.intersection(
+import {
+  ChipMBI5759CustomExtendProperty,
+  ChipMBI5759CustomExtendPropertyEncoded,
+} from './ChipMBI5759CustomExtendProperty'; // import
+import {
+  ChipMBI5759GRGBExtendProperty,
+  ChipMBI5759GRGBExtendPropertyEncoded,
+} from './ChipMBI5759GRGBExtendProperty'; // import
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipMBI5759ExtendPropertyBase: t.Type<
+  ChipMBI5759ExtendPropertyBase,
+  ChipMBI5759ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -25,14 +35,38 @@ export const ChipMBI5759ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMBI5759.decompiled.cs:1512
  */
-export const ChipMBI5759ExtendProperty = t.intersection(
+export const ChipMBI5759ExtendProperty: t.Type<
+  ChipMBI5759ExtendProperty,
+  ChipMBI5759ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipMBI5759ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipMBI5759ExtendProperty') }),
   ],
   'ChipMBI5759ExtendProperty',
 );
-export interface ChipMBI5759ExtendProperty extends t.TypeOf<typeof ChipMBI5759ExtendProperty> {
+export interface ChipMBI5759ExtendPropertyBase extends ChipBaseExtendPropey {
   GRGBExtendProperty?: ChipMBI5759GRGBExtendProperty;
   CustomExtendProperty?: ChipMBI5759CustomExtendProperty;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  IsAdvancedMode: boolean;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+}
+export interface ChipMBI5759ExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  GRGBExtendProperty?: ChipMBI5759GRGBExtendPropertyEncoded;
+  CustomExtendProperty?: ChipMBI5759CustomExtendPropertyEncoded;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  IsAdvancedMode: boolean;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+}
+export interface ChipMBI5759ExtendProperty extends ChipMBI5759ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipMBI5759ExtendProperty';
+}
+export interface ChipMBI5759ExtendPropertyEncoded extends ChipMBI5759ExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipMBI5759ExtendProperty';
 }

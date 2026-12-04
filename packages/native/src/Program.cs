@@ -329,8 +329,43 @@ namespace gen
         }
         */
 
-        private static string GetBaseTypeT(string baseType, IEnumerable<string> types) =>
-            types.Contains(baseType) ? baseType : $"{baseType}Base";
+        // A byte[] uses a base64 string on the wire. Other arrays use the item codec.
+        private static string ModelFieldType(TypeSyntax type, bool encoded,
+            ICollection<string> enums, ISet<string> modelNames)
+        {
+            if (type is ArrayTypeSyntax array)
+                return GetTypeName(array.ElementType) == "byte"
+                    ? encoded ? "string" : "Uint8Array"
+                    : $"{ModelFieldType(array.ElementType, encoded, enums, modelNames)}[]";
+            if (type is GenericNameSyntax generic)
+            {
+                var arguments = generic.TypeArgumentList.Arguments;
+                var first = ModelFieldType(arguments[0], encoded, enums, modelNames);
+                return generic.Identifier.ValueText switch
+                {
+                    "List" => $"{first}[]",
+                    "Dictionary" => $"Record<{first}, {ModelFieldType(arguments[1], encoded, enums, modelNames)}>",
+                    _ => throw new ArgumentException($"Unsupported model field type {type}")
+                };
+            }
+
+            var name = GetTypeName(type);
+            if (enums.Contains(name)) return encoded ? $"keyof typeof {name}Enum" : $"{name}Enum";
+
+            return name switch
+            {
+                "byte" or "sbyte" or "short" or "ushort" or "int" or "uint" or "float" or "double" => "number",
+                "ulong" => "bigint",
+                "bool" => "boolean",
+                "string" or "decimal" or "Color" or "DayOfWeek" => "string",
+                "DateTime" => encoded ? "string" : "Date",
+                "Point" => encoded ? "`${bigint}, ${bigint}`" : "common.Point",
+                "object" => "Record<string, unknown>",
+                _ when encoded && modelNames.Contains(name) => $"{name}Encoded",
+                _ when encoded => $"t.OutputOf<typeof {name}>",
+                _ => name
+            };
+        }
 
         private static IDictionary<string, string> GetPrivateInitializers(TypeDeclarationSyntax node)
         {
@@ -367,7 +402,8 @@ namespace gen
         }
 
         private static ICollection<string> GenType(string outDir, TypeDeclarationSyntax node,
-            ICollection<string> baseClasses, ICollection<string> enums)
+            IReadOnlyDictionary<string, string> parents, ISet<string> familyRoots, ISet<string> modelNames,
+            ISet<string> identicalModels, ICollection<string> enums)
         {
             var privateInits = GetPrivateInitializers(node);
             var fieldsCollector = new FieldsCollector(node);
@@ -379,8 +415,13 @@ namespace gen
             var className = node.Identifier.ValueText;
             var lines = new List<(string line, string comment)> { ("import * as t from 'io-ts';\n", null) };
 
-            var baseTypes = GetBaseTypes(node).Where(baseClasses.Contains).ToArray();
-            var imports = GetImports(node).Union(baseTypes)
+            var isModel = modelNames.Contains(className);
+            parents.TryGetValue(className, out var parent);
+            // Derived classes inherit untagged fields, never the parent's literal xsi:type.
+            var parentFields = parent == null || familyRoots.Contains(parent) ? parent : $"{parent}Base";
+            var fieldsModel = parent == null ? className : $"{className}Base";
+            var annotation = isModel ? $": t.Type<{fieldsModel}, {fieldsModel}Encoded, unknown>" : "";
+            var imports = GetImports(node)
                 .Distinct()
                 .OrderBy(i => i, StringComparer.Ordinal)
                 .Where(typeName => typeName is not ("Color" or "DayOfWeek" or "Point")).ToArray();
@@ -391,14 +432,18 @@ namespace gen
             }
 
             lines.Add(($"\nimport * as common from '../lib/common';\n", null));
-            lines.AddRange(imports.Select(external =>
-                ((string line, string comment))(
-                    $"import {{ {(baseTypes.Contains(external) && GetBaseTypeT(external, baseClasses) != external ? $"{GetBaseTypeT(external, baseClasses)}, {external}" : (enums.Contains(external) ? $"{external}, {external}Enum" : external))} }} from './{external}'; // import",
-                    null)));
-            if (baseTypes.Length > 0)
-                lines.Add((
-                    $"export const {className}Base = t.intersection([\n  {string.Join(",\n  ", baseTypes.Select(super => GetBaseTypeT(super, baseClasses)))},\n  t.partial({{",
-                    null));
+            foreach (var external in imports)
+            {
+                var names = enums.Contains(external) ? $"{external}, {external}Enum"
+                    : isModel && modelNames.Contains(external) ? $"{external}, {external}Encoded" : external;
+                var module = familyRoots.Contains(external) ? $"unions/{external}" : external;
+                lines.Add(($"import {{ {names} }} from './{module}'; // import", null));
+            }
+            if (parent != null)
+            {
+                lines.Add(($"import {{ {parentFields}, {parentFields}Encoded }} from './{parent}';", null));
+                lines.Add(($"export const {fieldsModel}{annotation} = t.intersection([\n  {parentFields},\n  t.partial({{", null));
+            }
             else
             {
                 lines.AddRange(GetLocationComment(outDir,
@@ -407,11 +452,12 @@ namespace gen
                     "@category Codecs"
                 ));
 
-                lines.Add(($"export const {className} = t.partial({{", null));
+                lines.Add(($"export const {className}{annotation} = t.partial({{", null));
             }
 
             bool importMaxValue = false;
             var interfaceProps = new List<string>();
+            var encodedProps = new List<string>();
             foreach (var member in fieldsCollector.Fields)
             {
                 var name = GetName(member);
@@ -421,7 +467,7 @@ namespace gen
                 var typeName = GetTypeName(type);
                 var mixedType = GetMixedType(typeName);
                 var initializer = GetInitializer(member);
-                var isRequired = initializer != null && initializer.Kind() == SyntaxKind.EqualsValueClause;
+                var isRequired = initializer != null && !initializer.Value.IsKind(SyntaxKind.NullLiteralExpression);
                 if (isRequired)
                 {
                     var value = initializer.Value;
@@ -463,6 +509,7 @@ namespace gen
 
                             }
 
+                            isRequired = typeName != "byte";
                             if (size.StartsWith("MaxValue.")) importMaxValue = true;
                             sb.Append(
                                 typeName == "byte"
@@ -490,6 +537,7 @@ namespace gen
 
                             if (generic?.Identifier.ValueText == "Dictionary")
                             {
+                                isRequired = false;
                                 var valueType = GetMixedType(GetTypeName(generic.TypeArgumentList.Arguments[1]));
 //                                 sb.Append($"t.record(t.string, {valueType}),");
                                 sb.Append($"t.record({mixedType}, {valueType}),");
@@ -517,6 +565,7 @@ namespace gen
                                 sb.Append(
                                 $"{Common("withDefault")}({mixedType}, {GetDefaultValue(value.ToString(), typeName)}),");
                             } else {
+                                isRequired = false;
                                 sb.Append($"{mixedType},");
                             }
                             break;
@@ -527,6 +576,7 @@ namespace gen
                     switch (type.Kind())
                     {
                         case SyntaxKind.ArrayType:
+                            isRequired = typeName != "byte";
                             sb.Append(typeName == "byte"
                                 ? $"{Common("Base64")},"
                                 : $"{Common("XMLArray")}({mixedType}, '{typeName}'),");
@@ -536,6 +586,7 @@ namespace gen
                             switch (generic.Identifier.ValueText)
                             {
                                 case "List":
+                                    isRequired = true;
                                     sb.Append($"{Common("XMLArray")}({mixedType}, '{typeName}'),");
                                     break;
                                 case "Dictionary":
@@ -575,7 +626,13 @@ namespace gen
                     }
                 }
 
-                if (type.Kind() == SyntaxKind.IdentifierName &&
+                if (isModel)
+                {
+                    var prefix = $"{name}{(isRequired ? "" : "?")}: ";
+                    interfaceProps.Add(prefix + ModelFieldType(type, false, enums, modelNames));
+                    encodedProps.Add(prefix + ModelFieldType(type, true, enums, modelNames));
+                }
+                else if (type.Kind() == SyntaxKind.IdentifierName &&
                     typeName is not ("Color" or "DayOfWeek" or "Point" or "DateTime"))
                 {
                     interfaceProps.Add(
@@ -586,7 +643,7 @@ namespace gen
                     $"#{member.GetLocation().GetLineSpan().StartLinePosition.Line}"));
             }
 
-            if (baseTypes.Length > 0)
+            if (parent != null)
             {
                 lines.Add(($"}})], '{className}Base');\n", null));
                 lines.AddRange(GetLocationComment(outDir,
@@ -595,7 +652,7 @@ namespace gen
                     "@category Codecs"
                 ));
                 lines.Add((
-                    $"export const {className} = t.intersection([\n  {className}Base,\n  t.partial({{ '@_xsi:type': t.literal('{className}')}}),\n], '{className}');\n",
+                    $"export const {className}: t.Type<{className}, {className}Encoded, unknown> = t.intersection([\n  {className}Base,\n  t.partial({{ '@_xsi:type': t.literal('{className}')}}),\n], '{className}');\n",
                     null));
             }
             else
@@ -614,10 +671,27 @@ namespace gen
                 lines.Insert(index, ("import MaxValue from './MaxValue';", null));
             }
 
-//             lines.Add(($"export type {className} = {Common("Id")}<t.TypeOf<typeof {className}>>;\n", null));
-            lines.Add((
-                $"export interface {className} extends t.TypeOf<typeof {className}> {{ {string.Join(", ", interfaceProps)} }}\n",
-                null));
+            if (isModel)
+            {
+                var extends = parent == null ? "" : $" extends {parentFields}";
+                var extendsEncoded = parent == null ? "" : $" extends {parentFields}Encoded";
+                lines.Add(($"export interface {fieldsModel}{extends} {{ {string.Join("; ", interfaceProps)} }}", null));
+                var sameShape = (parent == null || identicalModels.Contains(parent)) && interfaceProps.SequenceEqual(encodedProps);
+                if (sameShape) identicalModels.Add(className);
+                lines.Add((sameShape
+                    ? $"export type {fieldsModel}Encoded = {fieldsModel};"
+                    : $"export interface {fieldsModel}Encoded{extendsEncoded} {{ {string.Join("; ", encodedProps)} }}", null));
+                if (parent != null)
+                {
+                    var tag = $"{{ '@_xsi:type'?: '{className}' }}";
+                    lines.Add(($"export interface {className} extends {fieldsModel} {tag}", null));
+                    lines.Add((sameShape
+                        ? $"export type {className}Encoded = {className};"
+                        : $"export interface {className}Encoded extends {fieldsModel}Encoded {tag}", null));
+                }
+            }
+            else
+                lines.Add(($"export interface {className} extends t.TypeOf<typeof {className}> {{ {string.Join(", ", interfaceProps)} }}\n", null));
             using StreamWriter file = new(Path.Join(outDir, $"{className}.ts"));
             // WriteLine($"GenType {className}");
             foreach (var line in AlignComments(lines))
@@ -1398,27 +1472,57 @@ namespace gen
             var enums = enumsCollector.Enums.Select(item => item.Identifier.ValueText != "OldChipType" ? item.Identifier.ValueText : "ChipType").ToArray();
             var emittedTypes = new HashSet<string>(enums) { "AddressMapping" };
 
-            void GenDeepType(TypeDeclarationSyntax node, ICollection<string> baseClasses,
-                ICollection<string> enums)
+            // The Chip plug-ins also define some XML models from the DataClass assembly.
+            // Resolve those names to the serialization declarations, independently of directory order.
+            static IOrderedEnumerable<TypeDeclarationSyntax> OrderModels(IEnumerable<TypeDeclarationSyntax> nodes) =>
+                nodes.OrderByDescending(node => Path.GetFileName(node.SyntaxTree.FilePath) == "Nova.LCT.GigabitSystem.DataClass.decompiled.cs")
+                    .ThenBy(node => node.SyntaxTree.FilePath, StringComparer.Ordinal)
+                    .ThenBy(node => node.SpanStart);
+
+            var serializable = OrderModels(classesCollector.SerializableClasses).ToArray();
+            var candidates = OrderModels(classesCollector.Classes.Where(node => node.BaseList != null)).ToArray();
+            var parents = new Dictionary<string, string>();
+            var familyRoots = new HashSet<string>();
+            var map = new Dictionary<string, ICollection<string>>();
+            var derived = new List<TypeDeclarationSyntax>();
+            // Discover the complete hierarchy before emitting a model or one of its field types.
+            for (var level = serializable.Select(node => node.Identifier.ValueText).ToHashSet(); level.Count > 0;)
+            {
+                var next = new HashSet<string>();
+                foreach (var node in candidates)
+                {
+                    var parent = GetBaseTypes(node).FirstOrDefault(level.Contains);
+                    var name = node.Identifier.ValueText;
+                    if (parent == null || !parents.TryAdd(name, parent)) continue;
+                    derived.Add(node);
+                    next.Add(name);
+                    if (!map.TryGetValue(parent, out var members))
+                    {
+                        familyRoots.Add(parent);
+                        map[parent] = members = new SortedSet<string>(StringComparer.Ordinal);
+                    }
+                    members.Add(name);
+                    map[name] = members;
+                }
+                level = next;
+            }
+
+            var modelNames = map.Keys.ToHashSet();
+            var identicalModels = new HashSet<string>();
+            var knownClasses = serializable.Concat(derived).ToArray();
+            var knownNames = knownClasses.Select(node => node.Identifier.ValueText).ToHashSet();
+            void GenDeepType(TypeDeclarationSyntax node)
             {
                 var typeName = node.Identifier.ValueText;
-
-                index.Add(typeName);
-                emittedTypes.Add(typeName);
-                var imports = GenType(outDir, node, baseClasses, enums);
-                var extras = imports.Where(item => !baseClasses.Contains(item));
-                foreach (var extra in extras)
+                if (!emittedTypes.Add(typeName)) return;
+                if (!modelNames.Contains(typeName)) index.Add(typeName);
+                var imports = GenType(outDir, node, parents, familyRoots, modelNames, identicalModels, enums);
+                foreach (var extra in imports)
                 {
-                    if (emittedTypes.Contains(extra)) continue;
+                    if (knownNames.Contains(extra) || emittedTypes.Contains(extra)) continue;
                     var found = classesCollector.Classes.SingleOrDefault(item => item.Identifier.ValueText == extra);
-                    if (found == null)
-                    {
-                        WriteLine($"WARNING: Type {extra} not found");
-                    }
-                    else
-                    {
-                        GenDeepType(found, baseClasses, enums);
-                    }
+                    if (found == null) WriteLine($"WARNING: Type {extra} not found");
+                    else GenDeepType(found);
                 }
             }
 
@@ -1428,59 +1532,31 @@ namespace gen
                 index.Add(node.Identifier.ValueText);
             }
 
-            var baseClasses = classesCollector.SerializableClasses.Select(node => node.Identifier.ValueText)
-                .ToArray();
+            foreach (var node in knownClasses) GenDeepType(node);
 
-            foreach (var node in classesCollector.SerializableClasses) GenDeepType(node, baseClasses, enums);
-
-            var map = new Dictionary<string, ICollection<string>>();
-            for (var super = baseClasses; super.Length > 0;)
-            {
-                var subs = classesCollector.Classes
-                    .Select(node => (node, GetBaseTypes(node).Intersect(super).FirstOrDefault()))
-                    .Where(tuple => tuple.Item2 != null).ToArray();
-
-                super = subs.Select(tuple => tuple.node.Identifier.ValueText).ToArray();
-                foreach (var (node, _) in subs) GenDeepType(node, baseClasses, enums);
-
-                foreach (var (child, parent) in subs)
-                {
-                    if (parent != null)
-                    {
-                        var typeName = child.Identifier.ValueText;
-                        if (map.ContainsKey(parent))
-                            map[parent].Add(typeName);
-                        else
-                            map[parent] = new SortedSet<string>() { typeName };
-                        map[typeName] = map[parent];
-                        index.Remove(parent);
-                        index.Remove(typeName);
-                    }
-                }
-            }
-
-            var unions = map.Values.Distinct().Select(value => map.First(tuple => tuple.Value.Equals(value))).ToArray();
-            if (unions.Length > 0)
+            if (familyRoots.Count > 0)
             {
                 var unionDir = Path.Join(outDir, "unions");
                 if (!Directory.Exists(unionDir)) Directory.CreateDirectory(unionDir);
                 using StreamWriter unionsFile = new(Path.Join(unionDir, "index.ts"));
-                // indexFile.WriteLine("export * from './unions';");
                 index.Add("unions");
-                unionsFile.WriteLine("// Automatically generated ");
-                unionsFile.WriteLine("import * as t from 'io-ts';\n");
-                unionsFile.WriteLine(string.Join(Environment.NewLine, unions.SelectMany(pair => pair.Value)
-                    .Select(typeName => $"import {{{typeName}}} from '../{typeName}';")));
-                unionsFile.WriteLine(
-                    $"export type {{{string.Join($",{Environment.NewLine}", unions.SelectMany(pair => pair.Value))}}};");
-                foreach (var (key, value) in unions)
+                unionsFile.WriteLine("// Automatically generated");
+                foreach (var key in familyRoots.OrderBy(name => name, StringComparer.Ordinal))
                 {
-                    unionsFile.WriteLine($"export type {key} = {string.Join(" | ", value)};");
-                    unionsFile.WriteLine($"export const {key} = t.union([");
-                    unionsFile.WriteLine(string.Join(Environment.NewLine, value.Select((v) => $"  {v},")));
-                    // unionsFile.WriteLine(string.Join(Environment.NewLine, value.Select((v, i) => i < 210 ? $"  {v},": $"// {v},")));
-                    unionsFile.WriteLine($"], '{key}') as t.Type<{key}, {key}, unknown>;\n");
-                    unionsFile.WriteLine();
+                    var members = map[key];
+                    unionsFile.WriteLine($"export * from './{key}';");
+                    using StreamWriter family = new(Path.Join(unionDir, $"{key}.ts"));
+                    family.WriteLine("// Automatically generated");
+                    family.WriteLine("import type * as t from 'io-ts';");
+                    family.WriteLine("import { xmlSubtypeUnion, type XMLSubtype, type XMLSubtypeOutput } from '../../lib/common';");
+                    family.WriteLine($"import {{ {key} as Base }} from '../{key}';");
+                    foreach (var member in members)
+                        family.WriteLine($"import {{ {member} }} from '../{member}';");
+                    family.WriteLine($"export type {{ {string.Join(", ", members)} }};");
+                    family.WriteLine($"const variants = {{ {string.Join(", ", members)} }};");
+                    family.WriteLine($"export type {key} = XMLSubtype<'{key}', typeof Base, typeof variants>;");
+                    family.WriteLine($"export type {key}Encoded = XMLSubtypeOutput<'{key}', typeof Base, typeof variants>;");
+                    family.WriteLine($"export const {key}: t.Type<{key}, {key}Encoded, unknown> = xmlSubtypeUnion('{key}', Base, variants);");
                 }
             }
 

@@ -1,8 +1,15 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipCX5721ExtendProperty } from './ChipCX5721ExtendProperty'; // import
-export const ChipCX5721RGBExtendPropertyBase = t.intersection(
+import {
+  ChipCX5721ExtendProperty,
+  ChipCX5721ExtendPropertyEncoded,
+} from './ChipCX5721ExtendProperty'; // import
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipCX5721RGBExtendPropertyBase: t.Type<
+  ChipCX5721RGBExtendPropertyBase,
+  ChipCX5721RGBExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -38,16 +45,66 @@ export const ChipCX5721RGBExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCX5721.decompiled.cs:278
  */
-export const ChipCX5721RGBExtendProperty = t.intersection(
+export const ChipCX5721RGBExtendProperty: t.Type<
+  ChipCX5721RGBExtendProperty,
+  ChipCX5721RGBExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipCX5721RGBExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipCX5721RGBExtendProperty') }),
   ],
   'ChipCX5721RGBExtendProperty',
 );
-export interface ChipCX5721RGBExtendProperty extends t.TypeOf<typeof ChipCX5721RGBExtendProperty> {
+export interface ChipCX5721RGBExtendPropertyBase extends ChipBaseExtendPropey {
+  REG_LENGTH: number;
   RedProperty?: ChipCX5721ExtendProperty;
   GreenProperty?: ChipCX5721ExtendProperty;
   BlueProperty?: ChipCX5721ExtendProperty;
   VRedProperty?: ChipCX5721ExtendProperty;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  GrayScaleEnhancementEn?: boolean;
+  PartNumRef?: number;
+  ScanCount?: number;
+  GrayCutting64Sections?: number;
+  GradientOptimizationSwitchEn?: boolean;
+  LowGrayHighRef?: number;
+  OpenOrShortMode?: boolean;
+  ShortGrade?: number;
+  OpenGrade?: number;
+  EnableShortMode?: boolean;
+  EnableOpenMode?: boolean;
+  IsAdvancedMode?: boolean;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+}
+export interface ChipCX5721RGBExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  REG_LENGTH: number;
+  RedProperty?: ChipCX5721ExtendPropertyEncoded;
+  GreenProperty?: ChipCX5721ExtendPropertyEncoded;
+  BlueProperty?: ChipCX5721ExtendPropertyEncoded;
+  VRedProperty?: ChipCX5721ExtendPropertyEncoded;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  GrayScaleEnhancementEn?: boolean;
+  PartNumRef?: number;
+  ScanCount?: number;
+  GrayCutting64Sections?: number;
+  GradientOptimizationSwitchEn?: boolean;
+  LowGrayHighRef?: number;
+  OpenOrShortMode?: boolean;
+  ShortGrade?: number;
+  OpenGrade?: number;
+  EnableShortMode?: boolean;
+  EnableOpenMode?: boolean;
+  IsAdvancedMode?: boolean;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+}
+export interface ChipCX5721RGBExtendProperty extends ChipCX5721RGBExtendPropertyBase {
+  '@_xsi:type'?: 'ChipCX5721RGBExtendProperty';
+}
+export interface ChipCX5721RGBExtendPropertyEncoded extends ChipCX5721RGBExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipCX5721RGBExtendProperty';
 }

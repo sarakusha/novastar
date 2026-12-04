@@ -1,8 +1,12 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
 import { ScanType, ScanTypeEnum } from './ScanType'; // import
-export const ChipFM6565CEExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipFM6565CEExtendPropertyBase: t.Type<
+  ChipFM6565CEExtendPropertyBase,
+  ChipFM6565CEExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -43,13 +47,76 @@ export const ChipFM6565CEExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipFM6565CE.decompiled.cs:44
  */
-export const ChipFM6565CEExtendProperty = t.intersection(
+export const ChipFM6565CEExtendProperty: t.Type<
+  ChipFM6565CEExtendProperty,
+  ChipFM6565CEExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipFM6565CEExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipFM6565CEExtendProperty') }),
   ],
   'ChipFM6565CEExtendProperty',
 );
-export interface ChipFM6565CEExtendProperty extends t.TypeOf<typeof ChipFM6565CEExtendProperty> {
+export interface ChipFM6565CEExtendPropertyBase extends ChipBaseExtendPropey {
+  RegValue: number[];
+  FirstRegValue?: number;
+  SecondRegValue?: number;
+  LowAshUniformity?: number;
+  ShadowEliminationLevel?: number;
+  ShadowEliminationTime?: number;
+  LowAshColorCompensation?: number;
+  TheFirstSweepDarkCompensation?: number;
+  FineTuningTheFirstSweepDarkCompensationEnable?: boolean;
+  TheFirstLineSlantsDarkCompensationTime?: number;
+  CouplingToAdjust?: number;
+  EnableCouplingToAdjust?: boolean;
+  CouplingEnhancedMode?: boolean;
+  CrossCouplingToAdjust?: number;
+  SlowlyOpening?: number;
+  KneeVoltage?: number;
+  Gain?: number;
+  EnergySavingMode?: number;
   ScanType?: ScanTypeEnum;
+  RefreshTheNumberOfClusters?: number;
+  SubFields?: number;
+  GclkNum?: number;
+  EnableToRemoveBadPoints?: boolean;
+  GclkFreqP?: number;
+  GclkFreqM?: number;
+  GclkFreqN?: number;
+}
+export interface ChipFM6565CEExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RegValue: number[];
+  FirstRegValue?: number;
+  SecondRegValue?: number;
+  LowAshUniformity?: number;
+  ShadowEliminationLevel?: number;
+  ShadowEliminationTime?: number;
+  LowAshColorCompensation?: number;
+  TheFirstSweepDarkCompensation?: number;
+  FineTuningTheFirstSweepDarkCompensationEnable?: boolean;
+  TheFirstLineSlantsDarkCompensationTime?: number;
+  CouplingToAdjust?: number;
+  EnableCouplingToAdjust?: boolean;
+  CouplingEnhancedMode?: boolean;
+  CrossCouplingToAdjust?: number;
+  SlowlyOpening?: number;
+  KneeVoltage?: number;
+  Gain?: number;
+  EnergySavingMode?: number;
+  ScanType?: keyof typeof ScanTypeEnum;
+  RefreshTheNumberOfClusters?: number;
+  SubFields?: number;
+  GclkNum?: number;
+  EnableToRemoveBadPoints?: boolean;
+  GclkFreqP?: number;
+  GclkFreqM?: number;
+  GclkFreqN?: number;
+}
+export interface ChipFM6565CEExtendProperty extends ChipFM6565CEExtendPropertyBase {
+  '@_xsi:type'?: 'ChipFM6565CEExtendProperty';
+}
+export interface ChipFM6565CEExtendPropertyEncoded extends ChipFM6565CEExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipFM6565CEExtendProperty';
 }

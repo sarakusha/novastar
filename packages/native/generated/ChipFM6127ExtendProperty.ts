@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipFM6127ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipFM6127ExtendPropertyBase: t.Type<
+  ChipFM6127ExtendPropertyBase,
+  ChipFM6127ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -35,11 +39,40 @@ export const ChipFM6127ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipFM6127.decompiled.cs:2808
  */
-export const ChipFM6127ExtendProperty = t.intersection(
+export const ChipFM6127ExtendProperty: t.Type<
+  ChipFM6127ExtendProperty,
+  ChipFM6127ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipFM6127ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipFM6127ExtendProperty') }),
   ],
   'ChipFM6127ExtendProperty',
 );
-export interface ChipFM6127ExtendProperty extends t.TypeOf<typeof ChipFM6127ExtendProperty> {}
+export interface ChipFM6127ExtendPropertyBase extends ChipBaseExtendPropey {
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  RedRegValueConfigFirst: number;
+  GreenRegValueConfigFirst: number;
+  BlueRegValueConfigFirst: number;
+  VRedRegValueConfigFirst: number;
+  RedRegValueConfigSecond: number;
+  GreenRegValueConfigSecond: number;
+  BlueRegValueConfigSecond: number;
+  VRedRegValueConfigSecond: number;
+  RedRegValueConfigThird: number;
+  GreenRegValueConfigThird: number;
+  BlueRegValueConfigThird: number;
+  VRedRegValueConfigThird: number;
+  RedRegValueConfigFourth: number;
+  GreenRegValueConfigFourth: number;
+  BlueRegValueConfigFourth: number;
+  VRedRegValueConfigFourth: number;
+  IsAdvancedMode: boolean;
+}
+export type ChipFM6127ExtendPropertyBaseEncoded = ChipFM6127ExtendPropertyBase;
+export interface ChipFM6127ExtendProperty extends ChipFM6127ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipFM6127ExtendProperty';
+}
+export type ChipFM6127ExtendPropertyEncoded = ChipFM6127ExtendProperty;

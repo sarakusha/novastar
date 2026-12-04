@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipDP3246ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipDP3246ExtendPropertyBase: t.Type<
+  ChipDP3246ExtendPropertyBase,
+  ChipDP3246ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.partial({
@@ -26,11 +30,33 @@ export const ChipDP3246ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipDP3246.decompiled.cs:4618
  */
-export const ChipDP3246ExtendProperty = t.intersection(
+export const ChipDP3246ExtendProperty: t.Type<
+  ChipDP3246ExtendProperty,
+  ChipDP3246ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipDP3246ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipDP3246ExtendProperty') }),
   ],
   'ChipDP3246ExtendProperty',
 );
-export interface ChipDP3246ExtendProperty extends t.TypeOf<typeof ChipDP3246ExtendProperty> {}
+export interface ChipDP3246ExtendPropertyBase extends ChipBaseExtendPropey {
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  FirstRegValue?: number;
+  SecondRegValue?: number;
+  ThirdRegValue?: number;
+  FourthRegValue?: number;
+  GammaSmoothingLevel?: number;
+  CurrentGain?: number;
+  ConstantCurrentOutputInflectionPointGrade?: number;
+  ShadowEliminationLevelEnable?: boolean;
+  ShadowEliminationLevel?: number;
+  ErrorCurrentGain?: number;
+}
+export type ChipDP3246ExtendPropertyBaseEncoded = ChipDP3246ExtendPropertyBase;
+export interface ChipDP3246ExtendProperty extends ChipDP3246ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipDP3246ExtendProperty';
+}
+export type ChipDP3246ExtendPropertyEncoded = ChipDP3246ExtendProperty;

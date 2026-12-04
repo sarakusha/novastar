@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipAXP020RGBVExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipAXP020RGBVExtendPropertyBase: t.Type<
+  ChipAXP020RGBVExtendPropertyBase,
+  ChipAXP020RGBVExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -34,13 +38,39 @@ export const ChipAXP020RGBVExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.Chip_AXP020.decompiled.cs:41
  */
-export const ChipAXP020RGBVExtendProperty = t.intersection(
+export const ChipAXP020RGBVExtendProperty: t.Type<
+  ChipAXP020RGBVExtendProperty,
+  ChipAXP020RGBVExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipAXP020RGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipAXP020RGBVExtendProperty') }),
   ],
   'ChipAXP020RGBVExtendProperty',
 );
-export interface ChipAXP020RGBVExtendProperty extends t.TypeOf<
-  typeof ChipAXP020RGBVExtendProperty
-> {}
+export interface ChipAXP020RGBVExtendPropertyBase extends ChipBaseExtendPropey {
+  RegValue: number[];
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  FirstRegisterAddr?: number;
+  ThirdDataLen?: number;
+  ThirdDataStartIndex?: number;
+  ThirdRegisterAddr?: number;
+  IsAdvancedMode?: boolean;
+  IsOpenChannelCheck?: boolean;
+  T1H?: number;
+  T0H?: number;
+  OneCodeCycle?: number;
+  BrightnessControl?: number;
+  InterType?: number;
+  InterSpeed?: number;
+  ColorOfBit?: number;
+}
+export type ChipAXP020RGBVExtendPropertyBaseEncoded = ChipAXP020RGBVExtendPropertyBase;
+export interface ChipAXP020RGBVExtendProperty extends ChipAXP020RGBVExtendPropertyBase {
+  '@_xsi:type'?: 'ChipAXP020RGBVExtendProperty';
+}
+export type ChipAXP020RGBVExtendPropertyEncoded = ChipAXP020RGBVExtendProperty;

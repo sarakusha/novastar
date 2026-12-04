@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipTLC6983ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipTLC6983ExtendPropertyBase: t.Type<
+  ChipTLC6983ExtendPropertyBase,
+  ChipTLC6983ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.partial({
@@ -60,11 +64,110 @@ export const ChipTLC6983ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipTLC6983.decompiled.cs:2696
  */
-export const ChipTLC6983ExtendProperty = t.intersection(
+export const ChipTLC6983ExtendProperty: t.Type<
+  ChipTLC6983ExtendProperty,
+  ChipTLC6983ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipTLC6983ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipTLC6983ExtendProperty') }),
   ],
   'ChipTLC6983ExtendProperty',
 );
-export interface ChipTLC6983ExtendProperty extends t.TypeOf<typeof ChipTLC6983ExtendProperty> {}
+export interface ChipTLC6983ExtendPropertyBase extends ChipBaseExtendPropey {
+  RegisterArray?: Uint8Array;
+  RegArrayUI?: Uint8Array;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  IsPowerSavingMode1?: boolean;
+  PowerSavingMode2?: number;
+  IsBadPoints?: boolean;
+  RLowGrayGradientAdj?: number;
+  GLowGrayGradientAdj?: number;
+  BLowGrayGradientAdj?: number;
+  RLowGrayBrightCompensation?: number;
+  GLowGrayBrightCompensation?: number;
+  BLowGrayBrightCompensation?: number;
+  BlackFieldRegulation?: number;
+  RCouplingParameterAdj1?: number;
+  GCouplingParameterAdj1?: number;
+  BCouplingParameterAdj1?: number;
+  RCouplingParameterAdj2?: number;
+  GCouplingParameterAdj2?: number;
+  BCouplingParameterAdj2?: number;
+  IsRCouplingParameterAdj2?: boolean;
+  IsGCouplingParameterAdj2?: boolean;
+  IsBCouplingParameterAdj2?: boolean;
+  RLowAshColorCastCompensation?: number;
+  GLowAshColorCastCompensation?: number;
+  BLowAshColorCastCompensation?: number;
+  Is256FrameRateMode?: boolean;
+  RGain?: number;
+  GGain?: number;
+  BGain?: number;
+  GlobalGain?: number;
+  ShortDetectionLevel?: number;
+  MaxCurrentValue?: number;
+  RSlowlyOpen?: number;
+  GSlowlyOpen?: number;
+  BSlowlyOpen?: number;
+  RQuickTurnOff?: number;
+  GQuickTurnOff?: number;
+  BQuickTurnOff?: number;
+  FirstLineDarkAdj?: number;
+  IsCouplingParameterAdj3?: boolean;
+  CouplingParameterAdj4?: number;
+  IsCouplingParameterAdj4?: boolean;
+}
+export interface ChipTLC6983ExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RegisterArray?: string;
+  RegArrayUI?: string;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  IsPowerSavingMode1?: boolean;
+  PowerSavingMode2?: number;
+  IsBadPoints?: boolean;
+  RLowGrayGradientAdj?: number;
+  GLowGrayGradientAdj?: number;
+  BLowGrayGradientAdj?: number;
+  RLowGrayBrightCompensation?: number;
+  GLowGrayBrightCompensation?: number;
+  BLowGrayBrightCompensation?: number;
+  BlackFieldRegulation?: number;
+  RCouplingParameterAdj1?: number;
+  GCouplingParameterAdj1?: number;
+  BCouplingParameterAdj1?: number;
+  RCouplingParameterAdj2?: number;
+  GCouplingParameterAdj2?: number;
+  BCouplingParameterAdj2?: number;
+  IsRCouplingParameterAdj2?: boolean;
+  IsGCouplingParameterAdj2?: boolean;
+  IsBCouplingParameterAdj2?: boolean;
+  RLowAshColorCastCompensation?: number;
+  GLowAshColorCastCompensation?: number;
+  BLowAshColorCastCompensation?: number;
+  Is256FrameRateMode?: boolean;
+  RGain?: number;
+  GGain?: number;
+  BGain?: number;
+  GlobalGain?: number;
+  ShortDetectionLevel?: number;
+  MaxCurrentValue?: number;
+  RSlowlyOpen?: number;
+  GSlowlyOpen?: number;
+  BSlowlyOpen?: number;
+  RQuickTurnOff?: number;
+  GQuickTurnOff?: number;
+  BQuickTurnOff?: number;
+  FirstLineDarkAdj?: number;
+  IsCouplingParameterAdj3?: boolean;
+  CouplingParameterAdj4?: number;
+  IsCouplingParameterAdj4?: boolean;
+}
+export interface ChipTLC6983ExtendProperty extends ChipTLC6983ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipTLC6983ExtendProperty';
+}
+export interface ChipTLC6983ExtendPropertyEncoded extends ChipTLC6983ExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipTLC6983ExtendProperty';
+}

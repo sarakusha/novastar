@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipDP3368ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipDP3368ExtendPropertyBase: t.Type<
+  ChipDP3368ExtendPropertyBase,
+  ChipDP3368ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -34,11 +38,39 @@ export const ChipDP3368ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipDP3368.decompiled.cs:4054
  */
-export const ChipDP3368ExtendProperty = t.intersection(
+export const ChipDP3368ExtendProperty: t.Type<
+  ChipDP3368ExtendProperty,
+  ChipDP3368ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipDP3368ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipDP3368ExtendProperty') }),
   ],
   'ChipDP3368ExtendProperty',
 );
-export interface ChipDP3368ExtendProperty extends t.TypeOf<typeof ChipDP3368ExtendProperty> {}
+export interface ChipDP3368ExtendPropertyBase extends ChipBaseExtendPropey {
+  RegValue: number[];
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  EliminateShadowMoment?: number;
+  EliminateShadowTime?: number;
+  CouplingOptimizationCoefficient?: string;
+  GammaSmooth?: number;
+  CurrentGain?: number;
+  CouplingOptimizationOne?: number;
+  CouplingOptimizationEnhance?: boolean;
+  EliminateShadowLevelEnable?: boolean;
+  CouplingOptimizationEnable?: boolean;
+  LowGrayPittingOptimization?: number;
+  LowGrayDisplayEffectEnhance?: boolean;
+  ConstantCurrentOutputInflectPointLevel?: number;
+  EliminateShadowLevel?: number;
+  EliminateShadowLevelEn?: boolean;
+  CouplingOptimizationLevel?: number;
+}
+export type ChipDP3368ExtendPropertyBaseEncoded = ChipDP3368ExtendPropertyBase;
+export interface ChipDP3368ExtendProperty extends ChipDP3368ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipDP3368ExtendProperty';
+}
+export type ChipDP3368ExtendPropertyEncoded = ChipDP3368ExtendProperty;

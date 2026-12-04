@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipDP3263ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipDP3263ExtendPropertyBase: t.Type<
+  ChipDP3263ExtendPropertyBase,
+  ChipDP3263ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -36,11 +40,41 @@ export const ChipDP3263ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipDP3263.decompiled.cs:3032
  */
-export const ChipDP3263ExtendProperty = t.intersection(
+export const ChipDP3263ExtendProperty: t.Type<
+  ChipDP3263ExtendProperty,
+  ChipDP3263ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipDP3263ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipDP3263ExtendProperty') }),
   ],
   'ChipDP3263ExtendProperty',
 );
-export interface ChipDP3263ExtendProperty extends t.TypeOf<typeof ChipDP3263ExtendProperty> {}
+export interface ChipDP3263ExtendPropertyBase extends ChipBaseExtendPropey {
+  REG_LENGTH: number;
+  RegisterArray: number[];
+  FirstRegValue?: number;
+  SecondRegValue?: number;
+  ConstantCurrentOutputInflectionPointGrade?: number;
+  ErrConstantCurrentOutputInflectionPointGrade?: number;
+  LowGreyPittingOptimization?: number;
+  GammaSmoothingLevelCoarse?: number;
+  GammaSmoothingLevelExquisite?: number;
+  GammaSmoothingLevelCoarseEn?: boolean;
+  GammaSmoothingLevelExquisiteEn?: boolean;
+  ShadowEliminationLevelEnable?: boolean;
+  ShadowEliminationLevel?: number;
+  CouplingOptimization?: boolean;
+  CouplingOptimizationLevelEn?: boolean;
+  CouplingOptimizationLevel?: number;
+  CouplingCoefficient7_4?: number;
+  CouplingCoefficient3_0?: number;
+  FailureLEDElimination?: boolean;
+  CurrentGain?: number;
+}
+export type ChipDP3263ExtendPropertyBaseEncoded = ChipDP3263ExtendPropertyBase;
+export interface ChipDP3263ExtendProperty extends ChipDP3263ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipDP3263ExtendProperty';
+}
+export type ChipDP3263ExtendPropertyEncoded = ChipDP3263ExtendProperty;

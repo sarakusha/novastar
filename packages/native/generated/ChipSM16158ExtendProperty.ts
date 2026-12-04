@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipSM16158ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipSM16158ExtendPropertyBase: t.Type<
+  ChipSM16158ExtendPropertyBase,
+  ChipSM16158ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.partial({
@@ -39,11 +43,46 @@ export const ChipSM16158ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:59793
  */
-export const ChipSM16158ExtendProperty = t.intersection(
+export const ChipSM16158ExtendProperty: t.Type<
+  ChipSM16158ExtendProperty,
+  ChipSM16158ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipSM16158ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipSM16158ExtendProperty') }),
   ],
   'ChipSM16158ExtendProperty',
 );
-export interface ChipSM16158ExtendProperty extends t.TypeOf<typeof ChipSM16158ExtendProperty> {}
+export interface ChipSM16158ExtendPropertyBase extends ChipBaseExtendPropey {
+  IsAdvancedMode?: boolean;
+  RLowAshImprovement?: number;
+  GLowAshImprovement?: number;
+  BLowAshImprovement?: number;
+  OpenDetection?: boolean;
+  REnableOpenInspection?: boolean;
+  GEnableOpenInspection?: boolean;
+  BEnableOpenInspection?: boolean;
+  RLowAshPitsImprove?: number;
+  GLowAshPitsImprove?: number;
+  BLowAshPitsImprove?: number;
+  RDimInterval?: number;
+  GDimInterval?: number;
+  BDimInterval?: number;
+  RDimCompensation?: number;
+  GDimCompensation?: number;
+  BDimCompensation?: number;
+  RedRegValueConfigFirst?: number;
+  GreenRegValueConfigFirst?: number;
+  BlueRegValueConfigFirst?: number;
+  VRedRegValueConfigFirst?: number;
+  RedRegValueConfigSecond?: number;
+  GreenRegValueConfigSecond?: number;
+  BlueRegValueConfigSecond?: number;
+  VRedRegValueConfigSecond?: number;
+}
+export type ChipSM16158ExtendPropertyBaseEncoded = ChipSM16158ExtendPropertyBase;
+export interface ChipSM16158ExtendProperty extends ChipSM16158ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipSM16158ExtendProperty';
+}
+export type ChipSM16158ExtendPropertyEncoded = ChipSM16158ExtendProperty;

@@ -1,9 +1,16 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipMBI5264ExtendProperty } from './ChipMBI5264ExtendProperty'; // import
+import {
+  ChipMBI5264ExtendProperty,
+  ChipMBI5264ExtendPropertyEncoded,
+} from './ChipMBI5264ExtendProperty'; // import
 import { PointDetectParameter } from './PointDetectParameter'; // import
-export const ChipMBI5264RGBVExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipMBI5264RGBVExtendPropertyBase: t.Type<
+  ChipMBI5264RGBVExtendPropertyBase,
+  ChipMBI5264RGBVExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -14,7 +21,7 @@ export const ChipMBI5264RGBVExtendPropertyBase = t.intersection(
       GreenProperty: ChipMBI5264ExtendProperty, // #5830
       BlueProperty: ChipMBI5264ExtendProperty, // #5832
       VRedProperty: ChipMBI5264ExtendProperty, // #5834
-      PointDetectParameter: PointDetectParameter, // #5850
+      PointDetectParameter, // #5850
       IsUseNewModule: common.Bool, // #5852
       ChipLibVersion: common.UInt8, // #5854
       FailureLEDElimination: common.Bool, // #5856
@@ -45,19 +52,78 @@ export const ChipMBI5264RGBVExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMBI5264.decompiled.cs:5817
  */
-export const ChipMBI5264RGBVExtendProperty = t.intersection(
+export const ChipMBI5264RGBVExtendProperty: t.Type<
+  ChipMBI5264RGBVExtendProperty,
+  ChipMBI5264RGBVExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipMBI5264RGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipMBI5264RGBVExtendProperty') }),
   ],
   'ChipMBI5264RGBVExtendProperty',
 );
-export interface ChipMBI5264RGBVExtendProperty extends t.TypeOf<
-  typeof ChipMBI5264RGBVExtendProperty
-> {
+export interface ChipMBI5264RGBVExtendPropertyBase extends ChipBaseExtendPropey {
+  REG_LENGTH: number;
   RedProperty?: ChipMBI5264ExtendProperty;
   GreenProperty?: ChipMBI5264ExtendProperty;
   BlueProperty?: ChipMBI5264ExtendProperty;
   VRedProperty?: ChipMBI5264ExtendProperty;
-  PointDetectParameter: PointDetectParameter;
+  PointDetectParameter?: PointDetectParameter;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  FailureLEDElimination?: boolean;
+  GclkAddedNumer?: number;
+  SubField?: number;
+  GrayDepth?: number;
+  ScanCount?: number;
+  CompsentionTime?: number;
+  GradientTransitionOptimizationTime?: number;
+  M?: number;
+  N?: number;
+  Div?: number;
+  IsAdvancedMode?: boolean;
+  IsGrayEnhncedMode?: boolean;
+  DefaultRegisterType?: number;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  FirstRegisterAddr?: number;
+  ThirdDataLen?: number;
+}
+export interface ChipMBI5264RGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  REG_LENGTH: number;
+  RedProperty?: ChipMBI5264ExtendPropertyEncoded;
+  GreenProperty?: ChipMBI5264ExtendPropertyEncoded;
+  BlueProperty?: ChipMBI5264ExtendPropertyEncoded;
+  VRedProperty?: ChipMBI5264ExtendPropertyEncoded;
+  PointDetectParameter?: t.OutputOf<typeof PointDetectParameter>;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  FailureLEDElimination?: boolean;
+  GclkAddedNumer?: number;
+  SubField?: number;
+  GrayDepth?: number;
+  ScanCount?: number;
+  CompsentionTime?: number;
+  GradientTransitionOptimizationTime?: number;
+  M?: number;
+  N?: number;
+  Div?: number;
+  IsAdvancedMode?: boolean;
+  IsGrayEnhncedMode?: boolean;
+  DefaultRegisterType?: number;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  FirstRegisterAddr?: number;
+  ThirdDataLen?: number;
+}
+export interface ChipMBI5264RGBVExtendProperty extends ChipMBI5264RGBVExtendPropertyBase {
+  '@_xsi:type'?: 'ChipMBI5264RGBVExtendProperty';
+}
+export interface ChipMBI5264RGBVExtendPropertyEncoded extends ChipMBI5264RGBVExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipMBI5264RGBVExtendProperty';
 }

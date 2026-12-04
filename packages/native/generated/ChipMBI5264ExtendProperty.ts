@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipMBI5264ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipMBI5264ExtendPropertyBase: t.Type<
+  ChipMBI5264ExtendPropertyBase,
+  ChipMBI5264ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -39,11 +43,44 @@ export const ChipMBI5264ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMBI5264.decompiled.cs:5510
  */
-export const ChipMBI5264ExtendProperty = t.intersection(
+export const ChipMBI5264ExtendProperty: t.Type<
+  ChipMBI5264ExtendProperty,
+  ChipMBI5264ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipMBI5264ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipMBI5264ExtendProperty') }),
   ],
   'ChipMBI5264ExtendProperty',
 );
-export interface ChipMBI5264ExtendProperty extends t.TypeOf<typeof ChipMBI5264ExtendProperty> {}
+export interface ChipMBI5264ExtendPropertyBase extends ChipBaseExtendPropey {
+  REG_LENGTH: number;
+  RegisterArray: number[];
+  DarkBlockCompensationOne?: number;
+  DarkBlockCompensationOneEn?: boolean;
+  DarkBlockCompensationTwo?: number;
+  DarkBlockCompensationThree?: number;
+  FirstSweepElimination?: number;
+  FirstSweepEliminationEn?: boolean;
+  UnderEliminateGhost?: number;
+  GrayHorizontalStripesEliminateEn?: boolean;
+  StaggeredChannels?: number;
+  ChannelsStartSpeed?: number;
+  ChannelsCloseSpeed?: number;
+  KneeVoltage?: number;
+  LowAshColorCastCompensation?: number;
+  AdvancedRLowAshColorCastCompensation1?: number;
+  AdvancedRLowAshColorCastCompensation2?: number;
+  AdvancedRLowAshColorCastCompensation3?: number;
+  GradientCompensationEnable?: boolean;
+  LowAshUniformityImproved1?: number;
+  LowAshUniformityImproved2?: number;
+  DislodgeBadPointsGrade?: number;
+  CurrentGain?: number;
+}
+export type ChipMBI5264ExtendPropertyBaseEncoded = ChipMBI5264ExtendPropertyBase;
+export interface ChipMBI5264ExtendProperty extends ChipMBI5264ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipMBI5264ExtendProperty';
+}
+export type ChipMBI5264ExtendPropertyEncoded = ChipMBI5264ExtendProperty;

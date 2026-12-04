@@ -27,7 +27,7 @@ import {
   saveSourceFile,
   withDefaultKey,
 } from './common';
-import makeTransformer, { UnionMap } from './transformer';
+import makeTransformer from './transformer';
 
 const hasExportKeyword = (st: VariableStatement): boolean =>
   Boolean(st.modifiers?.findIndex(mod => mod.kind === SyntaxKind.ExportKeyword) !== -1);
@@ -57,44 +57,6 @@ const buffers: Record<string, number> = {};
 const config = getTSConfig();
 
 const program = ts.createProgram(files, config);
-
-const parseUnions = (): UnionMap => {
-  const pathname = path.join(dir, 'unions', 'index.ts');
-  const source = program.getSourceFile(pathname);
-  if (!source) throw new TypeError(`File not found: ${pathname}`);
-  const stats = source.statements
-    .filter(ts.isVariableStatement)
-    .filter(stat => stat.modifiers?.find(mod => mod.kind === SyntaxKind.ExportKeyword));
-  return Object.fromEntries(
-    stats
-      .map(stat => {
-        const {
-          declarationList: {
-            declarations: [decl],
-          },
-        } = stat;
-        const { initializer, name } = decl;
-        if (!initializer || !ts.isIdentifier(name) || !ts.isCallExpression(initializer))
-          return undefined;
-        const {
-          expression,
-          arguments: [arr],
-        } = initializer;
-        if (
-          !ts.isPropertyAccessExpression(expression) ||
-          expression.name.escapedText !== 'union' ||
-          !ts.isArrayLiteralExpression(arr)
-        )
-          return undefined;
-        const baseTypeName = name.escapedText.toString();
-        const derivedNames = arr.elements
-          .filter(ts.isIdentifier)
-          .map(({ escapedText }) => escapedText.toString());
-        return [baseTypeName, derivedNames];
-      })
-      .filter(notEmpty)
-  );
-};
 
 function countWithDefaults(initializers: ts.Expression[]): void {
   initializers
@@ -228,19 +190,12 @@ const updateBufferInitializer = (prop: PropertyAssignment): PropertyAssignment =
   return prop;
 };
 
-const unions: UnionMap = parseUnions();
-
 const writes = files
-  .filter(
-    filename =>
-      !['AddressMapping.ts', 'unions.ts', 'SingleRefreshRateParam.ts'].includes(
-        path.basename(filename)
-      )
-  )
+  .filter(filename => path.basename(filename) !== 'AddressMapping.ts')
   .flatMap(sourceName => {
     const source = program.getSourceFile(sourceName);
     if (!source) throw new Error(`Missing TypeScript source: ${sourceName}`);
-    const transformer = makeTransformer(updateWithDefault, updateBufferInitializer, unions);
+    const transformer = makeTransformer(updateWithDefault, updateBufferInitializer);
     const result = ts.transform(source, [transformer], config);
     if (result.diagnostics?.length) {
       const messages = result.diagnostics.map(d => ts.flattenDiagnosticMessageText(d.messageText, '\n'));

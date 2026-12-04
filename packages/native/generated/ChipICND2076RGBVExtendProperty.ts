@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipICND2076RGBVExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipICND2076RGBVExtendPropertyBase: t.Type<
+  ChipICND2076RGBVExtendPropertyBase,
+  ChipICND2076RGBVExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -74,13 +78,79 @@ export const ChipICND2076RGBVExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND2076.decompiled.cs:51
  */
-export const ChipICND2076RGBVExtendProperty = t.intersection(
+export const ChipICND2076RGBVExtendProperty: t.Type<
+  ChipICND2076RGBVExtendProperty,
+  ChipICND2076RGBVExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipICND2076RGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipICND2076RGBVExtendProperty') }),
   ],
   'ChipICND2076RGBVExtendProperty',
 );
-export interface ChipICND2076RGBVExtendProperty extends t.TypeOf<
-  typeof ChipICND2076RGBVExtendProperty
-> {}
+export interface ChipICND2076RGBVExtendPropertyBase extends ChipBaseExtendPropey {
+  REG_LENGTH: number;
+  RegisterList: bigint[];
+  IsUseNewModule?: boolean;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+  RShadowEliminationLevel?: number;
+  GShadowEliminationLevel?: number;
+  BShadowEliminationLevel?: number;
+  RShadowEliminationTime?: number;
+  GShadowEliminationTime?: number;
+  BShadowEliminationTime?: number;
+  LowAshuniformity?: number;
+  RLowGrayOffset?: number;
+  GLowGrayOffset?: number;
+  BLowGrayOffset?: number;
+  RFirstLineDarkCompsentionTime?: number;
+  GFirstLineDarkCompsentionTime?: number;
+  BFirstLineDarkCompsentionTime?: number;
+  RLowGrayFirstLineDarkCompsention?: number;
+  GLowGrayFirstLineDarkCompsention?: number;
+  BLowGrayFirstLineDarkCompsention?: number;
+  RLowGrayFirstLineDarkCompsentionFineTuning?: number;
+  GLowGrayFirstLineDarkCompsentionFineTuning?: number;
+  BLowGrayFirstLineDarkCompsentionFineTuning?: number;
+  RLowGrayFirstLineDarkCompsentionEn?: boolean;
+  GLowGrayFirstLineDarkCompsentionEn?: boolean;
+  BLowGrayFirstLineDarkCompsentionEn?: boolean;
+  CouplingAdjustEnhacneModeEn?: boolean;
+  CouplingOptimizationOne?: number;
+  RCouplingOptimizationTwoEn?: boolean;
+  GCouplingOptimizationTwoEn?: boolean;
+  BCouplingOptimizationTwoEn?: boolean;
+  RCouplingOptimizationTwo?: number;
+  GCouplingOptimizationTwo?: number;
+  BCouplingOptimizationTwo?: number;
+  RSlowlyOpen?: number;
+  GSlowlyOpen?: number;
+  BSlowlyOpen?: number;
+  RKneePointVoltage?: number;
+  GKneePointVoltage?: number;
+  BKneePointVoltage?: number;
+  RCurrentGain?: number;
+  GCurrentGain?: number;
+  BCurrentGain?: number;
+  RCurrentAmplitude?: number;
+  GCurrentAmplitude?: number;
+  BCurrentAmplitude?: number;
+  IsAdvancedMode?: boolean;
+  GclkNumPerScan?: number;
+  ScanCount?: number;
+  RefNumPerVs?: number;
+  GclkFreqP?: number;
+  GclkFreqM?: number;
+  GclkFreqN?: number;
+  RRemovePointCurrentAmplitude: number;
+  GRemovePointCurrentAmplitude: number;
+  BRemovePointCurrentAmplitude: number;
+  FailureEliminationEn?: boolean;
+}
+export type ChipICND2076RGBVExtendPropertyBaseEncoded = ChipICND2076RGBVExtendPropertyBase;
+export interface ChipICND2076RGBVExtendProperty extends ChipICND2076RGBVExtendPropertyBase {
+  '@_xsi:type'?: 'ChipICND2076RGBVExtendProperty';
+}
+export type ChipICND2076RGBVExtendPropertyEncoded = ChipICND2076RGBVExtendProperty;

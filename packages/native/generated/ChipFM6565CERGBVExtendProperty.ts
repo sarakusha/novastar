@@ -1,9 +1,16 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipFM6565CEExtendProperty } from './ChipFM6565CEExtendProperty'; // import
+import {
+  ChipFM6565CEExtendProperty,
+  ChipFM6565CEExtendPropertyEncoded,
+} from './ChipFM6565CEExtendProperty'; // import
 import { ScanType, ScanTypeEnum } from './ScanType'; // import
-export const ChipFM6565CERGBVExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipFM6565CERGBVExtendPropertyBase: t.Type<
+  ChipFM6565CERGBVExtendPropertyBase,
+  ChipFM6565CERGBVExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -41,19 +48,70 @@ export const ChipFM6565CERGBVExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipFM6565CE.decompiled.cs:505
  */
-export const ChipFM6565CERGBVExtendProperty = t.intersection(
+export const ChipFM6565CERGBVExtendProperty: t.Type<
+  ChipFM6565CERGBVExtendProperty,
+  ChipFM6565CERGBVExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipFM6565CERGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipFM6565CERGBVExtendProperty') }),
   ],
   'ChipFM6565CERGBVExtendProperty',
 );
-export interface ChipFM6565CERGBVExtendProperty extends t.TypeOf<
-  typeof ChipFM6565CERGBVExtendProperty
-> {
+export interface ChipFM6565CERGBVExtendPropertyBase extends ChipBaseExtendPropey {
+  REG_LENGTH: number;
   RedProperty?: ChipFM6565CEExtendProperty;
   GreenProperty?: ChipFM6565CEExtendProperty;
   BlueProperty?: ChipFM6565CEExtendProperty;
   VRedProperty?: ChipFM6565CEExtendProperty;
+  GclkNum?: number;
+  RefNumPerVs?: number;
+  SubField?: number;
   ScanType?: ScanTypeEnum;
+  GclkFreqP?: number;
+  GclkFreqM?: number;
+  GclkFreqN?: number;
+  IsAdvancedMode?: boolean;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  FirstRegisterAddr?: number;
+  SecondDataLen?: number;
+  SecondStartIndex?: number;
+  SecondRegisterAddr?: number;
+}
+export interface ChipFM6565CERGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  REG_LENGTH: number;
+  RedProperty?: ChipFM6565CEExtendPropertyEncoded;
+  GreenProperty?: ChipFM6565CEExtendPropertyEncoded;
+  BlueProperty?: ChipFM6565CEExtendPropertyEncoded;
+  VRedProperty?: ChipFM6565CEExtendPropertyEncoded;
+  GclkNum?: number;
+  RefNumPerVs?: number;
+  SubField?: number;
+  ScanType?: keyof typeof ScanTypeEnum;
+  GclkFreqP?: number;
+  GclkFreqM?: number;
+  GclkFreqN?: number;
+  IsAdvancedMode?: boolean;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  FirstRegisterAddr?: number;
+  SecondDataLen?: number;
+  SecondStartIndex?: number;
+  SecondRegisterAddr?: number;
+}
+export interface ChipFM6565CERGBVExtendProperty extends ChipFM6565CERGBVExtendPropertyBase {
+  '@_xsi:type'?: 'ChipFM6565CERGBVExtendProperty';
+}
+export interface ChipFM6565CERGBVExtendPropertyEncoded extends ChipFM6565CERGBVExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipFM6565CERGBVExtendProperty';
 }

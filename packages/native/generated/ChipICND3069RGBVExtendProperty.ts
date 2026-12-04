@@ -1,9 +1,16 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipICND3069ExtendProperty } from './ChipICND3069ExtendProperty'; // import
+import {
+  ChipICND3069ExtendProperty,
+  ChipICND3069ExtendPropertyEncoded,
+} from './ChipICND3069ExtendProperty'; // import
 import { ScanType, ScanTypeEnum } from './ScanType'; // import
-export const ChipICND3069RGBVExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipICND3069RGBVExtendPropertyBase: t.Type<
+  ChipICND3069RGBVExtendPropertyBase,
+  ChipICND3069RGBVExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.partial({
@@ -40,19 +47,72 @@ export const ChipICND3069RGBVExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND3069.decompiled.cs:5006
  */
-export const ChipICND3069RGBVExtendProperty = t.intersection(
+export const ChipICND3069RGBVExtendProperty: t.Type<
+  ChipICND3069RGBVExtendProperty,
+  ChipICND3069RGBVExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipICND3069RGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipICND3069RGBVExtendProperty') }),
   ],
   'ChipICND3069RGBVExtendProperty',
 );
-export interface ChipICND3069RGBVExtendProperty extends t.TypeOf<
-  typeof ChipICND3069RGBVExtendProperty
-> {
+export interface ChipICND3069RGBVExtendPropertyBase extends ChipBaseExtendPropey {
   RedProperty?: ChipICND3069ExtendProperty;
   BlueProperty?: ChipICND3069ExtendProperty;
   GreenProperty?: ChipICND3069ExtendProperty;
   VRedProperty?: ChipICND3069ExtendProperty;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  RefNumPerVs?: number;
+  SubField?: number;
   ScanType?: ScanTypeEnum;
+  SaveSetSubfieldByMySelfToConfigfile?: boolean;
+  GclkFreqP?: number;
+  GclkFreqM?: number;
+  DisplayGrayQ?: number;
+  GclkNumberEn?: boolean;
+  ToCalcBrightEffectWith0x09BitSevenToFour?: number;
+  ToCalcBrightEffectWith0x09BitTwoToZero?: number;
+  IsAdvancedMode?: boolean;
+  BadPointEnhanceMode?: number;
+  BadPixelGainR?: number;
+  BadPixelGainG?: number;
+  BadPixelGainB?: number;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+  IrefGain?: number;
+}
+export interface ChipICND3069RGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RedProperty?: ChipICND3069ExtendPropertyEncoded;
+  BlueProperty?: ChipICND3069ExtendPropertyEncoded;
+  GreenProperty?: ChipICND3069ExtendPropertyEncoded;
+  VRedProperty?: ChipICND3069ExtendPropertyEncoded;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  RefNumPerVs?: number;
+  SubField?: number;
+  ScanType?: keyof typeof ScanTypeEnum;
+  SaveSetSubfieldByMySelfToConfigfile?: boolean;
+  GclkFreqP?: number;
+  GclkFreqM?: number;
+  DisplayGrayQ?: number;
+  GclkNumberEn?: boolean;
+  ToCalcBrightEffectWith0x09BitSevenToFour?: number;
+  ToCalcBrightEffectWith0x09BitTwoToZero?: number;
+  IsAdvancedMode?: boolean;
+  BadPointEnhanceMode?: number;
+  BadPixelGainR?: number;
+  BadPixelGainG?: number;
+  BadPixelGainB?: number;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+  IrefGain?: number;
+}
+export interface ChipICND3069RGBVExtendProperty extends ChipICND3069RGBVExtendPropertyBase {
+  '@_xsi:type'?: 'ChipICND3069RGBVExtendProperty';
+}
+export interface ChipICND3069RGBVExtendPropertyEncoded extends ChipICND3069RGBVExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipICND3069RGBVExtendProperty';
 }

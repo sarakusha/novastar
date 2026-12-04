@@ -1,8 +1,12 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipC8325ExtendProperty } from './ChipC8325ExtendProperty'; // import
-export const ChipC8325RGBVExtendPropertyBase = t.intersection(
+import { ChipC8325ExtendProperty, ChipC8325ExtendPropertyEncoded } from './ChipC8325ExtendProperty'; // import
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipC8325RGBVExtendPropertyBase: t.Type<
+  ChipC8325RGBVExtendPropertyBase,
+  ChipC8325RGBVExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.partial({
@@ -37,16 +41,68 @@ export const ChipC8325RGBVExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipC8325.decompiled.cs:2659
  */
-export const ChipC8325RGBVExtendProperty = t.intersection(
+export const ChipC8325RGBVExtendProperty: t.Type<
+  ChipC8325RGBVExtendProperty,
+  ChipC8325RGBVExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipC8325RGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipC8325RGBVExtendProperty') }),
   ],
   'ChipC8325RGBVExtendProperty',
 );
-export interface ChipC8325RGBVExtendProperty extends t.TypeOf<typeof ChipC8325RGBVExtendProperty> {
+export interface ChipC8325RGBVExtendPropertyBase extends ChipBaseExtendPropey {
   RedProperty?: ChipC8325ExtendProperty;
   GreenProperty?: ChipC8325ExtendProperty;
   BlueProperty?: ChipC8325ExtendProperty;
   VRedProperty?: ChipC8325ExtendProperty;
+  SubField?: number;
+  GrayDepth?: number;
+  GclkSelection?: number;
+  IsAdvancedMode?: boolean;
+  IsUseNewModule?: boolean;
+  SpecialDataLen?: number;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  FirstRegisterAddr?: number;
+  SecondDataLen?: number;
+  SecondStartIndex?: number;
+  SecondRegisterAddr?: number;
+  ThirdDataLen?: number;
+  ThirdDataStartIndex?: number;
+  ThirdRegisterAddr?: number;
+  FourthDataLen?: number;
+  FourthStartIndex?: number;
+  FourthRegisterAddr?: number;
+}
+export interface ChipC8325RGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RedProperty?: ChipC8325ExtendPropertyEncoded;
+  GreenProperty?: ChipC8325ExtendPropertyEncoded;
+  BlueProperty?: ChipC8325ExtendPropertyEncoded;
+  VRedProperty?: ChipC8325ExtendPropertyEncoded;
+  SubField?: number;
+  GrayDepth?: number;
+  GclkSelection?: number;
+  IsAdvancedMode?: boolean;
+  IsUseNewModule?: boolean;
+  SpecialDataLen?: number;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  FirstRegisterAddr?: number;
+  SecondDataLen?: number;
+  SecondStartIndex?: number;
+  SecondRegisterAddr?: number;
+  ThirdDataLen?: number;
+  ThirdDataStartIndex?: number;
+  ThirdRegisterAddr?: number;
+  FourthDataLen?: number;
+  FourthStartIndex?: number;
+  FourthRegisterAddr?: number;
+}
+export interface ChipC8325RGBVExtendProperty extends ChipC8325RGBVExtendPropertyBase {
+  '@_xsi:type'?: 'ChipC8325RGBVExtendProperty';
+}
+export interface ChipC8325RGBVExtendPropertyEncoded extends ChipC8325RGBVExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipC8325RGBVExtendProperty';
 }

@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipMY9366ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipMY9366ExtendPropertyBase: t.Type<
+  ChipMY9366ExtendPropertyBase,
+  ChipMY9366ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -36,11 +40,41 @@ export const ChipMY9366ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:62857
  */
-export const ChipMY9366ExtendProperty = t.intersection(
+export const ChipMY9366ExtendProperty: t.Type<
+  ChipMY9366ExtendProperty,
+  ChipMY9366ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipMY9366ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipMY9366ExtendProperty') }),
   ],
   'ChipMY9366ExtendProperty',
 );
-export interface ChipMY9366ExtendProperty extends t.TypeOf<typeof ChipMY9366ExtendProperty> {}
+export interface ChipMY9366ExtendPropertyBase extends ChipBaseExtendPropey {
+  RFirstScancompensation?: number;
+  GFirstScancompensation?: number;
+  BFirstScancompensation?: number;
+  VRFirstScancompensation?: number;
+  RSmallAdjust?: number;
+  GSmallAdjust?: number;
+  BSmallAdjust?: number;
+  VRSmallAdjust?: number;
+  RCurrentCompensation?: boolean;
+  GCurrentCompensation?: boolean;
+  BCurrentCompensation?: boolean;
+  VRCurrentCompensation?: boolean;
+  RLowGrayValue?: number;
+  GLowGrayValue?: number;
+  BLowGrayValue?: number;
+  VRLowGrayValue?: number;
+  RIsClearGhost: boolean;
+  GIsClearGhost: boolean;
+  BIsClearGhost: boolean;
+  VRIsClearGhost: boolean;
+}
+export type ChipMY9366ExtendPropertyBaseEncoded = ChipMY9366ExtendPropertyBase;
+export interface ChipMY9366ExtendProperty extends ChipMY9366ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipMY9366ExtendProperty';
+}
+export type ChipMY9366ExtendPropertyEncoded = ChipMY9366ExtendProperty;

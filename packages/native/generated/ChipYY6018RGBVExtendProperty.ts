@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipYY6018RGBVExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipYY6018RGBVExtendPropertyBase: t.Type<
+  ChipYY6018RGBVExtendPropertyBase,
+  ChipYY6018RGBVExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.partial({
@@ -65,13 +69,120 @@ export const ChipYY6018RGBVExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipYY6018.decompiled.cs:240
  */
-export const ChipYY6018RGBVExtendProperty = t.intersection(
+export const ChipYY6018RGBVExtendProperty: t.Type<
+  ChipYY6018RGBVExtendProperty,
+  ChipYY6018RGBVExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipYY6018RGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipYY6018RGBVExtendProperty') }),
   ],
   'ChipYY6018RGBVExtendProperty',
 );
-export interface ChipYY6018RGBVExtendProperty extends t.TypeOf<
-  typeof ChipYY6018RGBVExtendProperty
-> {}
+export interface ChipYY6018RGBVExtendPropertyBase extends ChipBaseExtendPropey {
+  FirstRegData?: Uint8Array;
+  SecondRegData?: Uint8Array;
+  ThirdRegData?: Uint8Array;
+  FourthRegData?: Uint8Array;
+  SixthRegData?: Uint8Array;
+  SeventhRegData?: Uint8Array;
+  IsUseNewModule?: boolean;
+  LowGrayCompsention?: number;
+  FirstLineDark?: number;
+  LineShadowEliminationStrength?: number;
+  ColumnShadowEliminationStrength?: number;
+  PreFilledMode?: number;
+  GrayMode?: number;
+  DCM_M?: number;
+  DCM_D?: number;
+  WeightValueConfig?: Uint8Array;
+  RedOpenDischargeEn?: boolean;
+  GreenOpenDischargeEn?: boolean;
+  BlueOpenDischargeEn?: boolean;
+  WhiteOpenDischargeEn?: boolean;
+  RedResistanceValue?: number;
+  GreenResistanceValue?: number;
+  BlueResistanceValue?: number;
+  AlgorithmSelect?: number;
+  PARI?: number;
+  PAR2?: number;
+  LEDStyle?: number;
+  SynMode?: number;
+  ICLKDIVNum?: number;
+  ISYNCNUM?: number;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  FirstRegisterAddr?: number;
+  SecondDataLen?: number;
+  SecondStartIndex?: number;
+  SecondRegisterAddr?: number;
+  ThirdDataLen?: number;
+  ThirdDataStartIndex?: number;
+  ThirdRegisterAddr?: number;
+  FourthDataLen?: number;
+  FourthStartIndex?: number;
+  FourthRegisterAddr?: number;
+  SixthDataLen?: number;
+  SixthStartIndex?: number;
+  SixthRegisterAddr?: number;
+  SeventhDataLen?: number;
+  SeventhStartIndex?: number;
+  SeventhRegisterAddr?: number;
+}
+export interface ChipYY6018RGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  FirstRegData?: string;
+  SecondRegData?: string;
+  ThirdRegData?: string;
+  FourthRegData?: string;
+  SixthRegData?: string;
+  SeventhRegData?: string;
+  IsUseNewModule?: boolean;
+  LowGrayCompsention?: number;
+  FirstLineDark?: number;
+  LineShadowEliminationStrength?: number;
+  ColumnShadowEliminationStrength?: number;
+  PreFilledMode?: number;
+  GrayMode?: number;
+  DCM_M?: number;
+  DCM_D?: number;
+  WeightValueConfig?: string;
+  RedOpenDischargeEn?: boolean;
+  GreenOpenDischargeEn?: boolean;
+  BlueOpenDischargeEn?: boolean;
+  WhiteOpenDischargeEn?: boolean;
+  RedResistanceValue?: number;
+  GreenResistanceValue?: number;
+  BlueResistanceValue?: number;
+  AlgorithmSelect?: number;
+  PARI?: number;
+  PAR2?: number;
+  LEDStyle?: number;
+  SynMode?: number;
+  ICLKDIVNum?: number;
+  ISYNCNUM?: number;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  FirstRegisterAddr?: number;
+  SecondDataLen?: number;
+  SecondStartIndex?: number;
+  SecondRegisterAddr?: number;
+  ThirdDataLen?: number;
+  ThirdDataStartIndex?: number;
+  ThirdRegisterAddr?: number;
+  FourthDataLen?: number;
+  FourthStartIndex?: number;
+  FourthRegisterAddr?: number;
+  SixthDataLen?: number;
+  SixthStartIndex?: number;
+  SixthRegisterAddr?: number;
+  SeventhDataLen?: number;
+  SeventhStartIndex?: number;
+  SeventhRegisterAddr?: number;
+}
+export interface ChipYY6018RGBVExtendProperty extends ChipYY6018RGBVExtendPropertyBase {
+  '@_xsi:type'?: 'ChipYY6018RGBVExtendProperty';
+}
+export interface ChipYY6018RGBVExtendPropertyEncoded extends ChipYY6018RGBVExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipYY6018RGBVExtendProperty';
+}

@@ -1,8 +1,12 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
 import { ScanType, ScanTypeEnum } from './ScanType'; // import
-export const ChipICND2153SExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipICND2153SExtendPropertyBase: t.Type<
+  ChipICND2153SExtendPropertyBase,
+  ChipICND2153SExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -44,13 +48,78 @@ export const ChipICND2153SExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND2153S.decompiled.cs:450
  */
-export const ChipICND2153SExtendProperty = t.intersection(
+export const ChipICND2153SExtendProperty: t.Type<
+  ChipICND2153SExtendProperty,
+  ChipICND2153SExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipICND2153SExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipICND2153SExtendProperty') }),
   ],
   'ChipICND2153SExtendProperty',
 );
-export interface ChipICND2153SExtendProperty extends t.TypeOf<typeof ChipICND2153SExtendProperty> {
+export interface ChipICND2153SExtendPropertyBase extends ChipBaseExtendPropey {
+  RegValue: number[];
+  ShadowEliminationLevel?: number;
+  ShadowEliminationTime?: number;
+  LowAshUniformity?: number;
+  TheFirstSweepDarkCompensation?: number;
+  TheFirstLineSlantsDarkCompensationTime?: number;
+  LowAshColorCompensation?: number;
+  CrossCouplingToAdjust?: number;
+  CouplingToAdjust?: number;
+  CouplingOptimizationSecondEnhance?: boolean;
+  SlowlyOpening?: number;
+  SlowlyOpeningEnhance?: boolean;
+  KneeVoltage?: number;
+  Gain?: number;
+  PicHorOptimization?: boolean;
+  Current?: boolean;
+  EnableToRemoveBadPoints?: boolean;
+  EnableCouplingToAdjust?: boolean;
+  BeginTime?: number;
   ScanType?: ScanTypeEnum;
+  RefreshTheNumberOfClusters?: number;
+  InsertFrameMode?: boolean;
+  GclkNum?: number;
+  EnergySavingMode?: number;
+  GclkFreqP?: number;
+  GclkFreqM?: number;
+  GclkFreqN?: number;
+}
+export interface ChipICND2153SExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RegValue: number[];
+  ShadowEliminationLevel?: number;
+  ShadowEliminationTime?: number;
+  LowAshUniformity?: number;
+  TheFirstSweepDarkCompensation?: number;
+  TheFirstLineSlantsDarkCompensationTime?: number;
+  LowAshColorCompensation?: number;
+  CrossCouplingToAdjust?: number;
+  CouplingToAdjust?: number;
+  CouplingOptimizationSecondEnhance?: boolean;
+  SlowlyOpening?: number;
+  SlowlyOpeningEnhance?: boolean;
+  KneeVoltage?: number;
+  Gain?: number;
+  PicHorOptimization?: boolean;
+  Current?: boolean;
+  EnableToRemoveBadPoints?: boolean;
+  EnableCouplingToAdjust?: boolean;
+  BeginTime?: number;
+  ScanType?: keyof typeof ScanTypeEnum;
+  RefreshTheNumberOfClusters?: number;
+  InsertFrameMode?: boolean;
+  GclkNum?: number;
+  EnergySavingMode?: number;
+  GclkFreqP?: number;
+  GclkFreqM?: number;
+  GclkFreqN?: number;
+}
+export interface ChipICND2153SExtendProperty extends ChipICND2153SExtendPropertyBase {
+  '@_xsi:type'?: 'ChipICND2153SExtendProperty';
+}
+export interface ChipICND2153SExtendPropertyEncoded extends ChipICND2153SExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipICND2153SExtendProperty';
 }

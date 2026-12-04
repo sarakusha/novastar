@@ -1,8 +1,15 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipNT27002SExtendProperty } from './ChipNT27002SExtendProperty'; // import
-export const ChipNT27002SRGBVExtendPropertyBase = t.intersection(
+import {
+  ChipNT27002SExtendProperty,
+  ChipNT27002SExtendPropertyEncoded,
+} from './ChipNT27002SExtendProperty'; // import
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipNT27002SRGBVExtendPropertyBase: t.Type<
+  ChipNT27002SRGBVExtendPropertyBase,
+  ChipNT27002SRGBVExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -81,18 +88,152 @@ export const ChipNT27002SRGBVExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipNT27002S.decompiled.cs:976
  */
-export const ChipNT27002SRGBVExtendProperty = t.intersection(
+export const ChipNT27002SRGBVExtendProperty: t.Type<
+  ChipNT27002SRGBVExtendProperty,
+  ChipNT27002SRGBVExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipNT27002SRGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipNT27002SRGBVExtendProperty') }),
   ],
   'ChipNT27002SRGBVExtendProperty',
 );
-export interface ChipNT27002SRGBVExtendProperty extends t.TypeOf<
-  typeof ChipNT27002SRGBVExtendProperty
-> {
+export interface ChipNT27002SRGBVExtendPropertyBase extends ChipBaseExtendPropey {
+  REG_LENGTH: number;
   RedProperty?: ChipNT27002SExtendProperty;
   GreenProperty?: ChipNT27002SExtendProperty;
   BlueProperty?: ChipNT27002SExtendProperty;
   VRedProperty?: ChipNT27002SExtendProperty;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  ScanType?: number;
+  IsAdvancedMode?: boolean;
+  MyRedGain?: number;
+  RedRangeGain?: number;
+  MyGreenGain?: number;
+  GreenRangeGain?: number;
+  MyBlueGain?: number;
+  BlueRangeGain?: number;
+  GraySteps?: number;
+  GetTrueGraySteps?: number;
+  NO_GCLK?: number;
+  F_gclk?: number;
+  FrameStartTime?: number;
+  ScanBetweenTime?: number;
+  ShadowEliminationTime?: number;
+  PrechargeTime?: number;
+  ScanShadowEliminationTime?: number;
+  ScanOpeningDelayTime?: number;
+  ScanCloseingDelayTime?: number;
+  ScanShadowEliminationVoltage?: number;
+  ShadowEliminationVoltageR?: number;
+  ShadowEliminationVoltageG?: number;
+  ShadowEliminationVoltageB?: number;
+  PulseWidthCompensationR?: number;
+  PulseWidthCompensationG?: number;
+  PulseWidthCompensationB?: number;
+  PrechargeVoltagR?: number;
+  PrechargeVoltagG?: number;
+  PrechargeVoltagB?: number;
+  ColorTemperature1R?: number;
+  ColorTemperature1G?: number;
+  ColorTemperature1B?: number;
+  ColorTemperature2R?: number;
+  ColorTemperature2G?: number;
+  ColorTemperature2B?: number;
+  ColorTemperature3R?: number;
+  ColorTemperature3G?: number;
+  ColorTemperature3B?: number;
+  AbnormalStatePattern?: number;
+  OpenVoltageR?: number;
+  OpenVoltageG?: number;
+  OpenVoltageB?: number;
+  DICOpenDateReplication?: boolean;
+  DICOpenDark?: boolean;
+  SavingMode?: boolean;
+  TemperatureSelevtorEn?: boolean;
+  TemperatureSelevtorLevel?: number;
+  ChannelCloseMode?: number;
+  FileNumber?: number;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  FirstRegisterAddr?: number;
+  SecondDataLen?: number;
+  SecondStartIndex?: number;
+  SecondRegisterAddr?: number;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+}
+export interface ChipNT27002SRGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  REG_LENGTH: number;
+  RedProperty?: ChipNT27002SExtendPropertyEncoded;
+  GreenProperty?: ChipNT27002SExtendPropertyEncoded;
+  BlueProperty?: ChipNT27002SExtendPropertyEncoded;
+  VRedProperty?: ChipNT27002SExtendPropertyEncoded;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  ScanType?: number;
+  IsAdvancedMode?: boolean;
+  MyRedGain?: number;
+  RedRangeGain?: number;
+  MyGreenGain?: number;
+  GreenRangeGain?: number;
+  MyBlueGain?: number;
+  BlueRangeGain?: number;
+  GraySteps?: number;
+  GetTrueGraySteps?: number;
+  NO_GCLK?: number;
+  F_gclk?: number;
+  FrameStartTime?: number;
+  ScanBetweenTime?: number;
+  ShadowEliminationTime?: number;
+  PrechargeTime?: number;
+  ScanShadowEliminationTime?: number;
+  ScanOpeningDelayTime?: number;
+  ScanCloseingDelayTime?: number;
+  ScanShadowEliminationVoltage?: number;
+  ShadowEliminationVoltageR?: number;
+  ShadowEliminationVoltageG?: number;
+  ShadowEliminationVoltageB?: number;
+  PulseWidthCompensationR?: number;
+  PulseWidthCompensationG?: number;
+  PulseWidthCompensationB?: number;
+  PrechargeVoltagR?: number;
+  PrechargeVoltagG?: number;
+  PrechargeVoltagB?: number;
+  ColorTemperature1R?: number;
+  ColorTemperature1G?: number;
+  ColorTemperature1B?: number;
+  ColorTemperature2R?: number;
+  ColorTemperature2G?: number;
+  ColorTemperature2B?: number;
+  ColorTemperature3R?: number;
+  ColorTemperature3G?: number;
+  ColorTemperature3B?: number;
+  AbnormalStatePattern?: number;
+  OpenVoltageR?: number;
+  OpenVoltageG?: number;
+  OpenVoltageB?: number;
+  DICOpenDateReplication?: boolean;
+  DICOpenDark?: boolean;
+  SavingMode?: boolean;
+  TemperatureSelevtorEn?: boolean;
+  TemperatureSelevtorLevel?: number;
+  ChannelCloseMode?: number;
+  FileNumber?: number;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  FirstRegisterAddr?: number;
+  SecondDataLen?: number;
+  SecondStartIndex?: number;
+  SecondRegisterAddr?: number;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+}
+export interface ChipNT27002SRGBVExtendProperty extends ChipNT27002SRGBVExtendPropertyBase {
+  '@_xsi:type'?: 'ChipNT27002SRGBVExtendProperty';
+}
+export interface ChipNT27002SRGBVExtendPropertyEncoded extends ChipNT27002SRGBVExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipNT27002SRGBVExtendProperty';
 }

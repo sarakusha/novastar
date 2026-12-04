@@ -1,8 +1,12 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { Chip5359ExtendProperty } from './Chip5359ExtendProperty'; // import
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const Chip5359RGBExtendPropertyBase = t.intersection(
+import { Chip5359ExtendProperty, Chip5359ExtendPropertyEncoded } from './Chip5359ExtendProperty'; // import
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const Chip5359RGBExtendPropertyBase: t.Type<
+  Chip5359RGBExtendPropertyBase,
+  Chip5359RGBExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -63,15 +67,116 @@ export const Chip5359RGBExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:47496
  */
-export const Chip5359RGBExtendProperty = t.intersection(
+export const Chip5359RGBExtendProperty: t.Type<
+  Chip5359RGBExtendProperty,
+  Chip5359RGBExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     Chip5359RGBExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('Chip5359RGBExtendProperty') }),
   ],
   'Chip5359RGBExtendProperty',
 );
-export interface Chip5359RGBExtendProperty extends t.TypeOf<typeof Chip5359RGBExtendProperty> {
+export interface Chip5359RGBExtendPropertyBase extends ChipBaseExtendPropey {
   RextendProperty?: Chip5359ExtendProperty;
   GextendProperty?: Chip5359ExtendProperty;
   BextendProperty?: Chip5359ExtendProperty;
+  IsAdvancedMode?: boolean;
+  Global1_Register1: number;
+  Global1_Register2: number;
+  Global1_Register3: number;
+  Global2_Register1?: number;
+  Global2_Register2: number;
+  Global2_Register3: number;
+  Global3_Register1?: number;
+  Global3_Register2?: number;
+  Global3_Register3?: number;
+  R1_Register1: number;
+  R1_Register2?: number;
+  R1_Register3?: number;
+  G1_Register1: number;
+  G1_Register2?: number;
+  G1_Register3?: number;
+  B1_Register1: number;
+  B1_Register2?: number;
+  B1_Register3?: number;
+  R2_Register1: number;
+  R2_Register2?: number;
+  R2_Register3: number;
+  G2_Register1: number;
+  G2_Register2?: number;
+  G2_Register3: number;
+  B2_Register1: number;
+  B2_Register2?: number;
+  B2_Register3: number;
+  IstwoWayTransmission?: boolean;
+  IsGhostRemovalEnhance?: boolean;
+  IsSavePower?: boolean;
+  IsSavePowerPlus?: boolean;
+  FineGrade?: number;
+  IsAmplifyCurrent: boolean;
+  GlobalGain?: number;
+  M: number;
+  N: number;
+  Dvi: number;
+  Gclk?: number;
+  ExcessiveTime: number;
+  EnDoubleRefresh?: boolean;
+  IsDoublePower?: boolean;
+  RowChangePoint5359?: number;
+}
+export interface Chip5359RGBExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RextendProperty?: Chip5359ExtendPropertyEncoded;
+  GextendProperty?: Chip5359ExtendPropertyEncoded;
+  BextendProperty?: Chip5359ExtendPropertyEncoded;
+  IsAdvancedMode?: boolean;
+  Global1_Register1: number;
+  Global1_Register2: number;
+  Global1_Register3: number;
+  Global2_Register1?: number;
+  Global2_Register2: number;
+  Global2_Register3: number;
+  Global3_Register1?: number;
+  Global3_Register2?: number;
+  Global3_Register3?: number;
+  R1_Register1: number;
+  R1_Register2?: number;
+  R1_Register3?: number;
+  G1_Register1: number;
+  G1_Register2?: number;
+  G1_Register3?: number;
+  B1_Register1: number;
+  B1_Register2?: number;
+  B1_Register3?: number;
+  R2_Register1: number;
+  R2_Register2?: number;
+  R2_Register3: number;
+  G2_Register1: number;
+  G2_Register2?: number;
+  G2_Register3: number;
+  B2_Register1: number;
+  B2_Register2?: number;
+  B2_Register3: number;
+  IstwoWayTransmission?: boolean;
+  IsGhostRemovalEnhance?: boolean;
+  IsSavePower?: boolean;
+  IsSavePowerPlus?: boolean;
+  FineGrade?: number;
+  IsAmplifyCurrent: boolean;
+  GlobalGain?: number;
+  M: number;
+  N: number;
+  Dvi: number;
+  Gclk?: number;
+  ExcessiveTime: number;
+  EnDoubleRefresh?: boolean;
+  IsDoublePower?: boolean;
+  RowChangePoint5359?: number;
+}
+export interface Chip5359RGBExtendProperty extends Chip5359RGBExtendPropertyBase {
+  '@_xsi:type'?: 'Chip5359RGBExtendProperty';
+}
+export interface Chip5359RGBExtendPropertyEncoded extends Chip5359RGBExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'Chip5359RGBExtendProperty';
 }

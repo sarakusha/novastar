@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipCFD435AExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipCFD435AExtendPropertyBase: t.Type<
+  ChipCFD435AExtendPropertyBase,
+  ChipCFD435AExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.partial({
@@ -44,11 +48,51 @@ export const ChipCFD435AExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCFD435A.decompiled.cs:3779
  */
-export const ChipCFD435AExtendProperty = t.intersection(
+export const ChipCFD435AExtendProperty: t.Type<
+  ChipCFD435AExtendProperty,
+  ChipCFD435AExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipCFD435AExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipCFD435AExtendProperty') }),
   ],
   'ChipCFD435AExtendProperty',
 );
-export interface ChipCFD435AExtendProperty extends t.TypeOf<typeof ChipCFD435AExtendProperty> {}
+export interface ChipCFD435AExtendPropertyBase extends ChipBaseExtendPropey {
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  FirstRegValue?: number;
+  SecondRegValue?: number;
+  ThirdRegValue?: number;
+  FourthRegValue?: number;
+  LowAshEnhanceUniformity?: number;
+  LineBlankStrength?: number;
+  LineBlankEnhanceModeEn?: boolean;
+  CouplingStrengthAdjust?: number;
+  OpenTestPointAdjust?: number;
+  CouplingOptimizationEn?: boolean;
+  LowGrayCompsentionTimeSettingMode?: number;
+  CouplingRangeAdjust?: number;
+  PerDriverEnable?: boolean;
+  OpenProtectEnable?: boolean;
+  ScanMode?: number;
+  CurrentGear?: number;
+  LowGrayCompsentionStrength?: number;
+  OpenDynamicTestEnable?: boolean;
+  CurrentCompsentionEnable?: boolean;
+  ConstantCurrentInflectionPoint?: number;
+  DynamicEnergySavingEn?: boolean;
+  LineEliminationLength?: number;
+  OutputResponse?: number;
+  PerDriverMode?: number;
+  PerDriverTimeSetting?: number;
+  OpentestThresholdValue?: number;
+  LowGrayGoodLevel?: number;
+  SetWeakup?: number;
+}
+export type ChipCFD435AExtendPropertyBaseEncoded = ChipCFD435AExtendPropertyBase;
+export interface ChipCFD435AExtendProperty extends ChipCFD435AExtendPropertyBase {
+  '@_xsi:type'?: 'ChipCFD435AExtendProperty';
+}
+export type ChipCFD435AExtendPropertyEncoded = ChipCFD435AExtendProperty;

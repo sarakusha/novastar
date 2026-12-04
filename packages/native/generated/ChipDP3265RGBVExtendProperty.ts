@@ -1,8 +1,15 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipDP3265ExtendProperty } from './ChipDP3265ExtendProperty'; // import
-export const ChipDP3265RGBVExtendPropertyBase = t.intersection(
+import {
+  ChipDP3265ExtendProperty,
+  ChipDP3265ExtendPropertyEncoded,
+} from './ChipDP3265ExtendProperty'; // import
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipDP3265RGBVExtendPropertyBase: t.Type<
+  ChipDP3265RGBVExtendPropertyBase,
+  ChipDP3265RGBVExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -45,18 +52,80 @@ export const ChipDP3265RGBVExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipDP3265.decompiled.cs:4291
  */
-export const ChipDP3265RGBVExtendProperty = t.intersection(
+export const ChipDP3265RGBVExtendProperty: t.Type<
+  ChipDP3265RGBVExtendProperty,
+  ChipDP3265RGBVExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipDP3265RGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipDP3265RGBVExtendProperty') }),
   ],
   'ChipDP3265RGBVExtendProperty',
 );
-export interface ChipDP3265RGBVExtendProperty extends t.TypeOf<
-  typeof ChipDP3265RGBVExtendProperty
-> {
+export interface ChipDP3265RGBVExtendPropertyBase extends ChipBaseExtendPropey {
+  REG_LENGTH: number;
   RedProperty?: ChipDP3265ExtendProperty;
   GreenProperty?: ChipDP3265ExtendProperty;
   BlueProperty?: ChipDP3265ExtendProperty;
   VRedProperty?: ChipDP3265ExtendProperty;
+  RefreshNumPerVs?: number;
+  RefreshNum: number;
+  MaxRefreshNum: number;
+  LineGclkNum?: number;
+  R?: number;
+  BlackScreenDynamicEnergySaving?: number;
+  HighGrayDataIndependentRefresh?: number;
+  EnableToRemoveBadPoints?: boolean;
+  IsAdvancedMode?: boolean;
+  IsGammaDllMode?: boolean;
+  IsUseNewModule?: boolean;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+  GammaStepSize: number;
+  GammaMaxRatio: number;
+  FourthDataLen?: number;
+  FourthStartIndex?: number;
+  FourthRegisterAddr?: number;
+  ErrRedGain?: number;
+  ErrGreenGain?: number;
+  ErrBlueGain?: number;
+  ErrVRedGain?: number;
+  ChipMemberIndex?: number;
+}
+export interface ChipDP3265RGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  REG_LENGTH: number;
+  RedProperty?: ChipDP3265ExtendPropertyEncoded;
+  GreenProperty?: ChipDP3265ExtendPropertyEncoded;
+  BlueProperty?: ChipDP3265ExtendPropertyEncoded;
+  VRedProperty?: ChipDP3265ExtendPropertyEncoded;
+  RefreshNumPerVs?: number;
+  RefreshNum: number;
+  MaxRefreshNum: number;
+  LineGclkNum?: number;
+  R?: number;
+  BlackScreenDynamicEnergySaving?: number;
+  HighGrayDataIndependentRefresh?: number;
+  EnableToRemoveBadPoints?: boolean;
+  IsAdvancedMode?: boolean;
+  IsGammaDllMode?: boolean;
+  IsUseNewModule?: boolean;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+  GammaStepSize: number;
+  GammaMaxRatio: number;
+  FourthDataLen?: number;
+  FourthStartIndex?: number;
+  FourthRegisterAddr?: number;
+  ErrRedGain?: number;
+  ErrGreenGain?: number;
+  ErrBlueGain?: number;
+  ErrVRedGain?: number;
+  ChipMemberIndex?: number;
+}
+export interface ChipDP3265RGBVExtendProperty extends ChipDP3265RGBVExtendPropertyBase {
+  '@_xsi:type'?: 'ChipDP3265RGBVExtendProperty';
+}
+export interface ChipDP3265RGBVExtendPropertyEncoded extends ChipDP3265RGBVExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipDP3265RGBVExtendProperty';
 }

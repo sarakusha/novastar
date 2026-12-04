@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipCS2017SExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipCS2017SExtendPropertyBase: t.Type<
+  ChipCS2017SExtendPropertyBase,
+  ChipCS2017SExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -25,11 +29,30 @@ export const ChipCS2017SExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCS2017S.decompiled.cs:47
  */
-export const ChipCS2017SExtendProperty = t.intersection(
+export const ChipCS2017SExtendProperty: t.Type<
+  ChipCS2017SExtendProperty,
+  ChipCS2017SExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipCS2017SExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipCS2017SExtendProperty') }),
   ],
   'ChipCS2017SExtendProperty',
 );
-export interface ChipCS2017SExtendProperty extends t.TypeOf<typeof ChipCS2017SExtendProperty> {}
+export interface ChipCS2017SExtendPropertyBase extends ChipBaseExtendPropey {
+  FirstRegistor: number;
+  LineEliminationEnable?: boolean;
+  ShadowEliminationLevel?: number;
+  ResponseSpeed?: number;
+  WorkMode?: number;
+  SetCurrentPosition?: number;
+  InflectionCurrent?: number;
+  DMAWriteMode?: number;
+  CurrentGain?: number;
+}
+export type ChipCS2017SExtendPropertyBaseEncoded = ChipCS2017SExtendPropertyBase;
+export interface ChipCS2017SExtendProperty extends ChipCS2017SExtendPropertyBase {
+  '@_xsi:type'?: 'ChipCS2017SExtendProperty';
+}
+export type ChipCS2017SExtendPropertyEncoded = ChipCS2017SExtendProperty;

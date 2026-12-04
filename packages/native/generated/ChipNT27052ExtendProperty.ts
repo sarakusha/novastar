@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipNT27052ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipNT27052ExtendPropertyBase: t.Type<
+  ChipNT27052ExtendPropertyBase,
+  ChipNT27052ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -51,11 +55,56 @@ export const ChipNT27052ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.Chip_NT27052.decompiled.cs:3051
  */
-export const ChipNT27052ExtendProperty = t.intersection(
+export const ChipNT27052ExtendProperty: t.Type<
+  ChipNT27052ExtendProperty,
+  ChipNT27052ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipNT27052ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipNT27052ExtendProperty') }),
   ],
   'ChipNT27052ExtendProperty',
 );
-export interface ChipNT27052ExtendProperty extends t.TypeOf<typeof ChipNT27052ExtendProperty> {}
+export interface ChipNT27052ExtendPropertyBase extends ChipBaseExtendPropey {
+  REGLENTH: number;
+  RegValue: number[];
+  REMOVEBADPOINTSREGLENGTH: number;
+  RemoveBadPointsRegValue: number[];
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  SavePowerA?: boolean;
+  OpenRodeBlack?: boolean;
+  AUTO_RUN_EN?: boolean;
+  OpenCircuitCheckEnable?: boolean;
+  SleepMode?: boolean;
+  SoftRest?: boolean;
+  SavePowerB?: boolean;
+  LowGrayOptiomize1?: number;
+  CloseTime?: number;
+  PointKnee?: number;
+  LowGrayOptiomize2?: number;
+  LowGrayColour1?: number;
+  LowGrayColour2?: number;
+  VOC?: number;
+  PhaEliTime?: number;
+  BeforeTime?: number;
+  BeforeVolt?: number;
+  LowGrayOptim3?: number;
+  VanishLevel2?: number;
+  VanishLevel1?: number;
+  LowGrayOptim1?: number;
+  LowGrayOptim2?: number;
+  HighGrayOptim1?: number;
+  HighGrayOptim2?: number;
+  CurrentGain?: number;
+  CurrentGain2?: number;
+  CurrentGain1?: number;
+  PRE_CHARGE?: number;
+  PRE_Ghost?: number;
+}
+export type ChipNT27052ExtendPropertyBaseEncoded = ChipNT27052ExtendPropertyBase;
+export interface ChipNT27052ExtendProperty extends ChipNT27052ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipNT27052ExtendProperty';
+}
+export type ChipNT27052ExtendPropertyEncoded = ChipNT27052ExtendProperty;

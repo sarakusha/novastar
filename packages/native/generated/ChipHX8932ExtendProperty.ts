@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipHX8932ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipHX8932ExtendPropertyBase: t.Type<
+  ChipHX8932ExtendPropertyBase,
+  ChipHX8932ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -26,11 +30,31 @@ export const ChipHX8932ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipHX8932.decompiled.cs:2368
  */
-export const ChipHX8932ExtendProperty = t.intersection(
+export const ChipHX8932ExtendProperty: t.Type<
+  ChipHX8932ExtendProperty,
+  ChipHX8932ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipHX8932ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipHX8932ExtendProperty') }),
   ],
   'ChipHX8932ExtendProperty',
 );
-export interface ChipHX8932ExtendProperty extends t.TypeOf<typeof ChipHX8932ExtendProperty> {}
+export interface ChipHX8932ExtendPropertyBase extends ChipBaseExtendPropey {
+  RegisterArray: number[];
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  FirstRegValue?: number;
+  SecondRegValue?: number;
+  CurrentGain?: number;
+  OutputVolt?: number;
+  LowGreyColor?: number;
+  ShadowLevel?: number;
+  Reserved?: number;
+}
+export type ChipHX8932ExtendPropertyBaseEncoded = ChipHX8932ExtendPropertyBase;
+export interface ChipHX8932ExtendProperty extends ChipHX8932ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipHX8932ExtendProperty';
+}
+export type ChipHX8932ExtendPropertyEncoded = ChipHX8932ExtendProperty;

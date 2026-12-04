@@ -1,8 +1,15 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipCS2017ExtendProperty } from './ChipCS2017ExtendProperty'; // import
-export const ChipCS2017RGBVExtendPropertyBase = t.intersection(
+import {
+  ChipCS2017ExtendProperty,
+  ChipCS2017ExtendPropertyEncoded,
+} from './ChipCS2017ExtendProperty'; // import
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipCS2017RGBVExtendPropertyBase: t.Type<
+  ChipCS2017RGBVExtendPropertyBase,
+  ChipCS2017RGBVExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.partial({
@@ -25,18 +32,44 @@ export const ChipCS2017RGBVExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCS2017.decompiled.cs:180
  */
-export const ChipCS2017RGBVExtendProperty = t.intersection(
+export const ChipCS2017RGBVExtendProperty: t.Type<
+  ChipCS2017RGBVExtendProperty,
+  ChipCS2017RGBVExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipCS2017RGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipCS2017RGBVExtendProperty') }),
   ],
   'ChipCS2017RGBVExtendProperty',
 );
-export interface ChipCS2017RGBVExtendProperty extends t.TypeOf<
-  typeof ChipCS2017RGBVExtendProperty
-> {
+export interface ChipCS2017RGBVExtendPropertyBase extends ChipBaseExtendPropey {
   RedProperty?: ChipCS2017ExtendProperty;
   GreenProperty?: ChipCS2017ExtendProperty;
   BlueProperty?: ChipCS2017ExtendProperty;
   VRedProperty?: ChipCS2017ExtendProperty;
+  IsAdvancedMode?: boolean;
+  IsUseNewModule?: boolean;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  FirstRegisterAddr?: number;
+  ConfigDataLen?: number;
+}
+export interface ChipCS2017RGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RedProperty?: ChipCS2017ExtendPropertyEncoded;
+  GreenProperty?: ChipCS2017ExtendPropertyEncoded;
+  BlueProperty?: ChipCS2017ExtendPropertyEncoded;
+  VRedProperty?: ChipCS2017ExtendPropertyEncoded;
+  IsAdvancedMode?: boolean;
+  IsUseNewModule?: boolean;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  FirstRegisterAddr?: number;
+  ConfigDataLen?: number;
+}
+export interface ChipCS2017RGBVExtendProperty extends ChipCS2017RGBVExtendPropertyBase {
+  '@_xsi:type'?: 'ChipCS2017RGBVExtendProperty';
+}
+export interface ChipCS2017RGBVExtendPropertyEncoded extends ChipCS2017RGBVExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipCS2017RGBVExtendProperty';
 }

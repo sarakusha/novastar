@@ -1,8 +1,12 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { DecodeChipParamBase } from './DecodeChipParamBase'; // import
 import { DecodeType, DecodeTypeEnum } from './DecodeType'; // import
-export const ChipMBI5988DecodeParamBase = t.intersection(
+import { DecodeChipParamBase, DecodeChipParamBaseEncoded } from './DecodeChipParamBase';
+export const ChipMBI5988DecodeParamBase: t.Type<
+  ChipMBI5988DecodeParamBase,
+  ChipMBI5988DecodeParamBaseEncoded,
+  unknown
+> = t.intersection(
   [
     DecodeChipParamBase,
     t.partial({
@@ -27,10 +31,45 @@ export const ChipMBI5988DecodeParamBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DecodeChip_MBI5988.decompiled.cs:683
  */
-export const ChipMBI5988DecodeParam = t.intersection(
+export const ChipMBI5988DecodeParam: t.Type<
+  ChipMBI5988DecodeParam,
+  ChipMBI5988DecodeParamEncoded,
+  unknown
+> = t.intersection(
   [ChipMBI5988DecodeParamBase, t.partial({ '@_xsi:type': t.literal('ChipMBI5988DecodeParam') })],
   'ChipMBI5988DecodeParam',
 );
-export interface ChipMBI5988DecodeParam extends t.TypeOf<typeof ChipMBI5988DecodeParam> {
+export interface ChipMBI5988DecodeParamBase extends DecodeChipParamBase {
   DecodeChipType?: DecodeTypeEnum;
+  IsNewDecodeType?: boolean;
+  FirstRegValue?: number;
+  SecondRegValue?: number;
+  ThirdRegValue?: number;
+  FourthRegValue?: number;
+  MY5988ICNumber?: number;
+  EliminateShortCircuit?: boolean;
+  EliminateShortCircuitLevel?: number;
+  Overheating?: boolean;
+  ICNumber?: number;
+  ICNumberEn?: boolean;
+}
+export interface ChipMBI5988DecodeParamBaseEncoded extends DecodeChipParamBaseEncoded {
+  DecodeChipType?: keyof typeof DecodeTypeEnum;
+  IsNewDecodeType?: boolean;
+  FirstRegValue?: number;
+  SecondRegValue?: number;
+  ThirdRegValue?: number;
+  FourthRegValue?: number;
+  MY5988ICNumber?: number;
+  EliminateShortCircuit?: boolean;
+  EliminateShortCircuitLevel?: number;
+  Overheating?: boolean;
+  ICNumber?: number;
+  ICNumberEn?: boolean;
+}
+export interface ChipMBI5988DecodeParam extends ChipMBI5988DecodeParamBase {
+  '@_xsi:type'?: 'ChipMBI5988DecodeParam';
+}
+export interface ChipMBI5988DecodeParamEncoded extends ChipMBI5988DecodeParamBaseEncoded {
+  '@_xsi:type'?: 'ChipMBI5988DecodeParam';
 }

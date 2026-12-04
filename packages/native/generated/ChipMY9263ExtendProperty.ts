@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipMY9263ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipMY9263ExtendPropertyBase: t.Type<
+  ChipMY9263ExtendPropertyBase,
+  ChipMY9263ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -24,11 +28,29 @@ export const ChipMY9263ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:56865
  */
-export const ChipMY9263ExtendProperty = t.intersection(
+export const ChipMY9263ExtendProperty: t.Type<
+  ChipMY9263ExtendProperty,
+  ChipMY9263ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipMY9263ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipMY9263ExtendProperty') }),
   ],
   'ChipMY9263ExtendProperty',
 );
-export interface ChipMY9263ExtendProperty extends t.TypeOf<typeof ChipMY9263ExtendProperty> {}
+export interface ChipMY9263ExtendPropertyBase extends ChipBaseExtendPropey {
+  ModeSelecte?: boolean;
+  PowerSavingMode?: boolean;
+  GclkMonitor?: boolean;
+  EnResetAPDMOrPWM: boolean;
+  EnManualSyc: boolean;
+  GclkPrivider?: boolean;
+  EnAutoCloseChannel?: boolean;
+  LedThreadType?: number;
+}
+export type ChipMY9263ExtendPropertyBaseEncoded = ChipMY9263ExtendPropertyBase;
+export interface ChipMY9263ExtendProperty extends ChipMY9263ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipMY9263ExtendProperty';
+}
+export type ChipMY9263ExtendPropertyEncoded = ChipMY9263ExtendProperty;

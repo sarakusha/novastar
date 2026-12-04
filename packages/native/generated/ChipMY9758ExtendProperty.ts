@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipMY9758ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipMY9758ExtendPropertyBase: t.Type<
+  ChipMY9758ExtendPropertyBase,
+  ChipMY9758ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -52,11 +56,57 @@ export const ChipMY9758ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.ChipMY9758.decompiled.cs:1012
  */
-export const ChipMY9758ExtendProperty = t.intersection(
+export const ChipMY9758ExtendProperty: t.Type<
+  ChipMY9758ExtendProperty,
+  ChipMY9758ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipMY9758ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipMY9758ExtendProperty') }),
   ],
   'ChipMY9758ExtendProperty',
 );
-export interface ChipMY9758ExtendProperty extends t.TypeOf<typeof ChipMY9758ExtendProperty> {}
+export interface ChipMY9758ExtendPropertyBase extends ChipBaseExtendPropey {
+  RegisterArray: number[];
+  DCLKMode?: number;
+  ScanNumber?: number;
+  RefreshRate?: number;
+  ScanningSequence?: number;
+  LowAshUniformity?: number;
+  NonIntegerGrayScale?: number;
+  GrayScaleUpgrade?: number;
+  UplinkMode?: number;
+  GCKDoubFrequency?: number;
+  UpVanishingShadow?: number;
+  VanishingShadowTime?: number;
+  CompensateTime?: number;
+  CrossEliminate?: number;
+  DetectionPosition?: number;
+  BlackEnergySaving?: number;
+  DynamicEnergySaving?: number;
+  CurrentSetting_1?: number;
+  CurrentSetting_2?: number;
+  FineTuning_3?: number;
+  CurrentGain?: number;
+  CurrentSetting_3?: number;
+  ConductionMode?: number;
+  Compensation_crude?: number;
+  TimeSharing?: number;
+  FirstCompensate?: number;
+  CouplingOptimization?: number;
+  SquareGhost?: number;
+  DownVanishingShadow?: number;
+  CompensationMode?: number;
+  CouplingStrengthen?: number;
+  FineTuning_2?: number;
+  CompensationCapacity?: number;
+  FineTuning_1?: number;
+  Compensation_fine?: number;
+  CrossEliminateBool?: boolean;
+}
+export type ChipMY9758ExtendPropertyBaseEncoded = ChipMY9758ExtendPropertyBase;
+export interface ChipMY9758ExtendProperty extends ChipMY9758ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipMY9758ExtendProperty';
+}
+export type ChipMY9758ExtendPropertyEncoded = ChipMY9758ExtendProperty;

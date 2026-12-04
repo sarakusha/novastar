@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipICN2038SExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipICN2038SExtendPropertyBase: t.Type<
+  ChipICN2038SExtendPropertyBase,
+  ChipICN2038SExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -70,11 +74,75 @@ export const ChipICN2038SExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:43898
  */
-export const ChipICN2038SExtendProperty = t.intersection(
+export const ChipICN2038SExtendProperty: t.Type<
+  ChipICN2038SExtendProperty,
+  ChipICN2038SExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipICN2038SExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipICN2038SExtendProperty') }),
   ],
   'ChipICN2038SExtendProperty',
 );
-export interface ChipICN2038SExtendProperty extends t.TypeOf<typeof ChipICN2038SExtendProperty> {}
+export interface ChipICN2038SExtendPropertyBase extends ChipBaseExtendPropey {
+  IsAdvancedMode?: boolean;
+  IsDeadPix?: boolean;
+  RWhiteBalance: number;
+  GWhiteBalance: number;
+  BWhiteBalance: number;
+  RGainPoint?: number;
+  GGainPoint?: number;
+  BGainPoint?: number;
+  RConstantCurrent?: number;
+  GConstantCurrent?: number;
+  BConstantCurrent?: number;
+  ROESignalSelect?: number;
+  GOESignalSelect?: number;
+  BOESignalSelect?: number;
+  REnableSignalSelect?: boolean;
+  GEnableSignalSelect?: boolean;
+  BEnableSignalSelect?: boolean;
+  RDelayTime?: number;
+  GDelayTime?: number;
+  BDelayTime?: number;
+  RBlankingSignalSelect?: number;
+  GBlankingSignalSelect?: number;
+  BBlankingSignalSelect?: number;
+  RFallingTimeSelect?: number;
+  GFallingTimeSelect?: number;
+  BFallingTimeSelect?: number;
+  RLATCHSelect?: number;
+  GLATCHSelect?: number;
+  BLATCHSelect?: number;
+  RAMSelect?: number;
+  GAMSelect?: number;
+  BAMSelect?: number;
+  RAMSignalSelect?: boolean;
+  GAMSignalSelect?: boolean;
+  BAMSignalSelect?: boolean;
+  RCurrentRangSelect?: number;
+  GCurrentRangSelect?: number;
+  BCurrentRangSelect?: number;
+  RCLKtoSDOSelect?: number;
+  GCLKtoSDOSelect?: number;
+  BCLKtoSDOSelect?: number;
+  ROEWidthSelect?: number;
+  GOEWidthSelect?: number;
+  BOEWidthSelect?: number;
+  RedRegValueConfigFirst?: number;
+  GreenRegValueConfigFirst?: number;
+  BlueRegValueConfigFirst?: number;
+  VRedRegValueConfigFirst?: number;
+  RedRegValueConfigSecond?: number;
+  GreenRegValueConfigSecond?: number;
+  BlueRegValueConfigSecond?: number;
+  VRedRegValueConfigSecond?: number;
+  BlankingMode?: number;
+  HandUpdata: boolean;
+}
+export type ChipICN2038SExtendPropertyBaseEncoded = ChipICN2038SExtendPropertyBase;
+export interface ChipICN2038SExtendProperty extends ChipICN2038SExtendPropertyBase {
+  '@_xsi:type'?: 'ChipICN2038SExtendProperty';
+}
+export type ChipICN2038SExtendPropertyEncoded = ChipICN2038SExtendProperty;

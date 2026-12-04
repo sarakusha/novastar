@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipSM16359ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipSM16359ExtendPropertyBase: t.Type<
+  ChipSM16359ExtendPropertyBase,
+  ChipSM16359ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -31,11 +35,36 @@ export const ChipSM16359ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:66136
  */
-export const ChipSM16359ExtendProperty = t.intersection(
+export const ChipSM16359ExtendProperty: t.Type<
+  ChipSM16359ExtendProperty,
+  ChipSM16359ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipSM16359ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipSM16359ExtendProperty') }),
   ],
   'ChipSM16359ExtendProperty',
 );
-export interface ChipSM16359ExtendProperty extends t.TypeOf<typeof ChipSM16359ExtendProperty> {}
+export interface ChipSM16359ExtendPropertyBase extends ChipBaseExtendPropey {
+  IsShadowsEnable: boolean;
+  LowAshCompensationTwo?: number;
+  RegValueConfigFirst: number;
+  LowAshCompensationOne?: number;
+  IsOpenTest?: boolean;
+  OpenTestVoltageGrade?: number;
+  BlankingMode: number;
+  RegValueConfigSecond: number;
+  IsEnergySaving?: boolean;
+  ShadowVoltageOne?: number;
+  ShadowVoltageTwo?: number;
+  RegValueConfigThird: number;
+  RegValueConfigForth?: number;
+  IsAdvancedMode?: boolean;
+  PWMModle?: number;
+}
+export type ChipSM16359ExtendPropertyBaseEncoded = ChipSM16359ExtendPropertyBase;
+export interface ChipSM16359ExtendProperty extends ChipSM16359ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipSM16359ExtendProperty';
+}
+export type ChipSM16359ExtendPropertyEncoded = ChipSM16359ExtendProperty;

@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipSUM2033BaseExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipSUM2033BaseExtendPropertyBase: t.Type<
+  ChipSUM2033BaseExtendPropertyBase,
+  ChipSUM2033BaseExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.partial({
@@ -25,13 +29,32 @@ export const ChipSUM2033BaseExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:64096
  */
-export const ChipSUM2033BaseExtendProperty = t.intersection(
+export const ChipSUM2033BaseExtendProperty: t.Type<
+  ChipSUM2033BaseExtendProperty,
+  ChipSUM2033BaseExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipSUM2033BaseExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipSUM2033BaseExtendProperty') }),
   ],
   'ChipSUM2033BaseExtendProperty',
 );
-export interface ChipSUM2033BaseExtendProperty extends t.TypeOf<
-  typeof ChipSUM2033BaseExtendProperty
-> {}
+export interface ChipSUM2033BaseExtendPropertyBase extends ChipBaseExtendPropey {
+  CompensationLevel?: number;
+  CompensationMode?: number;
+  OpenCircuitProtection?: boolean;
+  CurrentWork?: boolean;
+  SystemRetainsSecond?: number;
+  ConstantSettings?: number;
+  CurrentSynchronou?: number;
+  OpenCircuitCheck?: number;
+  VanishingMode?: number;
+  GCLKFrequency?: number;
+  SystemRetainsThird?: number;
+}
+export type ChipSUM2033BaseExtendPropertyBaseEncoded = ChipSUM2033BaseExtendPropertyBase;
+export interface ChipSUM2033BaseExtendProperty extends ChipSUM2033BaseExtendPropertyBase {
+  '@_xsi:type'?: 'ChipSUM2033BaseExtendProperty';
+}
+export type ChipSUM2033BaseExtendPropertyEncoded = ChipSUM2033BaseExtendProperty;

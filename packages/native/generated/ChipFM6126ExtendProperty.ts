@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipFM6126ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipFM6126ExtendPropertyBase: t.Type<
+  ChipFM6126ExtendPropertyBase,
+  ChipFM6126ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -69,11 +73,74 @@ export const ChipFM6126ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:44808
  */
-export const ChipFM6126ExtendProperty = t.intersection(
+export const ChipFM6126ExtendProperty: t.Type<
+  ChipFM6126ExtendProperty,
+  ChipFM6126ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipFM6126ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipFM6126ExtendProperty') }),
   ],
   'ChipFM6126ExtendProperty',
 );
-export interface ChipFM6126ExtendProperty extends t.TypeOf<typeof ChipFM6126ExtendProperty> {}
+export interface ChipFM6126ExtendPropertyBase extends ChipBaseExtendPropey {
+  IsAdvancedMode?: boolean;
+  RWhiteBalance: number;
+  GWhiteBalance: number;
+  BWhiteBalance: number;
+  RGainPoint?: number;
+  GGainPoint?: number;
+  BGainPoint?: number;
+  RConstantCurrent?: number;
+  GConstantCurrent?: number;
+  BConstantCurrent?: number;
+  ROESignalSelect?: number;
+  GOESignalSelect?: number;
+  BOESignalSelect?: number;
+  REnableSignalSelect?: boolean;
+  GEnableSignalSelect?: boolean;
+  BEnableSignalSelect?: boolean;
+  RDelayTime?: number;
+  GDelayTime?: number;
+  BDelayTime?: number;
+  RBlankingSignalSelect?: number;
+  GBlankingSignalSelect?: number;
+  BBlankingSignalSelect?: number;
+  RFallingTimeSelect?: number;
+  GFallingTimeSelect?: number;
+  BFallingTimeSelect?: number;
+  RLATCHSelect?: number;
+  GLATCHSelect?: number;
+  BLATCHSelect?: number;
+  RAMSelect?: number;
+  GAMSelect?: number;
+  BAMSelect?: number;
+  RAMSignalSelect?: boolean;
+  GAMSignalSelect?: boolean;
+  BAMSignalSelect?: boolean;
+  RCurrentRangSelect?: number;
+  GCurrentRangSelect?: number;
+  BCurrentRangSelect?: number;
+  RCLKtoSDOSelect?: number;
+  GCLKtoSDOSelect?: number;
+  BCLKtoSDOSelect?: number;
+  ROEWidthSelect?: number;
+  GOEWidthSelect?: number;
+  BOEWidthSelect?: number;
+  RedRegValueConfigFirst: number;
+  GreenRegValueConfigFirst: number;
+  BlueRegValueConfigFirst: number;
+  VRedRegValueConfigFirst?: number;
+  RedRegValueConfigSecond: number;
+  GreenRegValueConfigSecond: number;
+  BlueRegValueConfigSecond: number;
+  VRedRegValueConfigSecond?: number;
+  BlankingMode?: number;
+  HandUpdata: boolean;
+}
+export type ChipFM6126ExtendPropertyBaseEncoded = ChipFM6126ExtendPropertyBase;
+export interface ChipFM6126ExtendProperty extends ChipFM6126ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipFM6126ExtendProperty';
+}
+export type ChipFM6126ExtendPropertyEncoded = ChipFM6126ExtendProperty;

@@ -1,8 +1,15 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipICND2159ExtendProperty } from './ChipICND2159ExtendProperty'; // import
-export const ChipICND2159RGBVExtendPropertyBase = t.intersection(
+import {
+  ChipICND2159ExtendProperty,
+  ChipICND2159ExtendPropertyEncoded,
+} from './ChipICND2159ExtendProperty'; // import
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipICND2159RGBVExtendPropertyBase: t.Type<
+  ChipICND2159RGBVExtendPropertyBase,
+  ChipICND2159RGBVExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.partial({
@@ -37,18 +44,68 @@ export const ChipICND2159RGBVExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND2159.decompiled.cs:3298
  */
-export const ChipICND2159RGBVExtendProperty = t.intersection(
+export const ChipICND2159RGBVExtendProperty: t.Type<
+  ChipICND2159RGBVExtendProperty,
+  ChipICND2159RGBVExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipICND2159RGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipICND2159RGBVExtendProperty') }),
   ],
   'ChipICND2159RGBVExtendProperty',
 );
-export interface ChipICND2159RGBVExtendProperty extends t.TypeOf<
-  typeof ChipICND2159RGBVExtendProperty
-> {
+export interface ChipICND2159RGBVExtendPropertyBase extends ChipBaseExtendPropey {
   RedProperty?: ChipICND2159ExtendProperty;
   GreenProperty?: ChipICND2159ExtendProperty;
   BlueProperty?: ChipICND2159ExtendProperty;
   VRedProperty?: ChipICND2159ExtendProperty;
+  IsUseNewModule?: boolean;
+  PartNumRef?: number;
+  IsAdvancedMode?: boolean;
+  IsRemoveBad?: boolean;
+  IsRemoveBadEnhancedMode?: boolean;
+  EnhancedModeGrade?: number;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  FirstRegisterAddr?: number;
+  SecondDataLen?: number;
+  SecondStartIndex?: number;
+  SecondRegisterAddr?: number;
+  ThirdDataLen?: number;
+  ThirdDataStartIndex?: number;
+  ThirdRegisterAddr?: number;
+  FourthDataLen?: number;
+  FourthStartIndex?: number;
+  FourthRegisterAddr?: number;
+}
+export interface ChipICND2159RGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RedProperty?: ChipICND2159ExtendPropertyEncoded;
+  GreenProperty?: ChipICND2159ExtendPropertyEncoded;
+  BlueProperty?: ChipICND2159ExtendPropertyEncoded;
+  VRedProperty?: ChipICND2159ExtendPropertyEncoded;
+  IsUseNewModule?: boolean;
+  PartNumRef?: number;
+  IsAdvancedMode?: boolean;
+  IsRemoveBad?: boolean;
+  IsRemoveBadEnhancedMode?: boolean;
+  EnhancedModeGrade?: number;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  FirstRegisterAddr?: number;
+  SecondDataLen?: number;
+  SecondStartIndex?: number;
+  SecondRegisterAddr?: number;
+  ThirdDataLen?: number;
+  ThirdDataStartIndex?: number;
+  ThirdRegisterAddr?: number;
+  FourthDataLen?: number;
+  FourthStartIndex?: number;
+  FourthRegisterAddr?: number;
+}
+export interface ChipICND2159RGBVExtendProperty extends ChipICND2159RGBVExtendPropertyBase {
+  '@_xsi:type'?: 'ChipICND2159RGBVExtendProperty';
+}
+export interface ChipICND2159RGBVExtendPropertyEncoded extends ChipICND2159RGBVExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipICND2159RGBVExtendProperty';
 }

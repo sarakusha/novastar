@@ -1,8 +1,15 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipMBI5261ExtendProperty } from './ChipMBI5261ExtendProperty'; // import
-export const ChipMBI5261RGBVExtendPropertyBase = t.intersection(
+import {
+  ChipMBI5261ExtendProperty,
+  ChipMBI5261ExtendPropertyEncoded,
+} from './ChipMBI5261ExtendProperty'; // import
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipMBI5261RGBVExtendPropertyBase: t.Type<
+  ChipMBI5261RGBVExtendPropertyBase,
+  ChipMBI5261RGBVExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -35,18 +42,60 @@ export const ChipMBI5261RGBVExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMBI5261.decompiled.cs:2991
  */
-export const ChipMBI5261RGBVExtendProperty = t.intersection(
+export const ChipMBI5261RGBVExtendProperty: t.Type<
+  ChipMBI5261RGBVExtendProperty,
+  ChipMBI5261RGBVExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipMBI5261RGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipMBI5261RGBVExtendProperty') }),
   ],
   'ChipMBI5261RGBVExtendProperty',
 );
-export interface ChipMBI5261RGBVExtendProperty extends t.TypeOf<
-  typeof ChipMBI5261RGBVExtendProperty
-> {
+export interface ChipMBI5261RGBVExtendPropertyBase extends ChipBaseExtendPropey {
   RedProperty?: ChipMBI5261ExtendProperty;
   GreenProperty?: ChipMBI5261ExtendProperty;
   BlueProperty?: ChipMBI5261ExtendProperty;
   VRedProperty?: ChipMBI5261ExtendProperty;
+  REG_LENGTH: number;
+  SpecialRegisterAddr?: number;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  HGradientTransitionOptimization: number;
+  LGradientTransitionOptimization: number;
+  HBlankingSetting: number;
+  RemoveBadPointEnable?: boolean;
+  SubField?: number;
+  DoubleFreq?: boolean;
+  GrayDepth?: number;
+  IsAdvancedMode?: boolean;
+  SpecialDataLen?: number;
+  SepcialRegisterAddr?: number;
+}
+export interface ChipMBI5261RGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RedProperty?: ChipMBI5261ExtendPropertyEncoded;
+  GreenProperty?: ChipMBI5261ExtendPropertyEncoded;
+  BlueProperty?: ChipMBI5261ExtendPropertyEncoded;
+  VRedProperty?: ChipMBI5261ExtendPropertyEncoded;
+  REG_LENGTH: number;
+  SpecialRegisterAddr?: number;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  HGradientTransitionOptimization: number;
+  LGradientTransitionOptimization: number;
+  HBlankingSetting: number;
+  RemoveBadPointEnable?: boolean;
+  SubField?: number;
+  DoubleFreq?: boolean;
+  GrayDepth?: number;
+  IsAdvancedMode?: boolean;
+  SpecialDataLen?: number;
+  SepcialRegisterAddr?: number;
+}
+export interface ChipMBI5261RGBVExtendProperty extends ChipMBI5261RGBVExtendPropertyBase {
+  '@_xsi:type'?: 'ChipMBI5261RGBVExtendProperty';
+}
+export interface ChipMBI5261RGBVExtendPropertyEncoded extends ChipMBI5261RGBVExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipMBI5261RGBVExtendProperty';
 }

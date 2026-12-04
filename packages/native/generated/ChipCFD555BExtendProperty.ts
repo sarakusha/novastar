@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipCFD555BExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipCFD555BExtendPropertyBase: t.Type<
+  ChipCFD555BExtendPropertyBase,
+  ChipCFD555BExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -47,11 +51,52 @@ export const ChipCFD555BExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCFD555B.decompiled.cs:3485
  */
-export const ChipCFD555BExtendProperty = t.intersection(
+export const ChipCFD555BExtendProperty: t.Type<
+  ChipCFD555BExtendProperty,
+  ChipCFD555BExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipCFD555BExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipCFD555BExtendProperty') }),
   ],
   'ChipCFD555BExtendProperty',
 );
-export interface ChipCFD555BExtendProperty extends t.TypeOf<typeof ChipCFD555BExtendProperty> {}
+export interface ChipCFD555BExtendPropertyBase extends ChipBaseExtendPropey {
+  RegisterArray: number[];
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  RefreshRate?: number;
+  LowAshEnhanceUniformity?: number;
+  ChangeLineBlankingLevel?: number;
+  CouplingBlankingLevel?: number;
+  ColumnBlankingInterval?: number;
+  CoupledBlankingMode?: number;
+  LineBreakBlankingMode?: number;
+  OpenProtectEnable?: boolean;
+  OpenCircuitDetectionSuspends?: boolean;
+  CurrentGear?: number;
+  ConstantCurrentInflectionPoint?: number;
+  OpenDetectionVoltage?: number;
+  PreDriverStrength?: number;
+  PreDriverMode?: number;
+  LowGrayCompsentionStrength?: number;
+  LowGrayCompsentionMode?: number;
+  DynamicEnergySavingEn1?: boolean;
+  LineBlankEnhanceModeEn?: boolean;
+  ParityScanningEnable?: boolean;
+  CouplingOptimizationSetting?: number;
+  AshCompensationSetting1?: number;
+  LowGrayModeEn?: boolean;
+  AshCompensationSetting2?: number;
+  OpenCircuitDeteAutoRecoverEnable?: boolean;
+  OpenCircuitDeteAutoRecoverEnableLev?: number;
+  OpenCircuitDeteAutoRecoverEnableLevMode?: number;
+  GclkSelection?: number;
+  GrayScaleEnhancementEnable?: boolean;
+}
+export type ChipCFD555BExtendPropertyBaseEncoded = ChipCFD555BExtendPropertyBase;
+export interface ChipCFD555BExtendProperty extends ChipCFD555BExtendPropertyBase {
+  '@_xsi:type'?: 'ChipCFD555BExtendProperty';
+}
+export type ChipCFD555BExtendPropertyEncoded = ChipCFD555BExtendProperty;

@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipMBI5261ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipMBI5261ExtendPropertyBase: t.Type<
+  ChipMBI5261ExtendPropertyBase,
+  ChipMBI5261ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -35,11 +39,40 @@ export const ChipMBI5261ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMBI5261.decompiled.cs:2761
  */
-export const ChipMBI5261ExtendProperty = t.intersection(
+export const ChipMBI5261ExtendProperty: t.Type<
+  ChipMBI5261ExtendProperty,
+  ChipMBI5261ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipMBI5261ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipMBI5261ExtendProperty') }),
   ],
   'ChipMBI5261ExtendProperty',
 );
-export interface ChipMBI5261ExtendProperty extends t.TypeOf<typeof ChipMBI5261ExtendProperty> {}
+export interface ChipMBI5261ExtendPropertyBase extends ChipBaseExtendPropey {
+  REGLENTH: number;
+  RegValue: number[];
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  LowGrayCrossGrainElimination?: boolean;
+  CurrentGain?: number;
+  LowGrayAdvanceCompensationTwo?: number;
+  LowGrayCompensation?: number;
+  DataReset?: boolean;
+  DarkBlockCompensationOne?: number;
+  DarkBlockCompensationTwo?: number;
+  DarkBlockCompensationThree?: number;
+  TheFirstScanDarkCompensation?: number;
+  LowGrayAdvanceCompensationOne?: number;
+  LowGrayAdvanceCompensationThree?: number;
+  DynamicPlusAutoSavePower?: boolean;
+  DynamicAutoSavePower?: boolean;
+  OpenCircuitCheckVoltageLevel?: number;
+  GhostShadowReomveLevel?: number;
+}
+export type ChipMBI5261ExtendPropertyBaseEncoded = ChipMBI5261ExtendPropertyBase;
+export interface ChipMBI5261ExtendProperty extends ChipMBI5261ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipMBI5261ExtendProperty';
+}
+export type ChipMBI5261ExtendPropertyEncoded = ChipMBI5261ExtendProperty;

@@ -1,8 +1,12 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipMTS01ExtendProperty } from './ChipMTS01ExtendProperty'; // import
-export const ChipMTS01RGBVExtendPropertyBase = t.intersection(
+import { ChipMTS01ExtendProperty, ChipMTS01ExtendPropertyEncoded } from './ChipMTS01ExtendProperty'; // import
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipMTS01RGBVExtendPropertyBase: t.Type<
+  ChipMTS01RGBVExtendPropertyBase,
+  ChipMTS01RGBVExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -48,16 +52,86 @@ export const ChipMTS01RGBVExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMTS01.decompiled.cs:3045
  */
-export const ChipMTS01RGBVExtendProperty = t.intersection(
+export const ChipMTS01RGBVExtendProperty: t.Type<
+  ChipMTS01RGBVExtendProperty,
+  ChipMTS01RGBVExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipMTS01RGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipMTS01RGBVExtendProperty') }),
   ],
   'ChipMTS01RGBVExtendProperty',
 );
-export interface ChipMTS01RGBVExtendProperty extends t.TypeOf<typeof ChipMTS01RGBVExtendProperty> {
+export interface ChipMTS01RGBVExtendPropertyBase extends ChipBaseExtendPropey {
+  REG_LENGTH: number;
   RedProperty?: ChipMTS01ExtendProperty;
   GreenProperty?: ChipMTS01ExtendProperty;
   BlueProperty?: ChipMTS01ExtendProperty;
   VRedProperty?: ChipMTS01ExtendProperty;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  IsAdvancedMode?: boolean;
+  SetConfig?: boolean;
+  ScanType?: number;
+  BitLevel?: number;
+  SlotsSplitNum?: number;
+  GainTest?: number;
+  OpenMismatch?: number;
+  SaveEnergy?: boolean;
+  M?: number;
+  N?: number;
+  K?: number;
+  FrequencyPclk?: number;
+  LowGrayBalanceMode?: boolean;
+  FrameBlanking?: number;
+  LineBlanking?: number;
+  TestMode?: boolean;
+  TemperatureTestLevel?: number;
+  BadPointEn?: boolean;
+  Dummy?: boolean;
+  CloseMos?: number;
+  OpenMos?: number;
+  clmp?: number;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+}
+export interface ChipMTS01RGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  REG_LENGTH: number;
+  RedProperty?: ChipMTS01ExtendPropertyEncoded;
+  GreenProperty?: ChipMTS01ExtendPropertyEncoded;
+  BlueProperty?: ChipMTS01ExtendPropertyEncoded;
+  VRedProperty?: ChipMTS01ExtendPropertyEncoded;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  IsAdvancedMode?: boolean;
+  SetConfig?: boolean;
+  ScanType?: number;
+  BitLevel?: number;
+  SlotsSplitNum?: number;
+  GainTest?: number;
+  OpenMismatch?: number;
+  SaveEnergy?: boolean;
+  M?: number;
+  N?: number;
+  K?: number;
+  FrequencyPclk?: number;
+  LowGrayBalanceMode?: boolean;
+  FrameBlanking?: number;
+  LineBlanking?: number;
+  TestMode?: boolean;
+  TemperatureTestLevel?: number;
+  BadPointEn?: boolean;
+  Dummy?: boolean;
+  CloseMos?: number;
+  OpenMos?: number;
+  clmp?: number;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+}
+export interface ChipMTS01RGBVExtendProperty extends ChipMTS01RGBVExtendPropertyBase {
+  '@_xsi:type'?: 'ChipMTS01RGBVExtendProperty';
+}
+export interface ChipMTS01RGBVExtendPropertyEncoded extends ChipMTS01RGBVExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipMTS01RGBVExtendProperty';
 }

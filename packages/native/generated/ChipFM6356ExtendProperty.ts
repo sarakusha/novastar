@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipFM6356ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipFM6356ExtendPropertyBase: t.Type<
+  ChipFM6356ExtendPropertyBase,
+  ChipFM6356ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.partial({
@@ -29,11 +33,36 @@ export const ChipFM6356ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipFM6356.decompiled.cs:89
  */
-export const ChipFM6356ExtendProperty = t.intersection(
+export const ChipFM6356ExtendProperty: t.Type<
+  ChipFM6356ExtendProperty,
+  ChipFM6356ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipFM6356ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipFM6356ExtendProperty') }),
   ],
   'ChipFM6356ExtendProperty',
 );
-export interface ChipFM6356ExtendProperty extends t.TypeOf<typeof ChipFM6356ExtendProperty> {}
+export interface ChipFM6356ExtendPropertyBase extends ChipBaseExtendPropey {
+  RegFirst?: number;
+  RegSecond?: number;
+  RegThird?: number;
+  RegFourth?: number;
+  RegFifth?: number;
+  IsElimateShadow?: boolean;
+  Gain?: number;
+  LowGrayAdjustGrade?: number;
+  IsLowGrayAdjust?: boolean;
+  IsLowGrayCompensate?: boolean;
+  LowGrayCompensateGrade?: number;
+  IsFirstLineSlantsDark?: boolean;
+  FirstLineSlantsDarkOptimization?: number;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+}
+export type ChipFM6356ExtendPropertyBaseEncoded = ChipFM6356ExtendPropertyBase;
+export interface ChipFM6356ExtendProperty extends ChipFM6356ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipFM6356ExtendProperty';
+}
+export type ChipFM6356ExtendPropertyEncoded = ChipFM6356ExtendProperty;

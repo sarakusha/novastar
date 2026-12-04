@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipAP6111LRGBVExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipAP6111LRGBVExtendPropertyBase: t.Type<
+  ChipAP6111LRGBVExtendPropertyBase,
+  ChipAP6111LRGBVExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -36,13 +40,41 @@ export const ChipAP6111LRGBVExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipAP6111L.decompiled.cs:44
  */
-export const ChipAP6111LRGBVExtendProperty = t.intersection(
+export const ChipAP6111LRGBVExtendProperty: t.Type<
+  ChipAP6111LRGBVExtendProperty,
+  ChipAP6111LRGBVExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipAP6111LRGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipAP6111LRGBVExtendProperty') }),
   ],
   'ChipAP6111LRGBVExtendProperty',
 );
-export interface ChipAP6111LRGBVExtendProperty extends t.TypeOf<
-  typeof ChipAP6111LRGBVExtendProperty
-> {}
+export interface ChipAP6111LRGBVExtendPropertyBase extends ChipBaseExtendPropey {
+  RedFirstReg1?: number;
+  GreenFirstReg1?: number;
+  BlueFirstReg1?: number;
+  VRedFirstReg1?: number;
+  RedFirstReg2?: number;
+  GreenFirstReg2?: number;
+  BlueFirstReg2?: number;
+  VRedFirstReg2?: number;
+  IsOpenChannelCheck: boolean;
+  IsUseNewModule?: boolean;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  FirstRegisterAddr?: number;
+  SecondDataLen?: number;
+  SecondStartIndex?: number;
+  SecondRegisterAddr?: number;
+  IsAdvancedMode?: boolean;
+  ExecuteCommand?: boolean;
+  WakeUpMode?: boolean;
+  SleepUpMode?: boolean;
+}
+export type ChipAP6111LRGBVExtendPropertyBaseEncoded = ChipAP6111LRGBVExtendPropertyBase;
+export interface ChipAP6111LRGBVExtendProperty extends ChipAP6111LRGBVExtendPropertyBase {
+  '@_xsi:type'?: 'ChipAP6111LRGBVExtendProperty';
+}
+export type ChipAP6111LRGBVExtendPropertyEncoded = ChipAP6111LRGBVExtendProperty;

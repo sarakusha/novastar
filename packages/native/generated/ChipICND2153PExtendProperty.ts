@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipICND2153PExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipICND2153PExtendPropertyBase: t.Type<
+  ChipICND2153PExtendPropertyBase,
+  ChipICND2153PExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.partial({
@@ -29,11 +33,36 @@ export const ChipICND2153PExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND2153P.decompiled.cs:2360
  */
-export const ChipICND2153PExtendProperty = t.intersection(
+export const ChipICND2153PExtendProperty: t.Type<
+  ChipICND2153PExtendProperty,
+  ChipICND2153PExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipICND2153PExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipICND2153PExtendProperty') }),
   ],
   'ChipICND2153PExtendProperty',
 );
-export interface ChipICND2153PExtendProperty extends t.TypeOf<typeof ChipICND2153PExtendProperty> {}
+export interface ChipICND2153PExtendPropertyBase extends ChipBaseExtendPropey {
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  FirstRegValue?: number;
+  SecondRegValue?: number;
+  ThirdRegValue?: number;
+  FourthRegValue?: number;
+  LowAshPitsImprove?: number;
+  IsAberrationOptimize?: boolean;
+  IsElimateShadow?: boolean;
+  LowGrayAdjustGrade?: number;
+  IsLowGrayAdjust?: boolean;
+  LowGrayCompensateGrade?: number;
+  IsLowGrayCompensate?: boolean;
+  FirstLineSlantsDarkOpt?: number;
+  CurrentGain?: number;
+}
+export type ChipICND2153PExtendPropertyBaseEncoded = ChipICND2153PExtendPropertyBase;
+export interface ChipICND2153PExtendProperty extends ChipICND2153PExtendPropertyBase {
+  '@_xsi:type'?: 'ChipICND2153PExtendProperty';
+}
+export type ChipICND2153PExtendPropertyEncoded = ChipICND2153PExtendProperty;

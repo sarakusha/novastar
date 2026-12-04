@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipRT5977ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipRT5977ExtendPropertyBase: t.Type<
+  ChipRT5977ExtendPropertyBase,
+  ChipRT5977ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -158,11 +162,163 @@ export const ChipRT5977ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipRT5977.decompiled.cs:46
  */
-export const ChipRT5977ExtendProperty = t.intersection(
+export const ChipRT5977ExtendProperty: t.Type<
+  ChipRT5977ExtendProperty,
+  ChipRT5977ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipRT5977ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipRT5977ExtendProperty') }),
   ],
   'ChipRT5977ExtendProperty',
 );
-export interface ChipRT5977ExtendProperty extends t.TypeOf<typeof ChipRT5977ExtendProperty> {}
+export interface ChipRT5977ExtendPropertyBase extends ChipBaseExtendPropey {
+  RegisterArray: number[];
+  OpenTime?: number;
+  AdditionalDisplayTime?: number;
+  BlackScreenPowerSaving?: boolean;
+  DynamicPowerSavingLevel?: number;
+  DynamicPowerSavingTime?: number;
+  CompensationGrade?: number;
+  OpenCircuitDetectionCurrent?: number;
+  OpenCircuitDetectionLevel?: number;
+  PerformsOpenCircuitDetection?: boolean;
+  LEDBadSpotDetectionModeBetweenOpenAndShortCircuit?: boolean;
+  CurrentHalved?: boolean;
+  TurningVoltage?: number;
+  CurrentSegmentation?: number;
+  UnitSettingOne?: number;
+  UnitSettingTwo?: number;
+  UnitSettingThree?: number;
+  UnitSettingFour?: number;
+  UnitSettingFive?: number;
+  UnitSettingSix?: number;
+  UnitSettingSeven?: number;
+  EnergySavingShadowEliminationLevel?: number;
+  ShadowEliminationTime?: number;
+  ShadowEhancedModeEn?: boolean;
+  HighlightingAndShadingOfFirstLine?: boolean;
+  ShadowEhancedMode?: number;
+  ShadowTimeOpen?: boolean;
+  GeneralDIntensityOfAblation?: number;
+  GeneralDLevelOfAblation?: number;
+  GeneralLIntensityOfAblation?: number;
+  GeneralLLevelOfAblation?: number;
+  FirstLineLightOrDark_D_Intensity?: number;
+  FirstLineLightOrDark_D_Level?: number;
+  FirstLineLightOrDark_L_Intensity?: number;
+  FirstLineLightOrDark_L_Level?: number;
+  Predecoupled_D_Intensity?: number;
+  Predecoupled_D_Level?: number;
+  Predecoupled_L_Intensity?: number;
+  Predecoupled_L_Level?: number;
+  ZeroD_Intensity?: number;
+  ZeroD_Level?: number;
+  OneD_Intensity?: number;
+  OneD_Level?: number;
+  TwoD_Intensity?: number;
+  TwoD_Level?: number;
+  ThreeD_Intensity?: number;
+  ThreeD_Level?: number;
+  FourD_Intensity?: number;
+  FourD_Level?: number;
+  FiveD_Intensity?: number;
+  FiveD_Level?: number;
+  SixD_Intensity?: number;
+  SixD_Level?: number;
+  SevenD_Intensity?: number;
+  SevenD_Level?: number;
+  EightD_Intensity?: number;
+  EightD_Level?: number;
+  NineD_Intensity?: number;
+  NineD_Level?: number;
+  TenD_Intensity?: number;
+  TenD_Level?: number;
+  ElevenD_Intensity?: number;
+  ElevenD_Level?: number;
+  TwelveD_Intensity?: number;
+  TwelveD_Level?: number;
+  ThirteenD_Intensity?: number;
+  ThirteenD_Level?: number;
+  FourteenD_Intensity?: number;
+  FourteenD_Level?: number;
+  FifteenD_Intensity?: number;
+  FifteenD_Level?: number;
+  OneL_Intensity?: number;
+  OneL_Level?: number;
+  TwoL_Intensity?: number;
+  TwoL_Level?: number;
+  ThreeL_Intensity?: number;
+  ThreeL_Level?: number;
+  FourL_Intensity?: number;
+  FourL_Level?: number;
+  FiveL_Intensity?: number;
+  FiveL_Level?: number;
+  SixL_Intensity?: number;
+  SixL_Level?: number;
+  SevenL_Intensity?: number;
+  SevenL_Level?: number;
+  EightL_Intensity?: number;
+  EightL_Level?: number;
+  NineL_Intensity?: number;
+  NineL_Level?: number;
+  TenL_Intensity?: number;
+  TenL_Level?: number;
+  ElevenL_Intensity?: number;
+  ElevenL_Level?: number;
+  TwelveL_Intensity?: number;
+  TwelveL_Level?: number;
+  ThirteenL_Intensity?: number;
+  ThirteenL_Level?: number;
+  FourteenL_Intensity?: number;
+  FourteenL_Level?: number;
+  FifteenL_Intensity?: number;
+  FifteenL_Level?: number;
+  SixteenL_Intensity?: number;
+  SixteenL_Level?: number;
+  ZeroDL_T?: number;
+  OneDL_T?: number;
+  TwoDL_T?: number;
+  ThreeDL_T?: number;
+  FourDL_T?: number;
+  FiveDL_T?: number;
+  SixDL_T?: number;
+  SevenDL_T?: number;
+  EightDL_T?: number;
+  NineDL_T?: number;
+  TenDL_T?: number;
+  ElevenDL_T?: number;
+  TwelveDL_T?: number;
+  ThirteenDL_T?: number;
+  FourteenDL_T?: number;
+  FifteenDL_T?: number;
+  SixteenDL_T?: number;
+  D_Intensity?: number;
+  D_Level?: number;
+  LowAshSetpoint?: number;
+  LowGreyBiasAdjustment?: number;
+  HighAshSetpoint?: number;
+  HighGreyBiasAdjustment?: number;
+  MiddleGreyBiasAdjustment?: number;
+  HighBrushUnit?: number;
+  GreyingHighBrush?: number;
+  OffColourAdjustment?: number;
+  HighBrushCompensationForDusting?: number;
+  AdvancedMode?: boolean;
+  HighBrushUnitSettingOne?: number;
+  HighBrushUnitSettingTwo?: number;
+  HighBrushUnitSettingThree?: number;
+  HighBrushUnitSettingFour?: number;
+  HighBrushUnitSettingFive?: number;
+  HighBrushUnitSettingSix?: number;
+  HighBrushUnitSettingSeven?: number;
+  CurrentGainR?: number;
+  CurrentGainG?: number;
+  CurrentGainB?: number;
+}
+export type ChipRT5977ExtendPropertyBaseEncoded = ChipRT5977ExtendPropertyBase;
+export interface ChipRT5977ExtendProperty extends ChipRT5977ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipRT5977ExtendProperty';
+}
+export type ChipRT5977ExtendPropertyEncoded = ChipRT5977ExtendProperty;

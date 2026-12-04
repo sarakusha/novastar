@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipTLC59581ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipTLC59581ExtendPropertyBase: t.Type<
+  ChipTLC59581ExtendPropertyBase,
+  ChipTLC59581ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -41,11 +45,46 @@ export const ChipTLC59581ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:61250
  */
-export const ChipTLC59581ExtendProperty = t.intersection(
+export const ChipTLC59581ExtendProperty: t.Type<
+  ChipTLC59581ExtendProperty,
+  ChipTLC59581ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipTLC59581ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipTLC59581ExtendProperty') }),
   ],
   'ChipTLC59581ExtendProperty',
 );
-export interface ChipTLC59581ExtendProperty extends t.TypeOf<typeof ChipTLC59581ExtendProperty> {}
+export interface ChipTLC59581ExtendPropertyBase extends ChipBaseExtendPropey {
+  GlobalBrightness: number;
+  RedGain: number;
+  GreenGain: number;
+  BlueGain: number;
+  RedInhibitoryControlEMI?: boolean;
+  GreenInhibitoryControlEMI?: boolean;
+  BlueInhibitoryControlEMI?: boolean;
+  PrechargeModeControl?: number;
+  CaterpillarElimination?: number;
+  SetTD0: number;
+  EdgeSetGCLK?: number;
+  PWMModelSelecte?: boolean;
+  GamaValue: number;
+  RedNegVoltageCtrl: number;
+  GreenNegVoltageCtrl: number;
+  BlueNegVoltageCtrl: number;
+  RedInterference?: number;
+  GreenInterference?: number;
+  BlueInterference?: number;
+  HardwarePar?: number;
+  PowerSavingModeSettings?: boolean;
+  RedLowGrayscaleUniformity?: number;
+  GreenLowGrayscaleUniformity?: number;
+  BlueLowGrayscaleUniformity?: number;
+  HighLightInterference?: boolean;
+}
+export type ChipTLC59581ExtendPropertyBaseEncoded = ChipTLC59581ExtendPropertyBase;
+export interface ChipTLC59581ExtendProperty extends ChipTLC59581ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipTLC59581ExtendProperty';
+}
+export type ChipTLC59581ExtendPropertyEncoded = ChipTLC59581ExtendProperty;

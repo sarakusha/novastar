@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipIT1505ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipIT1505ExtendPropertyBase: t.Type<
+  ChipIT1505ExtendPropertyBase,
+  ChipIT1505ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -29,11 +33,34 @@ export const ChipIT1505ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:65179
  */
-export const ChipIT1505ExtendProperty = t.intersection(
+export const ChipIT1505ExtendProperty: t.Type<
+  ChipIT1505ExtendProperty,
+  ChipIT1505ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipIT1505ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipIT1505ExtendProperty') }),
   ],
   'ChipIT1505ExtendProperty',
 );
-export interface ChipIT1505ExtendProperty extends t.TypeOf<typeof ChipIT1505ExtendProperty> {}
+export interface ChipIT1505ExtendPropertyBase extends ChipBaseExtendPropey {
+  IsAdvancedMode?: boolean;
+  CureentRedGain?: number;
+  CureentGreenGain?: number;
+  CureentBlueGain?: number;
+  RedShortCirult?: number;
+  GreenShortCirult?: number;
+  BlueShortCirult?: number;
+  PowerSavingMode?: number;
+  PWMAlgorithm?: number;
+  RedRegValueConfigFirst: number;
+  GreenRegValueConfigFirst: number;
+  BlueRegValueConfigFirst: number;
+  VRedRegValueConfigFirst: number;
+}
+export type ChipIT1505ExtendPropertyBaseEncoded = ChipIT1505ExtendPropertyBase;
+export interface ChipIT1505ExtendProperty extends ChipIT1505ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipIT1505ExtendProperty';
+}
+export type ChipIT1505ExtendPropertyEncoded = ChipIT1505ExtendProperty;

@@ -1,12 +1,16 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-/**
- * Codec for interface {@link Chip2053ExtendPropety}
- * @category Codecs
- * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:53763
- */
-export const Chip2053ExtendPropety = t.intersection(
+import {
+  Chip5152ExtendPropertyBase,
+  Chip5152ExtendPropertyBaseEncoded,
+} from './Chip5152ExtendProperty';
+export const Chip2053ExtendPropetyBase: t.Type<
+  Chip2053ExtendPropetyBase,
+  Chip2053ExtendPropetyBaseEncoded,
+  unknown
+> = t.intersection(
   [
+    Chip5152ExtendPropertyBase,
     t.type({
       EnhancedModeSwitch: common.Bool_true, // #53905
       RLowAshPitsImprove: common.UInt8_1, // #53918
@@ -57,6 +61,118 @@ export const Chip2053ExtendPropety = t.intersection(
       BlueRegValueConfigFifth: common.UInt16,
     }),
   ],
+  'Chip2053ExtendPropetyBase',
+);
+/**
+ * Codec for {@link Chip2053ExtendPropety}
+ * @category Codecs
+ * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:53763
+ */
+export const Chip2053ExtendPropety: t.Type<
+  Chip2053ExtendPropety,
+  Chip2053ExtendPropetyEncoded,
+  unknown
+> = t.intersection(
+  [Chip2053ExtendPropetyBase, t.partial({ '@_xsi:type': t.literal('Chip2053ExtendPropety') })],
   'Chip2053ExtendPropety',
 );
-export interface Chip2053ExtendPropety extends t.TypeOf<typeof Chip2053ExtendPropety> {}
+export interface Chip2053ExtendPropetyBase extends Chip5152ExtendPropertyBase {
+  EnhancedModeSwitch: boolean;
+  EnhancedMode?: number;
+  RAberrationOptimize?: boolean;
+  GAberrationOptimize?: boolean;
+  BAberrationOptimize?: boolean;
+  RLowAshPitsImprove: number;
+  GLowAshPitsImprove: number;
+  BLowAshPitsImprove: number;
+  FailureLEDElimination?: boolean;
+  RColorAdjust: number;
+  GColorAdjust: number;
+  BColorAdjust: number;
+  RVanishingStrength: number;
+  GVanishingStrength: number;
+  BVanishingStrength: number;
+  RdeGhost: boolean;
+  GdeGhost: boolean;
+  BdeGhost: boolean;
+  RColorAdjustEn?: boolean;
+  GColorAdjustEn?: boolean;
+  BColorAdjustEn?: boolean;
+  RBlackingEnhance: boolean;
+  GBlackingEnhance: boolean;
+  BBlackingEnhance: boolean;
+  RHeadDarkLineOpt: number;
+  GHeadDarkLineOpt: number;
+  BHeadDarkLineOpt: number;
+  RFirstLineSlantsDarkOptimization: number;
+  GFirstLineSlantsDarkOptimization: number;
+  BFirstLineSlantsDarkOptimization: number;
+  RedRegValueConfigThird?: number;
+  GreenRegValueConfigThird?: number;
+  BlueRegValueConfigThird?: number;
+  VRedRegValueConfigThird?: number;
+  RedRegValueConfigSpecial?: number;
+  GreenRegValueConfigSpecial?: number;
+  BlueRegValueConfigSpecial?: number;
+  VRedRegValueConfigSpecial?: number;
+  IsCustomMode?: boolean;
+  RRemoveBadPointGain: number;
+  GRemoveBadPointGain: number;
+  BRemoveBadPointGain: number;
+  RedRegValueConfigFifth?: number;
+  GreenRegValueConfigFifth?: number;
+  BlueRegValueConfigFifth?: number;
+}
+export interface Chip2053ExtendPropetyBaseEncoded extends Chip5152ExtendPropertyBaseEncoded {
+  EnhancedModeSwitch: boolean;
+  EnhancedMode?: number;
+  RAberrationOptimize?: boolean;
+  GAberrationOptimize?: boolean;
+  BAberrationOptimize?: boolean;
+  RLowAshPitsImprove: number;
+  GLowAshPitsImprove: number;
+  BLowAshPitsImprove: number;
+  FailureLEDElimination?: boolean;
+  RColorAdjust: number;
+  GColorAdjust: number;
+  BColorAdjust: number;
+  RVanishingStrength: number;
+  GVanishingStrength: number;
+  BVanishingStrength: number;
+  RdeGhost: boolean;
+  GdeGhost: boolean;
+  BdeGhost: boolean;
+  RColorAdjustEn?: boolean;
+  GColorAdjustEn?: boolean;
+  BColorAdjustEn?: boolean;
+  RBlackingEnhance: boolean;
+  GBlackingEnhance: boolean;
+  BBlackingEnhance: boolean;
+  RHeadDarkLineOpt: number;
+  GHeadDarkLineOpt: number;
+  BHeadDarkLineOpt: number;
+  RFirstLineSlantsDarkOptimization: number;
+  GFirstLineSlantsDarkOptimization: number;
+  BFirstLineSlantsDarkOptimization: number;
+  RedRegValueConfigThird?: number;
+  GreenRegValueConfigThird?: number;
+  BlueRegValueConfigThird?: number;
+  VRedRegValueConfigThird?: number;
+  RedRegValueConfigSpecial?: number;
+  GreenRegValueConfigSpecial?: number;
+  BlueRegValueConfigSpecial?: number;
+  VRedRegValueConfigSpecial?: number;
+  IsCustomMode?: boolean;
+  RRemoveBadPointGain: number;
+  GRemoveBadPointGain: number;
+  BRemoveBadPointGain: number;
+  RedRegValueConfigFifth?: number;
+  GreenRegValueConfigFifth?: number;
+  BlueRegValueConfigFifth?: number;
+}
+export interface Chip2053ExtendPropety extends Chip2053ExtendPropetyBase {
+  '@_xsi:type'?: 'Chip2053ExtendPropety';
+}
+export interface Chip2053ExtendPropetyEncoded extends Chip2053ExtendPropetyBaseEncoded {
+  '@_xsi:type'?: 'Chip2053ExtendPropety';
+}

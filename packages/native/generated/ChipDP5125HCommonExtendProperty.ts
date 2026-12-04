@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipDP5125HCommonExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipDP5125HCommonExtendPropertyBase: t.Type<
+  ChipDP5125HCommonExtendPropertyBase,
+  ChipDP5125HCommonExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.partial({
@@ -16,13 +20,23 @@ export const ChipDP5125HCommonExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipDP5125HCommon.decompiled.cs:46
  */
-export const ChipDP5125HCommonExtendProperty = t.intersection(
+export const ChipDP5125HCommonExtendProperty: t.Type<
+  ChipDP5125HCommonExtendProperty,
+  ChipDP5125HCommonExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipDP5125HCommonExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipDP5125HCommonExtendProperty') }),
   ],
   'ChipDP5125HCommonExtendProperty',
 );
-export interface ChipDP5125HCommonExtendProperty extends t.TypeOf<
-  typeof ChipDP5125HCommonExtendProperty
-> {}
+export interface ChipDP5125HCommonExtendPropertyBase extends ChipBaseExtendPropey {
+  FirstRegValue?: number;
+  CurrentGain?: number;
+}
+export type ChipDP5125HCommonExtendPropertyBaseEncoded = ChipDP5125HCommonExtendPropertyBase;
+export interface ChipDP5125HCommonExtendProperty extends ChipDP5125HCommonExtendPropertyBase {
+  '@_xsi:type'?: 'ChipDP5125HCommonExtendProperty';
+}
+export type ChipDP5125HCommonExtendPropertyEncoded = ChipDP5125HCommonExtendProperty;

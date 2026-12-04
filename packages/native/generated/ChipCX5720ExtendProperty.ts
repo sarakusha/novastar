@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipCX5720ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipCX5720ExtendPropertyBase: t.Type<
+  ChipCX5720ExtendPropertyBase,
+  ChipCX5720ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.partial({
@@ -30,11 +34,37 @@ export const ChipCX5720ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCX5720.decompiled.cs:1520
  */
-export const ChipCX5720ExtendProperty = t.intersection(
+export const ChipCX5720ExtendProperty: t.Type<
+  ChipCX5720ExtendProperty,
+  ChipCX5720ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipCX5720ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipCX5720ExtendProperty') }),
   ],
   'ChipCX5720ExtendProperty',
 );
-export interface ChipCX5720ExtendProperty extends t.TypeOf<typeof ChipCX5720ExtendProperty> {}
+export interface ChipCX5720ExtendPropertyBase extends ChipBaseExtendPropey {
+  FirstRegValue?: number;
+  SecondRegValue?: number;
+  ThirdRegValue?: number;
+  GhostShadowEliminationLevel?: number;
+  ShadowEhancedModeEn?: boolean;
+  CoupledEliminationLevel?: number;
+  CoupledElimination?: boolean;
+  FirstLineDark?: number;
+  LowAshCompensationOne?: number;
+  LowAshCompensationTwo?: number;
+  SlowMotionEffect?: boolean;
+  OpenCircuitDetectionResult?: boolean;
+  ShortCircuitDetectionResult?: boolean;
+  OpenCircuitDetectionLevel?: number;
+  ShortCircuitDetectionLevel?: number;
+  ChipCurrentGain1?: number;
+}
+export type ChipCX5720ExtendPropertyBaseEncoded = ChipCX5720ExtendPropertyBase;
+export interface ChipCX5720ExtendProperty extends ChipCX5720ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipCX5720ExtendProperty';
+}
+export type ChipCX5720ExtendPropertyEncoded = ChipCX5720ExtendProperty;

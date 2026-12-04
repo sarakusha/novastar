@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipSM16207SExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipSM16207SExtendPropertyBase: t.Type<
+  ChipSM16207SExtendPropertyBase,
+  ChipSM16207SExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -33,11 +37,38 @@ export const ChipSM16207SExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:59495
  */
-export const ChipSM16207SExtendProperty = t.intersection(
+export const ChipSM16207SExtendProperty: t.Type<
+  ChipSM16207SExtendProperty,
+  ChipSM16207SExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipSM16207SExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipSM16207SExtendProperty') }),
   ],
   'ChipSM16207SExtendProperty',
 );
-export interface ChipSM16207SExtendProperty extends t.TypeOf<typeof ChipSM16207SExtendProperty> {}
+export interface ChipSM16207SExtendPropertyBase extends ChipBaseExtendPropey {
+  REliminateAfterLow1: number;
+  GEliminateAfterLow1: number;
+  BEliminateAfterLow1: number;
+  RDimCompensation: number;
+  GDimCompensation: number;
+  BDimCompensation: number;
+  RLowAshImprovement?: number;
+  GLowAshImprovement?: number;
+  BLowAshImprovement?: number;
+  REliminateAfterLow2: number;
+  GEliminateAfterLow2: number;
+  BEliminateAfterLow2: number;
+  IsAdvancedMode?: boolean;
+  RedRegValueConfigFirst?: number;
+  GreenRegValueConfigFirst?: number;
+  BlueRegValueConfigFirst?: number;
+  VRedRegValueConfigFirst?: number;
+}
+export type ChipSM16207SExtendPropertyBaseEncoded = ChipSM16207SExtendPropertyBase;
+export interface ChipSM16207SExtendProperty extends ChipSM16207SExtendPropertyBase {
+  '@_xsi:type'?: 'ChipSM16207SExtendProperty';
+}
+export type ChipSM16207SExtendPropertyEncoded = ChipSM16207SExtendProperty;

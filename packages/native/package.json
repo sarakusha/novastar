@@ -60,7 +60,7 @@
     "decompile": "node scripts/decompile.cjs",
     "generate": "node scripts/generate.cjs",
     "build": "tsdown",
-    "test": "pnpm run build && node --test \"tests/*.test.cjs\"",
+    "test": "pnpm run build && tsc -p tests/tsconfig.json && node --test \"tests/*.test.cjs\"",
     "rebuild": "node scripts/requirements.cjs && rimraf decompiled && pnpm run decompile && pnpm run generate && pnpm run build",
     "clean": "rimraf bin obj build dist",
     "yalc:push": "yalc push"

@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipICND2150SExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipICND2150SExtendPropertyBase: t.Type<
+  ChipICND2150SExtendPropertyBase,
+  ChipICND2150SExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.partial({
@@ -29,11 +33,36 @@ export const ChipICND2150SExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND2150S.decompiled.cs:2360
  */
-export const ChipICND2150SExtendProperty = t.intersection(
+export const ChipICND2150SExtendProperty: t.Type<
+  ChipICND2150SExtendProperty,
+  ChipICND2150SExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipICND2150SExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipICND2150SExtendProperty') }),
   ],
   'ChipICND2150SExtendProperty',
 );
-export interface ChipICND2150SExtendProperty extends t.TypeOf<typeof ChipICND2150SExtendProperty> {}
+export interface ChipICND2150SExtendPropertyBase extends ChipBaseExtendPropey {
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  FirstRegValue?: number;
+  SecondRegValue?: number;
+  ThirdRegValue?: number;
+  FourthRegValue?: number;
+  LowAshPitsImprove?: number;
+  IsAberrationOptimize?: boolean;
+  IsElimateShadow?: boolean;
+  LowGrayAdjustGrade?: number;
+  IsLowGrayAdjust?: boolean;
+  LowGrayCompensateGrade?: number;
+  IsLowGrayCompensate?: boolean;
+  FirstLineSlantsDarkOpt?: number;
+  CurrentGain?: number;
+}
+export type ChipICND2150SExtendPropertyBaseEncoded = ChipICND2150SExtendPropertyBase;
+export interface ChipICND2150SExtendProperty extends ChipICND2150SExtendPropertyBase {
+  '@_xsi:type'?: 'ChipICND2150SExtendProperty';
+}
+export type ChipICND2150SExtendPropertyEncoded = ChipICND2150SExtendProperty;

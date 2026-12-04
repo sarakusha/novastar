@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipSM16169SHExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipSM16169SHExtendPropertyBase: t.Type<
+  ChipSM16169SHExtendPropertyBase,
+  ChipSM16169SHExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -31,11 +35,36 @@ export const ChipSM16169SHExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipSM16169SH.decompiled.cs:2567
  */
-export const ChipSM16169SHExtendProperty = t.intersection(
+export const ChipSM16169SHExtendProperty: t.Type<
+  ChipSM16169SHExtendProperty,
+  ChipSM16169SHExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipSM16169SHExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipSM16169SHExtendProperty') }),
   ],
   'ChipSM16169SHExtendProperty',
 );
-export interface ChipSM16169SHExtendProperty extends t.TypeOf<typeof ChipSM16169SHExtendProperty> {}
+export interface ChipSM16169SHExtendPropertyBase extends ChipBaseExtendPropey {
+  REG_LENGTH: number;
+  RegValue: number[];
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  EliminateGhostLevel?: number;
+  GammaMinen?: boolean;
+  EliminateCharactersGhostLevel?: number;
+  LowGrayUniformity?: number;
+  LowGrayCompensationOne?: number;
+  LowGrayTransverseStriationImprove?: number;
+  CrossBoardOptimization?: number;
+  GammaMinValue?: number;
+  EliminateOpenCircuitCrossLevel?: number;
+  CurrentGain?: number;
+  EliminateGhostTimeOne?: number;
+}
+export type ChipSM16169SHExtendPropertyBaseEncoded = ChipSM16169SHExtendPropertyBase;
+export interface ChipSM16169SHExtendProperty extends ChipSM16169SHExtendPropertyBase {
+  '@_xsi:type'?: 'ChipSM16169SHExtendProperty';
+}
+export type ChipSM16169SHExtendPropertyEncoded = ChipSM16169SHExtendProperty;

@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipHX8866ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipHX8866ExtendPropertyBase: t.Type<
+  ChipHX8866ExtendPropertyBase,
+  ChipHX8866ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -39,11 +43,44 @@ export const ChipHX8866ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipHX8866.decompiled.cs:2900
  */
-export const ChipHX8866ExtendProperty = t.intersection(
+export const ChipHX8866ExtendProperty: t.Type<
+  ChipHX8866ExtendProperty,
+  ChipHX8866ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipHX8866ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipHX8866ExtendProperty') }),
   ],
   'ChipHX8866ExtendProperty',
 );
-export interface ChipHX8866ExtendProperty extends t.TypeOf<typeof ChipHX8866ExtendProperty> {}
+export interface ChipHX8866ExtendPropertyBase extends ChipBaseExtendPropey {
+  RegisterArray: number[];
+  RegisterAddOneArray: number[];
+  FirstRegValue?: number;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  LowGreyOrderOpt2?: number;
+  SettingTime?: number;
+  OuAddTime?: number;
+  QianW1?: boolean;
+  QianW2?: boolean;
+  CurrentGain?: number;
+  ErrorCurrentGain?: number;
+  OutputVolt?: number;
+  FirstLineDark?: number;
+  Reserved?: number;
+  LowGreyColor?: number;
+  CouplingOptimizationEnOne?: number;
+  SavePowerMode?: boolean;
+  ShadowLevel?: number;
+  CouplingOptimizationEnTwo?: boolean;
+  CouplingOptimization?: number;
+  CouplingOptimizationEnAdd?: boolean;
+  CouplingOptimizationVo?: number;
+}
+export type ChipHX8866ExtendPropertyBaseEncoded = ChipHX8866ExtendPropertyBase;
+export interface ChipHX8866ExtendProperty extends ChipHX8866ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipHX8866ExtendProperty';
+}
+export type ChipHX8866ExtendPropertyEncoded = ChipHX8866ExtendProperty;

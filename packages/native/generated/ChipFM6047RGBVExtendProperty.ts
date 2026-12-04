@@ -1,8 +1,15 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipFM6047ExtendProperty } from './ChipFM6047ExtendProperty'; // import
-export const ChipFM6047RGBVExtendPropertyBase = t.intersection(
+import {
+  ChipFM6047ExtendProperty,
+  ChipFM6047ExtendPropertyEncoded,
+} from './ChipFM6047ExtendProperty'; // import
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipFM6047RGBVExtendPropertyBase: t.Type<
+  ChipFM6047RGBVExtendPropertyBase,
+  ChipFM6047RGBVExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -38,18 +45,66 @@ export const ChipFM6047RGBVExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipFM6047.decompiled.cs:3057
  */
-export const ChipFM6047RGBVExtendProperty = t.intersection(
+export const ChipFM6047RGBVExtendProperty: t.Type<
+  ChipFM6047RGBVExtendProperty,
+  ChipFM6047RGBVExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipFM6047RGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipFM6047RGBVExtendProperty') }),
   ],
   'ChipFM6047RGBVExtendProperty',
 );
-export interface ChipFM6047RGBVExtendProperty extends t.TypeOf<
-  typeof ChipFM6047RGBVExtendProperty
-> {
+export interface ChipFM6047RGBVExtendPropertyBase extends ChipBaseExtendPropey {
   RedProperty?: ChipFM6047ExtendProperty;
   GreenProperty?: ChipFM6047ExtendProperty;
   BlueProperty?: ChipFM6047ExtendProperty;
   VRedProperty?: ChipFM6047ExtendProperty;
+  IsUseNewModule?: boolean;
+  IsAdvancedMode?: boolean;
+  EnGCLKMutiRate?: boolean;
+  OpenTestEnable?: boolean;
+  OpenTestModel: number;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  FirstRegisterAddr?: number;
+  SecondDataLen?: number;
+  SecondStartIndex?: number;
+  SecondRegisterAddr?: number;
+  ThirdDataLen?: number;
+  ThirdDataStartIndex?: number;
+  ThirdRegisterAddr?: number;
+  FourthDataLen?: number;
+  FourthStartIndex?: number;
+  FourthRegisterAddr?: number;
+}
+export interface ChipFM6047RGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RedProperty?: ChipFM6047ExtendPropertyEncoded;
+  GreenProperty?: ChipFM6047ExtendPropertyEncoded;
+  BlueProperty?: ChipFM6047ExtendPropertyEncoded;
+  VRedProperty?: ChipFM6047ExtendPropertyEncoded;
+  IsUseNewModule?: boolean;
+  IsAdvancedMode?: boolean;
+  EnGCLKMutiRate?: boolean;
+  OpenTestEnable?: boolean;
+  OpenTestModel: number;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  FirstRegisterAddr?: number;
+  SecondDataLen?: number;
+  SecondStartIndex?: number;
+  SecondRegisterAddr?: number;
+  ThirdDataLen?: number;
+  ThirdDataStartIndex?: number;
+  ThirdRegisterAddr?: number;
+  FourthDataLen?: number;
+  FourthStartIndex?: number;
+  FourthRegisterAddr?: number;
+}
+export interface ChipFM6047RGBVExtendProperty extends ChipFM6047RGBVExtendPropertyBase {
+  '@_xsi:type'?: 'ChipFM6047RGBVExtendProperty';
+}
+export interface ChipFM6047RGBVExtendPropertyEncoded extends ChipFM6047RGBVExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipFM6047RGBVExtendProperty';
 }

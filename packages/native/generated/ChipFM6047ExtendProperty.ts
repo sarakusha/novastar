@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipFM6047ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipFM6047ExtendPropertyBase: t.Type<
+  ChipFM6047ExtendPropertyBase,
+  ChipFM6047ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.partial({
@@ -28,11 +32,35 @@ export const ChipFM6047ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipFM6047.decompiled.cs:2913
  */
-export const ChipFM6047ExtendProperty = t.intersection(
+export const ChipFM6047ExtendProperty: t.Type<
+  ChipFM6047ExtendProperty,
+  ChipFM6047ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipFM6047ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipFM6047ExtendProperty') }),
   ],
   'ChipFM6047ExtendProperty',
 );
-export interface ChipFM6047ExtendProperty extends t.TypeOf<typeof ChipFM6047ExtendProperty> {}
+export interface ChipFM6047ExtendPropertyBase extends ChipBaseExtendPropey {
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  FirstRegValue?: number;
+  SecondRegValue?: number;
+  ThirdRegValue?: number;
+  FourthRegValue?: number;
+  OEWidth?: number;
+  OEDelay?: number;
+  Inflexion?: number;
+  HiddenMode?: number;
+  CurrentGain?: number;
+  ShadowEliminationLevel?: number;
+  OpenTestEnable?: boolean;
+  ErrCurrentGain?: number;
+}
+export type ChipFM6047ExtendPropertyBaseEncoded = ChipFM6047ExtendPropertyBase;
+export interface ChipFM6047ExtendProperty extends ChipFM6047ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipFM6047ExtendProperty';
+}
+export type ChipFM6047ExtendPropertyEncoded = ChipFM6047ExtendProperty;

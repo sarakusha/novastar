@@ -1,8 +1,15 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipCNS7153ExtendProperty } from './ChipCNS7153ExtendProperty'; // import
-export const ChipCNS7153RGBVExtendPropertyBase = t.intersection(
+import {
+  ChipCNS7153ExtendProperty,
+  ChipCNS7153ExtendPropertyEncoded,
+} from './ChipCNS7153ExtendProperty'; // import
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipCNS7153RGBVExtendPropertyBase: t.Type<
+  ChipCNS7153RGBVExtendPropertyBase,
+  ChipCNS7153RGBVExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -23,18 +30,36 @@ export const ChipCNS7153RGBVExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCNS7153.decompiled.cs:1784
  */
-export const ChipCNS7153RGBVExtendProperty = t.intersection(
+export const ChipCNS7153RGBVExtendProperty: t.Type<
+  ChipCNS7153RGBVExtendProperty,
+  ChipCNS7153RGBVExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipCNS7153RGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipCNS7153RGBVExtendProperty') }),
   ],
   'ChipCNS7153RGBVExtendProperty',
 );
-export interface ChipCNS7153RGBVExtendProperty extends t.TypeOf<
-  typeof ChipCNS7153RGBVExtendProperty
-> {
+export interface ChipCNS7153RGBVExtendPropertyBase extends ChipBaseExtendPropey {
   RedProperty?: ChipCNS7153ExtendProperty;
   GreenProperty?: ChipCNS7153ExtendProperty;
   BlueProperty?: ChipCNS7153ExtendProperty;
   VRedProperty?: ChipCNS7153ExtendProperty;
+  IsUseNewModule?: boolean;
+  IsAdvancedMode: boolean;
+}
+export interface ChipCNS7153RGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RedProperty?: ChipCNS7153ExtendPropertyEncoded;
+  GreenProperty?: ChipCNS7153ExtendPropertyEncoded;
+  BlueProperty?: ChipCNS7153ExtendPropertyEncoded;
+  VRedProperty?: ChipCNS7153ExtendPropertyEncoded;
+  IsUseNewModule?: boolean;
+  IsAdvancedMode: boolean;
+}
+export interface ChipCNS7153RGBVExtendProperty extends ChipCNS7153RGBVExtendPropertyBase {
+  '@_xsi:type'?: 'ChipCNS7153RGBVExtendProperty';
+}
+export interface ChipCNS7153RGBVExtendPropertyEncoded extends ChipCNS7153RGBVExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipCNS7153RGBVExtendProperty';
 }

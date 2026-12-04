@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipTBS5367RGBVExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipTBS5367RGBVExtendPropertyBase: t.Type<
+  ChipTBS5367RGBVExtendPropertyBase,
+  ChipTBS5367RGBVExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -100,13 +104,105 @@ export const ChipTBS5367RGBVExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipTBS3268.decompiled.cs:4405
  */
-export const ChipTBS5367RGBVExtendProperty = t.intersection(
+export const ChipTBS5367RGBVExtendProperty: t.Type<
+  ChipTBS5367RGBVExtendProperty,
+  ChipTBS5367RGBVExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipTBS5367RGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipTBS5367RGBVExtendProperty') }),
   ],
   'ChipTBS5367RGBVExtendProperty',
 );
-export interface ChipTBS5367RGBVExtendProperty extends t.TypeOf<
-  typeof ChipTBS5367RGBVExtendProperty
-> {}
+export interface ChipTBS5367RGBVExtendPropertyBase extends ChipBaseExtendPropey {
+  FourtyBitProperty: bigint[];
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+  BlankingOneLevelR?: number;
+  BlankingOneLevelG?: number;
+  BlankingOneLevelB?: number;
+  BlankingTwoTime?: number;
+  HiddenOptimizationOneR?: number;
+  HiddenOptimizationOneG?: number;
+  HiddenOptimizationOneB?: number;
+  HiddenOptimizationTwoR?: boolean;
+  HiddenOptimizationTwoG?: boolean;
+  HiddenOptimizationTwoB?: boolean;
+  LowGrayCompensationOneR?: number;
+  LowGrayCompensationOneG?: number;
+  LowGrayCompensationOneB?: number;
+  LowGrayCompensationTwoR?: number;
+  LowGrayCompensationTwoG?: number;
+  LowGrayCompensationTwoB?: number;
+  LowgrayDeviationCompensation3R?: number;
+  LowgrayDeviationCompensation3G?: number;
+  LowgrayDeviationCompensation3B?: number;
+  LowgrayBrightCompensationTime?: number;
+  LowgrayBrightCompensation1R?: number;
+  LowgrayBrightCompensation1G?: number;
+  LowgrayBrightCompensation1B?: number;
+  GradualTransitionOptimization1?: number;
+  GradualTransitionOptimization2R?: number;
+  GradualTransitionOptimization2G?: number;
+  GradualTransitionOptimization2B?: number;
+  GradualTransitionOptimization3R?: number;
+  GradualTransitionOptimization3G?: number;
+  GradualTransitionOptimization3B?: number;
+  CouplingOptimizationOneR?: number;
+  CouplingOptimizationOneG?: number;
+  CouplingOptimizationOneB?: number;
+  CouplingOptimizationTwoR?: number;
+  CouplingOptimizationTwoG?: number;
+  CouplingOptimizationTwoB?: number;
+  CouplingOptimizationModeR?: number;
+  CouplingOptimizationModeG?: number;
+  CouplingOptimizationModeB?: number;
+  KneeVoltageR?: number;
+  KneeVoltageG?: number;
+  KneeVoltageB?: number;
+  CurrentGearR?: number;
+  CurrentGearG?: number;
+  CurrentGearB?: number;
+  CurrentGainR?: number;
+  CurrentGainG?: number;
+  CurrentGainB?: number;
+  OpenDetectionVoltageR?: number;
+  OpenDetectionVoltageG?: number;
+  OpenDetectionVoltageB?: number;
+  ShutdownDetectionVoltage?: number;
+  ScanMode?: number;
+  RowBlankingEnhancement?: boolean;
+  CompensationEnabled?: boolean;
+  RowBlankingVolToThirtyOne?: number;
+  RowBlankingVolToFifteen?: number;
+  RowBlankingTime?: number;
+  ScanGapTime?: number;
+  IsAdvancedMode: boolean;
+  TestGrade?: number;
+  IsGrayClockCalcByDclk?: number;
+  ScreenEnergySaving?: number;
+  EnableOpenCircuitProtection?: boolean;
+  EnableShutdownCircuitProtection?: boolean;
+  PartNumPerRef?: number;
+  RefNumPerVs?: number;
+  GrayDepth?: number;
+  GclkFreqN?: number;
+  GclkFreqM?: number;
+  GclkFreqP?: number;
+  RegThreeFifteenToEight?: number;
+  RegFourTwentyThreeToSixteen?: number;
+  RegFourThirtyOneToTwentyFour?: number;
+  RegFourFourtyOneToThirtyFour?: number;
+  RegTwoTwentySixToSixteen?: number;
+  RegOneTwentyThreeToTwentyTwo?: number;
+  RegTwoTwentySixToTwentyThree?: number;
+  GrayClockActualWithDivFreq?: number;
+}
+export type ChipTBS5367RGBVExtendPropertyBaseEncoded = ChipTBS5367RGBVExtendPropertyBase;
+export interface ChipTBS5367RGBVExtendProperty extends ChipTBS5367RGBVExtendPropertyBase {
+  '@_xsi:type'?: 'ChipTBS5367RGBVExtendProperty';
+}
+export type ChipTBS5367RGBVExtendPropertyEncoded = ChipTBS5367RGBVExtendProperty;

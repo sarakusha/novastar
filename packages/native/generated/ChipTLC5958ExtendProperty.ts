@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipTLC5958ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipTLC5958ExtendPropertyBase: t.Type<
+  ChipTLC5958ExtendPropertyBase,
+  ChipTLC5958ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -34,11 +38,39 @@ export const ChipTLC5958ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:60936
  */
-export const ChipTLC5958ExtendProperty = t.intersection(
+export const ChipTLC5958ExtendProperty: t.Type<
+  ChipTLC5958ExtendProperty,
+  ChipTLC5958ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipTLC5958ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipTLC5958ExtendProperty') }),
   ],
   'ChipTLC5958ExtendProperty',
 );
-export interface ChipTLC5958ExtendProperty extends t.TypeOf<typeof ChipTLC5958ExtendProperty> {}
+export interface ChipTLC5958ExtendPropertyBase extends ChipBaseExtendPropey {
+  GlobalBrightness: number;
+  RedGain: number;
+  GreenGain: number;
+  BlueGain: number;
+  RedLowAshEnhancedControl?: number;
+  GreenLowAshEnhancedControl?: number;
+  BlueLowAshEnhancedControl?: number;
+  TimingControl?: boolean;
+  SetTD0: number;
+  CheckVoltageSetting: number;
+  ImproveTheLowAsh?: number;
+  PWMModelSelecte?: boolean;
+  RedInhibitoryControlEMI?: boolean;
+  GreenInhibitoryControlEMI?: boolean;
+  BlueInhibitoryControlEMI?: boolean;
+  ChargingMode?: boolean;
+  EdgeSetGCLK?: boolean;
+  PowerSavingModeSettings?: boolean;
+}
+export type ChipTLC5958ExtendPropertyBaseEncoded = ChipTLC5958ExtendPropertyBase;
+export interface ChipTLC5958ExtendProperty extends ChipTLC5958ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipTLC5958ExtendProperty';
+}
+export type ChipTLC5958ExtendPropertyEncoded = ChipTLC5958ExtendProperty;

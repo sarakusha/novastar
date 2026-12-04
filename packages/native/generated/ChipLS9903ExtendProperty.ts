@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipLS9903ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipLS9903ExtendPropertyBase: t.Type<
+  ChipLS9903ExtendPropertyBase,
+  ChipLS9903ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -152,7 +156,7 @@ export const ChipLS9903ExtendPropertyBase = t.intersection(
       DmFirstData: common.buffer_2048, // #3424
       DmSecondData: common.buffer_2048, // #3426
       DmThridData: common.buffer_2048, // #3428
-      OEData: common.UInt8, // #3474
+      OEData: common.Base64, // #3474
       GameTable: new common.BufferFromBase64('GameTable', 1536 /* IdentifierName */), // #3499
       IsSimplyfy: common.Bool, // #3703
       CurGrayIndex: common.Int32, // #3705
@@ -172,11 +176,336 @@ export const ChipLS9903ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipLS9903.decompiled.cs:3385
  */
-export const ChipLS9903ExtendProperty = t.intersection(
+export const ChipLS9903ExtendProperty: t.Type<
+  ChipLS9903ExtendProperty,
+  ChipLS9903ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipLS9903ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipLS9903ExtendProperty') }),
   ],
   'ChipLS9903ExtendProperty',
 );
-export interface ChipLS9903ExtendProperty extends t.TypeOf<typeof ChipLS9903ExtendProperty> {}
+export interface ChipLS9903ExtendPropertyBase extends ChipBaseExtendPropey {
+  RGBSQ: number;
+  PmData?: Uint8Array;
+  DmFirstData?: Uint8Array;
+  DmSecondData?: Uint8Array;
+  DmThridData?: Uint8Array;
+  OEData?: Uint8Array;
+  BitsNum: number;
+  SubFrameNum: number;
+  Factor: number;
+  FrequenceDivsion: number;
+  FriedFreuquance: number;
+  SystemClock: number;
+  ShiftClockList: number[];
+  ShiftClock: number;
+  StarRefreshRate: number;
+  StarRefreshRateList: number[];
+  MaxRefreshRate: number;
+  MaxRefreshRateList: number[];
+  HighNumber: number;
+  HighNumberList: number[];
+  PositiveScan: number;
+  NegetiveScan: number;
+  BrightnessEfficiency: number;
+  ShiftLenth: number;
+  ScanType: number;
+  GammaStartValue: number;
+  GammaMaxValue: number;
+  GammaShift: number;
+  GameTable?: Uint8Array;
+  GammaValue: number;
+  ContrastValue: number;
+  MaxBrightness: number;
+  IsSimplyfy?: boolean;
+  RedJumpOne: number;
+  RedJumpTwo: number;
+  RedJumpThree: number;
+  RedJumpFour: number;
+  GreenJumpOne: number;
+  GreenJumpTwo: number;
+  GreenJumpThree: number;
+  GreenJumpFour: number;
+  BlueJumpOne: number;
+  BlueJumpTwo: number;
+  BlueJumpThree: number;
+  BlueJumpFour: number;
+  RedCompsentionOne: number;
+  GreenCompsentionOne: number;
+  BlueCompsentionOne: number;
+  CompensateValue: number;
+  MinWidth: number;
+  OEHiLevel: number;
+  OELoLevel: number;
+  ClockPhase: number;
+  ShadowZone: number;
+  ShadowZeroVal0: number;
+  ShadowZeroVal1: number;
+  ShadowZeroVal2: number;
+  RowShadow: number;
+  LineCharge: number;
+  ShadowThree: number;
+  ErrorBegin: number;
+  IsNewPcbVersion: boolean;
+  ModeValue: number;
+  ModeList: string[];
+  IsLineShadowOK: boolean;
+  IsRowSwitch: boolean;
+  SelectRowSwitch: number;
+  Select32Port: number;
+  FirstLineRed: number;
+  FirstLineGreen: number;
+  FirstLineBlue: number;
+  CurrentRed: number;
+  CurrentGreen: number;
+  CurrentBlue: number;
+  RDataPhase: number;
+  GDataPhase: number;
+  BDataPhase: number;
+  HighFrequenceStatus: number;
+  Mode9739: number;
+  PassThroughMode: number;
+  FixValue: number;
+  ROScale: number;
+  ColEliminateUpPointOne: number;
+  ColEliminateUpPointTwo: number;
+  ColEliminateUpPointThree: number;
+  ColUpVoltageOne: number;
+  ColUpVoltageTwo: number;
+  ColUpVoltageThree: number;
+  CurrentThresholdVoltateOne: number;
+  CurrentThresholdVoltateTwo: number;
+  CurrentThresholdVoltateThree: number;
+  ColUpDriveOne: number;
+  ColUpDriveTwo: number;
+  ColUpDriveThree: number;
+  ModePinControlOne: number;
+  ModePinControlTwo: number;
+  ModePinControlThree: number;
+  RowEliminateModeOne: number;
+  RowEliminateModeTwo: number;
+  RowEliminateModeThree: number;
+  RowDownVoltagePointOne: number;
+  RowDownVoltagePointTwo: number;
+  RowDownVoltagePointThree: number;
+  RowDownVoltageClampPointOne: number;
+  RowDownVoltageClampPointTwo: number;
+  RowDownVoltageClampPointThree: number;
+  StartColorOne: number;
+  StartColorTwo: number;
+  StartColorThree: number;
+  StartColorFour: number;
+  StartScanOne: number;
+  StartScanTwo: number;
+  StartScanThree: number;
+  StartScanFour: number;
+  DutyRation: number;
+  DutyRationList: number[];
+  RowMergeMode: number;
+  BankPreset: number;
+  BankPresetList: string[];
+  BankPresetStr: string;
+  RowBankVoltageRed: number;
+  RowBankVoltageGreen: number;
+  RowBankVoltageBlue: number;
+  BackMode: number;
+  LineClockPhase: number;
+  LineDutyCycle: number;
+  LineDutyCycleList: number[];
+  LineOutPutDalay: number;
+  TotalNumber: number;
+  RowJiangPing: number;
+  CurFlashIndex: number;
+  CurFlashTotal: number;
+  CurLeakageIndex: number;
+  CurLeakageTotal: number;
+  CurGrayIndex?: number;
+  CurGrayTotal?: number;
+  Value3D?: number;
+  Value3DMax: number;
+  RedOpenDetection: number;
+  GreenOpenDetection: number;
+  BlueOpenDetection: number;
+  RedLowGrayFirstLine: number;
+  GreenLowGrayFirstLine: number;
+  BlueLowGrayFirstLine: number;
+  RedPresentGain: number;
+  GreenPresentGain: number;
+  BluePresentGain: number;
+  PreParamEnable: boolean;
+  PreParamValue: number;
+  IsLowPower: boolean;
+  GearCurrent: number;
+  DoubleClk?: number;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  ReadPMDataLen?: number;
+  ReadPMDataRegisterAddr?: number;
+}
+export interface ChipLS9903ExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RGBSQ: number;
+  PmData?: string;
+  DmFirstData?: string;
+  DmSecondData?: string;
+  DmThridData?: string;
+  OEData?: string;
+  BitsNum: number;
+  SubFrameNum: number;
+  Factor: number;
+  FrequenceDivsion: number;
+  FriedFreuquance: number;
+  SystemClock: number;
+  ShiftClockList: number[];
+  ShiftClock: number;
+  StarRefreshRate: number;
+  StarRefreshRateList: number[];
+  MaxRefreshRate: number;
+  MaxRefreshRateList: number[];
+  HighNumber: number;
+  HighNumberList: number[];
+  PositiveScan: number;
+  NegetiveScan: number;
+  BrightnessEfficiency: number;
+  ShiftLenth: number;
+  ScanType: number;
+  GammaStartValue: number;
+  GammaMaxValue: number;
+  GammaShift: number;
+  GameTable?: string;
+  GammaValue: number;
+  ContrastValue: number;
+  MaxBrightness: number;
+  IsSimplyfy?: boolean;
+  RedJumpOne: number;
+  RedJumpTwo: number;
+  RedJumpThree: number;
+  RedJumpFour: number;
+  GreenJumpOne: number;
+  GreenJumpTwo: number;
+  GreenJumpThree: number;
+  GreenJumpFour: number;
+  BlueJumpOne: number;
+  BlueJumpTwo: number;
+  BlueJumpThree: number;
+  BlueJumpFour: number;
+  RedCompsentionOne: number;
+  GreenCompsentionOne: number;
+  BlueCompsentionOne: number;
+  CompensateValue: number;
+  MinWidth: number;
+  OEHiLevel: number;
+  OELoLevel: number;
+  ClockPhase: number;
+  ShadowZone: number;
+  ShadowZeroVal0: number;
+  ShadowZeroVal1: number;
+  ShadowZeroVal2: number;
+  RowShadow: number;
+  LineCharge: number;
+  ShadowThree: number;
+  ErrorBegin: number;
+  IsNewPcbVersion: boolean;
+  ModeValue: number;
+  ModeList: string[];
+  IsLineShadowOK: boolean;
+  IsRowSwitch: boolean;
+  SelectRowSwitch: number;
+  Select32Port: number;
+  FirstLineRed: number;
+  FirstLineGreen: number;
+  FirstLineBlue: number;
+  CurrentRed: number;
+  CurrentGreen: number;
+  CurrentBlue: number;
+  RDataPhase: number;
+  GDataPhase: number;
+  BDataPhase: number;
+  HighFrequenceStatus: number;
+  Mode9739: number;
+  PassThroughMode: number;
+  FixValue: number;
+  ROScale: number;
+  ColEliminateUpPointOne: number;
+  ColEliminateUpPointTwo: number;
+  ColEliminateUpPointThree: number;
+  ColUpVoltageOne: number;
+  ColUpVoltageTwo: number;
+  ColUpVoltageThree: number;
+  CurrentThresholdVoltateOne: number;
+  CurrentThresholdVoltateTwo: number;
+  CurrentThresholdVoltateThree: number;
+  ColUpDriveOne: number;
+  ColUpDriveTwo: number;
+  ColUpDriveThree: number;
+  ModePinControlOne: number;
+  ModePinControlTwo: number;
+  ModePinControlThree: number;
+  RowEliminateModeOne: number;
+  RowEliminateModeTwo: number;
+  RowEliminateModeThree: number;
+  RowDownVoltagePointOne: number;
+  RowDownVoltagePointTwo: number;
+  RowDownVoltagePointThree: number;
+  RowDownVoltageClampPointOne: number;
+  RowDownVoltageClampPointTwo: number;
+  RowDownVoltageClampPointThree: number;
+  StartColorOne: number;
+  StartColorTwo: number;
+  StartColorThree: number;
+  StartColorFour: number;
+  StartScanOne: number;
+  StartScanTwo: number;
+  StartScanThree: number;
+  StartScanFour: number;
+  DutyRation: number;
+  DutyRationList: number[];
+  RowMergeMode: number;
+  BankPreset: number;
+  BankPresetList: string[];
+  BankPresetStr: string;
+  RowBankVoltageRed: number;
+  RowBankVoltageGreen: number;
+  RowBankVoltageBlue: number;
+  BackMode: number;
+  LineClockPhase: number;
+  LineDutyCycle: number;
+  LineDutyCycleList: number[];
+  LineOutPutDalay: number;
+  TotalNumber: number;
+  RowJiangPing: number;
+  CurFlashIndex: number;
+  CurFlashTotal: number;
+  CurLeakageIndex: number;
+  CurLeakageTotal: number;
+  CurGrayIndex?: number;
+  CurGrayTotal?: number;
+  Value3D?: number;
+  Value3DMax: number;
+  RedOpenDetection: number;
+  GreenOpenDetection: number;
+  BlueOpenDetection: number;
+  RedLowGrayFirstLine: number;
+  GreenLowGrayFirstLine: number;
+  BlueLowGrayFirstLine: number;
+  RedPresentGain: number;
+  GreenPresentGain: number;
+  BluePresentGain: number;
+  PreParamEnable: boolean;
+  PreParamValue: number;
+  IsLowPower: boolean;
+  GearCurrent: number;
+  DoubleClk?: number;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  ReadPMDataLen?: number;
+  ReadPMDataRegisterAddr?: number;
+}
+export interface ChipLS9903ExtendProperty extends ChipLS9903ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipLS9903ExtendProperty';
+}
+export interface ChipLS9903ExtendPropertyEncoded extends ChipLS9903ExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipLS9903ExtendProperty';
+}

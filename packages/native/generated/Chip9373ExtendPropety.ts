@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const Chip9373ExtendPropetyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const Chip9373ExtendPropetyBase: t.Type<
+  Chip9373ExtendPropetyBase,
+  Chip9373ExtendPropetyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -49,8 +53,51 @@ export const Chip9373ExtendPropetyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:43344
  */
-export const Chip9373ExtendPropety = t.intersection(
+export const Chip9373ExtendPropety: t.Type<
+  Chip9373ExtendPropety,
+  Chip9373ExtendPropetyEncoded,
+  unknown
+> = t.intersection(
   [Chip9373ExtendPropetyBase, t.partial({ '@_xsi:type': t.literal('Chip9373ExtendPropety') })],
   'Chip9373ExtendPropety',
 );
-export interface Chip9373ExtendPropety extends t.TypeOf<typeof Chip9373ExtendPropety> {}
+export interface Chip9373ExtendPropetyBase extends ChipBaseExtendPropey {
+  BCompensationMode?: number;
+  BCurrentCompensationFirst?: number;
+  BCurrentCompensationSec?: number;
+  BCurrentCompensationThird?: number;
+  BFirstScancompensation: number;
+  BLowGrayValue?: number;
+  BlueVanishingRating: number;
+  CrossEn: boolean;
+  GclkMutiRate?: boolean;
+  GCompensationMode?: number;
+  GCurrentCompensationFirst?: number;
+  GCurrentCompensationSec?: number;
+  GCurrentCompensationThird: number;
+  GFirstScancompensation: number;
+  GLowGrayValue?: number;
+  GrayDepth: number;
+  GreenVanishingRating: number;
+  RCompensationMode?: number;
+  RCurrentCompensationFirst?: number;
+  RCurrentCompensationSec?: number;
+  RCurrentCompensationFo?: number;
+  GCurrentCompensationFo?: number;
+  BCurrentCompensationFo?: number;
+  RCurrentCompensationThird: number;
+  RedVanishingRating: number;
+  RFirstScancompensation?: number;
+  RLowGrayValue?: number;
+  VRCurrentCompensationFirst?: number;
+  VRCurrentCompensationSec?: number;
+  VRCurrentCompensationThird: number;
+  VRedVanishingRating: number;
+  VRFirstScancompensation?: number;
+  VRLowGrayValue?: number;
+}
+export type Chip9373ExtendPropetyBaseEncoded = Chip9373ExtendPropetyBase;
+export interface Chip9373ExtendPropety extends Chip9373ExtendPropetyBase {
+  '@_xsi:type'?: 'Chip9373ExtendPropety';
+}
+export type Chip9373ExtendPropetyEncoded = Chip9373ExtendPropety;

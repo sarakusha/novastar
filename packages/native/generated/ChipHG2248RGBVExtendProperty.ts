@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipHG2248RGBVExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipHG2248RGBVExtendPropertyBase: t.Type<
+  ChipHG2248RGBVExtendPropertyBase,
+  ChipHG2248RGBVExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -59,13 +63,64 @@ export const ChipHG2248RGBVExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipHG2248.decompiled.cs:43
  */
-export const ChipHG2248RGBVExtendProperty = t.intersection(
+export const ChipHG2248RGBVExtendProperty: t.Type<
+  ChipHG2248RGBVExtendProperty,
+  ChipHG2248RGBVExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipHG2248RGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipHG2248RGBVExtendProperty') }),
   ],
   'ChipHG2248RGBVExtendProperty',
 );
-export interface ChipHG2248RGBVExtendProperty extends t.TypeOf<
-  typeof ChipHG2248RGBVExtendProperty
-> {}
+export interface ChipHG2248RGBVExtendPropertyBase extends ChipBaseExtendPropey {
+  REG_LENGTH: number;
+  RegistorDataLen: number;
+  RegisterArray: number[];
+  RedFirstReg1?: number;
+  GreenFirstReg1?: number;
+  BlueFirstReg1?: number;
+  VRedFirstReg1?: number;
+  RedFirstReg2?: number;
+  GreenFirstReg2?: number;
+  BlueFirstReg2?: number;
+  VRedFirstReg2?: number;
+  RedFirstReg3?: number;
+  GreenFirstReg3?: number;
+  BlueFirstReg3?: number;
+  VRedFirstReg3?: number;
+  IsUseNewModule?: boolean;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  FirstRegisterAddr?: number;
+  SecondDataLen?: number;
+  SecondStartIndex?: number;
+  SecondRegisterAddr?: number;
+  ThirdDataLen?: number;
+  ThirdDataStartIndex?: number;
+  ThirdRegisterAddr?: number;
+  GroupLength?: number;
+  Tall2?: number;
+  Tall1?: number;
+  One?: number;
+  Two?: number;
+  Three?: number;
+  Four?: number;
+  Five?: number;
+  Six?: number;
+  Seven?: number;
+  Eight?: number;
+  OpenGain?: boolean;
+  RZ_T1L?: number;
+  RZ_T0L?: number;
+  RZ_T?: number;
+  Open_BTL?: boolean;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+}
+export type ChipHG2248RGBVExtendPropertyBaseEncoded = ChipHG2248RGBVExtendPropertyBase;
+export interface ChipHG2248RGBVExtendProperty extends ChipHG2248RGBVExtendPropertyBase {
+  '@_xsi:type'?: 'ChipHG2248RGBVExtendProperty';
+}
+export type ChipHG2248RGBVExtendPropertyEncoded = ChipHG2248RGBVExtendProperty;

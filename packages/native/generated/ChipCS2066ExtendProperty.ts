@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipCS2066ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipCS2066ExtendPropertyBase: t.Type<
+  ChipCS2066ExtendPropertyBase,
+  ChipCS2066ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.partial({
@@ -55,11 +59,62 @@ export const ChipCS2066ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCS2066.decompiled.cs:5943
  */
-export const ChipCS2066ExtendProperty = t.intersection(
+export const ChipCS2066ExtendProperty: t.Type<
+  ChipCS2066ExtendProperty,
+  ChipCS2066ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipCS2066ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipCS2066ExtendProperty') }),
   ],
   'ChipCS2066ExtendProperty',
 );
-export interface ChipCS2066ExtendProperty extends t.TypeOf<typeof ChipCS2066ExtendProperty> {}
+export interface ChipCS2066ExtendPropertyBase extends ChipBaseExtendPropey {
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  FirstRegValue?: number;
+  SecondRegValue?: number;
+  ThirdRegValue?: number;
+  FourthRegValue?: number;
+  FifthRegValue?: number;
+  SixthRegValue?: number;
+  SeventhRegValue?: number;
+  RefreshRate?: number;
+  ScanNumSetting?: number;
+  CurrentGain?: number;
+  LowAshEnhanceUniformity?: number;
+  LineBlankStrength?: number;
+  OutputResponse?: number;
+  PerDriverCycleNumSetting?: number;
+  LineBlankEnhanceModeEn?: boolean;
+  CoupledOutputShift?: number;
+  OpenTestPointAdjust?: number;
+  CouplingOptimizationEn?: boolean;
+  LowGrayCompsentionTimeSettingMode?: number;
+  CouplingRangeAdjust?: number;
+  PerDriverEnable?: boolean;
+  PWMGraySetting?: number;
+  OpenProtectEnable?: boolean;
+  ScanMode?: number;
+  LowGrayPulseWidthCompensation?: number;
+  PLLFreqDivision?: number;
+  PLLFreqDoubling?: number;
+  CurrentGear?: number;
+  LowGrayCompsentionStrength?: number;
+  OpenDynamicTestEnable?: boolean;
+  CurrentCompsentionEnable?: boolean;
+  ConstantCurrentInflectionPoint?: number;
+  DynamicEnergySavingEn?: boolean;
+  LineEliminationLength?: number;
+  PerDriverMode?: number;
+  PerDriverTimeSetting?: number;
+  OpentestThresholdValue?: number;
+  CurrentCompsentionGear?: number;
+  WakeUpSettings?: number;
+}
+export type ChipCS2066ExtendPropertyBaseEncoded = ChipCS2066ExtendPropertyBase;
+export interface ChipCS2066ExtendProperty extends ChipCS2066ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipCS2066ExtendProperty';
+}
+export type ChipCS2066ExtendPropertyEncoded = ChipCS2066ExtendProperty;

@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipXM11202GRGBVExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipXM11202GRGBVExtendPropertyBase: t.Type<
+  ChipXM11202GRGBVExtendPropertyBase,
+  ChipXM11202GRGBVExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -22,13 +26,27 @@ export const ChipXM11202GRGBVExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipXM11202G.decompiled.cs:959
  */
-export const ChipXM11202GRGBVExtendProperty = t.intersection(
+export const ChipXM11202GRGBVExtendProperty: t.Type<
+  ChipXM11202GRGBVExtendProperty,
+  ChipXM11202GRGBVExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipXM11202GRGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipXM11202GRGBVExtendProperty') }),
   ],
   'ChipXM11202GRGBVExtendProperty',
 );
-export interface ChipXM11202GRGBVExtendProperty extends t.TypeOf<
-  typeof ChipXM11202GRGBVExtendProperty
-> {}
+export interface ChipXM11202GRGBVExtendPropertyBase extends ChipBaseExtendPropey {
+  RegisterArray: bigint[];
+  IsUseNewModule?: boolean;
+  ConfigRegisterNum: number;
+  IsAdvancedMode: boolean;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+}
+export type ChipXM11202GRGBVExtendPropertyBaseEncoded = ChipXM11202GRGBVExtendPropertyBase;
+export interface ChipXM11202GRGBVExtendProperty extends ChipXM11202GRGBVExtendPropertyBase {
+  '@_xsi:type'?: 'ChipXM11202GRGBVExtendProperty';
+}
+export type ChipXM11202GRGBVExtendPropertyEncoded = ChipXM11202GRGBVExtendProperty;

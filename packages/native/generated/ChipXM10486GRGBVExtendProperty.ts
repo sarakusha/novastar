@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipXM10486GRGBVExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipXM10486GRGBVExtendPropertyBase: t.Type<
+  ChipXM10486GRGBVExtendPropertyBase,
+  ChipXM10486GRGBVExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -32,13 +36,37 @@ export const ChipXM10486GRGBVExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipXM10486G.decompiled.cs:53
  */
-export const ChipXM10486GRGBVExtendProperty = t.intersection(
+export const ChipXM10486GRGBVExtendProperty: t.Type<
+  ChipXM10486GRGBVExtendProperty,
+  ChipXM10486GRGBVExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipXM10486GRGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipXM10486GRGBVExtendProperty') }),
   ],
   'ChipXM10486GRGBVExtendProperty',
 );
-export interface ChipXM10486GRGBVExtendProperty extends t.TypeOf<
-  typeof ChipXM10486GRGBVExtendProperty
-> {}
+export interface ChipXM10486GRGBVExtendPropertyBase extends ChipBaseExtendPropey {
+  RegisterArray: bigint[];
+  IsUseNewModule?: boolean;
+  FrameRate?: number;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+  RRemovePointDectLevel?: number;
+  RTheFirstDarkCompensation?: number;
+  GTheFirstDarkCompensation?: number;
+  BTheFirstDarkCompensation?: number;
+  RefreshRate?: number;
+  GclkFreqInteger?: number;
+  GclkFreqDecimal?: number;
+  GclkNumber?: number;
+  GrayValue?: number;
+  IsAdvancedMode: boolean;
+  ConfigRegisterNum?: number;
+}
+export type ChipXM10486GRGBVExtendPropertyBaseEncoded = ChipXM10486GRGBVExtendPropertyBase;
+export interface ChipXM10486GRGBVExtendProperty extends ChipXM10486GRGBVExtendPropertyBase {
+  '@_xsi:type'?: 'ChipXM10486GRGBVExtendProperty';
+}
+export type ChipXM10486GRGBVExtendPropertyEncoded = ChipXM10486GRGBVExtendProperty;

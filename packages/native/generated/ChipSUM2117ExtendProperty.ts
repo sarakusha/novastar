@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipSUM2117ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipSUM2117ExtendPropertyBase: t.Type<
+  ChipSUM2117ExtendPropertyBase,
+  ChipSUM2117ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -30,11 +34,35 @@ export const ChipSUM2117ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:64823
  */
-export const ChipSUM2117ExtendProperty = t.intersection(
+export const ChipSUM2117ExtendProperty: t.Type<
+  ChipSUM2117ExtendProperty,
+  ChipSUM2117ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipSUM2117ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipSUM2117ExtendProperty') }),
   ],
   'ChipSUM2117ExtendProperty',
 );
-export interface ChipSUM2117ExtendProperty extends t.TypeOf<typeof ChipSUM2117ExtendProperty> {}
+export interface ChipSUM2117ExtendPropertyBase extends ChipBaseExtendPropey {
+  IsAdvancedMode?: boolean;
+  RSetVanishingCompensation?: number;
+  GSetVanishingCompensation?: number;
+  BSetVanishingCompensation?: number;
+  RSetVanishing?: number;
+  GSetVanishing?: number;
+  BSetVanishing?: number;
+  InflectionCurrent?: number;
+  SetCurrentPosition?: number;
+  SetDataInput: number;
+  RedRegValueConfigFirst?: number;
+  GreenRegValueConfigFirst?: number;
+  BlueRegValueConfigFirst?: number;
+  VRedRegValueConfigFirst?: number;
+}
+export type ChipSUM2117ExtendPropertyBaseEncoded = ChipSUM2117ExtendPropertyBase;
+export interface ChipSUM2117ExtendProperty extends ChipSUM2117ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipSUM2117ExtendProperty';
+}
+export type ChipSUM2117ExtendPropertyEncoded = ChipSUM2117ExtendProperty;

@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipSM16389ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipSM16389ExtendPropertyBase: t.Type<
+  ChipSM16389ExtendPropertyBase,
+  ChipSM16389ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -38,11 +42,43 @@ export const ChipSM16389ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipSM16389.decompiled.cs:1003
  */
-export const ChipSM16389ExtendProperty = t.intersection(
+export const ChipSM16389ExtendProperty: t.Type<
+  ChipSM16389ExtendProperty,
+  ChipSM16389ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipSM16389ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipSM16389ExtendProperty') }),
   ],
   'ChipSM16389ExtendProperty',
 );
-export interface ChipSM16389ExtendProperty extends t.TypeOf<typeof ChipSM16389ExtendProperty> {}
+export interface ChipSM16389ExtendPropertyBase extends ChipBaseExtendPropey {
+  REG_LENGTH: number;
+  RegisterArray: number[];
+  EnergyPattern?: number;
+  LowGrayHomogeneity?: number;
+  CouplingOptimize2?: number;
+  BlankingTime1?: number;
+  FirstLineCompensation?: number;
+  LowGrayOptimize2?: number;
+  OpenTest?: boolean;
+  EliminateOpenCrossGrade?: number;
+  CouplingEnhancePattern?: boolean;
+  LowGrayOptimize1?: number;
+  LowGrayAcrossStripeOptimize?: number;
+  CouplingGrade?: number;
+  Gain?: number;
+  BlankingGrade1?: number;
+  FirstLineDarkCompensationGrade?: number;
+  BlankingOpen2?: boolean;
+  BlankingGrade2?: number;
+  BlankingOpen3?: boolean;
+  BlankingGrade3?: number;
+  CouplingOptimize1?: number;
+}
+export type ChipSM16389ExtendPropertyBaseEncoded = ChipSM16389ExtendPropertyBase;
+export interface ChipSM16389ExtendProperty extends ChipSM16389ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipSM16389ExtendProperty';
+}
+export type ChipSM16389ExtendPropertyEncoded = ChipSM16389ExtendProperty;

@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipMBI5754BExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipMBI5754BExtendPropertyBase: t.Type<
+  ChipMBI5754BExtendPropertyBase,
+  ChipMBI5754BExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -46,11 +50,51 @@ export const ChipMBI5754BExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMBI5754B.decompiled.cs:3570
  */
-export const ChipMBI5754BExtendProperty = t.intersection(
+export const ChipMBI5754BExtendProperty: t.Type<
+  ChipMBI5754BExtendProperty,
+  ChipMBI5754BExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipMBI5754BExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipMBI5754BExtendProperty') }),
   ],
   'ChipMBI5754BExtendProperty',
 );
-export interface ChipMBI5754BExtendProperty extends t.TypeOf<typeof ChipMBI5754BExtendProperty> {}
+export interface ChipMBI5754BExtendPropertyBase extends ChipBaseExtendPropey {
+  REG_LENGTH: number;
+  RegisterArray: number[];
+  ScanType?: number;
+  GclkMode?: boolean;
+  GclkNumberAdd?: number;
+  M?: number;
+  G?: number;
+  LineBlankingTime?: number;
+  GradualTransitionOptimizationTime?: number;
+  RefrashDouble?: number;
+  GclkDouble?: boolean;
+  GrayDepth?: number;
+  TableLab?: number;
+  GrayEhanced?: boolean;
+  DarkBlockCompensationOne?: number;
+  DarkBlockCompensationTwo?: number;
+  DarkBlockCompensationThree?: number;
+  FirstSweepElimination?: number;
+  UnderEliminateGhost?: number;
+  GrayHorizontalStripesEliminateEn?: boolean;
+  LowAshColorCastCompensation?: number;
+  LowAshColorCastCompensationDll?: number;
+  AdvancedRLowAshColorCastCompensation1?: number;
+  AdvancedRLowAshColorCastCompensation2?: number;
+  AdvancedRLowAshColorCastCompensation3?: number;
+  GradientCompensation?: number;
+  GradientCompensation1?: number;
+  FailureLEDElimination?: boolean;
+  DislodgeBadPointsGrade?: number;
+  CurrentGain?: number;
+}
+export type ChipMBI5754BExtendPropertyBaseEncoded = ChipMBI5754BExtendPropertyBase;
+export interface ChipMBI5754BExtendProperty extends ChipMBI5754BExtendPropertyBase {
+  '@_xsi:type'?: 'ChipMBI5754BExtendProperty';
+}
+export type ChipMBI5754BExtendPropertyEncoded = ChipMBI5754BExtendProperty;

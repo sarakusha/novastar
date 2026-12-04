@@ -1,8 +1,12 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
 import { ScanType, ScanTypeEnum } from './ScanType'; // import
-export const ChipFM6373ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipFM6373ExtendPropertyBase: t.Type<
+  ChipFM6373ExtendPropertyBase,
+  ChipFM6373ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -40,13 +44,70 @@ export const ChipFM6373ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipFM6373.decompiled.cs:977
  */
-export const ChipFM6373ExtendProperty = t.intersection(
+export const ChipFM6373ExtendProperty: t.Type<
+  ChipFM6373ExtendProperty,
+  ChipFM6373ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipFM6373ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipFM6373ExtendProperty') }),
   ],
   'ChipFM6373ExtendProperty',
 );
-export interface ChipFM6373ExtendProperty extends t.TypeOf<typeof ChipFM6373ExtendProperty> {
+export interface ChipFM6373ExtendPropertyBase extends ChipBaseExtendPropey {
+  RegValue: number[];
+  ShadowEliminationLevel?: number;
+  ShadowEliminationTime?: number;
+  PrechargeVoltag?: number;
+  PreChargeTime?: number;
+  LowGrayDisplayEnhance?: number;
+  LowGrayDisplayEnhanceCheckbox?: boolean;
+  CouplingOptimizationGrade?: number;
+  CouplingStrengthAdjust?: number;
+  EnableCouplingToAdjust?: boolean;
+  DarkBlockCouplingOptimization?: number;
+  OpenSpeed?: number;
+  QuickTurnOff?: number;
+  UnderGhost?: boolean;
+  ConstantCurrentInflectionPoint?: number;
+  DynamicEnergySaving?: number;
+  EnableToRemoveBadPoints?: boolean;
+  Gain?: number;
+  TheFirstLineSlantsDarkCompensationTime?: number;
+  ShadowBeginEliminationTime?: number;
   ScanType?: ScanTypeEnum;
+  RefreshTheNumberOfClusters?: number;
+  SubFields?: number;
+}
+export interface ChipFM6373ExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RegValue: number[];
+  ShadowEliminationLevel?: number;
+  ShadowEliminationTime?: number;
+  PrechargeVoltag?: number;
+  PreChargeTime?: number;
+  LowGrayDisplayEnhance?: number;
+  LowGrayDisplayEnhanceCheckbox?: boolean;
+  CouplingOptimizationGrade?: number;
+  CouplingStrengthAdjust?: number;
+  EnableCouplingToAdjust?: boolean;
+  DarkBlockCouplingOptimization?: number;
+  OpenSpeed?: number;
+  QuickTurnOff?: number;
+  UnderGhost?: boolean;
+  ConstantCurrentInflectionPoint?: number;
+  DynamicEnergySaving?: number;
+  EnableToRemoveBadPoints?: boolean;
+  Gain?: number;
+  TheFirstLineSlantsDarkCompensationTime?: number;
+  ShadowBeginEliminationTime?: number;
+  ScanType?: keyof typeof ScanTypeEnum;
+  RefreshTheNumberOfClusters?: number;
+  SubFields?: number;
+}
+export interface ChipFM6373ExtendProperty extends ChipFM6373ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipFM6373ExtendProperty';
+}
+export interface ChipFM6373ExtendPropertyEncoded extends ChipFM6373ExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipFM6373ExtendProperty';
 }

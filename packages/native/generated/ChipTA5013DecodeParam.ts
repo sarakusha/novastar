@@ -1,8 +1,12 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { DecodeChipParamBase } from './DecodeChipParamBase'; // import
 import { DecodeType, DecodeTypeEnum } from './DecodeType'; // import
-export const ChipTA5013DecodeParamBase = t.intersection(
+import { DecodeChipParamBase, DecodeChipParamBaseEncoded } from './DecodeChipParamBase';
+export const ChipTA5013DecodeParamBase: t.Type<
+  ChipTA5013DecodeParamBase,
+  ChipTA5013DecodeParamBaseEncoded,
+  unknown
+> = t.intersection(
   [
     DecodeChipParamBase,
     t.type({
@@ -21,10 +25,29 @@ export const ChipTA5013DecodeParamBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DecodeChip_TA5013.decompiled.cs:34
  */
-export const ChipTA5013DecodeParam = t.intersection(
+export const ChipTA5013DecodeParam: t.Type<
+  ChipTA5013DecodeParam,
+  ChipTA5013DecodeParamEncoded,
+  unknown
+> = t.intersection(
   [ChipTA5013DecodeParamBase, t.partial({ '@_xsi:type': t.literal('ChipTA5013DecodeParam') })],
   'ChipTA5013DecodeParam',
 );
-export interface ChipTA5013DecodeParam extends t.TypeOf<typeof ChipTA5013DecodeParam> {
+export interface ChipTA5013DecodeParamBase extends DecodeChipParamBase {
+  Registor: number;
   DecodeChipType?: DecodeTypeEnum;
+  IsNewDecodeType?: boolean;
+  ShadowEliminationPotentialLevel?: number;
+}
+export interface ChipTA5013DecodeParamBaseEncoded extends DecodeChipParamBaseEncoded {
+  Registor: number;
+  DecodeChipType?: keyof typeof DecodeTypeEnum;
+  IsNewDecodeType?: boolean;
+  ShadowEliminationPotentialLevel?: number;
+}
+export interface ChipTA5013DecodeParam extends ChipTA5013DecodeParamBase {
+  '@_xsi:type'?: 'ChipTA5013DecodeParam';
+}
+export interface ChipTA5013DecodeParamEncoded extends ChipTA5013DecodeParamBaseEncoded {
+  '@_xsi:type'?: 'ChipTA5013DecodeParam';
 }

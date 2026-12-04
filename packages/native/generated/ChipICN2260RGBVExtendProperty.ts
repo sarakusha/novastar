@@ -1,8 +1,15 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipICN2260ExtendProperty } from './ChipICN2260ExtendProperty'; // import
-export const ChipICN2260RGBVExtendPropertyBase = t.intersection(
+import {
+  ChipICN2260ExtendProperty,
+  ChipICN2260ExtendPropertyEncoded,
+} from './ChipICN2260ExtendProperty'; // import
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipICN2260RGBVExtendPropertyBase: t.Type<
+  ChipICN2260RGBVExtendPropertyBase,
+  ChipICN2260RGBVExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -41,15 +48,72 @@ export const ChipICN2260RGBVExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICN2260.decompiled.cs:4592
  */
-export const ChipICN2260RGBVExtendProperty = t.intersection(
+export const ChipICN2260RGBVExtendProperty: t.Type<
+  ChipICN2260RGBVExtendProperty,
+  ChipICN2260RGBVExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipICN2260RGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipICN2260RGBVExtendProperty') }),
   ],
   'ChipICN2260RGBVExtendProperty',
 );
-export interface ChipICN2260RGBVExtendProperty extends t.TypeOf<
-  typeof ChipICN2260RGBVExtendProperty
-> {
+export interface ChipICN2260RGBVExtendPropertyBase extends ChipBaseExtendPropey {
+  REG_LENGTH: number;
   ScanPropertyRegister?: ChipICN2260ExtendProperty;
+  IsUseNewModule?: boolean;
+  PhaseOne?: number;
+  PhaseTwo: number;
+  DclkUnitCycle: number;
+  IsOpenICCorrect?: boolean;
+  ChipLibVersion?: number;
+  P?: number;
+  M?: number;
+  N?: number;
+  SubFieldss?: number;
+  SubFields?: number;
+  GclkNumberEn?: boolean;
+  ChannelChoice?: number;
+  Exp_timeR?: number;
+  Exp_timeG?: number;
+  Exp_timeB?: number;
+  SubFieldsAuto?: number;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  FirstRegisterAddr?: number;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+}
+export interface ChipICN2260RGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  REG_LENGTH: number;
+  ScanPropertyRegister?: ChipICN2260ExtendPropertyEncoded;
+  IsUseNewModule?: boolean;
+  PhaseOne?: number;
+  PhaseTwo: number;
+  DclkUnitCycle: number;
+  IsOpenICCorrect?: boolean;
+  ChipLibVersion?: number;
+  P?: number;
+  M?: number;
+  N?: number;
+  SubFieldss?: number;
+  SubFields?: number;
+  GclkNumberEn?: boolean;
+  ChannelChoice?: number;
+  Exp_timeR?: number;
+  Exp_timeG?: number;
+  Exp_timeB?: number;
+  SubFieldsAuto?: number;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  FirstRegisterAddr?: number;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+}
+export interface ChipICN2260RGBVExtendProperty extends ChipICN2260RGBVExtendPropertyBase {
+  '@_xsi:type'?: 'ChipICN2260RGBVExtendProperty';
+}
+export interface ChipICN2260RGBVExtendPropertyEncoded extends ChipICN2260RGBVExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipICN2260RGBVExtendProperty';
 }

@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipRT5924ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipRT5924ExtendPropertyBase: t.Type<
+  ChipRT5924ExtendPropertyBase,
+  ChipRT5924ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -23,11 +27,29 @@ export const ChipRT5924ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:63490
  */
-export const ChipRT5924ExtendProperty = t.intersection(
+export const ChipRT5924ExtendProperty: t.Type<
+  ChipRT5924ExtendProperty,
+  ChipRT5924ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipRT5924ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipRT5924ExtendProperty') }),
   ],
   'ChipRT5924ExtendProperty',
 );
-export interface ChipRT5924ExtendProperty extends t.TypeOf<typeof ChipRT5924ExtendProperty> {}
+export interface ChipRT5924ExtendPropertyBase extends ChipBaseExtendPropey {
+  RLowAshRange: number;
+  GLowAshRange: number;
+  BLowAshRange: number;
+  VRLowAshRange: number;
+  RPrechargeFun: boolean;
+  GPrechargeFun: boolean;
+  BPrechargeFun: boolean;
+  VRPrechargeFun: boolean;
+}
+export type ChipRT5924ExtendPropertyBaseEncoded = ChipRT5924ExtendPropertyBase;
+export interface ChipRT5924ExtendProperty extends ChipRT5924ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipRT5924ExtendProperty';
+}
+export type ChipRT5924ExtendPropertyEncoded = ChipRT5924ExtendProperty;

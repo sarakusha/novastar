@@ -1,8 +1,12 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
 import { ScanType, ScanTypeEnum } from './ScanType'; // import
-export const ChipICND3065ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipICND3065ExtendPropertyBase: t.Type<
+  ChipICND3065ExtendPropertyBase,
+  ChipICND3065ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -59,13 +63,108 @@ export const ChipICND3065ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipICND3065.decompiled.cs:4166
  */
-export const ChipICND3065ExtendProperty = t.intersection(
+export const ChipICND3065ExtendProperty: t.Type<
+  ChipICND3065ExtendProperty,
+  ChipICND3065ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipICND3065ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipICND3065ExtendProperty') }),
   ],
   'ChipICND3065ExtendProperty',
 );
-export interface ChipICND3065ExtendProperty extends t.TypeOf<typeof ChipICND3065ExtendProperty> {
+export interface ChipICND3065ExtendPropertyBase extends ChipBaseExtendPropey {
+  RegLength: number;
+  RegValue: number[];
+  ShadowEliminationLevel?: number;
+  ShadowEliminationTime?: number;
+  TheFirstSweepDarkCompensation?: number;
+  TheFirstLine?: number;
+  TheFirstLineSlantsDarkCompensationTuning1?: number;
+  TheFirstLineSlantsDarkCompensationTuning1En?: boolean;
+  TheFirstLineSlantsDarkCompensationTime?: number;
+  TheFirstLineSlantsDarkCompensationTuning2?: number;
+  TheFirstLineSlantsDarkCompensationTuning2En?: boolean;
+  LowAshColorCompensation?: number;
+  EnableCoupling?: boolean;
+  CouplingToAdjust2?: number;
+  EnableCouplingToAdjust?: boolean;
+  VerticalImprove?: number;
+  GradientoptimizationPro?: boolean;
+  KneeVoltage?: number;
+  LowRefershMode?: number;
+  SlowOpen?: number;
+  CrossCouplingToAdjust?: number;
+  LowAdujustEn?: boolean;
+  Q?: number;
+  LowAdujust1?: number;
+  LowAdujust2?: number;
+  LowAdujust3?: number;
+  LowAdujust4?: number;
+  LowAdujust5?: number;
+  EleAmend?: number;
+  LowGray?: number;
+  Gain?: number;
   ScanType?: ScanTypeEnum;
+  LowAshUniformity?: number;
+  RefreshTheNumberOfClusters?: number;
+  GclkNumber?: number;
+  DisplayMode?: number;
+  EnergySavingMode?: number;
+  EnableToRemoveBadPoints?: boolean;
+  GclkFreqP?: number;
+  GclkFreqM?: number;
+  GclkFreqN?: number;
+  TestGainEn?: boolean;
+}
+export interface ChipICND3065ExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  RegLength: number;
+  RegValue: number[];
+  ShadowEliminationLevel?: number;
+  ShadowEliminationTime?: number;
+  TheFirstSweepDarkCompensation?: number;
+  TheFirstLine?: number;
+  TheFirstLineSlantsDarkCompensationTuning1?: number;
+  TheFirstLineSlantsDarkCompensationTuning1En?: boolean;
+  TheFirstLineSlantsDarkCompensationTime?: number;
+  TheFirstLineSlantsDarkCompensationTuning2?: number;
+  TheFirstLineSlantsDarkCompensationTuning2En?: boolean;
+  LowAshColorCompensation?: number;
+  EnableCoupling?: boolean;
+  CouplingToAdjust2?: number;
+  EnableCouplingToAdjust?: boolean;
+  VerticalImprove?: number;
+  GradientoptimizationPro?: boolean;
+  KneeVoltage?: number;
+  LowRefershMode?: number;
+  SlowOpen?: number;
+  CrossCouplingToAdjust?: number;
+  LowAdujustEn?: boolean;
+  Q?: number;
+  LowAdujust1?: number;
+  LowAdujust2?: number;
+  LowAdujust3?: number;
+  LowAdujust4?: number;
+  LowAdujust5?: number;
+  EleAmend?: number;
+  LowGray?: number;
+  Gain?: number;
+  ScanType?: keyof typeof ScanTypeEnum;
+  LowAshUniformity?: number;
+  RefreshTheNumberOfClusters?: number;
+  GclkNumber?: number;
+  DisplayMode?: number;
+  EnergySavingMode?: number;
+  EnableToRemoveBadPoints?: boolean;
+  GclkFreqP?: number;
+  GclkFreqM?: number;
+  GclkFreqN?: number;
+  TestGainEn?: boolean;
+}
+export interface ChipICND3065ExtendProperty extends ChipICND3065ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipICND3065ExtendProperty';
+}
+export interface ChipICND3065ExtendPropertyEncoded extends ChipICND3065ExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipICND3065ExtendProperty';
 }

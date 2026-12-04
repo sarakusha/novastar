@@ -1,11 +1,15 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
 import {
   FirstLineCompensationType,
   FirstLineCompensationTypeEnum,
 } from './FirstLineCompensationType'; // import
-export const Chip5152ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const Chip5152ExtendPropertyBase: t.Type<
+  Chip5152ExtendPropertyBase,
+  Chip5152ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.partial({
@@ -31,10 +35,47 @@ export const Chip5152ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:42813
  */
-export const Chip5152ExtendProperty = t.intersection(
+export const Chip5152ExtendProperty: t.Type<
+  Chip5152ExtendProperty,
+  Chip5152ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [Chip5152ExtendPropertyBase, t.partial({ '@_xsi:type': t.literal('Chip5152ExtendProperty') })],
   'Chip5152ExtendProperty',
 );
-export interface Chip5152ExtendProperty extends t.TypeOf<typeof Chip5152ExtendProperty> {
+export interface Chip5152ExtendPropertyBase extends ChipBaseExtendPropey {
+  IsAdvancedMode?: boolean;
+  RedRegValueConfigFirst?: number;
+  GreenRegValueConfigFirst?: number;
+  BlueRegValueConfigFirst?: number;
+  VRedRegValueConfigFirst?: number;
+  RedRegValueConfigSecond?: number;
+  GreenRegValueConfigSecond?: number;
+  BlueRegValueConfigSecond?: number;
+  VRedRegValueConfigSecond?: number;
+  LowGrayCompensate1En?: boolean;
+  LowGrayCompensate2En?: boolean;
   FirstLineCompensation?: FirstLineCompensationTypeEnum;
+  EliminationGhost?: number;
+}
+export interface Chip5152ExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  IsAdvancedMode?: boolean;
+  RedRegValueConfigFirst?: number;
+  GreenRegValueConfigFirst?: number;
+  BlueRegValueConfigFirst?: number;
+  VRedRegValueConfigFirst?: number;
+  RedRegValueConfigSecond?: number;
+  GreenRegValueConfigSecond?: number;
+  BlueRegValueConfigSecond?: number;
+  VRedRegValueConfigSecond?: number;
+  LowGrayCompensate1En?: boolean;
+  LowGrayCompensate2En?: boolean;
+  FirstLineCompensation?: keyof typeof FirstLineCompensationTypeEnum;
+  EliminationGhost?: number;
+}
+export interface Chip5152ExtendProperty extends Chip5152ExtendPropertyBase {
+  '@_xsi:type'?: 'Chip5152ExtendProperty';
+}
+export interface Chip5152ExtendPropertyEncoded extends Chip5152ExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'Chip5152ExtendProperty';
 }

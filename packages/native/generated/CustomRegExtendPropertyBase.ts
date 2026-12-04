@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const CustomRegExtendPropertyBaseBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const CustomRegExtendPropertyBaseBase: t.Type<
+  CustomRegExtendPropertyBaseBase,
+  CustomRegExtendPropertyBaseBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -20,11 +24,25 @@ export const CustomRegExtendPropertyBaseBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DataClass.decompiled.cs:64006
  */
-export const CustomRegExtendPropertyBase = t.intersection(
+export const CustomRegExtendPropertyBase: t.Type<
+  CustomRegExtendPropertyBase,
+  CustomRegExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     CustomRegExtendPropertyBaseBase,
     t.partial({ '@_xsi:type': t.literal('CustomRegExtendPropertyBase') }),
   ],
   'CustomRegExtendPropertyBase',
 );
-export interface CustomRegExtendPropertyBase extends t.TypeOf<typeof CustomRegExtendPropertyBase> {}
+export interface CustomRegExtendPropertyBaseBase extends ChipBaseExtendPropey {
+  IsAdvancedMode?: boolean;
+  RegValueConfigFirst?: number;
+  RegValueConfigSecond?: number;
+  RegValueConfigThird: number;
+}
+export type CustomRegExtendPropertyBaseBaseEncoded = CustomRegExtendPropertyBaseBase;
+export interface CustomRegExtendPropertyBase extends CustomRegExtendPropertyBaseBase {
+  '@_xsi:type'?: 'CustomRegExtendPropertyBase';
+}
+export type CustomRegExtendPropertyBaseEncoded = CustomRegExtendPropertyBase;

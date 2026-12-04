@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipFM6555ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipFM6555ExtendPropertyBase: t.Type<
+  ChipFM6555ExtendPropertyBase,
+  ChipFM6555ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -32,11 +36,37 @@ export const ChipFM6555ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipFM6555.decompiled.cs:1021
  */
-export const ChipFM6555ExtendProperty = t.intersection(
+export const ChipFM6555ExtendProperty: t.Type<
+  ChipFM6555ExtendProperty,
+  ChipFM6555ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipFM6555ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipFM6555ExtendProperty') }),
   ],
   'ChipFM6555ExtendProperty',
 );
-export interface ChipFM6555ExtendProperty extends t.TypeOf<typeof ChipFM6555ExtendProperty> {}
+export interface ChipFM6555ExtendPropertyBase extends ChipBaseExtendPropey {
+  REG_LEN: number;
+  RegisterArray: number[];
+  ShadowEliminationLevel?: number;
+  ShadowEliminationTime?: number;
+  LowAshColorCompensation?: number;
+  LowAshFirstLineDarkCompensationTimeFineTuningEn?: boolean;
+  LowAshFirstLineDarkCompensation?: number;
+  LowAshFirstLineDarkCompensationTime?: number;
+  CouplingOptimization1?: number;
+  CouplingOptimization2?: number;
+  CouplingOptimization2_Enable?: boolean;
+  SlowlyOpen?: number;
+  InflectionPointVoltage?: number;
+  CurrentGain?: number;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+}
+export type ChipFM6555ExtendPropertyBaseEncoded = ChipFM6555ExtendPropertyBase;
+export interface ChipFM6555ExtendProperty extends ChipFM6555ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipFM6555ExtendProperty';
+}
+export type ChipFM6555ExtendPropertyEncoded = ChipFM6555ExtendProperty;

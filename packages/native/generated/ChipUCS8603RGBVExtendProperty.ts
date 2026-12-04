@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipUCS8603RGBVExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipUCS8603RGBVExtendPropertyBase: t.Type<
+  ChipUCS8603RGBVExtendPropertyBase,
+  ChipUCS8603RGBVExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -46,13 +50,51 @@ export const ChipUCS8603RGBVExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipUCS8603.decompiled.cs:46
  */
-export const ChipUCS8603RGBVExtendProperty = t.intersection(
+export const ChipUCS8603RGBVExtendProperty: t.Type<
+  ChipUCS8603RGBVExtendProperty,
+  ChipUCS8603RGBVExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipUCS8603RGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipUCS8603RGBVExtendProperty') }),
   ],
   'ChipUCS8603RGBVExtendProperty',
 );
-export interface ChipUCS8603RGBVExtendProperty extends t.TypeOf<
-  typeof ChipUCS8603RGBVExtendProperty
-> {}
+export interface ChipUCS8603RGBVExtendPropertyBase extends ChipBaseExtendPropey {
+  RedFirstReg1?: number;
+  GreenFirstReg1?: number;
+  BlueFirstReg1?: number;
+  VRedFirstReg1?: number;
+  RedFirstReg2?: number;
+  GreenFirstReg2?: number;
+  BlueFirstReg2?: number;
+  VRedFirstReg2?: number;
+  RedFirstReg3?: number;
+  GreenFirstReg3?: number;
+  BlueFirstReg3?: number;
+  VRedFirstReg3?: number;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  FirstDataLen?: number;
+  FirstStartIndex?: number;
+  FirstRegisterAddr?: number;
+  SecondDataLen?: number;
+  SecondStartIndex?: number;
+  SecondRegisterAddr?: number;
+  ThirdDataLen?: number;
+  ThirdDataStartIndex?: number;
+  ThirdRegisterAddr?: number;
+  IsAdvancedMode?: boolean;
+  GrayDepth?: number;
+  WorkingMode?: number;
+  IsOpenChannelCheck: boolean;
+  UCS8603_T1L?: number;
+  UCS8603_T0L?: number;
+  UCS8603_T?: number;
+}
+export type ChipUCS8603RGBVExtendPropertyBaseEncoded = ChipUCS8603RGBVExtendPropertyBase;
+export interface ChipUCS8603RGBVExtendProperty extends ChipUCS8603RGBVExtendPropertyBase {
+  '@_xsi:type'?: 'ChipUCS8603RGBVExtendProperty';
+}
+export type ChipUCS8603RGBVExtendPropertyEncoded = ChipUCS8603RGBVExtendProperty;

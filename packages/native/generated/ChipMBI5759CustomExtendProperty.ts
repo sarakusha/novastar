@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipMBI5759CustomExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipMBI5759CustomExtendPropertyBase: t.Type<
+  ChipMBI5759CustomExtendPropertyBase,
+  ChipMBI5759CustomExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -16,13 +20,22 @@ export const ChipMBI5759CustomExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMBI5759.decompiled.cs:1375
  */
-export const ChipMBI5759CustomExtendProperty = t.intersection(
+export const ChipMBI5759CustomExtendProperty: t.Type<
+  ChipMBI5759CustomExtendProperty,
+  ChipMBI5759CustomExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipMBI5759CustomExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipMBI5759CustomExtendProperty') }),
   ],
   'ChipMBI5759CustomExtendProperty',
 );
-export interface ChipMBI5759CustomExtendProperty extends t.TypeOf<
-  typeof ChipMBI5759CustomExtendProperty
-> {}
+export interface ChipMBI5759CustomExtendPropertyBase extends ChipBaseExtendPropey {
+  ScanData: number[];
+}
+export type ChipMBI5759CustomExtendPropertyBaseEncoded = ChipMBI5759CustomExtendPropertyBase;
+export interface ChipMBI5759CustomExtendProperty extends ChipMBI5759CustomExtendPropertyBase {
+  '@_xsi:type'?: 'ChipMBI5759CustomExtendProperty';
+}
+export type ChipMBI5759CustomExtendPropertyEncoded = ChipMBI5759CustomExtendProperty;

@@ -1,8 +1,15 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-import { ChipTLC6983ExtendProperty } from './ChipTLC6983ExtendProperty'; // import
-export const ChipTLC6983RGBVExtendPropertyBase = t.intersection(
+import {
+  ChipTLC6983ExtendProperty,
+  ChipTLC6983ExtendPropertyEncoded,
+} from './ChipTLC6983ExtendProperty'; // import
+import { ChipBaseExtendPropey, ChipBaseExtendPropeyEncoded } from './ChipBaseExtendPropey';
+export const ChipTLC6983RGBVExtendPropertyBase: t.Type<
+  ChipTLC6983RGBVExtendPropertyBase,
+  ChipTLC6983RGBVExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -33,15 +40,56 @@ export const ChipTLC6983RGBVExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipTLC6983.decompiled.cs:3206
  */
-export const ChipTLC6983RGBVExtendProperty = t.intersection(
+export const ChipTLC6983RGBVExtendProperty: t.Type<
+  ChipTLC6983RGBVExtendProperty,
+  ChipTLC6983RGBVExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipTLC6983RGBVExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipTLC6983RGBVExtendProperty') }),
   ],
   'ChipTLC6983RGBVExtendProperty',
 );
-export interface ChipTLC6983RGBVExtendProperty extends t.TypeOf<
-  typeof ChipTLC6983RGBVExtendProperty
-> {
+export interface ChipTLC6983RGBVExtendPropertyBase extends ChipBaseExtendPropey {
+  REG_LENGTH: number;
   ExtendProperty?: ChipTLC6983ExtendProperty;
+  TempSubField?: number;
+  TempICNum?: number;
+  TempGclkFreqR?: number;
+  TempBit3?: number;
+  SubField?: number;
+  GclkFreqR?: number;
+  Bit3?: number;
+  ICNum?: number;
+  PWMNum?: number;
+  HHGCLKNum?: number;
+  IsAdvancedMode?: boolean;
+  IsUseNewModule?: boolean;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+}
+export interface ChipTLC6983RGBVExtendPropertyBaseEncoded extends ChipBaseExtendPropeyEncoded {
+  REG_LENGTH: number;
+  ExtendProperty?: ChipTLC6983ExtendPropertyEncoded;
+  TempSubField?: number;
+  TempICNum?: number;
+  TempGclkFreqR?: number;
+  TempBit3?: number;
+  SubField?: number;
+  GclkFreqR?: number;
+  Bit3?: number;
+  ICNum?: number;
+  PWMNum?: number;
+  HHGCLKNum?: number;
+  IsAdvancedMode?: boolean;
+  IsUseNewModule?: boolean;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+}
+export interface ChipTLC6983RGBVExtendProperty extends ChipTLC6983RGBVExtendPropertyBase {
+  '@_xsi:type'?: 'ChipTLC6983RGBVExtendProperty';
+}
+export interface ChipTLC6983RGBVExtendPropertyEncoded extends ChipTLC6983RGBVExtendPropertyBaseEncoded {
+  '@_xsi:type'?: 'ChipTLC6983RGBVExtendProperty';
 }

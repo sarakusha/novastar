@@ -1,8 +1,12 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { DecodeChipParamBase } from './DecodeChipParamBase'; // import
 import { DecodeType, DecodeTypeEnum } from './DecodeType'; // import
-export const ChipFM7239DecodeParamBase = t.intersection(
+import { DecodeChipParamBase, DecodeChipParamBaseEncoded } from './DecodeChipParamBase';
+export const ChipFM7239DecodeParamBase: t.Type<
+  ChipFM7239DecodeParamBase,
+  ChipFM7239DecodeParamBaseEncoded,
+  unknown
+> = t.intersection(
   [
     DecodeChipParamBase,
     t.partial({
@@ -40,10 +44,71 @@ export const ChipFM7239DecodeParamBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.DecodeChip_FM7239.decompiled.cs:35
  */
-export const ChipFM7239DecodeParam = t.intersection(
+export const ChipFM7239DecodeParam: t.Type<
+  ChipFM7239DecodeParam,
+  ChipFM7239DecodeParamEncoded,
+  unknown
+> = t.intersection(
   [ChipFM7239DecodeParamBase, t.partial({ '@_xsi:type': t.literal('ChipFM7239DecodeParam') })],
   'ChipFM7239DecodeParam',
 );
-export interface ChipFM7239DecodeParam extends t.TypeOf<typeof ChipFM7239DecodeParam> {
+export interface ChipFM7239DecodeParamBase extends DecodeChipParamBase {
+  DecodeParamScan?: number;
+  Registor_D0?: number;
+  Registor_D1?: number;
+  Registor_D2?: number;
+  Registor_D3?: number;
+  Registor_D4?: number;
+  Registor_D5?: number;
+  Registor_D6?: number;
+  Registor_D7?: number;
   DecodeChipType?: DecodeTypeEnum;
+  IsNewDecodeType?: boolean;
+  LineBlankPattern?: number;
+  LinePullDownVoltage?: number;
+  LinePullUpVoltage?: number;
+  LinePullDownPattern?: number;
+  LineChannelOutputPattern?: number;
+  LineRisingEdgeSlower?: number;
+  OpenOCP?: boolean;
+  BlankTime?: number;
+  StartScan4?: number;
+  StartScan3?: number;
+  StartScan2?: number;
+  StartScan1?: number;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+}
+export interface ChipFM7239DecodeParamBaseEncoded extends DecodeChipParamBaseEncoded {
+  DecodeParamScan?: number;
+  Registor_D0?: number;
+  Registor_D1?: number;
+  Registor_D2?: number;
+  Registor_D3?: number;
+  Registor_D4?: number;
+  Registor_D5?: number;
+  Registor_D6?: number;
+  Registor_D7?: number;
+  DecodeChipType?: keyof typeof DecodeTypeEnum;
+  IsNewDecodeType?: boolean;
+  LineBlankPattern?: number;
+  LinePullDownVoltage?: number;
+  LinePullUpVoltage?: number;
+  LinePullDownPattern?: number;
+  LineChannelOutputPattern?: number;
+  LineRisingEdgeSlower?: number;
+  OpenOCP?: boolean;
+  BlankTime?: number;
+  StartScan4?: number;
+  StartScan3?: number;
+  StartScan2?: number;
+  StartScan1?: number;
+  SpecialDataLen?: number;
+  SpecialRegisterAddr?: number;
+}
+export interface ChipFM7239DecodeParam extends ChipFM7239DecodeParamBase {
+  '@_xsi:type'?: 'ChipFM7239DecodeParam';
+}
+export interface ChipFM7239DecodeParamEncoded extends ChipFM7239DecodeParamBaseEncoded {
+  '@_xsi:type'?: 'ChipFM7239DecodeParam';
 }

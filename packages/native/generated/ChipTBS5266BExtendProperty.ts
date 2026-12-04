@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipTBS5266BExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipTBS5266BExtendPropertyBase: t.Type<
+  ChipTBS5266BExtendPropertyBase,
+  ChipTBS5266BExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -44,11 +48,49 @@ export const ChipTBS5266BExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipTBS5266B.decompiled.cs:3487
  */
-export const ChipTBS5266BExtendProperty = t.intersection(
+export const ChipTBS5266BExtendProperty: t.Type<
+  ChipTBS5266BExtendProperty,
+  ChipTBS5266BExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipTBS5266BExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipTBS5266BExtendProperty') }),
   ],
   'ChipTBS5266BExtendProperty',
 );
-export interface ChipTBS5266BExtendProperty extends t.TypeOf<typeof ChipTBS5266BExtendProperty> {}
+export interface ChipTBS5266BExtendPropertyBase extends ChipBaseExtendPropey {
+  REGLENTH: number;
+  REMOVEBADPOINTSREGLENGTH: number;
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  RegValue: number[];
+  RemoveBadPointsRegValue: number[];
+  ShadowEliminationElectric?: number;
+  BlankTime?: number;
+  GhostEliminationGearSetting?: number;
+  IsShadowingEnhancement?: boolean;
+  LowGrayCompsentionOne?: number;
+  LowGrayCompsentionTwo?: number;
+  LowAshColorCastCompensation3?: number;
+  LowgrayBrightCompensationTime?: number;
+  LowgrayBrightCompensationTimeEn?: boolean;
+  LowGrayBrightComps1?: number;
+  CouplingOptimization1?: number;
+  EnableCouplingToAdjust2?: number;
+  EnableCouplingToAdjust3?: number;
+  EnableCouplingToAdjust4?: boolean;
+  CouplingOptimization5?: boolean;
+  KneeVoltage?: number;
+  CouplingOptimizationEnModel?: number;
+  GradualTransitionOptimization2?: number;
+  GradualTransitionOptimization3?: number;
+  OpenDetectionVoltage?: number;
+  ShortDetectionVoltage?: number;
+  CurrentGain?: number;
+}
+export type ChipTBS5266BExtendPropertyBaseEncoded = ChipTBS5266BExtendPropertyBase;
+export interface ChipTBS5266BExtendProperty extends ChipTBS5266BExtendPropertyBase {
+  '@_xsi:type'?: 'ChipTBS5266BExtendProperty';
+}
+export type ChipTBS5266BExtendPropertyEncoded = ChipTBS5266BExtendProperty;

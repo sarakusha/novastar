@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipMBI5034BExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipMBI5034BExtendPropertyBase: t.Type<
+  ChipMBI5034BExtendPropertyBase,
+  ChipMBI5034BExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.partial({
@@ -16,11 +20,23 @@ export const ChipMBI5034BExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipMBI5034B.decompiled.cs:1221
  */
-export const ChipMBI5034BExtendProperty = t.intersection(
+export const ChipMBI5034BExtendProperty: t.Type<
+  ChipMBI5034BExtendProperty,
+  ChipMBI5034BExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipMBI5034BExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipMBI5034BExtendProperty') }),
   ],
   'ChipMBI5034BExtendProperty',
 );
-export interface ChipMBI5034BExtendProperty extends t.TypeOf<typeof ChipMBI5034BExtendProperty> {}
+export interface ChipMBI5034BExtendPropertyBase extends ChipBaseExtendPropey {
+  FirstRegValue?: number;
+  CurrentGain?: number;
+}
+export type ChipMBI5034BExtendPropertyBaseEncoded = ChipMBI5034BExtendPropertyBase;
+export interface ChipMBI5034BExtendProperty extends ChipMBI5034BExtendPropertyBase {
+  '@_xsi:type'?: 'ChipMBI5034BExtendProperty';
+}
+export type ChipMBI5034BExtendPropertyEncoded = ChipMBI5034BExtendProperty;

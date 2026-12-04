@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipCNS7253ExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipCNS7253ExtendPropertyBase: t.Type<
+  ChipCNS7253ExtendPropertyBase,
+  ChipCNS7253ExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.partial({
@@ -34,11 +38,41 @@ export const ChipCNS7253ExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipCNS7253.decompiled.cs:53
  */
-export const ChipCNS7253ExtendProperty = t.intersection(
+export const ChipCNS7253ExtendProperty: t.Type<
+  ChipCNS7253ExtendProperty,
+  ChipCNS7253ExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipCNS7253ExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipCNS7253ExtendProperty') }),
   ],
   'ChipCNS7253ExtendProperty',
 );
-export interface ChipCNS7253ExtendProperty extends t.TypeOf<typeof ChipCNS7253ExtendProperty> {}
+export interface ChipCNS7253ExtendPropertyBase extends ChipBaseExtendPropey {
+  RegFirst?: number;
+  RegSecond?: number;
+  RegThird?: number;
+  RegFourth?: number;
+  OPEN_DET?: boolean;
+  SCAN_LINE?: number;
+  PWM_OPT?: number;
+  GCLK_DOUBLE?: boolean;
+  PWM_GROUP?: number;
+  PWM_REV?: boolean;
+  PartNumPerRefValue?: number;
+  ADJ?: number;
+  IGAIN?: number;
+  ADJ_Enable?: boolean;
+  KeenPointVoltage?: number;
+  FirstLineOffsetCompensation?: number;
+  PWM_ALL?: number;
+  PWM_ALL_Enable?: boolean;
+  FirstLineOffsetCompensation_Enable?: boolean;
+  OPEN_RST?: boolean;
+}
+export type ChipCNS7253ExtendPropertyBaseEncoded = ChipCNS7253ExtendPropertyBase;
+export interface ChipCNS7253ExtendProperty extends ChipCNS7253ExtendPropertyBase {
+  '@_xsi:type'?: 'ChipCNS7253ExtendProperty';
+}
+export type ChipCNS7253ExtendPropertyEncoded = ChipCNS7253ExtendProperty;

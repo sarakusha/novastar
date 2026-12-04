@@ -1,7 +1,11 @@
 import * as t from 'io-ts';
 import * as common from '../lib/common';
-import { ChipBaseExtendPropey } from './ChipBaseExtendPropey'; // import
-export const ChipDP3364SExtendPropertyBase = t.intersection(
+import { ChipBaseExtendPropey } from './ChipBaseExtendPropey';
+export const ChipDP3364SExtendPropertyBase: t.Type<
+  ChipDP3364SExtendPropertyBase,
+  ChipDP3364SExtendPropertyBaseEncoded,
+  unknown
+> = t.intersection(
   [
     ChipBaseExtendPropey,
     t.type({
@@ -50,11 +54,55 @@ export const ChipDP3364SExtendPropertyBase = t.intersection(
  * @category Codecs
  * @see Automatically generated from ../decompiled/Nova.LCT.GigabitSystem.ChipDP3364S.decompiled.cs:4189
  */
-export const ChipDP3364SExtendProperty = t.intersection(
+export const ChipDP3364SExtendProperty: t.Type<
+  ChipDP3364SExtendProperty,
+  ChipDP3364SExtendPropertyEncoded,
+  unknown
+> = t.intersection(
   [
     ChipDP3364SExtendPropertyBase,
     t.partial({ '@_xsi:type': t.literal('ChipDP3364SExtendProperty') }),
   ],
   'ChipDP3364SExtendProperty',
 );
-export interface ChipDP3364SExtendProperty extends t.TypeOf<typeof ChipDP3364SExtendProperty> {}
+export interface ChipDP3364SExtendPropertyBase extends ChipBaseExtendPropey {
+  IsUseNewModule?: boolean;
+  ChipLibVersion?: number;
+  RegValue: number[];
+  EliminateShadowMoment?: number;
+  EliminateShadowTime?: number;
+  CouplingOptimizationCoefficient?: string;
+  GammaSmooth?: number;
+  GammaSmoothR?: number;
+  GammaSmoothG?: number;
+  GammaSmoothB?: number;
+  GammaSmoothLow?: number;
+  GammaSmoothLowR?: number;
+  GammaSmoothLowG?: number;
+  GammaSmoothLowB?: number;
+  CurrentGain?: number;
+  CurrentGainNo?: number;
+  CouplingOptimizationOne?: number;
+  CouplingOptimizationOneEnable?: boolean;
+  CouplingOptimizationLevelEn?: boolean;
+  CouplingOptimizationEnhance?: boolean;
+  CouplingOptimizationTwoEnable?: boolean;
+  CouplingOptimizationTwo?: number;
+  EliminateShadowLevelEnable?: boolean;
+  CouplingOptimizationEnable?: boolean;
+  OpenFaster?: number;
+  LowGrayPittingOptimization?: number;
+  LowGrayDisplayEffectEnhance?: boolean;
+  LowGray?: number;
+  ConstantCurrentOutputInflectPointLevel?: number;
+  EliminateShadowLevel?: number;
+  RemoveBadPoints?: boolean;
+  CouplingOptimizationLevel?: number;
+  GammaTwoEnable?: boolean;
+  CurrentGainTwo?: number;
+}
+export type ChipDP3364SExtendPropertyBaseEncoded = ChipDP3364SExtendPropertyBase;
+export interface ChipDP3364SExtendProperty extends ChipDP3364SExtendPropertyBase {
+  '@_xsi:type'?: 'ChipDP3364SExtendProperty';
+}
+export type ChipDP3364SExtendPropertyEncoded = ChipDP3364SExtendProperty;
