@@ -4,6 +4,8 @@ export { default as ScreenConfigurator } from './ScreenConfigurator';
 export type { BrightnessRGBV, ScreenReadAsyncGenerator, ScreenWriter } from './ScreenConfigurator';
 export type { DeviceInfo } from './DeviceInfo';
 export * from './HWStatus';
+export { readCalibrationSource } from './CalibrationSource';
+export type { CalibrationSource } from './CalibrationSource';
 export { setMapping } from './ScreenMapping';
 export { diagnoseScreen } from './ScreenDiagnostics';
 export type {

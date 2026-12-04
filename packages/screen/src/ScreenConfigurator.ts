@@ -74,6 +74,7 @@ import { getReceivingCardParameters, type ReceivingCardConfig } from './Receivin
 import { ScreenConfigInfo } from './ScreenConfigInfo';
 import { diagnoseScreen, type ScreenDiagnosticsOptions } from './ScreenDiagnostics';
 import { setMapping } from './ScreenMapping';
+import { type CalibrationSource, readCalibrationSource } from './CalibrationSource';
 import Session, { SessionAPI } from './Session';
 import { prepareScreenSoftSpace, readSoftSpaceScreens } from './ScreenSoftSpace';
 import {
@@ -189,6 +190,18 @@ export default class ScreenConfigurator {
    * @see Nova.LCT.GigabitSystem.CommonInfoAccessor.dll — ScreenInfoAccessor.LoadDviScreenInfoFromHW
    */
   readTopology = this.queue(this.readTopologyImpl);
+
+  /**
+   * Read the configured coefficient source for one zero-based physical target.
+   * Returns the decoded flash source and the raw byte, including unknown values.
+   * @see Nova.Equipment.Protocol.TGProtocol.dll — TGProtocolParser.ReadCoefficientSource
+   */
+  readCalibrationSource = (target: ReceivingCardTarget): Promise<CalibrationSource> =>
+    this.#readCalibrationSource({ ...target });
+
+  #readCalibrationSource = this.queue((target: ReceivingCardTarget) =>
+    readCalibrationSource(this.session, target),
+  );
 
   /**
    * Show (true) or hide (false) each cabinet's Ethernet port and chain position on all

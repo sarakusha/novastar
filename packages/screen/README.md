@@ -399,6 +399,7 @@ screen index in a loaded topology raises a `TypeError`.
 
 | Configuration method | Result |
 | --- | --- |
+| `await readCalibrationSource(target)` | Reads the configured coefficient source for one card and returns `{ source, raw }`. Values are `receiving-card-flash`, `module-flash`, and `unknown`. Flash contents and the active correction mode are independent. The standalone form is `readCalibrationSource(session, target)`. [Native read](../native/generated/api/ReadCoefficientSource.ts) |
 | `await readReceivingCardConfig(target)` | Captures one physical card's active registers as a saveable RCFGX. The result also exposes `observed` and `registers`. |
 | `await verifyReceivingCardConfig(target, config)` | Compares the effective RCCB writes with active parameters on one card. Reports differences, failed reads and skipped ranges. [Verification guide](./VERIFY-RCFGX.md) |
 | `await applyReceivingCardConfig(target, config)` | Compiles supported ICN2053 edits and sends the RCFGX records to one addressed card. Each write requires an acknowledgement. |
