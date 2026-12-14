@@ -4,6 +4,21 @@
 
 Go to [API](https://sarakusha.github.io/novastar/modules/_novastar_screen.html) documentation.
 
+## Contents
+
+- [Installation](#installation)
+- [NovaLCT configuration files](#novalct-configuration-files)
+  - [Apply an RCFGX to one receiving card](#apply-an-rcfgx-to-one-receiving-card)
+  - [Read one receiving card and save its RCFGX](#read-one-receiving-card-and-save-its-rcfgx)
+  - [Read, apply and save an entire screen layout](#read-apply-and-save-an-entire-screen-layout)
+  - [Full configuration backups](#full-configuration-backups)
+  - [NCP cabinet packages](#ncp-cabinet-packages)
+- [Usage](#usage)
+- [Show cabinet numbers during installation](#show-cabinet-numbers-during-installation)
+- [ScreenConfigurator reference](#screenconfigurator-reference)
+- Additional guides: [diagnostics](./DIAGNOSTICS.md), [calibration](./CALIBRATION.md),
+  [RCFGX verification](./VERIFY-RCFGX.md), [RCFGX editing](./EDIT-RCFGX.md), [OSCFG](./OSCFG.md)
+
 ## Installation:
 
 Using npm:
@@ -167,9 +182,37 @@ const before = await controller.readTopology();
 saveScreenConfig('original.scr', before);
 
 const layout = loadScreenConfig('installation.scr');
-await controller.applyTopology(layout);   // updates active geometry
-await controller.persistTopology(layout); // updates the referenced senders' stored cabinet layout
+await controller.applyTopology(layout); // updates active geometry
 ```
+
+Check the actual display before saving the new layout. Only when the result is
+correct, explicitly persist it using the same controller:
+
+```ts
+await controller.persistTopology(layout);
+```
+
+To restore the original stored layout from the backup, use an open session and
+discover the senders first (or reuse the already discovered controller):
+
+```ts
+const restore = new ScreenConfigurator(session);
+await restore.readTopology();
+
+const original = loadScreenConfig('original.scr');
+await restore.applyTopology(original);
+// Check the display before saving the restored layout.
+```
+
+```ts
+await restore.persistTopology(original);
+```
+
+Keep the original SCR file until the new configuration has been verified.
+An SCR backup is a snapshot of the stored topology, not a capture of all active
+hardware registers. It cannot guarantee exact restoration of unsaved active settings.
+A failed transfer may leave a partial update; neither operation is transactional.
+For receiving-card settings as well, see [Full configuration backups](#full-configuration-backups).
 
 `readTopology()` discovers already-addressed senders using read requests and returns an
 independent SCR model. It accepts legacy DSCI, NSSD and CABS software spaces, plus supported

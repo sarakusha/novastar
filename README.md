@@ -11,7 +11,17 @@ This monorepo consists of the following packages:
 - [@novastar/net](https://github.com/sarakusha/novastar/blob/main/packages/net/README.md) - binding to a network interface
 - [@novastar/taurus](https://github.com/sarakusha/novastar/blob/main/packages/taurus/README.md) - high-level management API for Taurus multimedia players
 - [@novastar/native](https://github.com/sarakusha/novastar/blob/main/packages/native/README.md) - structures and APIs in typescript automatically generated from decompiled *NovaStar* .NET libraries
-- [@novastar/screen](https://github.com/sarakusha/novastar/blob/main/packages/screen/README.md) - API wrapper
+- [@novastar/screen](https://github.com/sarakusha/novastar/blob/main/packages/screen/README.md) - screen configuration, topology, receiving-card management and diagnostics
+
+## What's new in v3.0
+
+- [Read, apply and save SCR screen layouts](packages/screen/README.md#read-apply-and-save-an-entire-screen-layout), with separate active geometry and stored topology operations.
+- [Read and write NovaLCT configuration files](packages/screen/README.md#novalct-configuration-files) (SCR, SCFG and RCFGX).
+- [Back up and restore selected configuration sections (OSCFG)](packages/screen/OSCFG.md).
+- [Read receiving-card configurations](packages/screen/README.md#read-one-receiving-card-and-save-its-rcfgx), [verify them](packages/screen/VERIFY-RCFGX.md) and [apply supported edits](packages/screen/EDIT-RCFGX.md).
+- [Diagnose senders and receiving cards](packages/screen/DIAGNOSTICS.md), [restore module calibration](packages/screen/CALIBRATION.md) and [show cabinet mapping labels](packages/screen/README.md#show-cabinet-numbers-during-installation).
+
+See the [screen API reference](packages/screen/README.md#screenconfigurator-reference) and [changelog](packages/screen/CHANGELOG.md#300) for details. The SCR decoder now returns an array for `ScrConfig.dviExtends` when DVI extensions are present.
 
 ## Wireshark Lua/Dissector ![Logo](https://www.wireshark.org/assets/icons/wireshark-fin.png)
 
