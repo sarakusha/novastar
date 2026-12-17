@@ -134,6 +134,18 @@ A missing register requiring NovaLCT's XML-to-BIN rebuild or a driver the XML mo
 represent rejects export. Use `readReceivingCardRegisters(session, card)` to inspect the raw
 tables and `missingRegisters` for supported RCFGX hardware.
 
+On an MCTRL300 with an ICN2053 receiver, the LowGrayCode and NewOE reads sometimes
+returned data from the preceding USB transfer even though the reply had the requested
+address and a successful acknowledgement. For ICN2053 captures with 256-byte transfers,
+the reader checks each optional table after reading two distinct pages of topology or
+point data. When both prefixes follow the preceding page, the reader reports the address
+in `snapshot.echoedRegisters` and keeps the raw reply in `snapshot.registers` for diagnostics.
+The new RCFGX and OSCFG files omit those records, so applying them leaves the corresponding
+tables on the target alone. Existing files are unchanged. Identical tables alone are insufficient
+evidence. The extra reads are a safeguard specific to this library. NovaLCT 5.9.4 reads the
+tables in `ScanBoardFormatPainter.dll` (`FormatPainter.InitRegisterAddr` and
+`FormatPainter.ReadFormatPainterData`) and builds the RCCB in `ScannerReaderOperate.GetScannerBinData`.
+
 The resulting file contains a compiled RCCB and can be passed to `applyReceivingCardConfig`.
 To request nonvolatile storage of this one card's **current** active settings, explicitly call
 `await controller.persistReceivingCardConfig(card)`. This sends the addressed

@@ -20,6 +20,7 @@ const original = loadReceivingCardConfig(fixture);
 function transport(
   overrides: [number, Buffer][] = [],
   fail?: (request: Request) => Buffer | undefined,
+  maxLength = 512,
 ) {
   // Populate the emulated register space with a real NovaLCT cabinet BIN. The last write wins.
   const ranges = [
@@ -37,7 +38,7 @@ function transport(
     }
     return { data: bytes };
   });
-  const session = { connection: { send, maxLength: 512 } } as unknown as SessionAPI;
+  const session = { connection: { send, maxLength } } as unknown as SessionAPI;
   return { send, session };
 }
 
@@ -84,6 +85,86 @@ describe('live receiving-card configuration', () => {
     const frequencyCommand = records.findIndex((r) => r.address === 0x0100_00c1);
     expect(records[frequencyCommand - 1].address).toBe(0x2600_0000);
     expect(records[frequencyCommand + 1].address).toBe(0x5000_0000);
+  });
+
+  // Captured on MCTRL300 / ICN2053. Only the first 256 bytes change with the
+  // preceding request. The remaining bytes may survive unrelated reads.
+  it.each([
+    { echoes: [0x1300_0000, 0x1100_0000] },
+    { echoes: [0x1300_0000] },
+    { echoes: [0x1100_0000] },
+    { echoes: [] },
+  ])('excludes only confirmed echoes from a new RCFGX: $echoes', async ({ echoes }) => {
+    const tables = [0x1300_0000, 0x1100_0000];
+    const first = Buffer.alloc(256, 0x23);
+    const second = Buffer.alloc(256, 0x45);
+    let last = first;
+    const { session, send } = transport(
+      [],
+      (request) => {
+        if (request.address === 0x0300_5000) last = first;
+        else if (request.address === 0x0300_5100) last = second;
+        else if (tables.includes(request.address))
+          return echoes.includes(request.address) ? last : first;
+        else if (request.address >= 0x0300_5000 && request.address < 0x0300_5800) last = first;
+        else if (
+          tables.some((address) => request.address > address && request.address < address + 1024)
+        )
+          return Buffer.alloc(256, 0x58);
+        else return undefined;
+        return last;
+      },
+      256,
+    );
+    const snapshot = await readReceivingCardConfig(session, target);
+    expect(snapshot.echoedRegisters ?? []).toEqual(echoes);
+    const saved = decodeReceivingCardConfig(snapshot.encode()).getParameters();
+    for (const address of tables) {
+      expect(snapshot.registers.get(address)).toHaveLength(1024);
+      const record = saved.find((r) => r.address === address);
+      if (echoes.includes(address)) expect(record).toBeUndefined();
+      else expect(record?.data).toEqual(Buffer.concat([first, Buffer.alloc(768, 0x58)]));
+    }
+    expect(
+      send.mock.calls.every(
+        ([req]) =>
+          req.io === IO.Read &&
+          req.destination === target.sender &&
+          req.port === target.port &&
+          req.rcvIndex === target.receivingCard &&
+          req.length <= 256,
+      ),
+    ).toBe(true);
+    expect(saved.some((r) => r.address === 0x0200_0000)).toBe(true);
+  });
+
+  it('keeps constant tables if two distinct reference pages are unavailable', async () => {
+    const { session } = transport(
+      [
+        [0x0300_5000, Buffer.alloc(2048)],
+        [0x0200_0021, Buffer.from([0])],
+      ],
+      undefined,
+      256,
+    );
+    const snapshot = await readReceivingCardConfig(session, target);
+    expect(snapshot.echoedRegisters).toBeUndefined();
+    const addresses = snapshot.getParameters().map((record) => record.address);
+    expect(addresses).toContain(0x1100_0000);
+    expect(addresses).toContain(0x1300_0000);
+  });
+
+  it('refuses a capture if the reference page changes during the echo check', async () => {
+    let reads = 0;
+    const { session } = transport(
+      [[0x0300_5100, Buffer.alloc(256, 1)]],
+      (request) => {
+        if (request.address === 0x0300_5000 && ++reads > 1) return Buffer.alloc(256, 0x92);
+        return undefined;
+      },
+      256,
+    );
+    await expect(readReceivingCardConfig(session, target)).rejects.toThrow('changed during');
   });
 
   it('uses the capability and parameter tables for extended run lines, irregular points and TBS gamma', async () => {

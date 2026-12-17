@@ -398,7 +398,8 @@ export default class ScreenConfigurator {
   /**
    * Read the active register configuration of one zero-based physical target for RCFGX export.
    * See observed for decoded XML fields and registers for the data returned by hardware.
-   * @see ScanBoardFormatPainter.dll — ScannerReaderOperate.ReadScanBorad
+   * Confirmed echoes are listed in echoedRegisters and omitted from the sendable configuration.
+   * @see NovaLCT 5.9.4, ScanBoardFormatPainter.dll — ScannerReaderOperate.ReadScanBorad / GetScannerBinData
    */
   readReceivingCardConfig = (target: ReceivingCardTarget): Promise<ReceivingCardReadback> =>
     this.#readCard({ ...target });

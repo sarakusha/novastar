@@ -34,7 +34,7 @@ export function gammaRange(main: Buffer): RegisterRange {
   }
 }
 
-/** Live register order and capability gates from ScanBoardFormatPainter.dll, FormatPainter.InitRegisterAddr / ReadFormatPainterData. */
+/** Live register order and capability gates from NovaLCT 5.9.4, ScanBoardFormatPainter.dll, FormatPainter.InitRegisterAddr / ReadFormatPainterData. */
 export function* formatPainterRanges(capabilities: Buffer, main: Buffer): Generator<RegisterRange> {
   const points = main.readUInt16LE(29);
   const extendedPoints = (capabilities[56] & 1) !== 0 && points > 512;
@@ -62,8 +62,8 @@ export function* formatPainterRanges(capabilities: Buffer, main: Buffer): Genera
   }
   if (frequency21) yield [Address.Frequency21RAM10Addr, 1024];
   yield [Address.Scanner_MutiChipRamCAddr, frequency21 ? 128 : 256];
-  yield [Address.LowGrayCodeTableAddr, 1024];
-  yield [Address.NewOETableAddr, 1024];
+  yield [Address.LowGrayCodeTableAddr, Address.LowGrayCodeTableOccupancy];
+  yield [Address.NewOETableAddr, Address.NewOETableOccupancy];
   yield [Address.Scanner_MutiChipRamDAddr, 256];
   yield [Address.WriteConfigRegisterAddrFor2200 + 1024, 1024];
   yield [Address.WriteConfigRegisterAddrFor2200, 1024];
