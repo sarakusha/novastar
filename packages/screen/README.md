@@ -458,6 +458,7 @@ screen index in a loaded topology raises a `TypeError`.
 | --- | --- |
 | `await readCalibrationSource(target)` | Reads the configured coefficient source for one card and returns `{ source, raw }`. Values are `receiving-card-flash`, `module-flash`, and `unknown`. Flash contents and the active correction mode are independent. The standalone form is `readCalibrationSource(session, target)`. [Native read](../native/generated/api/ReadCoefficientSource.ts) |
 | `await inspectReceivingCardCalibration(target)` | Runs module-flash diagnostics on the card. Returns the configured source, hardware or coefficient verification level, and per-module results. [Calibration guide](./CALIBRATION.md) |
+| `await persistReceivingCardCalibration(target)` | Saves the active normal coefficients from RAM to the selected card’s SPI flash. |
 | `await restoreReceivingCardCalibration(target, options?)` | Rechecks the modules and loads their normal brightness/chroma coefficients into card RAM. Pass `{ persist: true }` to also save to the receiving card. [Module replacement example](./CALIBRATION.md) |
 | `await readReceivingCardConfig(target)` | Captures one physical card's active registers as a saveable RCFGX. The result also exposes `observed` and `registers`. |
 | `await verifyReceivingCardConfig(target, config)` | Compares the effective RCCB writes with active parameters on one card. Reports differences, failed reads and skipped ranges. [Verification guide](./VERIFY-RCFGX.md) |

@@ -94,6 +94,36 @@ async function transferCoefficients(
   }
 }
 
+async function saveActiveCoefficients(
+  session: SessionAPI,
+  target: ReceivingCardTarget,
+): Promise<void> {
+  const { sender, port, receivingCard } = target;
+  const save = createSetCoefficientStore2SpiFlash(
+    sender,
+    port,
+    receivingCard,
+    false,
+    normalBrightnessAndChroma,
+  );
+  await transferCoefficients(session, target, save, 'save to receiving-card flash');
+}
+
+/**
+ * Save the active normal brightness/chroma coefficients from RAM to SPI flash on one
+ * zero-based receiving card. Resolves after acknowledgement and readiness. Issues
+ * the save once and leaves the LED modules untouched.
+ * @see NovaLCT 5.9.4, Nova.LCT.GigabitSystem.CorrectionController.dll — CoefficientOperateController.SendCoefficientStore2SpiFlashCmd
+ */
+export async function persistReceivingCardCalibration(
+  session: SessionAPI,
+  target: ReceivingCardTarget,
+): Promise<void> {
+  const selected = { ...target };
+  assertReceivingCardTarget(selected);
+  return queueCalibration(session, () => saveActiveCoefficients(session, selected));
+}
+
 /**
  * Recheck one receiving card and load normal brightness/chroma coefficients from its
  * installed LED modules into RAM. With `persist: true`, also save them to that card's
@@ -127,16 +157,7 @@ export async function restoreReceivingCardCalibration(
       normalBrightnessAndChroma,
     );
     await transferCoefficients(session, selected, load, 'load from module flash');
-    if (persist) {
-      const save = createSetCoefficientStore2SpiFlash(
-        sender,
-        port,
-        receivingCard,
-        false,
-        normalBrightnessAndChroma,
-      );
-      await transferCoefficients(session, selected, save, 'save to receiving-card flash');
-    }
+    if (persist) await saveActiveCoefficients(session, selected);
     return { ...inspection, persisted: persist };
   });
 }

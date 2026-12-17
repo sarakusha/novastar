@@ -8,6 +8,7 @@ export { readCalibrationSource } from './CalibrationSource';
 export type { CalibrationSource } from './CalibrationSource';
 export {
   inspectReceivingCardCalibration,
+  persistReceivingCardCalibration,
   restoreReceivingCardCalibration,
 } from './ReceivingCardCalibration';
 export type {

@@ -84,6 +84,7 @@ import { type CalibrationSource, readCalibrationSource } from './CalibrationSour
 import {
   type CalibrationRestoreOptions,
   inspectReceivingCardCalibration,
+  persistReceivingCardCalibration,
   restoreReceivingCardCalibration,
 } from './ReceivingCardCalibration';
 import Session, { SessionAPI } from './Session';
@@ -225,6 +226,19 @@ export default class ScreenConfigurator {
 
   #inspectCalibration = this.queue((target: ReceivingCardTarget) =>
     inspectReceivingCardCalibration(this.session, target),
+  );
+
+  /**
+   * Save active normal brightness/chroma coefficients in the selected receiving card's
+   * RAM to its SPI flash. Resolves after acknowledgement and readiness.
+   * @see NovaLCT 5.9.4, Nova.LCT.GigabitSystem.CorrectionController.dll — CoefficientOperateController.SendCoefficientStore2SpiFlashCmd
+   */
+  persistReceivingCardCalibration(target: ReceivingCardTarget): Promise<void> {
+    return this.#persistCalibration({ ...target });
+  }
+
+  #persistCalibration = this.queue((target: ReceivingCardTarget) =>
+    persistReceivingCardCalibration(this.session, target),
   );
 
   /**

@@ -126,6 +126,48 @@ describe('receiving-card calibration through ScreenConfigurator', () => {
     },
   );
 
+  it('saves only active RAM coefficients on the original physical target', async () => {
+    const { screen, requests, transactions } = setup();
+    const selected = { ...card };
+    const saved = screen.persistReceivingCardCalibration(selected);
+    selected.sender++;
+    await jest.runAllTimersAsync();
+    await expect(saved).resolves.toBeUndefined();
+    expect(transactions()).toEqual([write(save, 0), read(readiness, 256)]);
+    expect(requests()[0]).toMatchObject({
+      destination: card.sender,
+      port: card.port,
+      rcvIndex: card.receivingCard,
+      deviceType: DeviceType.ReceivingCard,
+      broadcast: false,
+    });
+  });
+
+  it('rejects invalid persistence targets before sending', async () => {
+    const { screen, send } = setup();
+    await expect(screen.persistReceivingCardCalibration({ ...card, port: -1 })).rejects.toThrow(
+      RangeError,
+    );
+    expect(send).not.toHaveBeenCalled();
+  });
+
+  it.each([save, readiness])('stops after a save-only failure at %i', async (address) => {
+    const { screen, send, transactions } = setup();
+    const original = send.getMockImplementation()!;
+    send.mockImplementation(async (request) => {
+      if (request.address === address) throw new Error('transfer failed');
+      return original(request);
+    });
+    const rejected = expect(screen.persistReceivingCardCalibration(card)).rejects.toThrow(
+      'save to receiving-card flash',
+    );
+    await jest.runAllTimersAsync();
+    await rejected;
+    expect(transactions()).toEqual(
+      address === save ? [write(save, 0)] : [write(save, 0), read(readiness, 256)],
+    );
+  });
+
   it('does not load or save when inspection finds no topology', async () => {
     const { screen, transactions } = setup({ hasTopology: false });
     const inspected = screen.inspectReceivingCardCalibration(card);

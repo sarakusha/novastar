@@ -20,8 +20,8 @@ if (flash.status === 'ready') {
   await screen.restoreReceivingCardCalibration(target); // Preview in RAM
 }
 
-// After inspecting the display, run this separately to reload and save to the card.
-// await screen.restoreReceivingCardCalibration(target, { persist: true });
+// After confirming the preview, save the coefficients currently active on this card.
+// await screen.persistReceivingCardCalibration(target);
 ```
 
 ### Reading the report
@@ -60,7 +60,7 @@ may already have taken effect. The method preserves the selector and correction 
 For a visual comparison, check the image with calibration enabled on the receiving card.
 Transport errors and malformed replies also reject during inspection.
 
-All three methods also have standalone forms taking `session` first. They work before
+All four methods also have standalone forms taking `session` first. They work before
 topology discovery. The recovery uses the stored normal brightness/chroma data.
 Creating replacement coefficients from camera measurements is a separate calibration
 procedure. Low-grayscale and full-grayscale coefficient banks have their own commands.
