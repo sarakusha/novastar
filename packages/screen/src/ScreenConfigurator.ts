@@ -72,7 +72,13 @@ import { type ReceivingCardVerification, verifyReceivingCardParameters } from '.
 import type { SendParam } from './ScanBdRecordNoSendParams';
 import { getReceivingCardParameters, type ReceivingCardConfig } from './ReceivingCardConfig';
 import { ScreenConfigInfo } from './ScreenConfigInfo';
-import { diagnoseScreen, type ScreenDiagnosticsOptions } from './ScreenDiagnostics';
+import {
+  diagnoseReceivingCard,
+  diagnoseScreen,
+  type ReceivingCardDiagnosticsOptions,
+  type ScreenDiagnosticsOptions,
+  startBitErrorMeasurement,
+} from './ScreenDiagnostics';
 import { setMapping } from './ScreenMapping';
 import { type CalibrationSource, readCalibrationSource } from './CalibrationSource';
 import {
@@ -248,10 +254,41 @@ export default class ScreenConfigurator {
   setMapping = this.queue((enabled: boolean) => setMapping(this.session, enabled));
 
   /**
+   * Read status for one zero-based receiver. Set bitErrors to include its Ethernet counter.
+   * Does not load the layout, probe the sender or clear the counter.
+   * @see NovaLCT 5.9.4, Nova.Equipment.Protocol.TGProtocol.dll — TGProtocolParser.ReadAllStatus and ParseBitErrorRateData
+   */
+  diagnoseReceivingCard(
+    target: ReceivingCardTarget,
+    options: ReceivingCardDiagnosticsOptions = {},
+  ) {
+    return this.#diagnoseCard({ ...target }, { ...options });
+  }
+
+  #diagnoseCard = this.queue(
+    (target: ReceivingCardTarget, options: ReceivingCardDiagnosticsOptions) =>
+      diagnoseReceivingCard(this.session, target, options),
+  );
+
+  /**
+   * Reset one zero-based receiver's Ethernet error counter and start measuring. Waits for the
+   * addressed acknowledgement. Read the counter separately to check whether it is available.
+   * @see NovaLCT 5.9.4, Nova.LCT.GigabitSystem.UI.BitErrorRateDetection.dll — Form_BitErrorRateMain.WriteIsClearAndOpenErrorBitEnable
+   */
+  startBitErrorMeasurement(target: ReceivingCardTarget) {
+    return this.#startMeasurement({ ...target });
+  }
+
+  #startMeasurement = this.queue((target: ReceivingCardTarget) =>
+    startBitErrorMeasurement(this.session, target),
+  );
+
+  /**
    * Probe the loaded senders and expected receiving cards, or sender 0 before discovery.
    * Explicit targets work without loading a topology. Only receiverCounts: 'refresh' starts a
    * measurement on the sender. Each physical address has its own outcome in the returned report.
-   * @see Nova.Equipment.Protocol.TGProtocol.dll — TGProtocolParser.ReadControllerModelId and ReadAllStatus
+   * Set bitErrors to include counters on responding receivers. The counters are never reset.
+   * @see NovaLCT 5.9.4, Nova.Equipment.Protocol.TGProtocol.dll — TGProtocolParser.ReadControllerModelId, ReadAllStatus and ParseBitErrorRateData
    */
   diagnoseScreen(options: ScreenDiagnosticsOptions = {}) {
     return this.#diagnose(cloneConfigValue(options));

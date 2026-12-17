@@ -2,7 +2,12 @@ import path from 'node:path';
 
 import { DeviceType, ErrorType, IO, Packet, type Request, Session } from '@novastar/codec';
 
-import { diagnoseScreen, type ScreenDiagnosticsOptions } from './ScreenDiagnostics';
+import {
+  diagnoseReceivingCard,
+  diagnoseScreen,
+  startBitErrorMeasurement,
+  type ScreenDiagnosticsOptions,
+} from './ScreenDiagnostics';
 import ScreenConfigurator from './ScreenConfigurator';
 import { loadScreenConfig } from './screenConfigFile';
 import type { SessionAPI } from './Session';
@@ -30,6 +35,105 @@ function transport() {
     }));
   return { session, trySend, requests };
 }
+
+describe('receiving card Ethernet diagnostics', () => {
+  const target = { sender: 2, port: 4, receivingCard: 300 };
+  const status = reply(Buffer.alloc(82));
+
+  it.each([
+    [Buffer.from([5, 0, 0]), { outcome: 'ok', value: 0 }],
+    [Buffer.from([5, 0x34, 0x12]), { outcome: 'ok', value: 0x1234 }],
+    [Buffer.from([5, 255, 255]), { outcome: 'ok', value: 65535 }],
+    [Buffer.from([255, 0, 0]), { outcome: 'unavailable', marker: 255 }],
+    [Buffer.from([0, 1, 0]), { outcome: 'unavailable', marker: 0 }],
+    [Buffer.from([5, 0]), { outcome: 'invalid-response', expectedBytes: 3, actualBytes: 2 }],
+  ] as const)('decodes an addressed counter %p without clearing it', async (bytes, result) => {
+    const { session, trySend, requests } = transport();
+    trySend.mockResolvedValueOnce(status).mockResolvedValueOnce(reply(bytes));
+    const controller = new ScreenConfigurator(session);
+    const selected = { ...target };
+    const pending = controller.diagnoseReceivingCard(selected, { bitErrors: true });
+    selected.receivingCard++;
+    await expect(pending).resolves.toMatchObject({
+      target,
+      status: { outcome: 'ok' },
+      bitErrors: result,
+    });
+    expect(requests()).toMatchObject([
+      { address: 0x0a00_0000, length: 82 },
+      { address: 0x0200_014a, length: 3 },
+    ]);
+    for (const request of requests())
+      expect(request).toMatchObject({
+        destination: 2,
+        port: 4,
+        receivingCard: 300,
+        deviceType: DeviceType.ReceivingCard,
+        io: IO.Read,
+        broadcast: false,
+      });
+  });
+
+  it('keeps status and counter failures separate, skipping counters on unreachable cards', async () => {
+    const { session, trySend, requests } = transport();
+    const ack = ErrorType.UnknownCommand;
+    trySend
+      .mockResolvedValueOnce(reply(Buffer.alloc(2)))
+      .mockResolvedValueOnce(status)
+      .mockResolvedValueOnce(null)
+      .mockResolvedValueOnce(null)
+      .mockResolvedValueOnce(status)
+      .mockResolvedValueOnce(reply(Buffer.alloc(0), ack));
+    const report = await diagnoseScreen(session, {
+      receivingCards: [target, { ...target, port: 5 }, { ...target, port: 6 }, target],
+      bitErrors: true,
+    });
+    const cards = report.senders[0].receivingCards;
+    expect(cards).toMatchObject([
+      { status: { outcome: 'ok' }, bitErrors: { outcome: 'timeout' } },
+      { status: { outcome: 'timeout' } },
+      { status: { outcome: 'ok' }, bitErrors: { outcome: 'negative-ack', ack } },
+    ]);
+    expect(cards[1]).not.toHaveProperty('bitErrors');
+    expect(requests()).toHaveLength(6);
+    expect(requests().every(({ io }) => io === IO.Read)).toBe(true);
+  });
+
+  it('starts only the selected measurement once, waits for ACK and never retries a failed command', async () => {
+    const { session } = transport();
+    const send = jest
+      .fn<Promise<Packet>, [Request<boolean>]>()
+      .mockResolvedValueOnce(reply())
+      .mockRejectedValueOnce(new Error('timeout'));
+    Object.assign(session.connection, { send });
+    const controller = new ScreenConfigurator(session);
+    const selected = { ...target };
+    const pending = controller.startBitErrorMeasurement(selected);
+    selected.port++;
+    await pending;
+    const [[request]] = send.mock.calls;
+    expect(request).toMatchObject({
+      destination: 2,
+      port: 4,
+      rcvIndex: 300,
+      deviceType: DeviceType.ReceivingCard,
+      address: 0x0100_0076,
+      io: IO.Write,
+      broadcast: false,
+    });
+    expect(request.data).toEqual(Buffer.from([5]));
+    await expect(controller.startBitErrorMeasurement(target)).rejects.toThrow('timeout');
+    expect(send).toHaveBeenCalledTimes(2);
+  });
+
+  it('rejects wildcard addresses before probing or starting a measurement', async () => {
+    const { session, trySend } = transport();
+    const wildcard = { ...target, port: 255 };
+    await expect(diagnoseReceivingCard(session, wildcard)).rejects.toThrow(RangeError);
+    await expect(startBitErrorMeasurement(session, wildcard)).rejects.toThrow(RangeError);
+    expect(trySend).not.toHaveBeenCalled();
+  });
+});
 
 describe('diagnoseScreen', () => {
   it('uses the controller layout by default and snapshots explicitly selected addresses', async () => {

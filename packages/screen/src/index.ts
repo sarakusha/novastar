@@ -17,9 +17,15 @@ export type {
 } from './ReceivingCardCalibration';
 export type { ModuleFlashInspection, ModuleFlashSlot } from './CalibrationModules';
 export { setMapping } from './ScreenMapping';
-export { diagnoseScreen } from './ScreenDiagnostics';
+export {
+  diagnoseReceivingCard,
+  diagnoseScreen,
+  startBitErrorMeasurement,
+} from './ScreenDiagnostics';
 export type {
+  BitErrorProbe,
   DiagnosticProbe,
+  ReceivingCardDiagnosticsOptions,
   ReceivingCardDiagnostic,
   ReceiverCountDiagnostic,
   ReceiverCountStatus,

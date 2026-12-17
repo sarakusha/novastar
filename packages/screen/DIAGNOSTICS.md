@@ -36,6 +36,39 @@ The function includes the sender of every requested receiving card and deduplica
 
 A valid reply establishes communication at the probed address. The screen's visual output and cabinet placement require separate evidence. A timeout alone cannot identify the cause. Invalid or wildcard targets reject before any requests. A transport failure such as a closed connection rejects the call.
 
+## Ethernet bit errors
+
+Use `controller.diagnoseReceivingCard(target, { bitErrors: true })` for one address without a
+sender probe. Use `controller.diagnoseScreen({ bitErrors: true })` for the loaded screen.
+The standalone forms take a session first. By default neither operation reads the counter.
+
+```ts
+const target = { sender: 0, port: 0, receivingCard: 0 };
+const { status, bitErrors } = await controller.diagnoseReceivingCard(target, { bitErrors: true });
+if (status.outcome !== 'ok') console.log('Status probe failed', status);
+else if (bitErrors?.outcome === 'ok') console.log('Ethernet bit errors', bitErrors.value);
+else console.log('Counter unavailable', bitErrors);
+```
+
+The counter probe runs only after a valid card status. A failed counter read leaves the card
+status intact. The value is an unsigned 16-bit count, not a percentage or a rate per second.
+An `unavailable` marker can indicate that counting has not started. On MCTRL300 with a
+0x4621 receiver we observed `ff 00 00` before starting and `05 00 00` afterwards.
+
+Only after the operator agrees to discard the current count, call
+`await controller.startBitErrorMeasurement(target)` (or `startBitErrorMeasurement(session, target)`).
+It clears and enables counting on one card. Read the counter again after acknowledgement.
+A timeout leaves the result uncertain. The library never automatically resets a saturated
+counter, retries a reset, or broadcasts one when a diagnostic window opens.
+
+NovaLCT 5.9.4 sources:
+`Nova.Equipment.Protocol.TGProtocol.dll`, `TGProtocolParser.ReadBitErrorRateData`,
+`ParseBitErrorRateData` and `WriteBitErrorRateClearData`.
+`Nova.LCT.GigabitSystem.UI.BitErrorRateDetection.dll`,
+`Form_BitErrorRateMain.ReadErrorBitNum`, `ReadErrorInfo`, `Form_BitErrorRateMain_Load`
+and `WriteIsClearAndOpenErrorBitEnable`. The separate Ethernet disconnection counter
+in `ReadErrorBitCount` is a different measurement.
+
 ## Receiver counts by port
 
 Pass `receiverCounts: 'read'` to read the sender's last available count table. Omit the option to skip the count. Pass `receiverCounts: 'refresh'` to start a new measurement on each addressed sender. Refresh writes a volatile measurement trigger and waits for its ACK. It then reads the count table after 3000 ms, retrying up to three reads in total while the table reports a non-ready state. A failed trigger, timeout or negative ACK is reported under `receiverCounts`.

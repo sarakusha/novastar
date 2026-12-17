@@ -2,6 +2,8 @@
 import { delay, ErrorType, type Packet } from '@novastar/codec';
 import AddressMapping from '@novastar/native/AddressMapping';
 import '@novastar/native/api/ReadAllStatus';
+import '@novastar/native/api/ReadBitErrorRateData';
+import '@novastar/native/api/WriteBitErrorRateClearData';
 import '@novastar/native/api/ReadControllerModelId';
 import '@novastar/native/api/ReadScanerCountOfSenderCard';
 import '@novastar/native/api/WriteSenderCardToGetScanerCount';
@@ -21,7 +23,16 @@ export type DiagnosticProbe<T> =
       readonly actualBytes: number;
     };
 
-export interface ScreenDiagnosticsOptions {
+export interface ReceivingCardDiagnosticsOptions {
+  /** Also read the Ethernet bit error counter after a valid status reply. Default false. */
+  readonly bitErrors?: boolean;
+}
+
+/** An unrecognized marker is not a measurement, even when both counter bytes are zero. */
+export type BitErrorProbe =
+  DiagnosticProbe<number> | { readonly outcome: 'unavailable'; readonly marker: number };
+
+export interface ScreenDiagnosticsOptions extends ReceivingCardDiagnosticsOptions {
   /** Zero-based sender addresses. If neither list supplies addresses, probes sender 0. */
   readonly senders?: readonly number[];
   /** Expected physical addresses. Probes each listed card and adds its sender to the report. */
@@ -37,6 +48,8 @@ export interface ReceivingCardDiagnostic {
   readonly target: Readonly<ReceivingCardTarget>;
   /** A successful reply carries monitor telemetry. Sensor readings have individual validity flags. */
   readonly status: DiagnosticProbe<ReturnType<HWStatus['toJSON']>>;
+  /** Raw 16-bit count, omitted if not requested or if the status probe failed. */
+  readonly bitErrors?: BitErrorProbe;
 }
 
 /** Receiver total reported by a sender for one zero-based output port. */
@@ -91,6 +104,58 @@ function readProbe<T>(
   if (reply.data.length !== expectedBytes)
     return { outcome: 'invalid-response', expectedBytes, actualBytes: reply.data.length };
   return { outcome: 'ok', value: decode(reply.data) };
+}
+
+// NovaLCT 5.9.4, Nova.Equipment.Protocol.TGProtocol.dll, TGProtocolParser.ParseBitErrorRateData.
+const validBitErrorMarker = 0x05;
+
+function readBitErrors(reply: Packet | null): BitErrorProbe {
+  const result = readProbe(reply, AddressMapping.BitErrorRateOccupancy, (data) => data);
+  if (result.outcome !== 'ok') return result;
+  const { value: data } = result;
+  if (data[0] !== validBitErrorMarker) return { outcome: 'unavailable', marker: data[0] };
+  return { outcome: 'ok', value: data.readUInt16LE(1) };
+}
+
+/**
+ * Read one zero-based physical receiver's status without probing the sender or loading a layout.
+ * Set bitErrors to also read its Ethernet counter after a successful status probe. A missing or
+ * invalid counter does not invalidate telemetry. Neither read starts or clears a measurement.
+ * @see NovaLCT 5.9.4, Nova.Equipment.Protocol.TGProtocol.dll — TGProtocolParser.ReadAllStatus, ReadBitErrorRateData and ParseBitErrorRateData
+ * @see Nova.LCT.GigabitSystem.UI.BitErrorRateDetection.dll — Form_BitErrorRateMain.ReadErrorBitNum
+ */
+export async function diagnoseReceivingCard(
+  session: SessionAPI,
+  target: ReceivingCardTarget,
+  { bitErrors = false }: ReceivingCardDiagnosticsOptions = {},
+): Promise<ReceivingCardDiagnostic> {
+  const selected = { ...target };
+  assertReceivingCardTarget(selected);
+  const { sender, port, receivingCard } = selected;
+  const status = readProbe(
+    await session.tryReadAllStatus(sender, port, receivingCard),
+    AddressMapping.Scanner_AllMonitorDataOccupancy,
+    (data) => new HWStatus(data).toJSON(),
+  );
+  if (!bitErrors || status.outcome !== 'ok') return { target: selected, status };
+  const counter = await session.tryReadBitErrorRateData(sender, port, receivingCard);
+  return { target: selected, status, bitErrors: readBitErrors(counter) };
+}
+
+/**
+ * Clear the accumulated Ethernet error count and start measuring on ONE zero-based receiver.
+ * Sends one addressed command and waits for its ACK. A timeout does not imply the counter was
+ * preserved. Read back with diagnoseReceivingCard(session, target, { bitErrors: true }) to check availability.
+ * Unlike the NovaLCT dialog, diagnostics never broadcast this command or reset on saturation.
+ * @see NovaLCT 5.9.4, Nova.LCT.GigabitSystem.UI.BitErrorRateDetection.dll — Form_BitErrorRateMain.WriteIsClearAndOpenErrorBitEnable and ReadErrorInfo
+ * @see Nova.Equipment.Protocol.TGProtocol.dll — TGProtocolParser.WriteBitErrorRateClearData
+ */
+export async function startBitErrorMeasurement(
+  session: SessionAPI,
+  target: ReceivingCardTarget,
+): Promise<void> {
+  assertReceivingCardTarget(target);
+  await session.WriteBitErrorRateClearData(target.sender, target.port, target.receivingCard, false);
 }
 
 // NovaLCT.exe, Nova.GigabitController.FormMain.WriteSenderCardToGetScanerCount and RequestComplete2.
@@ -149,12 +214,13 @@ async function diagnoseReceiverCounts(
  * Timeout, negative ACK and invalid payload length are reported per probe. Transport failures
  * such as a closed connection reject the operation. Only receiverCounts: 'refresh' writes, to
  * start a volatile measurement on an addressed sender. Counts carry no cabinet mapping.
- * @see Nova.Equipment.Protocol.TGProtocol.dll — TGProtocolParser.ReadControllerModelId, ReadAllStatus
+ * Set bitErrors to read Ethernet error counters on responding cards, without clearing them.
+ * @see NovaLCT 5.9.4, Nova.Equipment.Protocol.TGProtocol.dll — TGProtocolParser.ReadControllerModelId, ReadAllStatus and ParseBitErrorRateData
  * @see NovaLCT.exe — Nova.GigabitController.FormMain.WriteSenderCardToGetScanerCount, ReadScanerCountOfSenderCard, RequestComplete2
  */
 export async function diagnoseScreen(
   session: SessionAPI,
-  { senders = [], receivingCards = [], receiverCounts }: ScreenDiagnosticsOptions = {},
+  { senders = [], receivingCards = [], receiverCounts, bitErrors }: ScreenDiagnosticsOptions = {},
 ): Promise<ScreenDiagnosticsReport> {
   if (receiverCounts !== undefined && receiverCounts !== 'read' && receiverCounts !== 'refresh')
     throw new TypeError('Invalid receiver count mode');
@@ -185,12 +251,7 @@ export async function diagnoseScreen(
     );
     const cardResults: ReceivingCardDiagnostic[] = [];
     for (const target of cards.values()) {
-      const status = readProbe(
-        await session.tryReadAllStatus(sender, target.port, target.receivingCard),
-        AddressMapping.Scanner_AllMonitorDataOccupancy,
-        (data) => new HWStatus(data).toJSON(),
-      );
-      cardResults.push({ target, status });
+      cardResults.push(await diagnoseReceivingCard(session, target, { bitErrors }));
     }
     const entry = { sender, controller, receivingCards: cardResults };
     if (receiverCounts)
