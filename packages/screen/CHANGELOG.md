@@ -1,5 +1,11 @@
 # Change Log
 
+## 3.1.0
+
+### Minor Changes
+
+- Add addressed receiving card diagnostics and Ethernet bit error measurements. Save active brightness and chroma calibration to a receiving card without reloading it from LED modules. Exclude confirmed ICN2053 read echoes from configuration backups and report omitted register tables.
+
 ## 3.0.0
 
 ### Major Changes
