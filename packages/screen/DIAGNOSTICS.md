@@ -54,6 +54,8 @@ The counter probe runs only after a valid card status. A failed counter read lea
 status intact. The value is an unsigned 16-bit count, not a percentage or a rate per second.
 An `unavailable` marker can indicate that counting has not started. On MCTRL300 with a
 0x4621 receiver we observed `ff 00 00` before starting and `05 00 00` afterwards.
+The same MCTRL300 also returned `05 00 00` with a timeout ACK when the card stopped
+responding. Only a successful ACK makes those bytes a valid zero count.
 
 Only after the operator agrees to discard the current count, call
 `await controller.startBitErrorMeasurement(target)` (or `startBitErrorMeasurement(session, target)`).

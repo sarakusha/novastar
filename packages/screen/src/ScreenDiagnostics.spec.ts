@@ -74,6 +74,20 @@ describe('receiving card Ethernet diagnostics', () => {
       });
   });
 
+  it('ignores a valid-looking zero counter in an MCTRL300 timeout reply', async () => {
+    const { session, trySend } = transport();
+    // USB capture, MCTRL300 port 1, receiver 1. Timeout packets can carry a full payload.
+    trySend
+      .mockResolvedValueOnce(status)
+      .mockResolvedValueOnce(reply(Buffer.from([5, 0, 0]), ErrorType.Timeout))
+      .mockResolvedValueOnce(reply(Buffer.alloc(82), ErrorType.Timeout));
+    const probe = () => diagnoseReceivingCard(session, target, { bitErrors: true });
+    const timeout = { outcome: 'timeout', ack: ErrorType.Timeout };
+    expect((await probe()).bitErrors).toEqual(timeout);
+    expect(await probe()).toEqual({ target, status: timeout });
+    expect(trySend).toHaveBeenCalledTimes(3);
+  });
+
   it('keeps status and counter failures separate, skipping counters on unreachable cards', async () => {
     const { session, trySend, requests } = transport();
     const ack = ErrorType.UnknownCommand;
