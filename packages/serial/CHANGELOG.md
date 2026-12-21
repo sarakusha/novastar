@@ -1,5 +1,11 @@
 # Change Log
 
+## 3.2.0
+
+### Minor Changes
+
+- 56249b8: Discover NovaStar controllers on all serial ports, including bridges without known USB identifiers. The new discoverSerialDevices function checks the sender response and releases each temporary port. The existing findSendingCards function stays passive.
+
 ## 3.0.0
 
 ### Major Changes
