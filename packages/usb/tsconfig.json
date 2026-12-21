@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig-settings.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "lib": ["ESNext", "DOM"],
+    "types": ["node", "jest", "w3c-web-usb"]
+  },
+  "include": ["src/**/*.ts"],
+  "typedocOptions": { "entryPoints": ["src/usb.ts"] }
+}

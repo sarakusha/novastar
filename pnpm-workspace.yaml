@@ -7,3 +7,4 @@ allowBuilds:
   '@serialport/bindings-cpp': true
   nx: true
   unrs-resolver: true
+  usb: true

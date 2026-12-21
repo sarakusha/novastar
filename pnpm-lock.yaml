@@ -414,6 +414,22 @@ importers:
         specifier: ^2.7.3
         version: 2.7.3(debug@4.4.3(supports-color@8.1.1))
 
+  packages/usb:
+    dependencies:
+      '@novastar/codec':
+        specifier: ^3.0.0
+        version: link:../codec
+      usb:
+        specifier: ^2.17.0
+        version: 2.19.2
+    devDependencies:
+      '@novastar/native':
+        specifier: ^3.0.0
+        version: link:../native
+      '@types/w3c-web-usb':
+        specifier: ^1.0.14
+        version: 1.0.14
+
 packages:
 
   '@babel/code-frame@7.29.0':
@@ -1616,6 +1632,9 @@ packages:
 
   '@types/unist@3.0.3':
     resolution: {integrity: sha512-ko/gIFJRv177XgZsZcBwnqJN5x/Gien8qNOn0D5bQU/zAzVf9Zt3BlcUiLqhV9y4ARk0GbT3tnUiPNgnTXzc/Q==}
+
+  '@types/w3c-web-usb@1.0.14':
+    resolution: {integrity: sha512-Qu3Nn6JFuF4+sHKYl+IcX9vYiI40ogleXzFFSxoE1W94rG98o/kXs8uJ0QSfFzuwBCZWlGfUGpPkgwuuX4PchA==}
 
   '@types/yargs-parser@21.0.3':
     resolution: {integrity: sha512-I4q9QU9MQv4oEOz4tAHJtNz1cwuLxn2F3xcc2iV5WdqLPpUnj30aUuxt1mAxYTG+oe8CZMV/+6rU4S4gRDzqtQ==}
@@ -3997,6 +4016,10 @@ packages:
   uri-js@4.4.1:
     resolution: {integrity: sha512-7rKUyy33Q1yc98pQ1DAmLtwX109F7TIfWlW1Ydo8Wl1ii1SeHieeh0HHfPeL2fMXK6z0s8ecKs9frCuLJvndBg==}
 
+  usb@2.19.2:
+    resolution: {integrity: sha512-uBrNQO5H1LLlMOpt37lzj77GdIxOLM841CLHdmqteWDNQ9jv86kE/sFmNRcr3kH92wILuu0OSTPx0WUjwig8dQ==}
+    engines: {node: '>=12.22.0 <13.0 || >=14.17.0'}
+
   util-deprecate@1.0.2:
     resolution: {integrity: sha512-EPD5q1uXyFxJpCrLnCc1nHnq3gOa6DZBocAIiI2TaSCA7VCJ1UJDMagCzIkXNsUYfD1daK//LTEQ8xiIbrHtcw==}
 
@@ -5457,6 +5480,8 @@ snapshots:
   '@types/stack-utils@2.0.3': {}
 
   '@types/unist@3.0.3': {}
+
+  '@types/w3c-web-usb@1.0.14': {}
 
   '@types/yargs-parser@21.0.3': {}
 
@@ -7999,6 +8024,12 @@ snapshots:
   uri-js@4.4.1:
     dependencies:
       punycode: 2.3.1
+
+  usb@2.19.2:
+    dependencies:
+      '@types/w3c-web-usb': 1.0.14
+      node-addon-api: 8.3.0
+      node-gyp-build: 4.8.4
 
   util-deprecate@1.0.2: {}
 

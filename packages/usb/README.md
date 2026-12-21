@@ -1,0 +1,76 @@
+# @novastar/usb
+
+Connect to a NovaStar controller that exposes a native USB bulk interface.
+The session uses [@novastar/codec](../codec/README.md) and accepts the same
+requests as the serial and network transports. For a virtual COM port such as
+the MCTRL300 USB bridge, use [@novastar/serial](../serial/README.md).
+
+## Read the controller type
+
+Install `@novastar/usb` and `@novastar/native` in the same project.
+The side-effect import registers `ReadDeviceType` on the shared codec session.
+
+```ts
+import '@novastar/native/api/ReadDeviceType';
+import { findUsbDevices, usb } from '@novastar/usb';
+
+const devices = findUsbDevices();
+if (devices.length !== 1) throw new Error('Select one controller by USB path');
+const [{ path }] = devices;
+const session = await usb.open(path, { readOnly: true });
+try {
+  const model = await session.ReadDeviceType(0);
+  console.log(path, model.toString(16)); // 1107 on the MCTRL660 Pro
+} finally {
+  await usb.close(path);
+}
+```
+
+With `@novastar/screen` installed, use the same session to read one receiving
+card, for example on the first Ethernet port of sender 0. Indices start at zero.
+
+```ts
+import { diagnoseReceivingCard } from '@novastar/screen';
+
+const { status } = await diagnoseReceivingCard(session, {
+  sender: 0, port: 0, receivingCard: 0,
+});
+if (status.outcome === 'ok') console.log(status.value.tempInfoInScanCard);
+```
+
+Run the receiver query inside the `try` block above. A stored screen layout
+alone does not establish that a receiver is online.
+
+## Session lifetime
+
+- `findUsbDevices()` checks the active USB descriptors without opening a device.
+  Paths identify USB locations. On hosts without port numbers the path uses
+  the bus and device address, which can change after reconnection.
+- `watchUsbDevices(callback)` returns a function that stops notifications.
+  Enumerate again in the callback and open the selected controller explicitly.
+- `usb.open(path)` allows normal codec requests, including writes. Opening the
+  same path twice with the same access mode reuses the session. Pass
+  `{ readOnly: true }` for diagnostics. This rejects register writes, including
+  automatic sorting commands sent by some screen discovery methods.
+- `session.close()` initiates shutdown. Await `usb.close(path)` to wait for
+  outstanding transfers and release the interface, or `usb.release()` for all
+  sessions. The binding never resets a device or detaches a kernel driver.
+- On access errors, check that the host allows libusb access to the interface
+  and that another application has not claimed it. See [node-usb](https://github.com/node-usb/node-usb).
+
+## Compatibility
+
+Verified on macOS with an MCTRL660 Pro in USB Preferred mode and one receiving
+card. Hardware checks covered model and screen discovery, telemetry, reopening
+the interface and changing the brightness of one card. The test read the new
+value, restored the original brightness and read it again.
+Disconnect handling was tested with simulated endpoints. Other models,
+including the VX400s-N, need separate hardware verification.
+
+The adapter targets `0483:5720` with a vendor interface `FF/06/50` and a pair
+of bulk endpoints. NovaLCT 5.6.1, `Nova.IO.Communication.UsbController.dll`,
+`UsbController.FindOurIntfNum`, `UsbController.Write` and
+`UsbCmdMaker.MakeWritePackCmd(int, ref byte[])` describe the UDiskMode framing.
+Each request has a 31-byte `USBC` command followed by the codec frame. The
+MCTRL660 Pro answers directly with `AA 55`. The legacy two-command status
+exchange and raw ComMode are outside this adapter's scope.

@@ -1,0 +1,47 @@
+{
+  "name": "@novastar/usb",
+  "version": "0.1.0",
+  "description": "Native USB transport for NovaStar LED controllers",
+  "license": "MIT",
+  "author": "Andrei Sarakeev <sarakusha@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sarakusha/novastar.git",
+    "directory": "packages/usb"
+  },
+  "keywords": ["novastar", "usb", "NovaLCT", "MCTRL660Pro"],
+  "main": "dist/usb.cjs",
+  "types": "dist/usb.d.cts",
+  "exports": {
+    ".": {
+      "types": "./dist/usb.d.cts",
+      "default": "./dist/usb.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "sideEffects": false,
+  "publishConfig": { "access": "public" },
+  "dependencies": {
+    "@novastar/codec": "^3.0.0",
+    "usb": "^2.17.0"
+  },
+  "devDependencies": {
+    "@novastar/native": "^3.0.0",
+    "@types/w3c-web-usb": "^1.0.14"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "test": "run-s build test:*",
+    "test:types": "tsc --noEmit",
+    "test:lint": "pnpm exec eslint src",
+    "test:prettier": "prettier \"src/**/*.ts\" --list-different",
+    "test:spelling": "cspell \"{README.md,src/**/*.ts}\"",
+    "test:unit": "jest src",
+    "test:exports": "node --test tests/exports.mjs"
+  },
+  "jest": {
+    "preset": "ts-jest",
+    "testEnvironment": "node"
+  }
+}
