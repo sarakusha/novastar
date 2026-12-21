@@ -3,9 +3,9 @@ import { setImmediate } from 'node:timers/promises';
 
 import { IO, Packet, Request, RESPONSE, ResponseError } from '@novastar/codec';
 import readDeviceType from '@novastar/native/api/ReadDeviceType';
-import { type Device, InEndpoint, OutEndpoint, usb as libusb } from 'usb';
+import { type Device, InEndpoint, usb as libusb, OutEndpoint } from 'usb';
 
-import { findUsbDevices, UsbBinding, watchUsbDevices } from './usb';
+import { discoverUsbDevices, findUsbDevices, UsbBinding, watchUsbDevices } from './usb';
 
 jest.mock('usb', () => ({
   usb: Object.assign(new (jest.requireActual('node:events').EventEmitter)(), {
@@ -123,6 +123,85 @@ test('lists vendor bulk interfaces without opening disks or serial devices', asy
   device.deviceDescriptor.idProduct++;
   expect(findUsbDevices()).toEqual([]);
   expect(device.open).not.toHaveBeenCalled();
+});
+
+test('uses the NovaLCT vendor EP01 fallback but never a disk or a different endpoint', async () => {
+  const { device, iface, writes, deliver } = controller();
+  const { descriptor } = iface;
+  descriptor.bInterfaceSubClass = 0;
+  descriptor.bInterfaceProtocol = 0;
+  expect(findUsbDevices()).toEqual([]);
+  descriptor.endpoints[0].bEndpointAddress = 0x81;
+  descriptor.endpoints[1].bEndpointAddress = 0x01;
+  descriptor.bInterfaceClass = 8;
+  expect(findUsbDevices()).toEqual([]);
+  descriptor.bInterfaceClass = 255;
+  const scan = discoverUsbDevices();
+  await setImmediate();
+  expect(writes).toHaveLength(2);
+  await deliver(reply(writes[1], [0x13, 0x62]));
+  expect(await scan).toEqual([{ path, busNumber: 3, deviceAddress: 5, model: 0x6213 }]);
+  expect(device.close).toHaveBeenCalledTimes(1);
+  expect(iface.releaseAsync).toHaveBeenCalledTimes(1);
+});
+
+test('skips unreadable descriptors and uses the last bulk endpoints in each direction', async () => {
+  const { device, iface, writes, deliver } = controller();
+  const unreadable = {
+    ...device,
+    get configDescriptor() {
+      throw new Error('disconnected');
+    },
+  };
+  list.mockReturnValue([unreadable, device] as unknown as Device[]);
+  const interrupt = { bEndpointAddress: 0x84, bmAttributes: 3, wMaxPacketSize: 8 };
+  const other = { bEndpointAddress: 0x85, bmAttributes: 2, wMaxPacketSize: 64 };
+  iface.descriptor.endpoints.unshift(other);
+  iface.descriptor.endpoints.push(interrupt);
+  iface.endpoints.unshift({ descriptor: other, direction: 'in' });
+  iface.endpoints.push({ descriptor: interrupt, direction: 'in' });
+  expect(findUsbDevices()).toHaveLength(1);
+  const scan = discoverUsbDevices();
+  await setImmediate();
+  await deliver(reply(writes[1]));
+  expect(await scan).toMatchObject([{ path, model: 0x1107 }]);
+  expect(device.close).toHaveBeenCalledTimes(1);
+});
+
+test('active discovery leaves filtered and occupied paths alone and releases silent devices', async () => {
+  const { device, writes } = controller();
+  expect(await discoverUsbDevices({ filter: () => false })).toEqual([]);
+  expect(device.open).not.toHaveBeenCalled();
+  const existing = await binding.open(path);
+  const onError = jest.fn();
+  expect(await discoverUsbDevices({ onError })).toEqual([]);
+  expect(onError).toHaveBeenCalledTimes(1);
+  expect(existing.isConnected).toBe(true);
+  expect(writes).toHaveLength(0);
+  await binding.close(path);
+  expect(await discoverUsbDevices({ timeout: 10 })).toEqual([]);
+  expect(device.close).toHaveBeenCalledTimes(2);
+  expect(writes).toHaveLength(2);
+});
+
+test('reports release errors and awaits the other devices before notifying the caller', async () => {
+  const first = controller();
+  const second = controller();
+  second.device.portNumbers = [3];
+  list.mockReturnValue([first.device, second.device] as unknown as Device[]);
+  first.iface.releaseAsync.mockRejectedValueOnce(new Error('release failed'));
+  const failures: string[] = [];
+  const scan = discoverUsbDevices({
+    onError: (info, error) => {
+      expect(second.device.close).toHaveBeenCalledTimes(1);
+      failures.push(info.path, (error as Error).message);
+    },
+  });
+  await setImmediate();
+  await first.deliver(reply(first.writes[1]));
+  await second.deliver(reply(second.writes[1]));
+  expect(await scan).toMatchObject([{ path: 'USB@3-3', model: 0x1107 }]);
+  expect(failures).toEqual([path, 'release failed']);
 });
 
 test('notifies only matching USB changes and stops watching on request', () => {

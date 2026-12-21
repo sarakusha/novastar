@@ -11,54 +11,81 @@ import {
   usb,
 } from 'usb';
 
-// NovaLCT 5.6.1, Nova.IO.Communication.UsbController.dll,
-// UsbController.OnDeviceNotifyEvent and FindOurIntfNum. The same VID/PID can also
-// belong to a standard mass storage device. Never claim one of those.
+// NovaLCT 5.9.4, Nova.LCT.Message.Server.ControllerProcessor.dll,
+// UsbDeviceEnumerator.GetAllDevice. This pair identifies candidates across
+// controller models. A standard mass storage device can share the same IDs.
 const VENDOR_ID = 0x0483;
 const PRODUCT_ID = 0x5720;
 const SCSI_SUBCLASS = 0x06;
 const BULK_ONLY_PROTOCOL = 0x50;
 const TRANSFER_TYPE_MASK = 0x03;
+const DEFAULT_OUT = 0x01;
+const DEFAULT_IN = 0x81;
 
 export function matchesIds({ deviceDescriptor }: Device): boolean {
   return deviceDescriptor.idVendor === VENDOR_ID && deviceDescriptor.idProduct === PRODUCT_ID;
 }
 
-function matchesInterface(descriptor: InterfaceDescriptor): boolean {
-  const { bInterfaceClass, bInterfaceSubClass, bInterfaceProtocol, bAlternateSetting, endpoints } =
-    descriptor;
-  return (
-    bInterfaceClass === usb.LIBUSB_CLASS_VENDOR_SPEC &&
-    bInterfaceSubClass === SCSI_SUBCLASS &&
-    bInterfaceProtocol === BULK_ONLY_PROTOCOL &&
-    bAlternateSetting === 0 &&
-    endpoints.length === 2 &&
-    endpoints.every(
-      ({ bmAttributes, wMaxPacketSize }) =>
-        (bmAttributes & TRANSFER_TYPE_MASK) === usb.LIBUSB_TRANSFER_TYPE_BULK && wMaxPacketSize > 0,
-    ) &&
-    endpoints.some((ep) => ep.bEndpointAddress & usb.LIBUSB_ENDPOINT_IN) &&
-    endpoints.some((ep) => !(ep.bEndpointAddress & usb.LIBUSB_ENDPOINT_IN))
-  );
+// NovaLCT 5.9.4, Nova.IO.Communication.UsbController.dll,
+// UsbController.FindOurIntfNum and Open. Prefer FF/06/50 across interfaces.
+// Unlike the vendor fallback, only try EP01 on an active vendor interface.
+// Never claim storage, change configurations or select another alternate setting.
+function selectEndpoints(descriptors: InterfaceDescriptor[]) {
+  let fallback;
+  for (const descriptor of descriptors) {
+    const {
+      bInterfaceClass,
+      bInterfaceSubClass,
+      bInterfaceProtocol,
+      bAlternateSetting,
+      endpoints,
+    } = descriptor;
+    if (bInterfaceClass !== usb.LIBUSB_CLASS_VENDOR_SPEC || bAlternateSetting !== 0) continue;
+    const standard =
+      bInterfaceSubClass === SCSI_SUBCLASS && bInterfaceProtocol === BULK_ONLY_PROTOCOL;
+    let input;
+    let output;
+    // FindOurIntfNum keeps the last endpoint in each direction. Restrict its
+    // choice to bulk transfers so an extra interrupt endpoint cannot win.
+    for (const { bmAttributes, bEndpointAddress, wMaxPacketSize } of endpoints) {
+      if (
+        (bmAttributes & TRANSFER_TYPE_MASK) !== usb.LIBUSB_TRANSFER_TYPE_BULK ||
+        !wMaxPacketSize
+      ) {
+        continue;
+      }
+      if (bEndpointAddress & usb.LIBUSB_ENDPOINT_IN) {
+        if (standard || bEndpointAddress === DEFAULT_IN) input = bEndpointAddress;
+      } else if (standard || bEndpointAddress === DEFAULT_OUT) output = bEndpointAddress;
+    }
+    if (input === undefined || output === undefined) continue;
+    const pair = { descriptor, input, output };
+    if (standard) return pair;
+    fallback ??= pair;
+  }
+  return fallback;
 }
 
 export function candidates() {
-  return usb
-    .getDeviceList()
-    .filter(matchesIds)
-    .flatMap((device) => {
+  return usb.getDeviceList().flatMap((device) => {
+    try {
+      if (!matchesIds(device)) return [];
+      const descriptors = device.configDescriptor?.interfaces.flat();
+      if (!descriptors || !selectEndpoints(descriptors)) return [];
       const { busNumber, deviceAddress } = device;
-      const descriptor = device.configDescriptor?.interfaces.flat().find(matchesInterface);
-      if (!descriptor) return [];
       const location = device.portNumbers?.length
         ? device.portNumbers.join('.')
         : 'addr-' + deviceAddress;
       const path = `USB@${busNumber}-${location}`;
       return [{ device, info: { path, busNumber, deviceAddress } }];
-    });
+    } catch {
+      // One device may vanish or deny descriptor access during enumeration.
+      return [];
+    }
+  });
 }
 
-// NovaLCT 5.6.1, Nova.IO.Communication.UsbController.dll,
+// NovaLCT 5.9.4, Nova.IO.Communication.UsbController.dll,
 // UsbCmdMaker.MakeWritePackCmd(int, ref byte[]) and UsbController.Write (UDiskMode).
 // This is an OUT transfer even when the inner request reads a sender register.
 const COMMAND_BYTES = 31;
@@ -103,9 +130,10 @@ export function openStream(device: Device, readOnly: boolean): Duplex {
   if (interfaces) throw new Error('USB device already open');
   try {
     device.open();
-    const iface = device.interfaces?.find((item) => matchesInterface(item.descriptor));
-    const input = iface?.endpoints.find((ep) => ep.direction === 'in');
-    const output = iface?.endpoints.find((ep) => ep.direction === 'out');
+    const pair = selectEndpoints(device.interfaces?.map((item) => item.descriptor) ?? []);
+    const iface = device.interfaces?.find((item) => item.descriptor === pair?.descriptor);
+    const input = iface?.endpoints.find((ep) => ep.descriptor.bEndpointAddress === pair?.input);
+    const output = iface?.endpoints.find((ep) => ep.descriptor.bEndpointAddress === pair?.output);
     if (!iface || !(input instanceof InEndpoint) || !(output instanceof OutEndpoint)) {
       throw new Error('Missing NovaStar USB bulk endpoints');
     }

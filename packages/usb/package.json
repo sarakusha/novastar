@@ -6,7 +6,7 @@
   "author": "Andrei Sarakeev <sarakusha@gmail.com>",
   "repository": {
     "type": "git",
-    "url": "https://github.com/sarakusha/novastar.git",
+    "url": "git+https://github.com/sarakusha/novastar.git",
     "directory": "packages/usb"
   },
   "keywords": ["novastar", "usb", "NovaLCT", "MCTRL660Pro"],
@@ -24,10 +24,10 @@
   "publishConfig": { "access": "public" },
   "dependencies": {
     "@novastar/codec": "^3.0.0",
+    "@novastar/native": "^3.0.0",
     "usb": "^2.17.0"
   },
   "devDependencies": {
-    "@novastar/native": "^3.0.0",
     "@types/w3c-web-usb": "^1.0.14"
   },
   "scripts": {

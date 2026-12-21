@@ -197,6 +197,12 @@ importers:
       '@eslint/js':
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.16.0(jiti@2.6.1)(supports-color@8.1.1))
+      '@novastar/codec':
+        specifier: ^3.0.0
+        version: link:packages/codec
+      '@novastar/native':
+        specifier: ^3.0.0
+        version: link:packages/native
       '@types/debug':
         specifier: ^4.1.13
         version: 4.1.13
@@ -389,6 +395,9 @@ importers:
       '@novastar/codec':
         specifier: ^3.0.0
         version: link:../codec
+      '@novastar/native':
+        specifier: ^3.0.0
+        version: link:../native
       '@serialport/bindings-cpp':
         specifier: ^13.0.1
         version: 13.0.1(supports-color@8.1.1)
@@ -419,13 +428,13 @@ importers:
       '@novastar/codec':
         specifier: ^3.0.0
         version: link:../codec
+      '@novastar/native':
+        specifier: ^3.0.0
+        version: link:../native
       usb:
         specifier: ^2.17.0
         version: 2.19.2
     devDependencies:
-      '@novastar/native':
-        specifier: ^3.0.0
-        version: link:../native
       '@types/w3c-web-usb':
         specifier: ^1.0.14
         version: 1.0.14

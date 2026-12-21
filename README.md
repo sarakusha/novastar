@@ -14,6 +14,25 @@ This monorepo consists of the following packages:
 - [@novastar/native](https://github.com/sarakusha/novastar/blob/main/packages/native/README.md) - structures and APIs in typescript automatically generated from decompiled *NovaStar* .NET libraries
 - [@novastar/screen](https://github.com/sarakusha/novastar/blob/main/packages/screen/README.md) - screen configuration, topology, receiving-card management and diagnostics
 
+## Discover local controllers
+
+Use [@novastar/usb](packages/usb/README.md) for native USB and
+[@novastar/serial](packages/serial/README.md) for COM ports and USB bridges.
+On a dedicated controller host, both scans can run together.
+
+```ts
+import { discoverSerialDevices } from '@novastar/serial';
+import { discoverUsbDevices } from '@novastar/usb';
+
+const [usb, serial] = await Promise.all([discoverUsbDevices(), discoverSerialDevices()]);
+for (const { path, model } of [...usb, ...serial]) console.log(path, model.toString(16));
+```
+
+Each scan reads sender 0 and releases its temporary handles. The serial scan
+opens all OS serial ports by default. Use its `filter` option to exclude
+unrelated equipment. For passive enumeration use `findUsbDevices()` and
+`listSerialPorts()`.
+
 ## What's new in v3.0
 
 - [Read, apply and save SCR screen layouts](packages/screen/README.md#read-apply-and-save-an-entire-screen-layout), with separate active geometry and stored topology operations.

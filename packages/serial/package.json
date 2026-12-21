@@ -23,11 +23,12 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/sarakusha/novastar.git",
+    "url": "git+https://github.com/sarakusha/novastar.git",
     "directory": "packages/serial"
   },
   "dependencies": {
     "@novastar/codec": "^3.0.0",
+    "@novastar/native": "^3.0.0",
     "@serialport/bindings-cpp": "^13.0.1",
     "conf": "^16.0.0",
     "serialport": "^13.0.0",
@@ -42,6 +43,7 @@
     "fix:prettier": "prettier \"src/**/*.ts\" --write",
     "fix:lint": "pnpm exec eslint src --fix",
     "test": "run-s build test:*",
+    "test:types": "tsc --noEmit",
     "test:lint": "pnpm exec eslint src",
     "test:prettier": "prettier \"src/**/*.ts\" --list-different",
     "test:spelling": "cspell \"{README.md,.github/*.md,src/**/*.ts}\"",

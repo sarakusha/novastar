@@ -1,41 +1,64 @@
 # @novastar/serial
 
-Serial binding for [@novastar/codec](https://www.npmjs.com/package/@novastar/codec).
+<!-- cspell:words FTDI usbserial -->
 
-Go to [API](https://sarakusha.github.io/novastar/modules/_novastar_serial.html) documentation.
+Connect to NovaStar controllers through serial ports and USB-to-serial bridges
+on Windows, macOS and Linux. For a controller that NovaLCT lists as `USB@…`,
+use [@novastar/usb](https://www.npmjs.com/package/@novastar/usb).
 
-## Installation
-
-Using npm:
-
-```bash
-npm install --save @novastar/serial@next
+```sh
+npm install @novastar/serial
 ```
 
-or yarn:
+## Find controllers
 
-```bash
-yarn add @novastar/serial@next
-```
+`listSerialPorts()` lists OS ports without opening them. The existing
+`findSendingCards(extraIds?)` also stays passive and filters that list by
+saved VID/PID pairs plus any extra pairs passed to the call. The initial
+saved pair is `10c4:ea60`. A bridge ID alone cannot confirm a controller.
 
-## Usage
+`discoverSerialDevices()` actively checks every serial port, including FTDI,
+Silicon Labs and ports without USB metadata. It returns the original port
+information plus a numeric `model` for each valid response. New model codes
+are accepted without a lookup table.
+
+**Check which ports are safe to probe.** Opening a serial port can change
+control lines. The scan sends a binary read request on each selected port.
+Use `filter` on hosts with unrelated equipment.
 
 ```ts
-import { Request } from '@novastar/codec';
-import serial, { findSendingCards } from '@novastar/serial';
+import { discoverSerialDevices, listSerialPorts, serial } from '@novastar/serial';
 
-const [port] = await findSendingCards();
-const session = await serial.open({ path: port.path, baudRate: 115200 });
-const readReq = new Request(1);
-readReq.deviceType = DeviceType.ReceivingCard;
-readReq.address = 0x02000001;
-readReq.port = 0;
-const { data: [value] } = await session.connection.send(readReq);
-
-// Close all serial sessions
-serial.release();
+console.log(await listSerialPorts());
+const selected = new Set(['COM4', '/dev/cu.usbserial-01']);
+const devices = await discoverSerialDevices({
+  filter: ({ path }) => selected.has(path),
+  timeout: 1000,
+  onError: ({ path }, error) => console.warn(path, error),
+});
+for (const { path, model } of devices) {
+  console.log(path, model.toString(16));
+  const session = await serial.open({ path, baudRate: 115200 });
+  try {
+    console.log(session.isConnected);
+  } finally {
+    serial.close(path);
+  }
+}
 ```
 
-The search for connected devices is carried out by the VID/PID pair.
-At the initial stage, it contains a pair for [MCTRL300](https://www.novastar.tech/products/controller/mctrl300/): ['10c4', 'ea60'].
-Using the [API](https://sarakusha.github.io/novastar/modules/_novastar_serial.html), you can change the list of known devices.
+Omit `filter` to scan all ports on a dedicated host. The default timeout is
+1000 ms each for opening and waiting for the reply. A late open is closed
+without sending data. The scan skips ports already open or opening in
+this binding and requests an exclusive OS lock for each other port. On
+macOS and Linux, drivers can change port settings before checking the
+lock. Exclude ports in use by other applications with `filter`.
+
+## Protocol
+
+NovaLCT 5.9.4, `Nova.LCT.Message.Server.ControllerProcessor.dll`,
+`ControllerProcessor.UpdateEquipmentTable`, `AddEquipmentTable` and
+`ReadEquipmentType` establish the port list, 115200 8N1 settings and the
+sender type request. Discovery reads sender 0 once per path. It checks the
+reply checksum, sequence, sender, operation, register, acknowledgement and
+type length. It never sorts senders or writes controller registers.

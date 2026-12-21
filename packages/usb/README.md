@@ -1,13 +1,35 @@
 # @novastar/usb
 
 Connect to a NovaStar controller that exposes a native USB bulk interface.
-The session uses [@novastar/codec](../codec/README.md) and accepts the same
+The session uses [@novastar/codec](https://www.npmjs.com/package/@novastar/codec) and accepts the same
 requests as the serial and network transports. For a virtual COM port such as
-the MCTRL300 USB bridge, use [@novastar/serial](../serial/README.md).
+the MCTRL300 USB bridge, use [@novastar/serial](https://www.npmjs.com/package/@novastar/serial).
+
+## Find controllers
+
+```sh
+npm install @novastar/usb
+```
+
+```ts
+import { discoverUsbDevices } from '@novastar/usb';
+
+const devices = await discoverUsbDevices({
+  timeout: 1000,
+  onError: ({ path }, error) => console.warn(path, error),
+});
+for (const { path, model } of devices) console.log(path, model.toString(16));
+```
+
+`discoverUsbDevices()` reads the model of sender 0 on each available path.
+It accepts new model codes, skips busy or unresponsive devices and releases
+its temporary interfaces before returning. The reply timeout defaults to
+1000 ms. Pass a `filter` callback to select locations before opening them.
+Discovery never writes registers or changes the order of senders.
 
 ## Read the controller type
 
-Install `@novastar/usb` and `@novastar/native` in the same project.
+For direct use of the native API, install `@novastar/native` too.
 The side-effect import registers `ReadDeviceType` on the shared codec session.
 
 ```ts
@@ -67,9 +89,15 @@ value, restored the original brightness and read it again.
 Disconnect handling was tested with simulated endpoints. Other models,
 including the VX400s-N, need separate hardware verification.
 
-The adapter targets `0483:5720` with a vendor interface `FF/06/50` and a pair
-of bulk endpoints. NovaLCT 5.6.1, `Nova.IO.Communication.UsbController.dll`,
-`UsbController.FindOurIntfNum`, `UsbController.Write` and
+NovaLCT 5.9.4, `Nova.LCT.Message.Server.ControllerProcessor.dll`,
+`UsbDeviceEnumerator.GetAllDevice` selects `0483:5720` across models.
+`ControllerProcessor.ReadEquipmentType` checks the sender response.
+In `Nova.IO.Communication.UsbController.dll`, `UsbController.FindOurIntfNum`
+and `Open` prefer interface `FF/06/50` and fall back to endpoints `01/81`.
+The adapter requires an active vendor interface with bulk IN and OUT even
+for this fallback. It never claims mass storage interfaces sharing these IDs.
+
+`UsbController.Write` and
 `UsbCmdMaker.MakeWritePackCmd(int, ref byte[])` describe the UDiskMode framing.
 Each request has a 31-byte `USBC` command followed by the codec frame. The
 MCTRL660 Pro answers directly with `AA 55`. The legacy two-command status

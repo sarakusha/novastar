@@ -1,7 +1,7 @@
 {
   "extends": "../../tsconfig-settings.json",
   "compilerOptions": {
-    "rootDir": "src",
+    "rootDir": "../..",
     "lib": ["ESNext", "DOM"],
     "types": ["node", "jest", "w3c-web-usb"]
   },

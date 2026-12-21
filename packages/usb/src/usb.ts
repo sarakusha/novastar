@@ -3,6 +3,7 @@ import { type Duplex } from 'node:stream';
 import { type API, Connection, IO, type Request, Session } from '@novastar/codec';
 import { type Device, usb as libusb } from 'usb';
 
+import { discover, type DiscoveryOptions, readModel } from '../../../shared/discovery';
 import { candidates, matchesIds, openStream } from './transport';
 
 /** A controller location on this host. Re-enumerate after reconnecting a cable. */
@@ -22,10 +23,43 @@ export interface UsbOptions {
 }
 
 /**
- * List native USB controllers without opening them or sending any requests.
- * @see NovaLCT 5.6.1, Nova.IO.Communication.UsbController.dll, UsbController.FindOurIntfNum
+ * List USB candidates without opening them or sending any requests.
+ * @see NovaLCT 5.9.4, Nova.LCT.Message.Server.ControllerProcessor.dll, UsbDeviceEnumerator.GetAllDevice
+ * @see NovaLCT 5.9.4, Nova.IO.Communication.UsbController.dll, UsbController.FindOurIntfNum
  */
 export const findUsbDevices = (): UsbDeviceInfo[] => candidates().map(({ info }) => info);
+
+/** Options for active discovery of native USB controllers. */
+export type UsbDiscoveryOptions = DiscoveryOptions<UsbDeviceInfo>;
+
+/**
+ * Read the numeric model of sender 0 on each available USB path. A temporary
+ * read-only stream is released before returning. Busy devices are skipped.
+ * @see NovaLCT 5.9.4, Nova.LCT.Message.Server.ControllerProcessor.dll,
+ * ControllerProcessor.ReadEquipmentType
+ */
+export async function discoverUsbDevices(
+  options: UsbDiscoveryOptions = {},
+): Promise<Array<UsbDeviceInfo & { model: number }>> {
+  const devices = candidates();
+  const byPath = new Map(devices.map(({ info, device }) => [info.path, device]));
+  return discover(
+    devices.map(({ info }) => info),
+    async ({ path }, timeout) => {
+      const device = byPath.get(path);
+      if (!device) throw new Error(`USB path unavailable: ${path}`);
+      const stream = openStream(device, true);
+      const closed = new Promise<void>((resolve) => stream.once('close', resolve));
+      const model = await readModel(stream, timeout).finally(async () => {
+        stream.destroy();
+        await closed;
+      });
+      if (stream.errored) throw stream.errored;
+      return model;
+    },
+    options,
+  );
+}
 
 /**
  * Notify the caller when a matching VID/PID attaches or detaches. Re-enumerate
@@ -90,7 +124,7 @@ export class UsbBinding {
   /**
    * Claim the bulk interface at a discovered path or reuse its existing session.
    * Opening sends no commands. A different access mode requires closing first.
-   * @see NovaLCT 5.6.1, Nova.IO.Communication.UsbController.dll, UsbController.Open
+   * @see NovaLCT 5.9.4, Nova.IO.Communication.UsbController.dll, UsbController.Open
    */
   async open(path: string, { readOnly = false }: UsbOptions = {}): Promise<UsbSession> {
     const current = this.entries.get(path);
