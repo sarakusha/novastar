@@ -2,6 +2,25 @@
 
 # Screen diagnostics
 
+## Cabinet addresses and coordinates
+
+After `await controller.readTopology()`, use `controller.getScreenCabinets(0)` for the first
+screen or `getScreenCabinets(screen)` for a decoded layout. Both return independent objects
+with zero-based `sender`, `port`, `receivingCard`, `column` and `row`. The rectangle
+(`left`, `top`, `width`, `height`) uses absolute layout pixels before hardware zoom. Empty
+slots are omitted. Complex screens without grid indices use numeric X and Y order.
+The layout describes the expected wiring. Check each address separately for communication.
+
+```ts
+const cabinets = controller.getScreenCabinets();
+const report = await controller.diagnoseScreen({ receivingCards: cabinets });
+```
+
+The existing `getCabinetPosition(screen, sender, port, card)` returns the position or
+`null` for an absent address. Port-wide writes still affect every receiver on the selected ports.
+
+## Communication
+
 Use `diagnoseScreen(session, options?)` to check communication with a sender and expected receiving cards on an open session. This works before loading screen configuration. Supply zero-based addresses from your wiring or a previously loaded topology.
 
 ```ts

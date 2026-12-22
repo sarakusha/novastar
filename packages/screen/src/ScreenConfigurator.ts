@@ -35,7 +35,7 @@ import ConfigurationError from './ConfigurationError';
 import { IsSystemController } from './CustomTransform';
 import { DeviceInfo } from './DeviceInfo';
 import { DviScreenConfigInfo, DviScreenInfoFlag } from './DviScreenConfigInfo';
-import GetScreenPortAddrInfo from './GetScreenPortAddrInfo';
+import { getScreenCabinets } from './getCabinetPosition';
 import GetScreenSenderAddrInfo from './GetScreenSenderAddrInfo';
 import { HWStatus } from './HWStatus';
 import {
@@ -632,6 +632,13 @@ export default class ScreenConfigurator {
     return this.#modulations;
   }
 
+  /** List cabinets of a loaded screen (default 0) in layout pixels, without I/O. */
+  getScreenCabinets(screen = 0) {
+    const layout = this.screens[screen];
+    if (!layout) throw new TypeError(`Invalid screen index: ${screen}`);
+    return getScreenCabinets(layout);
+  }
+
   /** Clear cached devices, screens, redundancy and modulation without device I/O. */
   reset(): void {
     this.#devices = [];
@@ -668,31 +675,27 @@ export default class ScreenConfigurator {
     const scr = this.screens[screen];
     if (!scr) throw new TypeError(`Invalid screen index: ${screen}`);
     const redundancy = normalizedRedundancy(this.reduList);
-    const list = GetScreenPortAddrInfo(scr).flatMap(
-      ({ SenderIndex, PortIndex, MinConnectIndex, LoadScannerCount }) => {
-        const { SlaveSenderIndex, SlavePortIndex } =
-          redundancy.find(
-            (item) => item.MasterPortIndex === PortIndex && item.MasterSenderIndex === SenderIndex,
-          ) ?? {};
-        return toRead
-          ? range(MinConnectIndex, MinConnectIndex + LoadScannerCount).map((ScanIndex) => ({
-              SenderIndex,
-              PortIndex,
-              SlaveSenderIndex,
-              SlavePortIndex,
-              ScanIndex,
-            }))
-          : {
-              SenderIndex,
-              PortIndex,
-              SlaveSenderIndex,
-              SlavePortIndex,
-              ScanIndex: AllScanBoards,
-            };
-      },
-    );
-
-    return toRead ? list.filter(({ SenderIndex }) => SenderIndex !== AllSenders) : list;
+    const ports = new Map<string, { SenderIndex: number; PortIndex: number; cards: Set<number> }>();
+    for (const { sender: SenderIndex, port: PortIndex, receivingCard } of getScreenCabinets(scr)) {
+      const key = `${SenderIndex}:${PortIndex}`;
+      const entry = ports.get(key) ?? { SenderIndex, PortIndex, cards: new Set<number>() };
+      entry.cards.add(receivingCard);
+      ports.set(key, entry);
+    }
+    return [...ports.values()].flatMap(({ SenderIndex, PortIndex, cards }) => {
+      const { SlaveSenderIndex, SlavePortIndex } =
+        redundancy.find(
+          (item) => item.MasterPortIndex === PortIndex && item.MasterSenderIndex === SenderIndex,
+        ) ?? {};
+      const indices = toRead ? [...cards].sort((a, b) => a - b) : [AllScanBoards];
+      return indices.map((ScanIndex) => ({
+        SenderIndex,
+        PortIndex,
+        SlaveSenderIndex,
+        SlavePortIndex,
+        ScanIndex,
+      }));
+    });
   }
 
   /**

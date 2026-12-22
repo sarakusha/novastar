@@ -1,12 +1,6 @@
-import {
-  isHorizontalConnection,
-  isLeftConnection,
-  isSimpleScreen,
-  isStandardScreen,
-  isTopConnection,
-  LEDDisplayInfo,
-} from './common';
-import { notEmptyXY } from './getScreenLocation';
+import type { LEDDisplayInfo } from './common';
+import { assertReceivingCardTarget, type ReceivingCardTarget } from './ReceivingCardTarget';
+import { layoutCards } from './TopologyRegions';
 
 export type CabinetPosition = {
   column: number;
@@ -18,72 +12,58 @@ export type CabinetPosition = {
   card: number;
 };
 
-const getCabinetPosition = (
+/** One physical address with zero-based grid coordinates and absolute layout pixels. */
+export type ScreenCabinet = ReceivingCardTarget & {
+  column: number;
+  row: number;
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+};
+
+function ranks(values: number[]) {
+  return new Map([...new Set(values)].sort((a, b) => a - b).map((value, index) => [value, index]));
+}
+
+/**
+ * List cabinets in layout order without device I/O. Empty grid cells are skipped.
+ * Complex layouts without explicit grid indices use numeric X and Y order.
+ * Each entry can be passed directly to single-card operations.
+ * @see NovaLCT 5.9.4, Nova.LCT.GigabitSystem.HardwareCaculator.dll — HardwareDistributionCaculator.GetAllScanBoardAndGroupByScreen
+ */
+export function getScreenCabinets(screen: LEDDisplayInfo): ScreenCabinet[] {
+  const cards = layoutCards(screen);
+  const columns = ranks(cards.map(({ x }) => x));
+  const rows = ranks(cards.map(({ y }) => y));
+  return cards.map(
+    ({ sender, port, card: receivingCard, x: left, y: top, width, height, column, row }) => {
+      const target = { sender, port, receivingCard };
+      assertReceivingCardTarget(target);
+      return {
+        ...target,
+        column: column ?? columns.get(left)!,
+        row: row ?? rows.get(top)!,
+        left,
+        top,
+        width,
+        height,
+      };
+    },
+  );
+}
+
+/** Look up one zero-based physical address, returning null when absent from the layout. */
+export default function getCabinetPosition(
   screen: LEDDisplayInfo,
   sender: number,
   port: number,
   card: number,
-): CabinetPosition | null => {
-  if (isSimpleScreen(screen)) {
-    if (screen.SenderIndex !== sender) return null;
-    const portInfo = screen.PortScanBdInfoList.find(({ PortIndex }) => PortIndex === port);
-    if (!portInfo) return null;
-    const {
-      ConnectType = 0,
-      ScanBdBegColNo = 0,
-      ScanBdEndColNo = 0,
-      ScanBdBegRowNo = 0,
-      ScanBdEndRowNo = 0,
-    } = portInfo;
-    const cols = ScanBdEndColNo - ScanBdBegColNo;
-    const rows = ScanBdEndRowNo - ScanBdBegRowNo;
-    if (cols === 0 || rows === 0) return null;
-    let [column, row] = isHorizontalConnection(ConnectType)
-      ? [card % cols, Math.floor(card / cols)]
-      : [Math.floor(card / rows), card % rows];
-    if ((row % 2 === 1) === isLeftConnection(ConnectType)) {
-      column = cols - column;
-    }
-    if ((column % 2 === 1) === isTopConnection(ConnectType)) {
-      row = rows - row;
-    }
-    return {
-      sender,
-      port,
-      card,
-      column,
-      row,
-      left: column * screen.PixelColsInScanBd,
-      top: row * screen.PixelRowsInScanBd,
-    };
-  }
-  const list = isStandardScreen(screen)
-    ? screen.ScannerRegionList.filter(notEmptyXY)
-    : screen.ScanBoardRegionInfoList.filter(notEmptyXY);
-  const cabinet = list.find(
-    ({ SenderIndex, PortIndex, ConnectIndex }) =>
-      SenderIndex === sender && PortIndex === port && ConnectIndex === card,
+): CabinetPosition | null {
+  const cabinet = getScreenCabinets(screen).find(
+    (entry) => entry.sender === sender && entry.port === port && entry.receivingCard === card,
   );
   if (!cabinet) return null;
-  const [uniqX, uniqY] = list.reduce(
-    ([xSet, ySet], { X, Y }) => {
-      xSet.add(X);
-      ySet.add(Y);
-      return [xSet, ySet];
-    },
-    [new Set<number>(), new Set<number>()],
-  );
-  const sortedX = [...uniqX.values()].sort();
-  const sortedY = [...uniqY.values()].sort();
-  return {
-    sender,
-    port,
-    card,
-    row: cabinet.RowIndexInScreen ?? sortedY.findIndex((y) => y === cabinet.Y),
-    column: cabinet.ColIndexInScreen ?? sortedX.findIndex((x) => x === cabinet.X),
-    left: cabinet.X ?? 0,
-    top: cabinet.Y ?? 0,
-  };
-};
-
-export default getCabinetPosition;
+  const { column, row, left, top } = cabinet;
+  return { sender, port, card, column, row, left, top };
+}

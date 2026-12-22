@@ -7,9 +7,12 @@ import { GraphicsDVIPortInfo } from '@novastar/native/GraphicsDVIPortInfo';
 import { NSCardTypeEnum } from '@novastar/native/NSCardType';
 import { ScanBoardRegionInfo } from '@novastar/native/ScanBoardRegionInfo';
 import { SimpleLEDDisplayInfo } from '@novastar/native/SimpleLEDDisplayInfo';
+import { StandardLEDDisplayInfo } from '@novastar/native/StandardLEDDisplayInfo';
 import { makeStruct } from '@novastar/native/common';
 
 import type { DeviceInfo } from './DeviceInfo';
+import getCabinetPosition, { getScreenCabinets } from './getCabinetPosition';
+import ScreenConfigurator, { AllScanBoards } from './ScreenConfigurator';
 import { readSoftSpaceScreens } from './ScreenSoftSpace';
 import type { SessionAPI } from './Session';
 import { applyPreparedTopology, prepareLiveTopology, prepareTopology } from './Topology';
@@ -140,6 +143,111 @@ it.each([
   });
   expect(screenCards(simple).map((r) => r.card)).toEqual([...expected]);
   expect(screenCards(simple)[0]).toMatchObject({ x: 10, y: 11 });
+  expected.forEach((card, index) => {
+    const column = index % 3;
+    const row = Math.floor(index / 3);
+    expect(getCabinetPosition(simple, 1, 0, card)).toEqual({
+      sender: 1,
+      port: 0,
+      card,
+      column,
+      row,
+      left: 10 + column * simple.PixelColsInScanBd,
+      top: 11 + row * simple.PixelRowsInScanBd,
+    });
+  });
+  expect(getCabinetPosition(simple, 1, 0, 6)).toBeNull();
+  expect(getCabinetPosition(simple, 1, 0, -1)).toBeNull();
+});
+
+it('includes screen and port offsets and uses the original layout before zoom', () => {
+  const simple = makeStruct(SimpleLEDDisplayInfo, {
+    Type: 0,
+    SenderIndex: 1,
+    X: 15,
+    Y: 10,
+    PixelColsInScanBd: 128,
+    PixelRowsInScanBd: 64,
+    ScanBdCols: 2,
+    ScanBdRows: 2,
+    PortCols: 2,
+    PortRows: 2,
+    PortScanBdInfoList: [0, 1, 2, 3].map((PortIndex) => {
+      const x = PortIndex % 2;
+      const y = Math.floor(PortIndex / 2);
+      return {
+        PortIndex,
+        ConnectType: 0,
+        ScanBdBegColNo: x,
+        ScanBdEndColNo: x + 1,
+        ScanBdBegRowNo: y,
+        ScanBdEndRowNo: y + 1,
+      };
+    }),
+    ScrAdjustParams: {
+      ScreenXZoomType: 1,
+      ScreenXScale: 2,
+      ScreenYScale: 1,
+      VirtualMap: 0,
+      ScreenName: '',
+    },
+  });
+  expect(getScreenCabinets(simple)[3]).toEqual({
+    sender: 1,
+    port: 3,
+    receivingCard: 0,
+    column: 1,
+    row: 1,
+    left: 143,
+    top: 74,
+    width: 128,
+    height: 64,
+  });
+  expect(getCabinetPosition(simple, 1, 0, 1)).toBeNull();
+});
+
+it('keeps sparse card addresses and skips grid holes without losing redundancy or write scope', () => {
+  const layout = makeStruct(StandardLEDDisplayInfo, {
+    Type: 1,
+    ScanBoardRows: 1,
+    ScanBoardCols: 4,
+    ScannerRegionList: [
+      { SenderIndex: 1, PortIndex: 2, ConnectIndex: 2, X: 10, Y: 0, Width: 32, Height: 32 },
+      { SenderIndex: 0, PortIndex: 0, ConnectIndex: 0, Width: 0, Height: 0 },
+      { SenderIndex: 1, PortIndex: 2, ConnectIndex: 0, X: 74, Y: 0, Width: 32, Height: 32 },
+      { SenderIndex: 255, PortIndex: 0, ConnectIndex: 1, X: 106, Y: 0, Width: 32, Height: 32 },
+    ].map((region) => makeStruct(ScanBoardRegionInfo, region)),
+  });
+  const controller = new ScreenConfigurator({} as SessionAPI);
+  jest.spyOn(controller, 'screens', 'get').mockReturnValue([layout]);
+  jest
+    .spyOn(controller, 'reduList', 'get')
+    .mockReturnValue([
+      { MasterSenderIndex: 2, MasterPortIndex: 3, SlaveSenderIndex: 4, SlavePortIndex: 5 },
+    ]);
+  expect(controller.getScreenCabinets()).toMatchObject([
+    { receivingCard: 2, column: 0 },
+    { receivingCard: 0, column: 2 },
+  ]);
+  expect(getCabinetPosition(layout, 1, 2, 1)).toBeNull();
+  const port = { SenderIndex: 1, PortIndex: 2, SlaveSenderIndex: 3, SlavePortIndex: 4 };
+  expect(controller.GetScreenAllPort(0, true)).toEqual([
+    { ...port, ScanIndex: 0 },
+    { ...port, ScanIndex: 2 },
+  ]);
+  expect(controller.GetScreenAllPort(0)).toEqual([{ ...port, ScanIndex: AllScanBoards }]);
+  expect(controller.GetScreenAllPort(-1)).toEqual([
+    { SenderIndex: 255, PortIndex: 255, ScanIndex: 65535 },
+  ]);
+  expect(() => controller.getScreenCabinets(1)).toThrow(/Invalid screen index/);
+});
+
+it('sorts complex screen coordinates numerically and respects explicit indices', () => {
+  const complex = screen();
+  Object.assign(complex.ScanBoardRegionInfoList[2], { X: 9, Y: 8 });
+  Object.assign(complex.ScanBoardRegionInfoList[1], { RowIndexInScreen: 3 });
+  expect(getCabinetPosition(complex, 1, 0, 0)).toMatchObject({ column: 0, row: 0 });
+  expect(getCabinetPosition(complex, 1, 1, 0)).toMatchObject({ column: 1, row: 3 });
 });
 
 it('reads CABS directly from the documented absolute area and rejects a partial read', async () => {

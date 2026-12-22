@@ -15,6 +15,8 @@ import {
 
 export type Rect = { x: number; y: number; width: number; height: number };
 export type TopologyCard = Rect & {
+  column?: number;
+  row?: number;
   sender: number;
   port: number;
   card: number;
@@ -75,6 +77,8 @@ function simpleCards(screen: SimpleLEDDisplayInfo): TopologyCard[] {
         const [major, minor, count] = horizontal ? [r, c, columns] : [c, r, lines];
         const card = major * count + (major % 2 ? count - 1 - minor : minor);
         cards.push({
+          column: startX + col,
+          row: startY + row,
           sender: screen.SenderIndex ?? 0,
           port: p.PortIndex ?? 0,
           card,
@@ -91,45 +95,54 @@ function simpleCards(screen: SimpleLEDDisplayInfo): TopologyCard[] {
   return cards;
 }
 
+/** Layout pixels before the hardware zoom transformation.
+ * @see NovaLCT 5.9.4, Nova.LCT.GigabitSystem.HardwareCaculator.dll — HardwareDistributionCaculator.GetAllScanBoardAndGroupByScreen
+ */
+export function layoutCards(screen: LEDDisplayInfo): TopologyCard[] {
+  if (isSimpleScreen(screen)) return simpleCards(screen);
+  if (!isStandardScreen(screen) && !isComplexScreen(screen))
+    throw new TypeError('Unknown topology screen type');
+  const standard = isStandardScreen(screen);
+  const regions = standard ? screen.ScannerRegionList : screen.ScanBoardRegionInfoList;
+  const cards: TopologyCard[] = [];
+  for (const [index, r] of regions.entries()) {
+    if (
+      standard &&
+      (r.SenderIndex === SystemAddress.SENDER_BROADCAST_ADDRESS ||
+        (r.Width === 0 && r.Height === 0 && !(r.SenderIndex || r.PortIndex || r.ConnectIndex)))
+    )
+      continue;
+    const columns = standard && screen.ScanBoardCols;
+    cards.push({
+      row: r.RowIndexInScreen ?? (columns ? Math.floor(index / columns) : undefined),
+      column: r.ColIndexInScreen ?? (columns ? index % columns : undefined),
+      input: r.DVIIndex,
+      offset: screen.DVIOffest?.[r.DVIIndex],
+      // StandardLEDDisplayInfo.GetPortAreaInfo reads slots 0, 1, 2 and 4 for inputs 1–4.
+      areaOffset: standard
+        ? screen.DVIOffest?.[r.DVIIndex === 4 ? 4 : r.DVIIndex - 1]
+        : screen.DVIOffest?.[r.DVIIndex],
+      sender: r.SenderIndex ?? 0,
+      port: r.PortIndex ?? 0,
+      card: r.ConnectIndex ?? 0,
+      x: r.X ?? 0,
+      y: r.Y ?? 0,
+      width: r.Width,
+      height: r.Height,
+      scale: 0,
+    });
+  }
+  return cards;
+}
+
 /** HardwareDistributionCaculator.GetAllScanBoardAndGroupByScreen and ZoomScanBoard. */
 export function screenCards(screen: LEDDisplayInfo): TopologyCard[] {
-  let cards: TopologyCard[];
-  if (isSimpleScreen(screen)) cards = simpleCards(screen);
-  else {
-    if (!isStandardScreen(screen) && !isComplexScreen(screen))
-      throw new TypeError('Unknown topology screen type');
-    const standard = isStandardScreen(screen);
-    const regions = standard ? screen.ScannerRegionList : screen.ScanBoardRegionInfoList;
-    if (standard && regions.length !== screen.ScanBoardRows * screen.ScanBoardCols)
-      throw new RangeError('Invalid standard screen grid');
-    cards = regions
-      .filter(
-        (r) =>
-          !standard ||
-          (r.SenderIndex !== SystemAddress.SENDER_BROADCAST_ADDRESS &&
-            !(
-              r.Width === 0 &&
-              r.Height === 0 &&
-              !(r.SenderIndex || r.PortIndex || r.ConnectIndex)
-            )),
-      )
-      .map((r) => ({
-        input: r.DVIIndex,
-        offset: screen.DVIOffest?.[r.DVIIndex],
-        // StandardLEDDisplayInfo.GetPortAreaInfo reads slots 0, 1, 2 and 4 for inputs 1–4.
-        areaOffset: standard
-          ? screen.DVIOffest?.[r.DVIIndex === 4 ? 4 : r.DVIIndex - 1]
-          : screen.DVIOffest?.[r.DVIIndex],
-        sender: r.SenderIndex ?? 0,
-        port: r.PortIndex ?? 0,
-        card: r.ConnectIndex ?? 0,
-        x: r.X ?? 0,
-        y: r.Y ?? 0,
-        width: r.Width,
-        height: r.Height,
-        scale: 0,
-      }));
-  }
+  if (
+    isStandardScreen(screen) &&
+    screen.ScannerRegionList.length !== screen.ScanBoardRows * screen.ScanBoardCols
+  )
+    throw new RangeError('Invalid standard screen grid');
+  const cards = layoutCards(screen);
   if (!isSimpleScreen(screen)) {
     const groups = new Map<number, TopologyCard[]>();
     for (const card of cards) {

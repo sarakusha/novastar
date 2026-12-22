@@ -91,8 +91,8 @@ export { loadScanBoardConfig } from './configs';
 
 export { getScreenLocation } from './getScreenLocation';
 
-export { default as getCabinetPosition } from './getCabinetPosition';
-export type { CabinetPosition } from './getCabinetPosition';
+export { default as getCabinetPosition, getScreenCabinets } from './getCabinetPosition';
+export type { CabinetPosition, ScreenCabinet } from './getCabinetPosition';
 
 export {
   decodeNcpConfig,
