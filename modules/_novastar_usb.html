@@ -1,0 +1,177 @@
+<!DOCTYPE html><html class="default" lang="en" data-base="../"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>@novastar/usb | novastar.js</title><meta name="description" content="Documentation for novastar.js"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="../assets/style.css"/><link rel="stylesheet" href="../assets/highlight.css"/><script defer src="../assets/main.js"></script><script async src="../assets/icons.js" id="tsd-icons-script"></script><script async src="../assets/search.js" id="tsd-search-script"></script><script async src="../assets/navigation.js" id="tsd-nav-script"></script><script async src="../assets/hierarchy.js" id="tsd-hierarchy-script"></script></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";document.body.style.display="none";setTimeout(() => window.app?app.showPage():document.body.style.removeProperty("display"),500)</script><header class="tsd-page-toolbar">
+<div class="tsd-toolbar-contents container"><a href="../index.html" class="title">novastar.js</a>
+<div id="tsd-toolbar-links"></div><button id="tsd-search-trigger" class="tsd-widget" aria-label="Search"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-search"></use></svg></button><dialog id="tsd-search" aria-label="Search"><input role="combobox" id="tsd-search-input" aria-controls="tsd-search-results" aria-autocomplete="list" aria-expanded="true" autocapitalize="off" autocomplete="off" placeholder="Search the docs" maxLength="100"/>
+<ul role="listbox" id="tsd-search-results"></ul>
+<div id="tsd-search-status" aria-live="polite" aria-atomic="true">
+<div>Preparing search index...</div></div></dialog><a href="#" class="tsd-widget menu" id="tsd-toolbar-menu-trigger" data-toggle="menu" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-menu"></use></svg></a></div></header>
+<div class="container container-main">
+<div class="col-content">
+<div class="tsd-page-title">
+<ul class="tsd-breadcrumb" aria-label="Breadcrumb">
+<li><a href="" aria-current="page">@novastar/usb</a></li></ul>
+<h1>Module @novastar/usb</h1></div>
+<section class="tsd-panel tsd-typography"><h1 id="novastarusb" class="tsd-anchor-link">@novastar/usb<a href="#novastarusb" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h1>
+<p>Connect to NovaStar controllers over native USB. The adapter accepts the
+same <a href="https://www.npmjs.com/package/@novastar/codec">@novastar/codec</a>
+requests as the serial and network transports. For a virtual COM port,
+use <a href="https://www.npmjs.com/package/@novastar/serial">@novastar/serial</a>.</p>
+<pre><code class="sh"><span class="hl-0">npm</span><span class="hl-1"> </span><span class="hl-2">install</span><span class="hl-1"> </span><span class="hl-2">@novastar/usb</span>
+</code><button type="button">Copy</button></pre>
+
+<p>On the MCTRL660 Pro, select <strong>Communication Mode → USB Preferred</strong>.
+On Linux, check <a href="#linux-usb-access">USB permissions</a> if the controller
+doesn't show up.</p>
+<h2 id="find-controllers" class="tsd-anchor-link">Find controllers<a href="#find-controllers" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<pre><code class="ts"><span class="hl-4">import</span><span class="hl-1"> { </span><span class="hl-5">discoverUsbDevices</span><span class="hl-1"> } </span><span class="hl-4">from</span><span class="hl-1"> </span><span class="hl-2">&#39;@novastar/usb&#39;</span><span class="hl-1">;</span><br/><br/><span class="hl-3">const</span><span class="hl-1"> </span><span class="hl-7">devices</span><span class="hl-1"> = </span><span class="hl-4">await</span><span class="hl-1"> </span><span class="hl-0">discoverUsbDevices</span><span class="hl-1">({</span><br/><span class="hl-1">  </span><span class="hl-5">timeout:</span><span class="hl-1"> </span><span class="hl-8">1000</span><span class="hl-1">,</span><br/><span class="hl-1">  </span><span class="hl-0">onError</span><span class="hl-5">:</span><span class="hl-1"> ({ </span><span class="hl-5">path</span><span class="hl-1"> }, </span><span class="hl-5">error</span><span class="hl-1">) </span><span class="hl-3">=&gt;</span><span class="hl-1"> </span><span class="hl-5">console</span><span class="hl-1">.</span><span class="hl-0">warn</span><span class="hl-1">(</span><span class="hl-5">path</span><span class="hl-1">, </span><span class="hl-5">error</span><span class="hl-1">),</span><br/><span class="hl-1">});</span><br/><span class="hl-4">for</span><span class="hl-1"> (</span><span class="hl-3">const</span><span class="hl-1"> { </span><span class="hl-7">path</span><span class="hl-1">, </span><span class="hl-7">model</span><span class="hl-1"> } </span><span class="hl-3">of</span><span class="hl-1"> </span><span class="hl-5">devices</span><span class="hl-1">) </span><span class="hl-5">console</span><span class="hl-1">.</span><span class="hl-0">log</span><span class="hl-1">(</span><span class="hl-5">path</span><span class="hl-1">, </span><span class="hl-5">model</span><span class="hl-1">.</span><span class="hl-0">toString</span><span class="hl-1">(</span><span class="hl-8">16</span><span class="hl-1">));</span>
+</code><button type="button">Copy</button></pre>
+
+<p><code>findUsbDevices()</code> lists USB paths from the device descriptors without
+opening the devices. Use <code>discoverUsbDevices()</code> to check which controllers
+respond and get their model codes.</p>
+<p>Discovery reads the model of sender 0 on each path. It accepts unknown
+model codes and releases each interface before returning. It never writes
+registers or changes the order of senders.</p>
+<ul>
+<li><code>filter</code> selects which paths to open.</li>
+<li><code>timeout</code> sets the reply timeout in milliseconds (default 1000).</li>
+<li><code>onError</code> reports busy devices, timeouts and other errors. A failure on
+one path doesn't stop the scan.</li>
+</ul>
+<h2 id="low-level-commands-with" class="tsd-anchor-link">Low-level commands with <code>@novastar/native</code><a href="#low-level-commands-with" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>Install <a href="https://www.npmjs.com/package/@novastar/native">@novastar/native</a>
+and import individual commands to register them on the session. Pass a path
+from <code>findUsbDevices()</code> to this function to read the model of sender 0.</p>
+<pre><code class="ts"><span class="hl-4">import</span><span class="hl-1"> </span><span class="hl-2">&#39;@novastar/native/api/ReadDeviceType&#39;</span><span class="hl-1">;</span><br/><span class="hl-4">import</span><span class="hl-1"> { </span><span class="hl-5">usb</span><span class="hl-1"> } </span><span class="hl-4">from</span><span class="hl-1"> </span><span class="hl-2">&#39;@novastar/usb&#39;</span><span class="hl-1">;</span><br/><br/><span class="hl-4">export</span><span class="hl-1"> </span><span class="hl-3">async</span><span class="hl-1"> </span><span class="hl-3">function</span><span class="hl-1"> </span><span class="hl-0">readDeviceType</span><span class="hl-1">(</span><span class="hl-5">path</span><span class="hl-1">: </span><span class="hl-9">string</span><span class="hl-1">) {</span><br/><span class="hl-1">  </span><span class="hl-3">const</span><span class="hl-1"> </span><span class="hl-7">session</span><span class="hl-1"> = </span><span class="hl-4">await</span><span class="hl-1"> </span><span class="hl-5">usb</span><span class="hl-1">.</span><span class="hl-0">open</span><span class="hl-1">(</span><span class="hl-5">path</span><span class="hl-1">, { </span><span class="hl-5">readOnly:</span><span class="hl-1"> </span><span class="hl-3">true</span><span class="hl-1"> });</span><br/><span class="hl-1">  </span><span class="hl-4">try</span><span class="hl-1"> {</span><br/><span class="hl-1">    </span><span class="hl-4">return</span><span class="hl-1"> </span><span class="hl-4">await</span><span class="hl-1"> </span><span class="hl-5">session</span><span class="hl-1">.</span><span class="hl-0">ReadDeviceType</span><span class="hl-1">(</span><span class="hl-8">0</span><span class="hl-1">);</span><br/><span class="hl-1">  } </span><span class="hl-4">finally</span><span class="hl-1"> {</span><br/><span class="hl-1">    </span><span class="hl-4">await</span><span class="hl-1"> </span><span class="hl-5">usb</span><span class="hl-1">.</span><span class="hl-0">close</span><span class="hl-1">(</span><span class="hl-5">path</span><span class="hl-1">);</span><br/><span class="hl-1">  }</span><br/><span class="hl-1">}</span>
+</code><button type="button">Copy</button></pre>
+
+<h2 id="screen-diagnostics-with" class="tsd-anchor-link">Screen diagnostics with <code>@novastar/screen</code><a href="#screen-diagnostics-with" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<!-- cspell:words Configurator -->
+<p>Importing <a href="https://www.npmjs.com/package/@novastar/screen">@novastar/screen</a>
+registers common commands on the session. <code>ReadControllerModelId(0)</code> reads
+the same model code without a separate import from <code>@novastar/native</code>.</p>
+<p>Use <code>ScreenConfigurator</code> to query receiving cards over the same session.</p>
+<pre><code class="ts"><span class="hl-4">import</span><span class="hl-1"> { </span><span class="hl-5">ScreenConfigurator</span><span class="hl-1"> } </span><span class="hl-4">from</span><span class="hl-1"> </span><span class="hl-2">&#39;@novastar/screen&#39;</span><span class="hl-1">;</span><br/><span class="hl-4">import</span><span class="hl-1"> { </span><span class="hl-5">findUsbDevices</span><span class="hl-1">, </span><span class="hl-5">usb</span><span class="hl-1"> } </span><span class="hl-4">from</span><span class="hl-1"> </span><span class="hl-2">&#39;@novastar/usb&#39;</span><span class="hl-1">;</span><br/><br/><span class="hl-3">const</span><span class="hl-1"> </span><span class="hl-7">devices</span><span class="hl-1"> = </span><span class="hl-0">findUsbDevices</span><span class="hl-1">();</span><br/><span class="hl-4">if</span><span class="hl-1"> (</span><span class="hl-5">devices</span><span class="hl-1">.</span><span class="hl-5">length</span><span class="hl-1"> !== </span><span class="hl-8">1</span><span class="hl-1">) </span><span class="hl-4">throw</span><span class="hl-1"> </span><span class="hl-3">new</span><span class="hl-1"> </span><span class="hl-0">Error</span><span class="hl-1">(</span><span class="hl-2">&#39;Select one controller by USB path&#39;</span><span class="hl-1">);</span><br/><span class="hl-3">const</span><span class="hl-1"> [{ </span><span class="hl-7">path</span><span class="hl-1"> }] = </span><span class="hl-5">devices</span><span class="hl-1">;</span><br/><span class="hl-3">const</span><span class="hl-1"> </span><span class="hl-7">session</span><span class="hl-1"> = </span><span class="hl-4">await</span><span class="hl-1"> </span><span class="hl-5">usb</span><span class="hl-1">.</span><span class="hl-0">open</span><span class="hl-1">(</span><span class="hl-5">path</span><span class="hl-1">, { </span><span class="hl-5">readOnly:</span><span class="hl-1"> </span><span class="hl-3">true</span><span class="hl-1"> });</span><br/><br/><span class="hl-4">try</span><span class="hl-1"> {</span><br/><span class="hl-1">  </span><span class="hl-3">const</span><span class="hl-1"> </span><span class="hl-7">model</span><span class="hl-1"> = </span><span class="hl-4">await</span><span class="hl-1"> </span><span class="hl-5">session</span><span class="hl-1">.</span><span class="hl-0">ReadControllerModelId</span><span class="hl-1">(</span><span class="hl-8">0</span><span class="hl-1">);</span><br/><span class="hl-1">  </span><span class="hl-5">console</span><span class="hl-1">.</span><span class="hl-0">log</span><span class="hl-1">(</span><span class="hl-5">path</span><span class="hl-1">, </span><span class="hl-5">model</span><span class="hl-1">.</span><span class="hl-0">toString</span><span class="hl-1">(</span><span class="hl-8">16</span><span class="hl-1">)); </span><span class="hl-6">// 1107 on the MCTRL660 Pro</span><br/><br/><span class="hl-1">  </span><span class="hl-3">const</span><span class="hl-1"> </span><span class="hl-7">controller</span><span class="hl-1"> = </span><span class="hl-3">new</span><span class="hl-1"> </span><span class="hl-0">ScreenConfigurator</span><span class="hl-1">(</span><span class="hl-5">session</span><span class="hl-1">);</span><br/><span class="hl-1">  </span><span class="hl-3">const</span><span class="hl-1"> { </span><span class="hl-7">status</span><span class="hl-1"> } = </span><span class="hl-4">await</span><span class="hl-1"> </span><span class="hl-5">controller</span><span class="hl-1">.</span><span class="hl-0">diagnoseReceivingCard</span><span class="hl-1">({</span><br/><span class="hl-1">    </span><span class="hl-5">sender:</span><span class="hl-1"> </span><span class="hl-8">0</span><span class="hl-1">,</span><br/><span class="hl-1">    </span><span class="hl-5">port:</span><span class="hl-1"> </span><span class="hl-8">0</span><span class="hl-1">,</span><br/><span class="hl-1">    </span><span class="hl-5">receivingCard:</span><span class="hl-1"> </span><span class="hl-8">0</span><span class="hl-1">,</span><br/><span class="hl-1">  });</span><br/><span class="hl-1">  </span><span class="hl-4">if</span><span class="hl-1"> (</span><span class="hl-5">status</span><span class="hl-1">.</span><span class="hl-5">outcome</span><span class="hl-1"> === </span><span class="hl-2">&#39;ok&#39;</span><span class="hl-1">) </span><span class="hl-5">console</span><span class="hl-1">.</span><span class="hl-0">log</span><span class="hl-1">(</span><span class="hl-5">status</span><span class="hl-1">.</span><span class="hl-5">value</span><span class="hl-1">.</span><span class="hl-5">tempInfoInScanCard</span><span class="hl-1">);</span><br/><span class="hl-1">} </span><span class="hl-4">finally</span><span class="hl-1"> {</span><br/><span class="hl-1">  </span><span class="hl-4">await</span><span class="hl-1"> </span><span class="hl-5">usb</span><span class="hl-1">.</span><span class="hl-0">close</span><span class="hl-1">(</span><span class="hl-5">path</span><span class="hl-1">);</span><br/><span class="hl-1">}</span>
+</code><button type="button">Copy</button></pre>
+
+<p>All three indices start at zero. This reads the first card on the first
+Ethernet port of sender 0. A card can appear in the stored screen layout
+even when it is offline. Check <code>status.outcome</code> to see whether it replied.</p>
+<h2 id="session-lifetime" class="tsd-anchor-link">Session lifetime<a href="#session-lifetime" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<ul>
+<li><code>usb.open(path)</code> allows writes by default. For diagnostics, pass
+<code>{ readOnly: true }</code> to reject register writes before transmission,
+including commands that automatically reorder senders.</li>
+<li>Opening the same path again reuses the session. Close it before
+switching between read-only and read/write access.</li>
+<li><code>session.close()</code> starts shutdown. Use <code>await usb.close(path)</code> to wait
+for pending transfers and release the interface before reopening it.
+<code>await usb.release()</code> closes all sessions.</li>
+<li><code>watchUsbDevices(callback)</code> reports USB connections and disconnections.
+Call <code>findUsbDevices()</code> again after reconnecting and open the new session
+explicitly. The path can change if the host uses the device address
+instead of the physical port number. Call the function returned by
+<code>watchUsbDevices</code> to stop listening.</li>
+</ul>
+<p>If you can't open the interface, check USB permissions and whether another
+application is using the controller. The adapter never resets the device
+or detaches a kernel driver.</p>
+<h2 id="linux-usb-access" class="tsd-anchor-link">Linux USB access<a href="#linux-usb-access" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<!-- cspell:words lsusb udevadm plugdev dialout usermod DEVTYPE -->
+<p>The app needs read and write access to the USB device, even for diagnostics.
+Check the permissions under the account that runs the app.</p>
+<pre><code class="sh"><span class="hl-0">lsusb</span><span class="hl-1"> </span><span class="hl-3">-d</span><span class="hl-1"> </span><span class="hl-2">0483:5720</span><br/><span class="hl-0">id</span><span class="hl-1"> </span><span class="hl-3">-nG</span><br/><span class="hl-6"># Example for Bus 002 Device 007. Use the numbers from lsusb.</span><br/><span class="hl-0">ls</span><span class="hl-1"> </span><span class="hl-3">-l</span><span class="hl-1"> </span><span class="hl-2">/dev/bus/usb/002/007</span><br/><span class="hl-0">udevadm</span><span class="hl-1"> </span><span class="hl-2">info</span><span class="hl-1"> </span><span class="hl-3">-q</span><span class="hl-1"> </span><span class="hl-2">property</span><span class="hl-1"> </span><span class="hl-3">-n</span><span class="hl-1"> </span><span class="hl-2">/dev/bus/usb/002/007</span>
+</code><button type="button">Copy</button></pre>
+
+<p>If the device belongs to <code>plugdev</code> and your account needs access, run
+<code>sudo usermod -aG plugdev &quot;$USER&quot;</code> and log in again. For a service, add
+its account and restart the service. The <code>dialout</code> group is for serial ports.</p>
+<p><code>lsusb</code> may list the MCTRL660 Pro as a mass storage device. For this
+controller, <code>udevadm info -q property</code> reports the following values.</p>
+<pre><code class="text">ID_MODEL=MCTRL660Pro
+ID_MODEL_ID=5720
+ID_VENDOR=NovaStar
+ID_VENDOR_ID=0483
+ID_USB_INTERFACES=:ff0650:
+</code><button type="button">Copy</button></pre>
+
+<p><code>ff0650</code> combines the interface class (<code>ff</code>), subclass (<code>06</code>) and protocol
+(<code>50</code>) in hexadecimal. Colons separate the entries in <code>ID_USB_INTERFACES</code>.
+The <code>*</code> wildcards in <code>*:ff0650:*</code> allow other entries on either side.</p>
+<p>Check the <code>ATTR</code> values with <code>udevadm info -a -n /dev/bus/usb/002/007</code>.
+To grant <code>plugdev</code> access to the MCTRL660 Pro, put this rule in
+<code>/etc/udev/rules.d/99-novastar.rules</code>.</p>
+<pre><code class="udev">SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", \
+  ATTR{idVendor}=="0483", ATTR{idProduct}=="5720", \
+  ATTR{manufacturer}=="NovaStar", ENV{ID_USB_INTERFACES}=="*:ff0650:*", \
+  GROUP="plugdev", MODE="0660"
+</code><button type="button">Copy</button></pre>
+
+<p>On a dedicated test machine, you can use this rule instead. It gives
+everyone in <code>plugdev</code> access to <strong>all USB devices</strong>.</p>
+<pre><code class="udev">SUBSYSTEM=="usb", MODE="0660", GROUP="plugdev"
+</code><button type="button">Copy</button></pre>
+
+<p>Run <code>sudo udevadm control --reload</code>, reconnect the USB cable and try
+<a href="#find-controllers">discovery</a> again without <code>sudo</code>.</p>
+<h2 id="usb-protocol" class="tsd-anchor-link">USB protocol<a href="#usb-protocol" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>The adapter looks for USB ID <code>0483:5720</code> and a vendor-specific interface
+with bulk IN and OUT endpoints. It prefers <code>FF/06/50</code> (class, subclass,
+protocol) and falls back to endpoints <code>0x01</code> (OUT) and <code>0x81</code> (IN) on a
+vendor-specific interface. It skips mass storage interfaces even if they
+share the same USB ID.</p>
+<p>The transport uses NovaLCT 5.9.4 <code>UDiskMode</code> framing. A 31-byte <code>USBC</code> command
+precedes each codec request. The MCTRL660 Pro replies directly with an
+<code>AA 55</code> frame. The adapter doesn't support raw <code>ComMode</code> or the legacy
+two-command status exchange.</p>
+<h2 id="compatibility" class="tsd-anchor-link">Compatibility<a href="#compatibility" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>Tested with the MCTRL660 Pro on macOS, Windows 10 (<code>libusb-win32</code>) and
+Ubuntu 24.04.</p>
+</section>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-Classes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="classes">Classes<a href="#classes" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary><dl class="tsd-member-summaries"><dt class="tsd-member-summary" id="usbbinding"><span class="tsd-member-summary-name"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Class"><use href="../assets/icons.svg#icon-128"></use></svg><a href="../classes/_novastar_usb.UsbBinding.html">UsbBinding</a><a href="#usbbinding" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></span></dt><dd class="tsd-member-summary"></dd></dl></details>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-Interfaces"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="interfaces">Interfaces<a href="#interfaces" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary><dl class="tsd-member-summaries"><dt class="tsd-member-summary" id="usbdeviceinfo"><span class="tsd-member-summary-name"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Interface"><use href="../assets/icons.svg#icon-256"></use></svg><a href="../interfaces/_novastar_usb.UsbDeviceInfo.html">UsbDeviceInfo</a><a href="#usbdeviceinfo" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></span></dt><dd class="tsd-member-summary"></dd><dt class="tsd-member-summary" id="usboptions"><span class="tsd-member-summary-name"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Interface"><use href="../assets/icons.svg#icon-256"></use></svg><a href="../interfaces/_novastar_usb.UsbOptions.html">UsbOptions</a><a href="#usboptions" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></span></dt><dd class="tsd-member-summary"></dd></dl></details>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-Type Aliases"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="type-aliases">Type Aliases<a href="#type-aliases" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary><dl class="tsd-member-summaries"><dt class="tsd-member-summary" id="usbdiscoveryoptions"><span class="tsd-member-summary-name"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Type Alias"><use href="../assets/icons.svg#icon-2097152"></use></svg><a href="../types/_novastar_usb.UsbDiscoveryOptions.html">UsbDiscoveryOptions</a><a href="#usbdiscoveryoptions" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></span></dt><dd class="tsd-member-summary"></dd><dt class="tsd-member-summary" id="usbsession"><span class="tsd-member-summary-name"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Type Alias"><use href="../assets/icons.svg#icon-2097152"></use></svg><a href="../types/_novastar_usb.UsbSession.html">UsbSession</a><a href="#usbsession" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></span></dt><dd class="tsd-member-summary"></dd></dl></details>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-Variables"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="variables">Variables<a href="#variables" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary><dl class="tsd-member-summaries"><dt class="tsd-member-summary" id="usb"><span class="tsd-member-summary-name"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Variable"><use href="../assets/icons.svg#icon-32"></use></svg><a href="../variables/_novastar_usb.usb.html">usb</a><a href="#usb" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></span></dt><dd class="tsd-member-summary"></dd></dl></details>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-Functions"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="functions">Functions<a href="#functions" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary><dl class="tsd-member-summaries"><dt class="tsd-member-summary" id="discoverusbdevices"><span class="tsd-member-summary-name"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Function"><use href="../assets/icons.svg#icon-64"></use></svg><a href="../functions/_novastar_usb.discoverUsbDevices.html">discoverUsbDevices</a><a href="#discoverusbdevices" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></span></dt><dd class="tsd-member-summary"></dd><dt class="tsd-member-summary" id="findusbdevices"><span class="tsd-member-summary-name"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Function"><use href="../assets/icons.svg#icon-64"></use></svg><a href="../functions/_novastar_usb.findUsbDevices.html">findUsbDevices</a><a href="#findusbdevices" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></span></dt><dd class="tsd-member-summary"></dd><dt class="tsd-member-summary" id="watchusbdevices"><span class="tsd-member-summary-name"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Function"><use href="../assets/icons.svg#icon-64"></use></svg><a href="../functions/_novastar_usb.watchUsbDevices.html">watchUsbDevices</a><a href="#watchusbdevices" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></span></dt><dd class="tsd-member-summary"></dd></dl></details></div>
+<div class="col-sidebar">
+<div class="page-menu">
+<div class="tsd-navigation settings">
+<details class="tsd-accordion"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>Settings</h3></summary>
+<div class="tsd-accordion-details">
+<div class="tsd-filter-visibility"><span class="settings-label">Member Visibility</span>
+<ul id="tsd-filter-options">
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-inherited" name="inherited" checked/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Inherited</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-external" name="external"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>External</span></label></li></ul></div>
+<div class="tsd-theme-toggle"><label class="settings-label" for="tsd-theme">Theme</label><select id="tsd-theme"><option value="os">OS</option><option value="light">Light</option><option value="dark">Dark</option></select></div></div></details></div>
+<details open class="tsd-accordion tsd-page-navigation"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>On This Page</h3></summary>
+<div class="tsd-accordion-details"><a href="#novastarusb"><span>@novastar/usb</span></a>
+<ul>
+<li><a href="#find-controllers"><span>Find controllers</span></a></li>
+<li><a href="#low-level-commands-with"><span>Low-<wbr/>level commands with </span></a></li>
+<li><a href="#screen-diagnostics-with"><span>Screen diagnostics with </span></a></li>
+<li><a href="#session-lifetime"><span>Session lifetime</span></a></li>
+<li><a href="#linux-usb-access"><span>Linux <wbr/>USB access</span></a></li>
+<li><a href="#usb-protocol"><span>USB protocol</span></a></li>
+<li><a href="#compatibility"><span>Compatibility</span></a></li></ul>
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Classes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Classes</summary>
+<div><a href="#usbbinding"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Class"><use href="../assets/icons.svg#icon-128"></use></svg><span>Usb<wbr/>Binding</span></a></div></details>
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Interfaces"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Interfaces</summary>
+<div><a href="#usbdeviceinfo"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Interface"><use href="../assets/icons.svg#icon-256"></use></svg><span>Usb<wbr/>Device<wbr/>Info</span></a><a href="#usboptions"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Interface"><use href="../assets/icons.svg#icon-256"></use></svg><span>Usb<wbr/>Options</span></a></div></details>
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Type Aliases"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Type Aliases</summary>
+<div><a href="#usbdiscoveryoptions"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Type Alias"><use href="../assets/icons.svg#icon-2097152"></use></svg><span>Usb<wbr/>Discovery<wbr/>Options</span></a><a href="#usbsession"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Type Alias"><use href="../assets/icons.svg#icon-2097152"></use></svg><span>Usb<wbr/>Session</span></a></div></details>
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Variables"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Variables</summary>
+<div><a href="#usb"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Variable"><use href="../assets/icons.svg#icon-32"></use></svg><span>usb</span></a></div></details>
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Functions"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Functions</summary>
+<div><a href="#discoverusbdevices"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Function"><use href="../assets/icons.svg#icon-64"></use></svg><span>discover<wbr/>Usb<wbr/>Devices</span></a><a href="#findusbdevices"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Function"><use href="../assets/icons.svg#icon-64"></use></svg><span>find<wbr/>Usb<wbr/>Devices</span></a><a href="#watchusbdevices"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Function"><use href="../assets/icons.svg#icon-64"></use></svg><span>watch<wbr/>Usb<wbr/>Devices</span></a></div></details></div></details></div>
+<div class="site-menu">
+<nav class="tsd-navigation"><a href="../index.html">novastar.js</a>
+<ul class="tsd-small-nested-navigation" id="tsd-nav-container">
+<li>Loading...</li></ul></nav></div></div></div><footer>
+<p class="tsd-generator">Generated using <a href="https://typedoc.org/" target="_blank">TypeDoc</a></p></footer>
+<div class="overlay"></div></body></html>
