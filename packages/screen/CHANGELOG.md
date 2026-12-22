@@ -1,5 +1,11 @@
 # Change Log
 
+## 3.3.1
+
+### Patch Changes
+
+- 57e20f5: Update the README with Ethernet, USB and serial examples, cabinet diagnostics and links to the API reference.
+
 ## 3.3.0
 
 ### Minor Changes
