@@ -24,6 +24,8 @@ describe('screen write targets', () => {
   it('does not expand a known screen with no ports to all cards', async () => {
     const { ctrl, session } = setup();
     jest.spyOn(ctrl, 'screens', 'get').mockReturnValue([{ Type: 0 }] as LEDDisplayInfo[]);
+    expect(ctrl.getScreenCabinets()).toEqual([]);
+    expect(ctrl.GetScreenAllPort(0, true)).toEqual([]);
     await expect(ctrl.WriteRGBVBrightness(values, 0)).resolves.toBeNull();
     expect(session.connection.send).not.toHaveBeenCalled();
     expect(session.connection.trySend).not.toHaveBeenCalled();

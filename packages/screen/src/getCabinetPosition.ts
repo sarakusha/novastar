@@ -1,4 +1,9 @@
-import type { LEDDisplayInfo } from './common';
+import {
+  isSimpleScreen,
+  isStandardScreen,
+  type LEDDisplayInfo,
+  unassignedSenderIndex,
+} from './common';
 import { assertReceivingCardTarget, type ReceivingCardTarget } from './ReceivingCardTarget';
 import { layoutCards } from './TopologyRegions';
 
@@ -33,7 +38,13 @@ function ranks(values: number[]) {
  * @see NovaLCT 5.9.4, Nova.LCT.GigabitSystem.HardwareCaculator.dll — HardwareDistributionCaculator.GetAllScanBoardAndGroupByScreen
  */
 export function getScreenCabinets(screen: LEDDisplayInfo): ScreenCabinet[] {
-  const cards = layoutCards(screen);
+  const entries = isSimpleScreen(screen)
+    ? screen.PortScanBdInfoList
+    : isStandardScreen(screen)
+      ? screen.ScannerRegionList
+      : screen.ScanBoardRegionInfoList;
+  if (!entries?.length) return [];
+  const cards = layoutCards(screen).filter(({ sender }) => sender !== unassignedSenderIndex);
   const columns = ranks(cards.map(({ x }) => x));
   const rows = ranks(cards.map(({ y }) => y));
   return cards.map(
