@@ -19,6 +19,53 @@ const report = await controller.diagnoseScreen({ receivingCards: cabinets });
 The existing `getCabinetPosition(screen, sender, port, card)` returns the position or
 `null` for an absent address. Port-wide writes still affect every receiver on the selected ports.
 
+## Identify and test cabinets
+
+These commands change the visible output. Use them during commissioning with the operator's
+agreement. They target one receiver at a time and never save to flash. A confirmed register
+value establishes the selected mode. Check the actual colors, orientation and cabinet position
+visually on the LED modules.
+
+```ts
+import { TestModeEnum } from '@novastar/screen';
+
+const target = { sender: 0, port: 0, receivingCard: 0 };
+const original = await controller.readReceivingCardTestMode(target);
+await controller.identifyCabinet(target, { durationMs: 500 });
+
+const stop = new AbortController();
+// Connect the operator's Stop button to stop.abort().
+await controller.runCabinetTest(controller.getScreenCabinets(0), {
+  modes: [TestModeEnum.Red_Mode, TestModeEnum.Green_Mode, TestModeEnum.Blue_Mode],
+  durationMs: 750,
+  signal: stop.signal,
+  onStep: ({ target, mode }) => console.log(target, mode),
+});
+```
+
+`identifyCabinet` defaults to red for 1000 ms. `runCabinetTest` defaults to red, green
+and blue for 1000 ms each. Other patterns include white, horizontal, vertical and diagonal
+lines and grayscale. Availability depends on receiver firmware. The callback runs after the
+mode is verified, before the timed hold. Keep it short and avoid waiting for another operation
+queued on the same controller.
+
+Both helpers read the original mode before the first write on each card. They refuse to
+interrupt special modes such as freeze. A failure or cancellation stops the sequence and
+the helper attempts to restore and verify the exact original mode, even after a lost write
+acknowledgement. Wait for the promise to settle before disconnecting. An `AggregateError`
+means restoration could not be confirmed. Its message gives the original mode and address.
+If the connection drops, reconnect and check the mode before resuming.
+
+For manual control, `await controller.setReceivingCardTestMode(target, mode)` writes a
+defined `TestModeEnum` value and reads it back. The mode stays active until changed.
+Use the saved `original` value to restore it. All four standalone functions accept an open
+session as their first argument. Give them exclusive access during a test. The controller
+serializes the mode commands, including the existing port-wide `WriteDisplayMode`.
+
+The register operations follow NovaLCT 5.9.4, `Nova.Equipment.Protocol.TGProtocol.dll`,
+`TGProtocolParser.ReadSelfTestMode`, `ParseSelfTestMode` and `SetSelfTestMode`.
+The temporary sequence, cancellation and verification are library features.
+
 ## Communication
 
 Use `diagnoseScreen(session, options?)` to check communication with a sender and expected receiving cards on an open session. This works before loading screen configuration. Supply zero-based addresses from your wiring or a previously loaded topology.

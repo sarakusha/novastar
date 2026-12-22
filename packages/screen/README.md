@@ -440,6 +440,10 @@ screen and card indices are zero-based.
 | `await readTopology()` | Discovers already-addressed senders using reads and returns an independent `ScrConfig` for `saveScreenConfig`. |
 | `await setMapping(enabled)` | Shows or hides cabinet port and chain-position labels across the open connection. [Mapping example](#show-cabinet-numbers-during-installation) |
 | `getScreenCabinets(screenIndex = 0)` | Map physical receiving-card addresses to cabinet rows, columns and layout pixels without I/O. [Cabinet coordinates](./DIAGNOSTICS.md#cabinet-addresses-and-coordinates) |
+| `await readReceivingCardTestMode(target)` | Read one card's current `TestModeEnum` value. |
+| `await setReceivingCardTestMode(target, mode)` | Set and verify one card's mode. Leaves the selected mode active. |
+| `await identifyCabinet(target, options?)` | Highlight one card (default red for 1000 ms) and restore the original mode. |
+| `await runCabinetTest(targets, options?)` | Test selected cards sequentially with cancellation and verified restoration. [Cabinet tests](./DIAGNOSTICS.md#identify-and-test-cabinets) |
 | `await diagnoseScreen(options?)` | Tests communication with each expected receiver and sender. Reports exact addresses, telemetry, timeouts and device errors. Optional receiver counts can use cached data or trigger a fresh measurement. [Screen diagnostics](./DIAGNOSTICS.md) |
 | `await diagnoseReceivingCard(target, { bitErrors: true })` | Read one card's status and optional Ethernet error count without a sender probe or reset. The same option works with `diagnoseScreen`. |
 | `await startBitErrorMeasurement(target)` | Clears and starts the counter on one addressed card. Waits for acknowledgement. [Ethernet bit errors](./DIAGNOSTICS.md#ethernet-bit-errors) |

@@ -26,6 +26,13 @@ import {
   type ReceivingCardTarget,
 } from '@novastar/screen';
 const target: ReceivingCardTarget = { sender: 0, port: 1, receivingCard: 2 };
+import { getScreenCabinets, runCabinetTest, TestModeEnum, type ScreenCabinet } from '@novastar/screen';
+const cabinets: ScreenCabinet[] = getScreenCabinets(configurator.screens[0]);
+const mode: TestModeEnum = await configurator.readReceivingCardTestMode(target);
+await configurator.setReceivingCardTestMode(target, mode);
+await runCabinetTest(session, cabinets, { modes: [TestModeEnum.Red_Mode] });
+// @ts-expect-error Freeze is not a temporary diagnostic pattern.
+await configurator.identifyCabinet(target, { mode: TestModeEnum.OEFreeze });
 const source = configurator.readCalibrationSource(target);
 const calibration: import('@novastar/screen').ReceivingCardCalibrationInspection = await configurator.inspectReceivingCardCalibration(target);
 const persisted: Promise<void> = configurator.persistReceivingCardCalibration(target);

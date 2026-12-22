@@ -32,6 +32,14 @@ import debugFactory from 'debug';
 import range from 'lodash/range.js';
 
 import ConfigurationError from './ConfigurationError';
+import {
+  type CabinetTestOptions,
+  identifyCabinet,
+  type IdentifyCabinetOptions,
+  readReceivingCardTestMode,
+  runCabinetTest,
+  setReceivingCardTestMode,
+} from './CabinetTest';
 import { IsSystemController } from './CustomTransform';
 import { DeviceInfo } from './DeviceInfo';
 import { DviScreenConfigInfo, DviScreenInfoFlag } from './DviScreenConfigInfo';
@@ -266,6 +274,63 @@ export default class ScreenConfigurator {
    * @see Nova.LCT.GigabitSystem.LEDConfigAccessor.dll — ScreenMappingAccessor.SetMapping
    */
   setMapping = this.queue((enabled: boolean) => setMapping(this.session, enabled));
+
+  /**
+   * Read one zero-based card's current mode without loading the topology or changing output.
+   * Rejects unknown modes, bad acknowledgements and incomplete replies.
+   * @see NovaLCT 5.9.4, Nova.Equipment.Protocol.TGProtocol.dll — TGProtocolParser.ReadSelfTestMode and ParseSelfTestMode
+   */
+  readReceivingCardTestMode(target: ReceivingCardTarget) {
+    return this.#readTestMode({ ...target });
+  }
+
+  #readTestMode = this.queue((target: ReceivingCardTarget) =>
+    readReceivingCardTestMode(this.session, target),
+  );
+
+  /**
+   * Set and read back one zero-based receiver's mode. Leaves it active without saving to flash.
+   * Rejects on a missing ACK or readback mismatch. A timeout leaves the actual result uncertain.
+   * @see NovaLCT 5.9.4, Nova.Equipment.Protocol.TGProtocol.dll — TGProtocolParser.SetSelfTestMode and ReadSelfTestMode
+   */
+  setReceivingCardTestMode(target: ReceivingCardTarget, mode: TestModeEnum) {
+    return this.#setTestMode({ ...target }, mode);
+  }
+
+  #setTestMode = this.queue((target: ReceivingCardTarget, mode: TestModeEnum) =>
+    setReceivingCardTestMode(this.session, target, mode),
+  );
+
+  /**
+   * Highlight one zero-based card (default red for 1000 ms). Restores and verifies its
+   * original mode even after cancellation. Rejects if the test or restoration fails.
+   * @see NovaLCT 5.9.4, Nova.Equipment.Protocol.TGProtocol.dll — TGProtocolParser.ReadSelfTestMode and SetSelfTestMode
+   */
+  identifyCabinet(target: ReceivingCardTarget, options: IdentifyCabinetOptions = {}) {
+    return this.#identify({ ...target }, { ...options });
+  }
+
+  #identify = this.queue((target: ReceivingCardTarget, options: IdentifyCabinetOptions) =>
+    identifyCabinet(this.session, target, options),
+  );
+
+  /**
+   * Test zero-based addresses sequentially (default RGB, 1000 ms per pattern). Each card
+   * is restored and checked before the next. Rejects on cancellation or any failed step.
+   * A failed restoration reports the address and original mode in an AggregateError.
+   * @see NovaLCT 5.9.4, Nova.Equipment.Protocol.TGProtocol.dll — TGProtocolParser.ReadSelfTestMode and SetSelfTestMode
+   */
+  runCabinetTest(targets: readonly ReceivingCardTarget[], options: CabinetTestOptions = {}) {
+    return this.#testCabinets(
+      targets.map((target) => ({ ...target })),
+      { ...options, modes: options.modes?.slice() },
+    );
+  }
+
+  #testCabinets = this.queue(
+    (targets: readonly ReceivingCardTarget[], options: CabinetTestOptions) =>
+      runCabinetTest(this.session, targets, options),
+  );
 
   /**
    * Read status for one zero-based receiver. Set bitErrors to include its Ethernet counter.
@@ -531,7 +596,7 @@ export default class ScreenConfigurator {
    * Set the receiving-card self-test mode on all senders or the ports of one screen.
    * @see Nova.Equipment.Protocol.TGProtocol.dll — TGProtocolParser.SetSelfTestMode
    */
-  WriteDisplayMode: ScreenWriter<TestModeEnum> = this.createWriter('SetSelfTestMode');
+  WriteDisplayMode: ScreenWriter<TestModeEnum> = this.queue(this.createWriter('SetSelfTestMode'));
 
   /**
    * Yield the self-test mode reported by each card.
@@ -632,7 +697,11 @@ export default class ScreenConfigurator {
     return this.#modulations;
   }
 
-  /** List cabinets of a loaded screen (default 0) in layout pixels, without I/O. */
+  /**
+   * List physical card addresses, grid positions and absolute pixel rectangles for a loaded
+   * screen (zero-based, default 0). Skips empty grid slots and does not contact the controller.
+   * @see getScreenCabinets
+   */
   getScreenCabinets(screen = 0) {
     const layout = this.screens[screen];
     if (!layout) throw new TypeError(`Invalid screen index: ${screen}`);
