@@ -1,58 +1,169 @@
 # @novastar/screen
 
-<!-- cspell:ignore OSCFG Oscfg readback Cofig Configurator RCCB reseiving SoftWareSpaceAnalyser GetScanBordInfo ScanBoradParamAccessor Scaner -->
+<!-- cspell:ignore OSCFG Oscfg readback Cofig Configurator RCCB SoftWareSpaceAnalyser GetScanBordInfo ScanBoradParamAccessor Scaner -->
 
-Go to [API](https://sarakusha.github.io/novastar/modules/_novastar_screen.html) documentation.
+Configure NovaStar LED screens from Node.js, check receiving cards and run
+cabinet tests. You can read and edit NovaLCT files offline.
+
+[API documentation](https://sarakusha.github.io/novastar/modules/_novastar_screen.html) ·
+[ScreenConfigurator methods](https://sarakusha.github.io/novastar/classes/_novastar_screen.ScreenConfigurator.default.html)
 
 ## Contents
 
 - [Installation](#installation)
+- [Usage](#usage) · [Ethernet](#ethernet) · [USB](#usb) · [Serial ports](#serial-ports)
 - [NovaLCT configuration files](#novalct-configuration-files)
-  - [Apply an RCFGX to one receiving card](#apply-an-rcfgx-to-one-receiving-card)
   - [Read one receiving card and save its RCFGX](#read-one-receiving-card-and-save-its-rcfgx)
+  - [Apply an RCFGX to one receiving card](#apply-an-rcfgx-to-one-receiving-card)
   - [Read, apply and save an entire screen layout](#read-apply-and-save-an-entire-screen-layout)
   - [Full configuration backups](#full-configuration-backups)
   - [NCP cabinet packages](#ncp-cabinet-packages)
-- [Usage](#usage)
 - [Show cabinet numbers during installation](#show-cabinet-numbers-during-installation)
-- [ScreenConfigurator reference](#screenconfigurator-reference)
-- Additional guides: [diagnostics](./DIAGNOSTICS.md), [calibration](./CALIBRATION.md),
-  [RCFGX verification](./VERIFY-RCFGX.md), [RCFGX editing](./EDIT-RCFGX.md), [OSCFG](./OSCFG.md)
+- [ScreenConfigurator API](#screenconfigurator-reference) · [Diagnostics and cabinet tests](#diagnostics-and-cabinet-tests)
+- [Screen diagnostics](./DIAGNOSTICS.md) · [Calibration](./CALIBRATION.md) · [RCFGX verification](./VERIFY-RCFGX.md) · [RCFGX editing](./EDIT-RCFGX.md) · [OSCFG](./OSCFG.md)
+- [NovaLCT implementation notes](#novalct-implementation-notes)
 
-## Installation:
+## Installation
 
-Using npm:
-
-```bash
-$ npm install --save @novastar/screen@latest
+```sh
+npm install @novastar/screen
 ```
 
-or yarn:
+With Yarn, use `yarn add @novastar/screen`. To connect to a controller, also
+install the adapter for your connection type.
 
-```bash
-$ yarn add @novastar/screen@next
+## Usage
+
+Pass an open session to `ScreenConfigurator`. The examples below use zero-based
+indices for senders, Ethernet ports, receiving cards and screens.
+
+### Ethernet
+
+Use [@novastar/net](https://www.npmjs.com/package/@novastar/net) to connect by
+IP address. If you don't know the address, `await findNetDevices()` lists
+controllers on the local network.
+
+```ts
+import { net } from '@novastar/net';
+import { ScreenConfigurator } from '@novastar/screen';
+
+const address = '192.168.1.40';
+const session = net.open(address);
+try {
+  const controller = new ScreenConfigurator(session);
+  await controller.readTopology();
+  console.log('DVI signal', await controller.ReadHasDVISignalIn());
+
+  const report = await controller.diagnoseScreen({ summary: true });
+  for (const port of report.summary?.ports ?? []) {
+    console.log(port.sender, port.port, port.respondingCards, port.expectedCards);
+  }
+} finally {
+  net.close(address);
+}
 ```
+
+`readTopology()` reads the stored layout without changing sender addresses.
+`reload()` starts by broadcasting `SetSortOrder`, which can renumber senders.
+
+A cabinet in the layout may be offline. `diagnoseScreen()` checks which cards
+respond. See [Screen diagnostics](./DIAGNOSTICS.md) for Ethernet error counters,
+cabinet coordinates and test patterns.
+
+### USB
+
+For a controller that NovaLCT lists as `USB@…`, use
+[@novastar/usb](https://www.npmjs.com/package/@novastar/usb).
+If you know a card's address, you can query it without reading the layout.
+
+```ts
+import { ScreenConfigurator } from '@novastar/screen';
+import { findUsbDevices, usb } from '@novastar/usb';
+
+const devices = findUsbDevices();
+if (devices.length !== 1) throw new Error('Select one controller by USB path');
+const [{ path }] = devices;
+const session = await usb.open(path, { readOnly: true });
+try {
+  const controller = new ScreenConfigurator(session);
+  const card = { sender: 0, port: 0, receivingCard: 0 };
+  const { status } = await controller.diagnoseReceivingCard(card);
+  console.log(status.outcome);
+} finally {
+  await usb.close(path);
+}
+```
+
+`readOnly: true` blocks writes, including cabinet tests and `reload()`.
+Close the session and reopen it without this option before changing settings.
+
+### Serial ports
+
+Use [@novastar/serial](https://www.npmjs.com/package/@novastar/serial) for a
+COM port or a USB-to-serial bridge. Replace `COM4` with your port name.
+
+```ts
+import { ScreenConfigurator } from '@novastar/screen';
+import { serial } from '@novastar/serial';
+
+const path = 'COM4';
+const session = await serial.open({ path, baudRate: 115200 });
+try {
+  const controller = new ScreenConfigurator(session);
+  await controller.readTopology();
+  for await (const brightness of controller.ReadBrightness()) {
+    console.log(brightness);
+  }
+} finally {
+  serial.close(path);
+}
+```
+
+`findSendingCards()` lists ports with known USB IDs without opening them.
+`discoverSerialDevices()` probes ports at 115200 baud. Use its `filter` option
+to exclude ports connected to other equipment.
+
+### Session commands
+
+Importing `@novastar/screen` registers common commands on the session. If you
+only import TypeScript types, add a runtime import as well.
+
+```ts
+import '@novastar/screen';
+import type { SessionAPI } from '@novastar/screen';
+
+export async function readGamma(session: SessionAPI) {
+  return session.ReadGamma(0, 0, 0);
+}
+```
+
+In CommonJS, use `const { ScreenConfigurator } = require('@novastar/screen')`.
 
 ## NovaLCT configuration files
 
-The file functions run synchronously. `load…(path)` and `save…(path, config)` work on disk.
-`decode…(buffer)` and `encode…(config)` work in memory.
+The functions in this table are synchronous. Use `load…` and `save…` with file
+paths, or `decode…` and `encode…` with buffers.
 
-| Format | File functions | Buffer functions | Contents |
+| Format | Files | Buffers | Contents |
 | --- | --- | --- | --- |
-| `.scfg` | `loadSystemConfig`, `saveSystemConfig` | `decodeSystemConfig`, `encodeSystemConfig` | Native `SystemParameterConfig`, including redundancy, receiving-card properties and the embedded screen description. |
-| `.scr` | `loadScreenConfig`, `saveScreenConfig` | `decodeScreenConfig`, `encodeScreenConfig` | DVI input, screen geometry and wiring, adjustment parameters and optional sender modulation. |
-| `.rcfgx` | `loadReceivingCardConfig`, `saveReceivingCardConfig` | `decodeReceivingCardConfig`, `encodeReceivingCardConfig` | A `ReceivingCardConfig` containing XML properties and, when present, the original RCCB register data. |
-| `.oscfg` | `loadOscfg`, `saveOscfg` | `decodeOscfg`, `encodeOscfg` | Screen topology, sender metadata, receiving-card files and their physical address map. |
+| `.scfg` | `loadSystemConfig`, `saveSystemConfig` | `decodeSystemConfig`, `encodeSystemConfig` | System settings, redundancy, receiving-card properties and the embedded screen layout. |
+| `.scr` | `loadScreenConfig`, `saveScreenConfig` | `decodeScreenConfig`, `encodeScreenConfig` | DVI input, screen geometry, wiring, adjustments and optional sender modulation. |
+| `.rcfgx` | `loadReceivingCardConfig`, `saveReceivingCardConfig` | `decodeReceivingCardConfig`, `encodeReceivingCardConfig` | Receiving-card properties in XML and an optional binary block of register writes (RCCB). |
+| `.oscfg` | `loadOscfg`, `saveOscfg` | `decodeOscfg`, `encodeOscfg` | Screen layout, sender information and receiving-card files mapped to physical addresses. |
 
-Edit the object returned by `loadSystemConfig` to retain its original XML, including
-unknown nodes. A new system configuration can also be encoded from a native model.
-When `ScreenCfgInfo` is present, its bytes can be decoded as a screen topology.
+To preserve unknown XML elements in an SCFG file, edit the object returned by
+`loadSystemConfig`. You can also create a file from a new `SystemParameterConfig`.
+
+This example extracts the screen layout and receiving-card properties from an
+SCFG file when those sections are present.
 
 ```ts
 import {
-  decodeScreenConfig, loadSystemConfig, ReceivingCardConfig,
-  saveReceivingCardConfig, saveScreenConfig,
+  decodeScreenConfig,
+  loadSystemConfig,
+  ReceivingCardConfig,
+  saveReceivingCardConfig,
+  saveScreenConfig,
 } from '@novastar/screen';
 
 const system = loadSystemConfig('installation.scfg');
@@ -62,48 +173,20 @@ if (system.ScreenCfgInfo?.length) {
 }
 if (system.SacnBdProp) {
   const receiver = ReceivingCardConfig.fromProperty(system.SacnBdProp, 'cabinet');
-  saveReceivingCardConfig('cabinet.rcfgx', receiver);
+  saveReceivingCardConfig('cabinet-xml.rcfgx', receiver);
 }
 ```
 
-`ReceivingCardConfig.fromProperty` creates an XML-only archive. With a paired ICN2053
-RCCB, changes to the six supported brightness properties can be saved and sent directly.
-Use `{ discardBinary: true }` to save other edits for the NovaLCT editor. This writes
-the vendor's two-byte XML-only marker. [Editing and compiling an RCFGX](./EDIT-RCFGX.md)
-
-Saving an unchanged archive preserves its original bytes. `loadScanBoardConfig(path)`
-provides the older tuple form `[property, records]`, with an empty list for XML-only files.
-
-### Apply an RCFGX to one receiving card
-
-```ts
-import { loadReceivingCardConfig, ScreenConfigurator } from '@novastar/screen';
-import type { SessionAPI } from '@novastar/screen';
-
-async function configureCabinet(session: SessionAPI) {
-  const config = loadReceivingCardConfig('cabinet-with-bin.rcfgx');
-  const controller = new ScreenConfigurator(session);
-  await controller.applyReceivingCardConfig({ sender: 0, port: 1, receivingCard: 2 }, config);
-}
-```
-
-The example targets the third card on the second port of the first sender. The physical
-address is sufficient, so `reload()` is optional. The standalone form is
-`applyReceivingCardConfig(session, target, config)`. `getReceivingCardParameters(config)`
-returns a fresh copy of the validated RCCB records for inspection. An absent BIN,
-an unsupported edit, or a wildcard address cause the operation to reject
-before the first write.
-
-The transfer follows the regular addressed BIN path in NovaLCT 5.9.4. It sends kill
-mode, waits 100 ms, writes eligible records in file order with their specified delays,
-and closes thermal compensation if that record is absent. Each write requires an ACK,
-including the setup and final command. A failure stops the sequence and earlier writes
-may already have taken effect. The API adds no flash-save step. Additional register
-writes depend on the file. The two request factories come from `@novastar/native`.
-[SetRcfgxKillMode](../native/generated/api/SetRcfgxKillMode.ts) ·
-[WriteCorrectionDataToScan](../native/generated/api/WriteCorrectionDataToScan.ts)
+`ReceivingCardConfig.fromProperty` creates an XML-only RCFGX. To send a
+configuration to a card, you need an RCFGX with an RCCB. Saving an unchanged
+archive preserves its original bytes. The older `loadScanBoardConfig(path)`
+returns `[property, records]`, with an empty list for XML-only files.
 
 ### Read one receiving card and save its RCFGX
+
+The following examples assume an open `session`. This one reads the third
+card on the second port of the first sender. It sends only read requests and
+doesn't need a screen layout.
 
 ```ts
 import { saveReceivingCardConfig, ScreenConfigurator } from '@novastar/screen';
@@ -115,313 +198,227 @@ saveReceivingCardConfig('cabinet.rcfgx', snapshot);
 console.log(snapshot.observed.Width, snapshot.observed.StandardLedModuleProp.DriverChipType);
 ```
 
-Indices are zero-based. The standalone form is `readReceivingCardConfig(session, card)`.
-The reader requests the live registers from that address, including capability-dependent
-point tables, gamma and driver RAM. It requires no topology discovery. `snapshot.registers`
-contains the original register buffers. `snapshot.observed` contains the fields decoded
-into XML, including the supported driver, dimensions, brightness, and applicable tables.
-For ICN2053, this includes the driver-specific brightness byte `RealBrightnessOf2053`.
-The ordinary `snapshot.property` also includes the defaults supplied by the native XML model.
-Chip-specific XML decoding includes ICN2053 and ICN2050. The base timing fields come from the
-parameter table. Some vendor chip plug-ins further adjust them for display in the editor. Other recognized
-drivers retain their register data in the BIN. NovaLCT edits that rely on private driver
-fields require a complete XML decoder for that driver.
+The saved file includes an RCCB. You can also inspect the snapshot directly.
 
-For irregular cabinets the reader captures the active cabinet point table directly. The
-read skips NovaLCT's cabinet-label latch command, so weight, voltage and other label data
-are outside this snapshot. No requests write to the card. NCP-only cards reject RCFGX readback.
-A missing register requiring NovaLCT's XML-to-BIN rebuild or a driver the XML model cannot
-represent rejects export. Use `readReceivingCardRegisters(session, card)` to inspect the raw
-tables and `missingRegisters` for supported RCFGX hardware.
+- `snapshot.registers` holds the raw replies, including gamma, point tables
+  and driver RAM where supported.
+- `snapshot.observed` contains only fields decoded from the card.
+  `snapshot.property` also includes defaults from the XML model.
+- `snapshot.echoedRegisters` lists optional registers whose replies repeated
+  data from a previous read. The raw bytes remain available for inspection.
+  RCFGX and OSCFG exports omit these records, so applying the backup leaves
+  the corresponding tables on the destination card unchanged.
 
-On an MCTRL300 with an ICN2053 receiver, the LowGrayCode and NewOE reads sometimes
-returned data from the preceding USB transfer even though the reply had the requested
-address and a successful acknowledgement. For ICN2053 captures with 256-byte transfers,
-the reader checks each optional table after reading two distinct pages of topology or
-point data. When both prefixes follow the preceding page, the reader reports the address
-in `snapshot.echoedRegisters` and keeps the raw reply in `snapshot.registers` for diagnostics.
-The new RCFGX and OSCFG files omit those records, so applying them leaves the corresponding
-tables on the target alone. Existing files are unchanged. Identical tables alone are insufficient
-evidence. The extra reads are a safeguard specific to this library. NovaLCT 5.9.4 reads the
-tables in `ScanBoardFormatPainter.dll` (`FormatPainter.InitRegisterAddr` and
-`FormatPainter.ReadFormatPainterData`) and builds the RCCB in `ScannerReaderOperate.GetScannerBinData`.
+The reader decodes chip-specific XML fields for ICN2053 and ICN2050.
+For ICN2053 this includes `RealBrightnessOf2053`. For other recognized drivers, the BIN retains
+register data that may be unavailable in the XML editor. Some NovaLCT plug-ins
+adjust the timing values shown in the editor.
 
-The resulting file contains a compiled RCCB and can be passed to `applyReceivingCardConfig`.
-To request nonvolatile storage of this one card's **current** active settings, explicitly call
-`await controller.persistReceivingCardConfig(card)`. This sends the addressed
-`SetParameterStore2SpiFlash` command and waits for its acknowledgement. Reading the card,
-saving a file and applying an RCFGX do not issue this additional command.
+On ICN2053 with 256-byte transfers, the reader checks the `LowGrayCode` and
+`NewOE` tables after reading two different pages of topology or point data.
+It flags a reply only if it repeats the preceding page in both checks.
 
-### Where to find the original implementation
+For irregular cabinets, the reader captures the active point table. It skips
+the command that latches cabinet labels, so the file omits label data such as
+weight and voltage.
 
-These names refer to NovaLCT 5.9.4. The C# spelling of each class and method is
-preserved so it can be found directly in ILSpy.
+NCP-only cards don't support RCFGX export. Export also fails if the XML model
+can't represent the driver or if a missing register requires NovaLCT to rebuild
+the BIN. On RCFGX cards, `readReceivingCardRegisters(session, card)` returns
+the raw tables and a list of `missingRegisters`.
 
-| Operation | Assembly | Class and method |
-| --- | --- | --- |
-| SCR files | [Nova.LCT.GigabitSystem.CommonInfoAccessor.dll](../native/dll/Nova.LCT.GigabitSystem.CommonInfoAccessor.dll) | `ScreenInfoAccessor.LoadDviScreenInfoFromFile` / `SaveDviScreenInfoToFile`, `SoftWareSpaceAnalyser.ArrayToDviScreenInfo` / `DviScreenInfoToArray` |
-| Active screen geometry | `Nova.LCT.GigabitSystem.LEDConfigAccessor.dll` | `ScreenCofigAccessorNew.SendScreenInfoToHW` and `ScannerPositionFileCreator.WriteScannerPositionFile`; see the [native XY table request](../native/generated/api/SetEthernetPortScannerXYBuffer.ts). |
-| Sender topology | [Nova.LCT.GigabitSystem.CommonInfoAccessor.dll](../native/dll/Nova.LCT.GigabitSystem.CommonInfoAccessor.dll) | `ScreenInfoAccessor.LoadDviScreenInfoFromHW` / `SaveDviScreenInfoToHW`, `NewScreenDataConvertor.GetDeviceScreenData`, `NewSoftSpaceBasicAccessor.CompressFile` / `ConstructSpaceHeader` |
-| SCFG | `NovaLCT.exe` and `Nova.LCT.GigabitSystem.LEDScreenConfig.dll` | `FrmSysConfigMode.DeserializeSysConfigFile`, `Form_LEDScreenConfig.SaveSystemConfig`, `SystemParameterConfigXmlSerializer.Get` |
-| Compile ICN2053 brightness edits | [Nova.LCT.GigabitSystem.DataClass.dll](../native/dll/Nova.LCT.GigabitSystem.DataClass.dll) and `Nova.LCT.GigabitSystem.LEDConfigAccessor.dll` | `ScanBoardProperty.ToArray`, `ScannerPropertyDataProcess.GetDataSendData`, `ScannerPropertyWriterNew.SendParametersToAllScanBd`. [Supported edits and reference fixture](./EDIT-RCFGX.md) |
-| RCFGX archive and RCCB | `Nova.LCT.GigabitSystem.LEDScreenConfig.dll` | `RcfgxOperation.GetScanBordInfo` / `SaveScanProToFile`, `BackUpFileSaver.GetScannerBinData` |
-| Read one card and construct RCCB | `ScanBoardFormatPainter.dll` | `FormatPainter.InitRegisterAddr`, `ReadFormatPainterData`, `GetScanBoardPropertyByData`, `AdditionalRegisterAddr` and `ScannerReaderOperate.SetBinData` / `GetScannerBinData`. The UI entry is `UC_ScanBoard.crystalButton_loadFromScanBoard_Click` in `Nova.LCT.GigabitSystem.LEDScreenConfig.dll`. |
-| Decode live XML fields | [Nova.LCT.GigabitSystem.DataClass.dll](../native/dll/Nova.LCT.GigabitSystem.DataClass.dll) | `ScanBoardProperty.FromArray`, `CustomTransform.HWChipTypeToRealChipType`, `ChipICN2053RegistorConfig.FromBytes` |
-| Apply a selected card's BIN | `Nova.LCT.GigabitSystem.LEDScreenConfig.dll` and `Nova.LCT.GigabitSystem.LEDConfigAccessor.dll` | `BINScannerDataSender.SendScannerData` calls `ScanBoradParamAccessor.SendConfigArray`. The overload taking a sender byte, port byte and card index implements the selected address. |
-| Packet layout and legacy screen operations | [Nova.Equipment.Protocol.TGProtocol.dll](../native/dll/Nova.Equipment.Protocol.TGProtocol.dll) | Search `TGProtocolParser` for the native method named in the JSDoc, for example `ReadAllStatus`, `ReadGlobalBrightness`, `SetGamma` or `SetReturnFactoryValues`. |
+### Apply an RCFGX to one receiving card
 
-The edited repository fixtures were also read with the installed Windows assemblies
-from NovaLCT 5.9.4. `SoftWareSpaceAnalyser.ArrayToDviScreenInfo` returned a DVI width
-of 1664, 15 cards, the name `Lab 594` and a width of 68 for the edited receiver.
-`SystemParameterConfigXmlSerializer.Get().Deserialize` read the SCFG frame rate of 48.
-For the XML-only RCFGX, the BIN contained `00 00` and
-`CustomTransform.LoadScanProFileBySuffix` read the XML as a 200-pixel-wide card with
-brightness 42 and chip properties of type `Chip2053ExtendPropety`.
-[Receiving-card model and XML reader](../native/dll/Nova.LCT.GigabitSystem.DataClass.dll)
+Use a file with a compiled RCCB. The example applies it to one card and reads
+back the active settings for comparison.
 
-Using register replies reconstructed from the Q8 fixture, NovaLCT 5.9.4 and this reader
-produced identical 30,473-byte RCCB files with 34 records. NovaLCT opened the resulting
-RCFGX and reported ICN2053, 200 × 320 pixels and brightness 255. This comparison used the
-original Windows DLLs and fixture data.
+```ts
+import { loadReceivingCardConfig, ScreenConfigurator } from '@novastar/screen';
+
+const controller = new ScreenConfigurator(session);
+const card = { sender: 0, port: 1, receivingCard: 2 };
+const config = loadReceivingCardConfig('cabinet.rcfgx');
+
+await controller.applyReceivingCardConfig(card, config);
+const report = await controller.verifyReceivingCardConfig(card, config);
+console.log(report.status, report.skipped);
+```
+
+A missing BIN, an unsupported edit or a wildcard address stops the operation
+before the first write. To inspect the register writes in advance, call
+`getReceivingCardParameters(config)`. See [RCFGX verification](./VERIFY-RCFGX.md)
+for the difference between `mismatch` and `incomplete`.
+
+As in NovaLCT, the transfer starts with `SetRcfgxKillMode` and a 100 ms delay.
+The library then writes each record in order and waits for its specified delay.
+If the file omits the thermal compensation switch, the library sends the command
+to close it. Each write requires an acknowledgement. On failure, earlier writes
+may remain active.
+
+`applyReceivingCardConfig` adds no flash-save command. Once you have checked
+the display, `await controller.persistReceivingCardConfig(card)` saves the
+card's **current** settings to SPI flash.
+
+For ICN2053 files with matching XML and RCCB data, you can edit six brightness
+fields directly. For other edits, pass `{ discardBinary: true }` to
+`saveReceivingCardConfig` to create an XML-only file for NovaLCT.
+See [Editing and compiling an RCFGX](./EDIT-RCFGX.md).
 
 ### Read, apply and save an entire screen layout
+
+Back up the stored layout before changing the display. An SCR file covers the
+screen geometry and wiring. It can't recover unsaved register changes or the
+receiving cards' individual settings.
 
 ```ts
 import { loadScreenConfig, saveScreenConfig, ScreenConfigurator } from '@novastar/screen';
 
 const controller = new ScreenConfigurator(session);
-const before = await controller.readTopology();
-saveScreenConfig('original.scr', before);
+const original = await controller.readTopology();
+saveScreenConfig('original.scr', original);
 
 const layout = loadScreenConfig('installation.scr');
-await controller.applyTopology(layout); // updates active geometry
+await controller.applyTopology(layout);
 ```
 
-Check the actual display before saving the new layout. Only when the result is
-correct, explicitly persist it using the same controller:
+Check the display. To keep the new cabinet layout, save it on the senders.
 
 ```ts
 await controller.persistTopology(layout);
 ```
 
-To restore the original stored layout from the backup, use an open session and
-discover the senders first (or reuse the already discovered controller):
+To revert, call `await controller.applyTopology(original)`. If you already saved
+the new layout on the senders, check the restored image and call
+`await controller.persistTopology(original)`. On a new connection, run
+`await controller.readTopology()` first and load `original.scr` with `loadScreenConfig`.
 
-```ts
-const restore = new ScreenConfigurator(session);
-await restore.readTopology();
+`readTopology()` supports DSCI, NSSD, CABS and some quick
+configurations. For NSSD and CABS, cabinets are grouped by screen UUID across
+senders. The default graphics input size is 1440 × 900. On NSSD controllers,
+the reader also checks virtual mode and skips the subpixel registers when the
+map is disabled. The read fails if a required section can't be decoded.
 
-const original = loadScreenConfig('original.scr');
-await restore.applyTopology(original);
-// Check the display before saving the restored layout.
-```
+`applyTopology(layout)` uses the senders discovered by
+`readTopology()` or `reload()`. It checks geometry, connections and routing
+before writing. Distributor routing and unsupported controller modes fail
+this check. Each DVI, port, cabinet and recalculation command requires an
+acknowledgement. After the last one, `controller.screens` reflects the new layout.
 
-```ts
-await restore.persistTopology(original);
-```
+For senders with multiple video inputs, the library calculates geometry per
+input. On stereo senders, the video source determines whether the right eye
+is offset horizontally or vertically.
 
-Keep the original SCR file until the new configuration has been verified.
-An SCR backup is a snapshot of the stored topology, not a capture of all active
-hardware registers. It cannot guarantee exact restoration of unsaved active settings.
-A failed transfer may leave a partial update; neither operation is transactional.
-For receiving-card settings as well, see [Full configuration backups](#full-configuration-backups).
-
-`readTopology()` discovers already-addressed senders using read requests and returns an
-independent SCR model. It accepts legacy DSCI, NSSD and CABS software spaces, plus supported
-quick configurations. For NSSD and CABS, NovaLCT assembles cabinets across senders by screen
-UUID and supplies default graphics input dimensions of 1440 × 900. On NSSD controllers the
-reader also queries the virtual-mode settings. With a disabled map (zero), it skips the
-inactive subpixel registers, which timed out on our MCTRL660 Pro. A failure to decode a required section rejects
-the read.
-
-Controller recognition, storage of the complex-screen flag and port counts follow
-NovaLCT 5.9.4's `CustomTransform`. For example, discovery reports 16 ports for
-MCTRL1600 and 20 for MCTRL2000. For AL fiber output, discovery uses the default
-logical-port count of 40. [Controller capability definitions](../native/dll/Nova.LCT.GigabitSystem.DataClass.dll)
-
-`applyTopology(layout)` uses the senders discovered by `readTopology()` or `reload()`.
-It validates the screens, connections and supported routing modes before submitting native
-DVI, port, cabinet and recalculation requests. Each targeted write requires an acknowledgement.
-After success, the configurator's `screens` represent the applied layout. A transport failure
-can leave earlier writes active. Distributor routing and unsupported controller-specific
-modes are rejected before the first write.
-
-For senders with separate video inputs, geometry is calculated per input. On supported
-stereo senders, the live video-source setting selects the horizontal or vertical offset
-for the right eye. NovaLCT reads this setting in `Sender3DService.Get3DModel` in
-`Nova.LCT.GigabitSystem.LEDScreenConfig.dll`.
-
-`persistTopology(layout)` writes cabinet descriptions to sender software space. As with
-`save()`, the library prepares every target image before writing and preserves unrelated NSSD
-sections. This stores the cabinet layout; the input geometry and receiver flash each have
-their own hardware operations.
+`persistTopology(layout)` stores cabinet descriptions on the
+referenced senders and preserves unrelated NSSD sections. Input geometry and
+receiving-card flash are separate. If either write operation fails, the
+screen may be only partially updated.
 
 ### Full configuration backups
 
-`controller.exportOscfg()` captures a screen layout and its receiving-card configurations.
-Use `saveOscfg(path, backup)` to write the archive. Check `backup.readErrors` for any cards
-that could not be read. Use `controller.preflightOscfgRestore(backup, selection)` to see the
-selected targets and check their compatibility before calling `controller.restoreOscfg`.
-The archive layout, section selection and persistence options are documented in the
-[OSCFG guide](./OSCFG.md).
+Use OSCFG to back up both the layout and the receiving cards. Check
+`readErrors` before relying on the backup. A card that didn't respond has
+no configuration in the archive.
+
+```ts
+import { saveOscfg, ScreenConfigurator } from '@novastar/screen';
+
+const controller = new ScreenConfigurator(session);
+const backup = await controller.exportOscfg();
+for (const { target, cause } of backup.readErrors) console.warn(target, cause);
+saveOscfg('installation.oscfg', backup);
+```
+
+Before restoring, call `await controller.preflightOscfgRestore(backup, selection)`
+to check the targets without writing. The [OSCFG guide](./OSCFG.md) shows
+how to choose sections and save settings with `controller.restoreOscfg`.
 
 ### NCP cabinet packages
 
-`@novastar/screen` can inspect and decode current NovaLCT cabinet (`.ncp`)
-packages. Use `loadNcpConfigInfo` for metadata only, or `loadNcpConfig` to
-extract the available cabinets, original RCCB binaries and register-write sequences:
+Use `loadNcpConfigInfo` for package metadata and `loadNcpConfig` to read
+the cabinets, their original RCCB binaries and their register writes.
 
 ```ts
-import {
-  getNcpDataGroupMapping,
-  loadNcpConfig,
-  loadNcpConfigInfo,
-  reorderNcpDataGroupBlocks,
-  saveNcpDataGroupOrder,
-  sendNcpCabinetConfig,
-} from '@novastar/screen';
+import { getNcpDataGroupMapping, loadNcpConfig, loadNcpConfigInfo } from '@novastar/screen';
 
-const ncp = loadNcpConfigInfo('cabinet.ncp');
-const decoded = await loadNcpConfig('cabinet.ncp');
-console.log(decoded.cabinets[0].binary); // device-local Taurus ScreenService input
-console.log(decoded.cabinets[0].firmware?.info); // model, package version and MCU/FPGA files
-console.log(getNcpDataGroupMapping(decoded.cabinets[0])); // physical-to-logical DATA routing
-const reordered = reorderNcpDataGroupBlocks(decoded.cabinets[0], [1, 0]);
-await saveNcpDataGroupOrder('cabinet.ncp', 'cabinet-reordered.ncp', 0, [1, 0]);
-await sendNcpCabinetConfig(
-  session,
-  reordered,
-  {
-    sender: 0,
-    port: 0,
-    receivingCard: 0,
-  },
-  {
-    allReceivingCards: true,
-    readinessTargets: [
-      { sender: 0, port: 0, receivingCard: 0 },
-      { sender: 0, port: 1, receivingCard: 0 },
-    ],
-  },
-);
+const file = 'cabinet.ncp';
+console.log(loadNcpConfigInfo(file));
+const { cabinets } = await loadNcpConfig(file);
+const cabinet = cabinets[0];
+console.log(cabinet.firmware?.info);
+console.log(getNcpDataGroupMapping(cabinet));
 ```
 
-`getNcpDataGroupMapping` reports the assigned physical DATA ranges and their logical groups.
-`reorderNcpDataGroupBlocks` accepts a complete permutation of equal-size consecutive blocks. Each
-order item selects the physical DATA block assigned to that screen position. It updates the linked
-coordinate columns in the irregular-cabinet point table (`0x04000000`) and returns a send-ready
-cabinet copy without changing the decoded NCP or its embedded RCCB binary.
-`saveNcpDataGroupOrder` writes a separately encrypted NCP, updates the selected cabinet RCCB binary
-and its CRC, and retains the other package files. The source NCP is never overwritten by this API.
-
-`sendNcpCabinetConfig` requires an explicit receiving-card address for readiness polling. By default
-it writes only to that address. Set `allReceivingCards` to reproduce NovaLCT's **All Rv Cards** mode:
-parameter writes use the broadcast address, while readiness polling still uses the explicit card.
-Pass `readinessTargets` to verify every known receiving card after commands that require polling.
-The connection should use 512-byte request chunks to match NovaLCT. The sender honors the command
-delays and receiving-card readiness polling encoded in the RCCB; these waits are required for
-configurations that contain large mapping tables. Progress callbacks include both parameter and
-byte counts and fire after every transport chunk.
-
-It does not flash firmware or multi-mode files embedded in an NCP. When
-firmware is present, `decodeNcpConfig` validates its receiving-card model ID and listed files and
-exposes both the original ZIP data and parsed metadata as `cabinet.firmware`. Applying that archive
-to hardware remains the transport client's responsibility.
-
-## Usage
-
-`ScreenConfigurator` is a named export. Loading it registers the screen methods
-on sessions created by `@novastar/codec`, `@novastar/net`, and `@novastar/serial`.
-In CommonJS, use `const { ScreenConfigurator } = require('@novastar/screen')`.
+`getNcpDataGroupMapping` shows which physical DATA ranges feed each logical
+group. For a cabinet with two consecutive blocks of equal size, `[1, 0]`
+swaps them. The order must include every block exactly once.
 
 ```ts
-import { ScreenConfigurator } from '@novastar/screen';
-import { findNetDevices, net } from '@novastar/net';
+import { reorderNcpDataGroupBlocks, saveNcpDataGroupOrder } from '@novastar/screen';
 
-async function main() {
-  const [address] = await findNetDevices();
-  if (!address) return;
-  const session = net.open(address);
-
-  const ctrl = new ScreenConfigurator(session);
-  await ctrl.reload();
-  // Get input DVI signal status
-  const hasDVISignalIn = await ctrl.ReadHasDVISignalIn();
-  // Request the brightness of the first receiving card on the screen.
-  const firstCardBrightness = await ctrl.ReadFirstBrightness();
-  for await (const brightness of ctrl.ReadBrightness()) {
-    // Read the brightness of each receiving card on the screen.
-  }
-  // Write the specified brightness value to all receiving cards.
-  await ctrl.WriteBrightness(80);
-}
+const order = [1, 0];
+const reordered = reorderNcpDataGroupBlocks(cabinet, order);
+await saveNcpDataGroupOrder(file, 'cabinet-reordered.ncp', 0, order);
 ```
 
-For a serial connection, pass the session returned by `serial.open` to the configurator.
+`reorderNcpDataGroupBlocks` returns a copy with updated coordinate columns
+in the irregular-cabinet point table (`0x04000000`). The original
+`cabinet.binary` stays intact. `saveNcpDataGroupOrder` writes a separate
+encrypted file with the updated RCCB and CRC, preserving the other package files.
+
+To send the new mapping to one receiving card, use its physical address.
 
 ```ts
-import { ScreenConfigurator } from '@novastar/screen';
-import { findSendingCards, serial } from '@novastar/serial';
+import { sendNcpCabinetConfig } from '@novastar/screen';
 
-const [port] = await findSendingCards();
-if (port) {
-  const session = await serial.open({ path: port.path, baudRate: 115200 });
-  const ctrl = new ScreenConfigurator(session);
-  await ctrl.reload();
-}
+const card = { sender: 0, port: 0, receivingCard: 0 };
+await sendNcpCabinetConfig(session, reordered, card);
 ```
 
-When using the session directly, load the registration code once in your entry
-point. TypeScript erases `import type` from the emitted JavaScript.
+Set `allReceivingCards: true` in the fourth argument only when you intend to
+**broadcast to every receiving card**. This is NovaLCT's **All Rv Cards**
+option. The sender still checks readiness at the specified address.
+Pass `readinessTargets` to check several addresses. This list doesn't limit
+the broadcast.
 
-```ts
-import '@novastar/screen';
-import type { SessionAPI } from '@novastar/screen';
-import { net } from '@novastar/net';
+Use 512-byte request chunks to match NovaLCT. The sender follows the delays
+and readiness checks in the RCCB. `onProgress` reports parameter and byte
+counts after each chunk.
 
-const session: SessionAPI = net.open('192.168.1.40');
-const gamma = await session.ReadGamma(0, 0, 0);
-```
+`decodeNcpConfig` checks the firmware's receiving-card model ID and file
+list. `cabinet.firmware` contains the original ZIP and parsed metadata.
+`sendNcpCabinetConfig` leaves firmware and multi-mode files untouched.
 
 ## Show cabinet numbers during installation
 
-NovaLCT calls this feature **Mapping** in **Screen Configuration → Screen Connection**.
-Each supporting cabinet displays its Ethernet output port and position in that port's
-daisy chain. For example, `P:05 #001` identifies the first cabinet on the fifth port.
-The displayed numbers start at one. Some controllers also show the sender number.
-[NovaLCT user manual, Screen Connection](https://oss.novastar.tech/uploads/2025/09/NovaLCT-LED-Configuration-Tool-for-Synchronous-Control-System-User-Manual-V5.8.0.pdf#page=31) ·
-[MCTRL R5 label example, figure 7-10](https://oss.novastar.tech/uploads/2019/09/MCTRL-R5-LED-Display-Controller-User-Manual-V1.0.2.pdf#page=22) ·
-[VX Pro label example, figure 5-3](https://oss.novastar.tech/uploads/2025/09/VX-Pro-Series-All-in-One-Controller-User-Manual-V1.1.1.pdf#page=18)
+In NovaLCT, choose **Screen Configuration → Screen Connection → Mapping**.
+Each cabinet that supports mapping shows its Ethernet port and its position
+in the chain. Labels start at one. For example, `P:05 #001` means the first
+cabinet on the fifth port. Some controllers also show the sender number.
+
+`setMapping` applies to every sender, port and receiving card on the connection.
+The example displays the labels for ten seconds and then turns them off.
 
 ```ts
 import { setTimeout as delay } from 'node:timers/promises';
 import { ScreenConfigurator } from '@novastar/screen';
 
-const screen = new ScreenConfigurator(session);
+const controller = new ScreenConfigurator(session);
 try {
-  await screen.setMapping(true);
-  await delay(10_000); // Allow time to inspect the physical cabinets.
+  await controller.setMapping(true);
+  await delay(10_000);
 } finally {
-  await screen.setMapping(false);
+  await controller.setMapping(false);
 }
 ```
 
-The standalone form is `setMapping(session, enabled)`. Both forms work on an open
-connection before discovery. Each call sends one command to every sender, port and
-receiving card on that connection. One successful acknowledgement resolves the call.
-A negative acknowledgement or a timeout rejects it. Firmware support determines whether
-each cabinet displays the label. Call with `false` to return to the regular display.
-The command leaves the wiring configuration in place and performs no flash save.
+You can also call `setMapping(session, enabled)` without loading the topology.
+One reply is enough for the command to succeed. Check the screen to see
+which cabinets show their labels. A negative acknowledgement or a timeout
+(1000 ms) rejects the call. Mapping leaves the wiring and flash settings unchanged.
 
-The NovaLCT 5.9.4 button calls `UC_LEDScreen_Multiply.crystalButton_Mapping_Click` in
-`Nova.LCT.GigabitSystem.LEDScreenConfig.dll`, then `ScreenMappingAccessor.SetMapping` in
-`Nova.LCT.GigabitSystem.LEDConfigAccessor.dll`. The accessor targets all three broadcast
-addresses and requests an acknowledgement with a 1000 ms timeout. [Native request](../native/generated/api/WriteScanerMapping.ts) ·
-[Original protocol assembly](../native/dll/Nova.Equipment.Protocol.TGProtocol.dll)
-
-On the MCTRL300 serial test bench, the controller acknowledged both commands and
-the receiver at 0/0/0 responded before and after the test. The bench had no LED
-panel connected, so the displayed label was not visually verified.
+[NovaLCT manual, Screen Connection](https://oss.novastar.tech/uploads/2025/09/NovaLCT-LED-Configuration-Tool-for-Synchronous-Control-System-User-Manual-V5.8.0.pdf#page=31) ·
+[MCTRL R5, figure 7-10](https://oss.novastar.tech/uploads/2019/09/MCTRL-R5-LED-Display-Controller-User-Manual-V1.0.2.pdf#page=22) ·
+[VX Pro, figure 5-3](https://oss.novastar.tech/uploads/2025/09/VX-Pro-Series-All-in-One-Controller-User-Manual-V1.1.1.pdf#page=18)
 
 ## ScreenConfigurator reference
 
@@ -433,37 +430,46 @@ screen and card indices are zero-based.
 
 | Method or property | Behavior |
 | --- | --- |
-| `await reload()` | Discovers senders and reads screen topology, redundancy and modulation settings from supported controllers. |
+| `await reload()` | Broadcasts `SetSortOrder`, then reads the layout, redundancy and modulation settings. |
 | `devices`, `screens` | Read-only lists of discovered senders and configured screen layouts. A device entry includes its model, port count and maximum packet size. |
-| `reduList`, `modulations` | Read-only lists of sender redundancy mappings and modulation settings loaded by `reload()`. Stored REDU sender and port numbers are one-based. Methods which take physical targets use zero-based indices. |
+| `reduList`, `modulations` | Read-only lists of sender redundancy mappings and modulation settings loaded by `reload()`. Stored REDU sender and port numbers start at one. |
 | `reset()` | Synchronously clears all four local lists. The connection stays open. |
 | `await save()` | Writes the current screen topology to the software space of the senders it references. |
-| `await readTopology()` | Discovers already-addressed senders using reads and returns an independent `ScrConfig` for `saveScreenConfig`. |
+| `await readTopology()` | Reads the stored layout without changing sender order. Returns an independent `ScrConfig` for `saveScreenConfig`. |
 | `await setMapping(enabled)` | Shows or hides cabinet port and chain-position labels across the open connection. [Mapping example](#show-cabinet-numbers-during-installation) |
-| `getScreenCabinets(screenIndex = 0)` | Map physical receiving-card addresses to cabinet rows, columns and layout pixels without I/O. [Cabinet coordinates](./DIAGNOSTICS.md#cabinet-addresses-and-coordinates) |
-| `await readReceivingCardTestMode(target)` | Read one card's current `TestModeEnum` value. |
-| `await setReceivingCardTestMode(target, mode)` | Set and verify one card's mode. Leaves the selected mode active. |
-| `await identifyCabinet(target, options?)` | Highlight one card (default red for 1000 ms) and restore the original mode. |
-| `await runCabinetTest(targets, options?)` | Test selected cards sequentially with cancellation and verified restoration. [Cabinet tests](./DIAGNOSTICS.md#identify-and-test-cabinets) |
-| `await runCabinetGroupTest(targets, options?)` | Hold each pattern across selected cards and verify restoration on every touched card. [Cabinet tests](./DIAGNOSTICS.md#identify-and-test-cabinets) |
-| `await diagnoseScreen(options?)` | Probe senders and expected receivers. Request `summary: true` for per-port results or pass `previous` to compare Ethernet counters. Optional receiver counts can use cached data or trigger a fresh measurement. [Screen diagnostics](./DIAGNOSTICS.md) |
-| `await diagnoseReceivingCard(target, { bitErrors: true })` | Read one card's status and optional Ethernet error count without a sender probe or reset. The same option works with `diagnoseScreen`. |
-| `await startBitErrorMeasurement(target)` | Clears and starts the counter on one addressed card. Waits for acknowledgement. [Ethernet bit errors](./DIAGNOSTICS.md#ethernet-bit-errors) |
-| `await applyTopology(layout)` | Checks geometry against the discovered senders, then applies the layout to the active sender and receiving-card registers. |
-| `await persistTopology(layout)` | Stores the supplied cabinet descriptions on the referenced senders after preparing every target image. |
-| `GetScreenAllPort(screen, toRead = false)` | Returns `SenderIndex`, `PortIndex` and `ScanIndex` targets, plus backup sender and port indices where configured. Pass `true` for individual receiving cards. The default yields a group address for every output port used by the screen. |
+| `await applyTopology(layout)` | Checks the layout against the discovered senders and updates active sender and receiving-card registers. |
+| `await persistTopology(layout)` | Stores the cabinet descriptions on the referenced senders. |
+| `GetScreenAllPort(screen, toRead = false)` | Returns `SenderIndex`, `PortIndex` and `ScanIndex` for each output port, plus backup addresses where configured. Pass `true` for individual cards. |
 
-Screen reads default to screen `0`. Use `for await` to read the cards in order.
-A card that times out or returns an error acknowledgement yields `null`.
-`ReadFirst…` methods stop at the first successful result and resolve to `null`
-when there is none. An empty screen list yields no readings. An unknown
-screen index in a loaded topology raises a `TypeError`.
+### Diagnostics and cabinet tests
+
+| Method | Behavior |
+| --- | --- |
+| `getScreenCabinets(screenIndex = 0)` | Maps physical addresses to cabinet rows, columns and pixel coordinates in the loaded layout. [Cabinet coordinates](./DIAGNOSTICS.md#cabinet-addresses-and-coordinates) |
+| `await readReceivingCardTestMode(target)` | Reads one card's current `TestModeEnum` value. |
+| `await setReceivingCardTestMode(target, mode)` | Sets and verifies one card's mode. The mode stays active until changed. |
+| `await identifyCabinet(target, options?)` | Highlights one card in red for 1000 ms by default. |
+| `await runCabinetTest(targets, options?)` | Tests one card at a time, restoring its mode before moving to the next. |
+| `await runCabinetGroupTest(targets, options?)` | Holds each pattern on all selected cards. The timer starts once the last card is set. |
+| `await diagnoseScreen(options?)` | Checks senders and expected cards. Use `summary: true` for per-port counts. Set `bitErrors: true` and pass `previous` to compare counters. [Screen diagnostics](./DIAGNOSTICS.md) |
+| `await diagnoseReceivingCard(target, { bitErrors: true })` | Reads one card's status and Ethernet counter without clearing it. |
+| `await startBitErrorMeasurement(target)` | Clears and starts the counter on one addressed card. Waits for acknowledgement. [Ethernet bit errors](./DIAGNOSTICS.md#ethernet-bit-errors) |
+
+Before loading a layout, `diagnoseScreen()` probes sender 0. To check specific
+cards, pass their addresses in `receivingCards`. Reading Ethernet counters
+leaves them running. Only `startBitErrorMeasurement` clears the selected
+card's counter and starts a new measurement.
+
+The temporary tests change the visible image and restore the previous mode
+without saving to flash. To cancel a test, pass an `AbortSignal`. Even after
+cancellation, wait for the test promise to settle before closing the session.
+If the connection drops, check the card's mode after reconnecting. See [Cabinet tests](./DIAGNOSTICS.md#identify-and-test-cabinets).
 
 ### Receiving-card settings
 
 | Configuration method | Result |
 | --- | --- |
-| `await readCalibrationSource(target)` | Reads the configured coefficient source for one card and returns `{ source, raw }`. Values are `receiving-card-flash`, `module-flash`, and `unknown`. Flash contents and the active correction mode are independent. The standalone form is `readCalibrationSource(session, target)`. [Native read](../native/generated/api/ReadCoefficientSource.ts) |
+| `await readCalibrationSource(target)` | Reads the configured coefficient source for one card and returns `{ source, raw }`. Values are `receiving-card-flash`, `module-flash`, and `unknown`. Flash contents and the active correction mode are independent. [Native read](../native/generated/api/ReadCoefficientSource.ts) |
 | `await inspectReceivingCardCalibration(target)` | Runs module-flash diagnostics on the card. Returns the configured source, hardware or coefficient verification level, and per-module results. [Calibration guide](./CALIBRATION.md) |
 | `await persistReceivingCardCalibration(target)` | Saves the active normal coefficients from RAM to the selected card’s SPI flash. |
 | `await restoreReceivingCardCalibration(target, options?)` | Rechecks the modules and loads their normal brightness/chroma coefficients into card RAM. Pass `{ persist: true }` to also save to the receiving card. [Module replacement example](./CALIBRATION.md) |
@@ -472,9 +478,17 @@ screen index in a loaded topology raises a `TypeError`.
 | `await applyReceivingCardConfig(target, config)` | Compiles supported ICN2053 edits and sends the RCFGX records to one addressed card. Each write requires an acknowledgement. |
 | `await persistReceivingCardConfig(target)` | Requests storage of the card's current parameters in SPI flash and waits for acknowledgement. |
 
-The methods in this table also have standalone forms taking `session` first. The standalone
-`readReceivingCardRegisters(session, target)` returns the raw tables and missing optional
-registers. All take zero-based physical addresses.
+These methods also work as standalone functions. Pass the session first,
+as in `readReceivingCardConfig(session, target)` or
+`applyReceivingCardConfig(session, target, config)`.
+
+### Brightness, gamma and display mode
+
+Screen reads default to screen `0`. Use `for await` to read the cards in order.
+A card that times out or returns an error acknowledgement yields `null`.
+`ReadFirst…` methods stop at the first successful result and resolve to `null`
+when there is none. An empty screen list yields no readings. An unknown
+screen index in a loaded topology raises a `TypeError`.
 
 | Read all cards on a screen | Read the first available value | Write | Value |
 | --- | --- | --- | --- |
@@ -507,3 +521,23 @@ of replies and timeouts. A transport exception can reject the operation.
 | `ReadFirstFuncCardLightSensor()` | Resolves to the first successful reading from that scan, or `null`. |
 | `SendRemoveDeadPixels()` | Issues the dead-pixel removal command to all senders, ports and receiving cards. Returns `true` on a successful acknowledgement, `false` on an error acknowledgement, or `null` on timeout. |
 | `FactoryReset(sender = 0)` | Requests a factory reset on the sender at this index. Returns the numeric codec `ErrorType` acknowledgement (`0` for success), or `null` on timeout. |
+
+## NovaLCT implementation notes
+
+These references use the class and method names from NovaLCT 5.9.4.
+
+| Operation | Assembly | Class and method |
+| --- | --- | --- |
+| SCR files | [Nova.LCT.GigabitSystem.CommonInfoAccessor.dll](../native/dll/Nova.LCT.GigabitSystem.CommonInfoAccessor.dll) | `ScreenInfoAccessor.LoadDviScreenInfoFromFile` / `SaveDviScreenInfoToFile`, `SoftWareSpaceAnalyser.ArrayToDviScreenInfo` / `DviScreenInfoToArray` |
+| Active screen geometry | `Nova.LCT.GigabitSystem.LEDConfigAccessor.dll` | `ScreenCofigAccessorNew.SendScreenInfoToHW` and `ScannerPositionFileCreator.WriteScannerPositionFile`. [Native XY table request](../native/generated/api/SetEthernetPortScannerXYBuffer.ts). |
+| Sender topology | [Nova.LCT.GigabitSystem.CommonInfoAccessor.dll](../native/dll/Nova.LCT.GigabitSystem.CommonInfoAccessor.dll) | `ScreenInfoAccessor.LoadDviScreenInfoFromHW` / `SaveDviScreenInfoToHW`, `NewScreenDataConvertor.GetDeviceScreenData`, `NewSoftSpaceBasicAccessor.CompressFile` / `ConstructSpaceHeader` |
+| SCFG | `NovaLCT.exe` and `Nova.LCT.GigabitSystem.LEDScreenConfig.dll` | `FrmSysConfigMode.DeserializeSysConfigFile`, `Form_LEDScreenConfig.SaveSystemConfig`, `SystemParameterConfigXmlSerializer.Get` |
+| Compile ICN2053 brightness edits | [Nova.LCT.GigabitSystem.DataClass.dll](../native/dll/Nova.LCT.GigabitSystem.DataClass.dll) and `Nova.LCT.GigabitSystem.LEDConfigAccessor.dll` | `ScanBoardProperty.ToArray`, `ScannerPropertyDataProcess.GetDataSendData`, `ScannerPropertyWriterNew.SendParametersToAllScanBd`. [Supported edits](./EDIT-RCFGX.md) |
+| RCFGX archive and RCCB | `Nova.LCT.GigabitSystem.LEDScreenConfig.dll` | `RcfgxOperation.GetScanBordInfo` / `SaveScanProToFile`, `BackUpFileSaver.GetScannerBinData` |
+| Read one card and construct RCCB | `ScanBoardFormatPainter.dll` | `FormatPainter.InitRegisterAddr`, `ReadFormatPainterData`, `GetScanBoardPropertyByData`, `AdditionalRegisterAddr` and `ScannerReaderOperate.SetBinData` / `GetScannerBinData`. The UI entry is `UC_ScanBoard.crystalButton_loadFromScanBoard_Click` in `Nova.LCT.GigabitSystem.LEDScreenConfig.dll`. |
+| Decode live XML fields | [Nova.LCT.GigabitSystem.DataClass.dll](../native/dll/Nova.LCT.GigabitSystem.DataClass.dll) | `ScanBoardProperty.FromArray`, `CustomTransform.HWChipTypeToRealChipType`, `ChipICN2053RegistorConfig.FromBytes` |
+| Apply a selected card's BIN | `Nova.LCT.GigabitSystem.LEDScreenConfig.dll` and `Nova.LCT.GigabitSystem.LEDConfigAccessor.dll` | `BINScannerDataSender.SendScannerData` calls `ScanBoradParamAccessor.SendConfigArray`. [SetRcfgxKillMode](../native/generated/api/SetRcfgxKillMode.ts) · [WriteCorrectionDataToScan](../native/generated/api/WriteCorrectionDataToScan.ts) |
+| Packet layout and legacy screen operations | [Nova.Equipment.Protocol.TGProtocol.dll](../native/dll/Nova.Equipment.Protocol.TGProtocol.dll) | `TGProtocolParser.ReadAllStatus`, `ReadGlobalBrightness`, `SetGamma`, `SetReturnFactoryValues`. |
+| Controller capabilities | `Nova.LCT.GigabitSystem.DataClass.dll` | `CustomTransform` supplies model, complex-screen and port information. The MCTRL1600 has 16 ports, the MCTRL2000 has 20 and AL fiber output defaults to 40 logical ports. |
+| Stereo input | `Nova.LCT.GigabitSystem.LEDScreenConfig.dll` | `Sender3DService.Get3DModel` |
+| Cabinet mapping | `Nova.LCT.GigabitSystem.LEDScreenConfig.dll` and `Nova.LCT.GigabitSystem.LEDConfigAccessor.dll` | `UC_LEDScreen_Multiply.crystalButton_Mapping_Click` calls `ScreenMappingAccessor.SetMapping`. [Native request](../native/generated/api/WriteScanerMapping.ts) |
