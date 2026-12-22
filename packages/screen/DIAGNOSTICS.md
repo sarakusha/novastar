@@ -47,7 +47,9 @@ await controller.runCabinetTest(controller.getScreenCabinets(0), {
 and blue for 1000 ms each. Other patterns include white, horizontal, vertical and diagonal
 lines and grayscale. Availability depends on receiver firmware. The callback runs after the
 mode is verified, before the timed hold. Keep it short and avoid waiting for another operation
-queued on the same controller.
+queued on the same controller. A second read checks the mode at the end of each hold.
+If it changed, the sequence stops and reports the address and both modes. These two samples
+cannot detect a change that was reversed between reads.
 
 Both helpers read the original mode before the first write on each card. They refuse to
 interrupt special modes such as freeze. A failure or cancellation stops the sequence and
@@ -65,6 +67,12 @@ serializes the mode commands, including the existing port-wide `WriteDisplayMode
 The register operations follow NovaLCT 5.9.4, `Nova.Equipment.Protocol.TGProtocol.dll`,
 `TGProtocolParser.ReadSelfTestMode`, `ParseSelfTestMode` and `SetSelfTestMode`.
 The temporary sequence, cancellation and verification are library features.
+
+On an MCTRL660 Pro over native USB with an ICN2053 receiver, a 128 × 64 module on X1
+showed red, green and blue in sequence and returned to the sender's test image. In a separate
+long test the receiver reverted to its original mode before the requested interval ended.
+The sender's own test generator and the receiver's test mode are independent. With no input
+and no sender test image, returning to normal may leave the panel dark.
 
 ## Communication
 

@@ -114,6 +114,23 @@ it('snapshots options, visits cards sequentially and restores each exact baselin
   );
 });
 
+it('detects an early return to normal during a hold and stops before the next pattern', async () => {
+  const { controller, values, writes } = setup();
+  await expect(
+    controller.runCabinetTest([target, next], {
+      durationMs: 1,
+      onStep: () => {
+        values.set(300, Mode.Reserved2_Mode);
+      },
+    }),
+  ).rejects.toThrow('Test mode mismatch at 2/4/300: expected 2, got 1');
+  expect(writes()).toEqual([
+    [300, 2],
+    [300, 1],
+  ]);
+  expect(await controller.readReceivingCardTestMode(target)).toBe(Mode.Reserved2_Mode);
+});
+
 it('aborts during the hold, restores before queued operations, and skips later cards', async () => {
   const { controller, writes } = setup();
   const abort = new AbortController();

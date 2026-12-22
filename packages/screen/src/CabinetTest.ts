@@ -72,6 +72,16 @@ export async function readReceivingCardTestMode(
   return mode;
 }
 
+async function verifyMode(session: SessionAPI, target: ReceivingCardTarget, mode: TestModeEnum) {
+  const actual = await readReceivingCardTestMode(session, target);
+  if (actual !== mode) {
+    const { sender, port, receivingCard } = target;
+    throw new Error(
+      `Test mode mismatch at ${sender}/${port}/${receivingCard}: expected ${mode}, got ${actual}`,
+    );
+  }
+}
+
 /**
  * Set one zero-based receiver's mode and verify it by reading it back. Leaves that mode active.
  * Never broadcasts or saves to flash. A timeout can leave the result uncertain.
@@ -87,11 +97,7 @@ export async function setReceivingCardTestMode(
   checkMode(mode);
   const { sender, port, receivingCard } = selected;
   await session.SetSelfTestMode(sender, port, receivingCard, false, mode);
-  const actual = await readReceivingCardTestMode(session, selected);
-  if (actual !== mode)
-    throw new Error(
-      `Test mode mismatch at ${sender}/${port}/${receivingCard}: expected ${mode}, got ${actual}`,
-    );
+  await verifyMode(session, selected, mode);
 }
 
 const defaultModes = [
@@ -131,6 +137,8 @@ async function testOne(
       signal?.throwIfAborted();
       await onStep?.({ target: { ...target }, mode, targetIndex, modeIndex });
       await wait(durationMs, undefined, { signal });
+      // On our MCTRL660 Pro the mode reverted during a long hold despite a successful first read.
+      await verifyMode(session, target, mode);
       /* eslint-enable no-await-in-loop */
     }
   } catch (error) {
@@ -152,7 +160,7 @@ async function testOne(
 
 /**
  * Test each selected address in turn (default RGB, 1000 ms per pattern). Requires exclusive
- * use of the session. All addresses and patterns are validated before I/O. Restores and checks
+ * use of the session. Checks the reported mode before and after each hold. Restores and checks
  * the original mode before continuing, including on failure or cancellation. Rejects on error,
  * with AggregateError when restoration cannot be confirmed. Does not save to flash.
  * @see NovaLCT 5.9.4, Nova.Equipment.Protocol.TGProtocol.dll — TGProtocolParser.ReadSelfTestMode and SetSelfTestMode

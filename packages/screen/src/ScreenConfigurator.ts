@@ -316,7 +316,8 @@ export default class ScreenConfigurator {
 
   /**
    * Test zero-based addresses sequentially (default RGB, 1000 ms per pattern). Each card
-   * is restored and checked before the next. Rejects on cancellation or any failed step.
+   * is restored and checked before the next. A different mode at the end of a hold,
+   * cancellation or any failed step stops the sequence and rejects the promise.
    * A failed restoration reports the address and original mode in an AggregateError.
    * @see NovaLCT 5.9.4, Nova.Equipment.Protocol.TGProtocol.dll — TGProtocolParser.ReadSelfTestMode and SetSelfTestMode
    */
