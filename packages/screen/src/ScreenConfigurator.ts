@@ -37,6 +37,7 @@ import {
   identifyCabinet,
   type IdentifyCabinetOptions,
   readReceivingCardTestMode,
+  runCabinetGroupTest,
   runCabinetTest,
   setReceivingCardTestMode,
 } from './CabinetTest';
@@ -323,14 +324,33 @@ export default class ScreenConfigurator {
    */
   runCabinetTest(targets: readonly ReceivingCardTarget[], options: CabinetTestOptions = {}) {
     return this.#testCabinets(
+      runCabinetTest,
+      targets.map((target) => ({ ...target })),
+      { ...options, modes: options.modes?.slice() },
+    );
+  }
+
+  /**
+   * Hold each pattern across the selected zero-based receivers (default RGB, 1000 ms each).
+   * Reads all originals before writing, verifies each unique address before and after the
+   * shared hold, then restores every touched receiver even on cancellation or failure.
+   * Rejects on error, with an AggregateError if restoration fails. No broadcast or flash save.
+   * @see NovaLCT 5.9.4, Nova.Equipment.Protocol.TGProtocol.dll — TGProtocolParser.ReadSelfTestMode and SetSelfTestMode
+   */
+  runCabinetGroupTest(targets: readonly ReceivingCardTarget[], options: CabinetTestOptions = {}) {
+    return this.#testCabinets(
+      runCabinetGroupTest,
       targets.map((target) => ({ ...target })),
       { ...options, modes: options.modes?.slice() },
     );
   }
 
   #testCabinets = this.queue(
-    (targets: readonly ReceivingCardTarget[], options: CabinetTestOptions) =>
-      runCabinetTest(this.session, targets, options),
+    (
+      run: typeof runCabinetTest,
+      targets: readonly ReceivingCardTarget[],
+      options: CabinetTestOptions,
+    ) => run(this.session, targets, options),
   );
 
   /**

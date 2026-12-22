@@ -28,6 +28,7 @@ export { TestModeEnum } from '@novastar/native/TestMode';
 export {
   identifyCabinet,
   readReceivingCardTestMode,
+  runCabinetGroupTest,
   runCabinetTest,
   setReceivingCardTestMode,
 } from './CabinetTest';

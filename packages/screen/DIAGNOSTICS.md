@@ -51,7 +51,15 @@ queued on the same controller. A second read checks the mode at the end of each 
 If it changed, the sequence stops and reports the address and both modes. These two samples
 cannot detect a change that was reversed between reads.
 
-Both helpers read the original mode before the first write on each card. They refuse to
+For a common hold across an explicit list of responding cards, use
+`await controller.runCabinetGroupTest(cabinets, { durationMs: 750, signal: stop.signal })`.
+It accepts the same options and defaults as `runCabinetTest`. It reads every original mode
+before the first write. Each pattern is applied and verified one address at a time, so
+transitions are staggered. The shared timer starts after the last callback. Duplicate
+addresses are tested once, using the first input index for `onStep`. Restoration continues
+after individual errors and reports every address that could not be confirmed.
+
+All temporary helpers read the original mode before the first write on each card. They refuse to
 interrupt special modes such as freeze. A failure or cancellation stops the sequence and
 the helper attempts to restore and verify the exact original mode, even after a lost write
 acknowledgement. Wait for the promise to settle before disconnecting. An `AggregateError`
@@ -60,7 +68,7 @@ If the connection drops, reconnect and check the mode before resuming.
 
 For manual control, `await controller.setReceivingCardTestMode(target, mode)` writes a
 defined `TestModeEnum` value and reads it back. The mode stays active until changed.
-Use the saved `original` value to restore it. All four standalone functions accept an open
+Use the saved `original` value to restore it. All five standalone functions accept an open
 session as their first argument. Give them exclusive access during a test. The controller
 serializes the mode commands, including the existing port-wide `WriteDisplayMode`.
 

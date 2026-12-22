@@ -109,51 +109,84 @@ const defaultModes = [
 // Node timers clamp larger delays to 1 ms.
 const maxTimerMs = 2 ** 31 - 1;
 
-async function testOne(
-  session: SessionAPI,
-  target: ReceivingCardTarget,
-  targetIndex: number,
-  modes: readonly CabinetTestPattern[],
-  durationMs: number,
-  { signal, onStep }: CabinetTestOptions,
-) {
-  signal?.throwIfAborted();
-  const original = await readReceivingCardTestMode(session, target);
-  signal?.throwIfAborted();
-  if (
-    original !== TestModeEnum.Reserved1_Mode &&
-    original !== TestModeEnum.Reserved2_Mode &&
-    !patterns.some((mode) => mode === original)
-  )
-    throw new Error(`Cannot safely interrupt receiving card mode ${original}`);
+function prepareTest(targets: readonly ReceivingCardTarget[], options: CabinetTestOptions) {
+  const selected = targets.map((target) => ({ ...target }));
+  const { durationMs = 1000, signal, onStep } = options;
+  const modes = [...(options.modes ?? defaultModes)];
+  if (!selected.length || !modes.length)
+    throw new RangeError('Select at least one cabinet and pattern');
+  selected.forEach(assertReceivingCardTarget);
+  if (!Number.isInteger(durationMs) || durationMs < 1 || durationMs > maxTimerMs)
+    throw new RangeError('Invalid cabinet test duration');
+  if (modes.some((mode) => !patterns.includes(mode)))
+    throw new RangeError('Invalid cabinet test pattern');
+  return { selected, modes, durationMs, signal, onStep };
+}
 
-  // Even a lost write ACK may mean the receiver already changed mode.
+async function testGroup(
+  session: SessionAPI,
+  targets: Iterable<[number, ReceivingCardTarget]>,
+  { modes, durationMs, signal, onStep }: ReturnType<typeof prepareTest>,
+) {
+  const cards = [];
+  const seen = new Set<string>();
+  // The protocol uses addressed, serial requests. Check every baseline before the first write.
+  /* eslint-disable no-await-in-loop */
+  for (const [targetIndex, target] of targets) {
+    const key = `${target.sender}/${target.port}/${target.receivingCard}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    signal?.throwIfAborted();
+    const original = await readReceivingCardTestMode(session, target);
+    signal?.throwIfAborted();
+    if (
+      original !== TestModeEnum.Reserved1_Mode &&
+      original !== TestModeEnum.Reserved2_Mode &&
+      !patterns.some((mode) => mode === original)
+    )
+      throw new Error(`Cannot safely interrupt receiving card mode ${original} at ${key}`);
+    cards.push({ target, targetIndex, original, key, touched: false });
+  }
+
   const failures: unknown[] = [];
   try {
     for (const [modeIndex, mode] of modes.entries()) {
-      /* eslint-disable no-await-in-loop */
-      signal?.throwIfAborted();
-      await setReceivingCardTestMode(session, target, mode);
-      signal?.throwIfAborted();
-      await onStep?.({ target: { ...target }, mode, targetIndex, modeIndex });
+      for (const card of cards) {
+        signal?.throwIfAborted();
+        const { target, targetIndex } = card;
+        // Even a lost write ACK may mean the receiver already changed mode.
+        card.touched = true;
+        await setReceivingCardTestMode(session, target, mode);
+        signal?.throwIfAborted();
+        await onStep?.({ target: { ...target }, mode, targetIndex, modeIndex });
+      }
       await wait(durationMs, undefined, { signal });
       // On our MCTRL660 Pro the mode reverted during a long hold despite a successful first read.
-      await verifyMode(session, target, mode);
-      /* eslint-enable no-await-in-loop */
+      for (const { target } of cards) {
+        signal?.throwIfAborted();
+        await verifyMode(session, target, mode);
+      }
     }
   } catch (error) {
     failures.push(error);
   }
-  try {
-    await setReceivingCardTestMode(session, target, original);
-  } catch (error) {
-    const { sender, port, receivingCard } = target;
-    throw new AggregateError(
-      [...failures, error],
-      `Could not confirm restoration of mode ${original} at ${sender}/${port}/${receivingCard}`,
-      { cause: error },
-    );
+  const unrestored = [];
+  for (const { target, original, key, touched } of cards) {
+    if (!touched) continue;
+    try {
+      await setReceivingCardTestMode(session, target, original);
+    } catch (error) {
+      failures.push(error);
+      unrestored.push(`mode ${original} at ${key}`);
+    }
   }
+  /* eslint-enable no-await-in-loop */
+  if (unrestored.length)
+    throw new AggregateError(
+      failures,
+      `Could not confirm restoration of ${unrestored.join(', ')}`,
+      { cause: failures.at(-1) },
+    );
   if (failures.length) throw failures[0];
   signal?.throwIfAborted();
 }
@@ -170,20 +203,29 @@ export async function runCabinetTest(
   targets: readonly ReceivingCardTarget[],
   options: CabinetTestOptions = {},
 ): Promise<void> {
-  const selected = targets.map((target) => ({ ...target }));
-  const { durationMs = 1000, signal, onStep } = options;
-  const modes = [...(options.modes ?? defaultModes)];
-  if (!selected.length || !modes.length)
-    throw new RangeError('Select at least one cabinet and pattern');
-  selected.forEach(assertReceivingCardTarget);
-  if (!Number.isInteger(durationMs) || durationMs < 1 || durationMs > maxTimerMs)
-    throw new RangeError('Invalid cabinet test duration');
-  if (modes.some((mode) => !patterns.includes(mode)))
-    throw new RangeError('Invalid cabinet test pattern');
-  for (const [index, target] of selected.entries()) {
+  const test = prepareTest(targets, options);
+  for (const entry of test.selected.entries()) {
     // eslint-disable-next-line no-await-in-loop
-    await testOne(session, target, index, modes, durationMs, { signal, onStep });
+    await testGroup(session, [entry], test);
   }
+}
+
+/**
+ * Test an explicit group of zero-based receivers with one shared hold per pattern (default
+ * RGB, 1000 ms each). Requires exclusive session access. Reads all originals first, then
+ * writes and verifies each unique address in order, without broadcast or flash writes.
+ * onStep uses the first input index for each address. Checks each mode after the hold.
+ * Restores all touched cards even on failure or cancellation. Rejects on error, with an
+ * AggregateError if any restore cannot be confirmed. Group timing is a library feature.
+ * @see NovaLCT 5.9.4, Nova.Equipment.Protocol.TGProtocol.dll — TGProtocolParser.ReadSelfTestMode and SetSelfTestMode
+ */
+export async function runCabinetGroupTest(
+  session: SessionAPI,
+  targets: readonly ReceivingCardTarget[],
+  options: CabinetTestOptions = {},
+): Promise<void> {
+  const test = prepareTest(targets, options);
+  await testGroup(session, test.selected.entries(), test);
 }
 
 /**

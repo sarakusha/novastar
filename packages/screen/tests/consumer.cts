@@ -20,6 +20,7 @@ const cabinets: screen.ScreenCabinet[] = configurator.getScreenCabinets();
 const currentMode: Promise<screen.TestModeEnum> = screen.readReceivingCardTestMode(session, target);
 const identify: Promise<void> = screen.identifyCabinet(session, target, { durationMs: 200 });
 const sequence: Promise<void> = configurator.runCabinetTest(cabinets, { modes: [screen.TestModeEnum.Red_Mode] });
+const group: Promise<void> = configurator.runCabinetGroupTest(cabinets);
 const source = configurator.readCalibrationSource(target);
 const calibration: Promise<screen.ReceivingCardCalibrationInspection> = screen.inspectReceivingCardCalibration(session, target);
 const persisted: Promise<void> = screen.persistReceivingCardCalibration(session, target);

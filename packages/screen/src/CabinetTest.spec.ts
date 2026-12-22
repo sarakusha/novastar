@@ -205,3 +205,172 @@ it('reports both the original failure and a failed restoration with the exact ad
     [300, 1],
   ]);
 });
+
+describe('runCabinetGroupTest', () => {
+  const last = { ...target, receivingCard: 302 };
+
+  it('validates the full group and cancellation before contacting any card', async () => {
+    const { controller, send } = setup();
+    await expect(controller.runCabinetGroupTest([])).rejects.toThrow(RangeError);
+    await expect(controller.runCabinetGroupTest([target, { ...next, port: 255 }])).rejects.toThrow(
+      RangeError,
+    );
+    await expect(controller.runCabinetGroupTest([target], { modes: [] })).rejects.toThrow(
+      RangeError,
+    );
+    await expect(controller.runCabinetGroupTest([target], { durationMs: 0 })).rejects.toThrow(
+      RangeError,
+    );
+    await expect(
+      controller.runCabinetGroupTest([target], { signal: AbortSignal.abort() }),
+    ).rejects.toMatchObject({ name: 'AbortError' });
+    expect(send).not.toHaveBeenCalled();
+  });
+
+  it('leaves every card untouched if a later baseline is unsafe', async () => {
+    const { controller, values, writes } = setup();
+    values.set(301, Mode.ParaFreeze);
+    await expect(controller.runCabinetGroupTest([target, next])).rejects.toThrow('2/4/301');
+    expect(writes()).toEqual([]);
+  });
+
+  it('holds each pattern across distinct cards and verifies all modes after each hold', async () => {
+    const { controller, send } = setup();
+    const targets = [{ ...target }, { ...target }, { ...next }];
+    const modes = [Mode.Red_Mode, Mode.Green_Mode] as const;
+    const options = { modes: [...modes], durationMs: 1, onStep: jest.fn() };
+    const pending = controller.runCabinetGroupTest(targets, options);
+    targets[0].port++;
+    options.modes.pop();
+    await pending;
+
+    const reads = [[300], [301]];
+    const setAndCheck = (card: number, mode: number) => [[card, mode], [card]];
+    expect(
+      send.mock.calls.map(([r]) => (r.io === IO.Write ? [r.rcvIndex, r.data[0]] : [r.rcvIndex])),
+    ).toEqual([
+      ...reads,
+      ...setAndCheck(300, 2),
+      ...setAndCheck(301, 2),
+      ...reads,
+      ...setAndCheck(300, 3),
+      ...setAndCheck(301, 3),
+      ...reads,
+      ...setAndCheck(300, 1),
+      ...setAndCheck(301, 4),
+    ]);
+    for (const [request] of send.mock.calls) expect(request.broadcast).toBeFalsy();
+    expect(options.onStep.mock.calls.map(([step]) => step)).toEqual(
+      modes.flatMap((mode, modeIndex) => [
+        { target, mode, targetIndex: 0, modeIndex },
+        { target: next, mode, targetIndex: 2, modeIndex },
+      ]),
+    );
+  });
+
+  it('distinguishes the same card number on different ports and senders', async () => {
+    const { controller } = setup();
+    const targets = [target, { ...target, sender: 1 }, { ...target, port: 1 }];
+    const onStep = jest.fn();
+    await controller.runCabinetGroupTest(targets, { durationMs: 1, onStep });
+    expect(onStep.mock.calls.map(([{ target: card, mode }]) => [card, mode])).toEqual(
+      [2, 3, 4].flatMap((mode) => targets.map((card) => [card, mode])),
+    );
+  });
+
+  it('interrupts the shared hold and restores before later queued operations', async () => {
+    const { controller, writes } = setup();
+    const abort = new AbortController();
+    const pending = controller.runCabinetGroupTest([target, next], {
+      durationMs: 30000,
+      signal: abort.signal,
+      onStep: ({ targetIndex }) => {
+        if (targetIndex === 1) setImmediate(() => abort.abort());
+      },
+    });
+    const read = controller.readReceivingCardTestMode(next);
+    await expect(pending).rejects.toMatchObject({ name: 'AbortError' });
+    await expect(read).resolves.toBe(Mode.Blue_Mode);
+    expect(writes()).toEqual([
+      [300, 2],
+      [301, 2],
+      [300, 1],
+      [301, 4],
+    ]);
+  });
+
+  it('detects an early revert on the first card and restores the entire group', async () => {
+    const { controller, values, writes } = setup();
+    await expect(
+      controller.runCabinetGroupTest([target, next], {
+        durationMs: 1,
+        onStep: ({ targetIndex }) => {
+          if (targetIndex === 1) values.set(300, Mode.Reserved2_Mode);
+        },
+      }),
+    ).rejects.toThrow('Test mode mismatch at 2/4/300');
+    expect(writes()).toEqual([
+      [300, 2],
+      [301, 2],
+      [300, 1],
+      [301, 4],
+    ]);
+  });
+
+  it('restores a card after a lost write ACK and skips untouched cards', async () => {
+    const { controller, values, send, writes } = setup();
+    values.set(302, Mode.White_Mode);
+    const timeout = new Error('lost ACK');
+    await expect(
+      controller.runCabinetGroupTest([target, next, last], {
+        onStep: () => {
+          send.mockImplementationOnce(async () => {
+            values.set(301, Mode.Red_Mode);
+            throw timeout;
+          });
+        },
+      }),
+    ).rejects.toBe(timeout);
+    expect(writes()).toEqual([
+      [300, 2],
+      [301, 2],
+      [300, 1],
+      [301, 4],
+    ]);
+    expect(values.get(301)).toBe(Mode.Blue_Mode);
+  });
+
+  it('collects failed restores and still restores and checks the remaining cards', async () => {
+    const { controller, values, send, writes } = setup();
+    values.set(302, Mode.White_Mode);
+    const initial = new Error('step failed');
+    const restore = new Error('disconnected');
+    const pending = controller.runCabinetGroupTest([target, next, last], {
+      onStep: ({ targetIndex }) => {
+        if (targetIndex === 2) {
+          send.mockRejectedValueOnce(restore);
+          send.mockResolvedValueOnce({} as Packet);
+          throw initial;
+        }
+      },
+    });
+    await expect(pending).rejects.toMatchObject({
+      name: 'AggregateError',
+      errors: [
+        initial,
+        restore,
+        expect.objectContaining({ message: expect.stringMatching(/mismatch/) }),
+      ],
+      message: expect.stringMatching(/mode 1 at 2\/4\/300.*mode 4 at 2\/4\/301/),
+    });
+    expect(writes()).toEqual([
+      [300, 2],
+      [301, 2],
+      [302, 2],
+      [300, 1],
+      [301, 4],
+      [302, 5],
+    ]);
+    expect(send.mock.calls.at(-1)?.[0]).toMatchObject({ io: IO.Read, rcvIndex: 302 });
+  });
+});

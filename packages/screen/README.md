@@ -445,6 +445,7 @@ screen and card indices are zero-based.
 | `await setReceivingCardTestMode(target, mode)` | Set and verify one card's mode. Leaves the selected mode active. |
 | `await identifyCabinet(target, options?)` | Highlight one card (default red for 1000 ms) and restore the original mode. |
 | `await runCabinetTest(targets, options?)` | Test selected cards sequentially with cancellation and verified restoration. [Cabinet tests](./DIAGNOSTICS.md#identify-and-test-cabinets) |
+| `await runCabinetGroupTest(targets, options?)` | Hold each pattern across selected cards and verify restoration on every touched card. [Cabinet tests](./DIAGNOSTICS.md#identify-and-test-cabinets) |
 | `await diagnoseScreen(options?)` | Probe senders and expected receivers. Request `summary: true` for per-port results or pass `previous` to compare Ethernet counters. Optional receiver counts can use cached data or trigger a fresh measurement. [Screen diagnostics](./DIAGNOSTICS.md) |
 | `await diagnoseReceivingCard(target, { bitErrors: true })` | Read one card's status and optional Ethernet error count without a sender probe or reset. The same option works with `diagnoseScreen`. |
 | `await startBitErrorMeasurement(target)` | Clears and starts the counter on one addressed card. Waits for acknowledgement. [Ethernet bit errors](./DIAGNOSTICS.md#ethernet-bit-errors) |
