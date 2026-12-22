@@ -84,17 +84,7 @@ alone does not establish that a receiver is online.
 
 ## Linux USB access
 
-<!-- cspell:words libudev libstdc usbutils lsusb udevadm plugdev dialout usermod DEVTYPE -->
-
-### Packages on Ubuntu and Debian
-
-| Purpose | Packages |
-| --- | --- |
-| Run the prebuilt `usb` 2.19.2 module on Ubuntu x64 | `libudev1`, `libstdc++6` |
-| Inspect USB devices with `lsusb` (optional) | `usbutils` |
-| [Build from source](https://github.com/node-usb/node-usb#linux) if no prebuilt module is available | `build-essential`, `python3`, `libudev-dev` |
-
-### Device permissions
+<!-- cspell:words lsusb udevadm plugdev dialout usermod DEVTYPE -->
 
 Even a read-only session sends USB requests. The account running the app
 needs read and write access to the device. Run these checks as that account.
@@ -133,9 +123,18 @@ SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", \
   GROUP="plugdev", MODE="0660"
 ```
 
-Run `sudo udevadm control --reload` and reconnect the USB cable. Check the
-new device number and permissions, then repeat [discovery](#find-controllers)
-without `sudo`.
+**Alternative for a dedicated test host.** The Ubuntu test host used this
+rule in `/etc/udev/rules.d/99-usb-permissions.rules`. It gives every member
+of `plugdev` read and write access to **all USB devices**. Prefer the
+NovaStar rule above unless the group needs access to every device.
+
+```udev
+SUBSYSTEM=="usb", MODE="0660", GROUP="plugdev"
+```
+
+After changing a rule, run `sudo udevadm control --reload` and reconnect the
+USB cable. Check the new device number and permissions, then repeat
+[discovery](#find-controllers) without `sudo`.
 
 ## Compatibility
 
