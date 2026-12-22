@@ -5,6 +5,8 @@ The session uses [@novastar/codec](https://www.npmjs.com/package/@novastar/codec
 requests as the serial and network transports. For a virtual COM port such as
 the MCTRL300 USB bridge, use [@novastar/serial](https://www.npmjs.com/package/@novastar/serial).
 
+On Linux, check [USB access](#linux-usb-access) before connecting.
+
 ## Find controllers
 
 ```sh
@@ -80,12 +82,69 @@ alone does not establish that a receiver is online.
 - On access errors, check that the host allows libusb access to the interface
   and that another application has not claimed it. See [node-usb](https://github.com/node-usb/node-usb).
 
+## Linux USB access
+
+<!-- cspell:words libudev libstdc usbutils lsusb udevadm plugdev dialout usermod DEVTYPE -->
+
+### Packages on Ubuntu and Debian
+
+| Purpose | Packages |
+| --- | --- |
+| Run the prebuilt `usb` 2.19.2 module on Ubuntu x64 | `libudev1`, `libstdc++6` |
+| Inspect USB devices with `lsusb` (optional) | `usbutils` |
+| [Build from source](https://github.com/node-usb/node-usb#linux) if no prebuilt module is available | `build-essential`, `python3`, `libudev-dev` |
+
+### Device permissions
+
+Even a read-only session sends USB requests. The account running the app
+needs read and write access to the device. Run these checks as that account.
+
+```sh
+lsusb -d 0483:5720
+id -nG
+# Example for Bus 002 Device 007. Use the numbers from lsusb.
+ls -l /dev/bus/usb/002/007
+udevadm info -q property -n /dev/bus/usb/002/007
+```
+
+On the test host, `lsusb` printed “STMicroelectronics Mass Storage Device”,
+but `udevadm` reported `ID_VENDOR=NovaStar`, `ID_MODEL=MCTRL660Pro` and
+`ID_USB_INTERFACES=:ff0650:`. The USB IDs alone do not identify a controller.
+
+If discovery works, no changes are needed. Otherwise check the permissions
+of the device node. The `dialout` group typically applies to serial ports.
+
+**Group membership.** For a node owned by `root:plugdev` with mode `0660`,
+the app account can use the device through `plugdev`. Check what else this
+group grants access to before adding the account. For the current login,
+run `sudo usermod -aG plugdev "$USER"` and log out and back in. For a service,
+add its account instead and restart the service.
+
+**Device rule.** If the device lacks a suitable group or mode, add a
+[udev rule](https://man7.org/linux/man-pages/man7/udev.7.html) in
+`/etc/udev/rules.d/99-novastar.rules`. This example matches the manufacturer
+and interface observed on the MCTRL660 Pro. Use an existing group that
+includes the app account.
+
+```udev
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", \
+  ATTR{idVendor}=="0483", ATTR{idProduct}=="5720", \
+  ATTR{manufacturer}=="NovaStar", ENV{ID_USB_INTERFACES}=="*:ff0650:*", \
+  GROUP="plugdev", MODE="0660"
+```
+
+Run `sudo udevadm control --reload` and reconnect the USB cable. Check the
+new device number and permissions, then repeat [discovery](#find-controllers)
+without `sudo`.
+
 ## Compatibility
 
 Tested with an MCTRL660 Pro in USB Preferred mode and one receiving card.
-On both macOS and Windows 10 x64, the adapter identified the controller
-(`0x1107`), read the stored screen layout and receiver telemetry, and
-reopened the USB interface.
+On macOS, Windows 10 x64 and Ubuntu 24.04 x64, the adapter identified the
+controller (`0x1107`), read the stored screen layout and receiver telemetry,
+and reopened the USB interface. On Windows and Ubuntu, the receiver's mode
+register confirmed white, RGB and line patterns. Each test restored the
+original mode, including when cancelled early.
 
 - On macOS, the brightness test changed the card's brightness, read it back,
   then restored and verified the original value.
@@ -93,12 +152,14 @@ reopened the USB interface.
   with the existing libusb-win32 1.2.6.0 driver (`libusb0`). The adapter
   completed ten open/read/close cycles. The NovaLCT USB library then opened
   the device, read the model and released it. The adapter completed another
-  ten cycles. The receiver's mode register confirmed white, RGB and line
-  patterns. Each test restored the original mode, including when cancelled
-  early.
+  ten cycles.
+- On Ubuntu 24.04.4 LTS x64, Node.js 24.13.0 and `usb` 2.19.2 ran without
+  `sudo` using an existing `plugdev` rule. Unplugging the cable closed the
+  open session. `watchUsbDevices` reported both removal and attachment.
+  After reconnection, the test enumerated devices again, opened a new
+  session in the same process and read the model and receiver status.
 
-Disconnect handling was tested with simulated endpoints. Linux and other
-controllers, including the VX400s-N, still need hardware verification.
+Other controllers, including the VX400s-N, still need hardware verification.
 
 NovaLCT 5.9.4, `Nova.LCT.Message.Server.ControllerProcessor.dll`,
 `UsbDeviceEnumerator.GetAllDevice` selects `0483:5720` across models.
