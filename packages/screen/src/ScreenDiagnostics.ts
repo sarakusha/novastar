@@ -9,6 +9,10 @@ import '@novastar/native/api/ReadScanerCountOfSenderCard';
 import '@novastar/native/api/WriteSenderCardToGetScanerCount';
 
 import { HWStatus } from './HWStatus';
+import {
+  analyzeScreenDiagnostics,
+  type ScreenDiagnosticsSummary,
+} from './analyzeScreenDiagnostics';
 import { assertReceivingCardTarget, type ReceivingCardTarget } from './ReceivingCardTarget';
 import type { SessionAPI } from './Session';
 
@@ -33,6 +37,10 @@ export type BitErrorProbe =
   DiagnosticProbe<number> | { readonly outcome: 'unavailable'; readonly marker: number };
 
 export interface ScreenDiagnosticsOptions extends ReceivingCardDiagnosticsOptions {
+  /** Include per-port and screen totals without additional requests. Defaults to false. */
+  readonly summary?: boolean;
+  /** Earlier report from this connection. Enables the summary. Use bitErrors on both scans for deltas. */
+  readonly previous?: ScreenDiagnosticsReport;
   /** Zero-based sender addresses. If neither list supplies addresses, probes sender 0. */
   readonly senders?: readonly number[];
   /** Expected physical addresses. Probes each listed card and adds its sender to the report. */
@@ -82,6 +90,8 @@ export interface SenderDiagnostic {
 
 export interface ScreenDiagnosticsReport {
   readonly senders: readonly SenderDiagnostic[];
+  /** Present when summary or previous was supplied. Contains no previous report references. */
+  readonly summary?: ScreenDiagnosticsSummary;
 }
 
 type AckFailure = Extract<DiagnosticProbe<never>, { outcome: 'timeout' | 'negative-ack' }>;
@@ -215,12 +225,20 @@ async function diagnoseReceiverCounts(
  * such as a closed connection reject the operation. Only receiverCounts: 'refresh' writes, to
  * start a volatile measurement on an addressed sender. Counts carry no cabinet mapping.
  * Set bitErrors to read Ethernet error counters on responding cards, without clearing them.
+ * Set summary to include per-port observations or pass previous to compare two scans.
  * @see NovaLCT 5.9.4, Nova.Equipment.Protocol.TGProtocol.dll — TGProtocolParser.ReadControllerModelId, ReadAllStatus and ParseBitErrorRateData
  * @see NovaLCT.exe — Nova.GigabitController.FormMain.WriteSenderCardToGetScanerCount, ReadScanerCountOfSenderCard, RequestComplete2
  */
 export async function diagnoseScreen(
   session: SessionAPI,
-  { senders = [], receivingCards = [], receiverCounts, bitErrors }: ScreenDiagnosticsOptions = {},
+  {
+    senders = [],
+    receivingCards = [],
+    receiverCounts,
+    bitErrors,
+    summary,
+    previous,
+  }: ScreenDiagnosticsOptions = {},
 ): Promise<ScreenDiagnosticsReport> {
   if (receiverCounts !== undefined && receiverCounts !== 'read' && receiverCounts !== 'refresh')
     throw new TypeError('Invalid receiver count mode');
@@ -262,5 +280,8 @@ export async function diagnoseScreen(
     else report.push(entry);
     /* eslint-enable no-await-in-loop */
   }
-  return { senders: report };
+  const result = { senders: report };
+  return summary || previous
+    ? { ...result, summary: analyzeScreenDiagnostics(result, previous) }
+    : result;
 }

@@ -367,6 +367,8 @@ export default class ScreenConfigurator {
    * Explicit targets work without loading a topology. Only receiverCounts: 'refresh' starts a
    * measurement on the sender. Each physical address has its own outcome in the returned report.
    * Set bitErrors to include counters on responding receivers. The counters are never reset.
+   * Set summary to include per-port observations. Pass previous to compare scans of the same
+   * wiring. Neither option sends extra requests or starts a measurement.
    * @see NovaLCT 5.9.4, Nova.Equipment.Protocol.TGProtocol.dll — TGProtocolParser.ReadControllerModelId, ReadAllStatus and ParseBitErrorRateData
    */
   diagnoseScreen(options: ScreenDiagnosticsOptions = {}) {

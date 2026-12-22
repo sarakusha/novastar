@@ -102,6 +102,43 @@ The function includes the sender of every requested receiving card and deduplica
 
 A valid reply establishes communication at the probed address. The screen's visual output and cabinet placement require separate evidence. A timeout alone cannot identify the cause. Invalid or wildcard targets reject before any requests. A transport failure such as a closed connection rejects the call.
 
+## Port summary and comparison
+
+Request `summary: true` for one scan. Pass `previous` from the same connection and unchanged
+wiring for a comparison. Neither option adds device requests. Leave both out for the original
+report shape. The pure function `analyzeScreenDiagnostics(current, previous?)` also works on
+saved reports and does not change them.
+
+```ts
+const first = await controller.diagnoseScreen({ bitErrors: true, summary: true });
+// After the desired measurement interval, using the same controller and wiring
+const next = await controller.diagnoseScreen({ bitErrors: true, previous: first });
+for (const port of next.summary?.ports ?? []) {
+  console.log(port.sender, port.port, port.respondingCards, port.expectedCards);
+  if (port.suspectedBreak) console.log('Inspect this link', port.suspectedBreak);
+  for (const counter of port.bitErrors) {
+    if (counter.change === 'increased') console.log(counter.receivingCard, counter.delta);
+  }
+}
+```
+
+The summary counts successfully probed senders and receivers. Each port separates timed-out
+addresses (`missingCards`), negative acknowledgements and invalid replies. A missing address
+means a timeout on this scan. Optional sender counts (`reportedCount`) may be cached and
+never create inferred addresses. All indices start at zero.
+
+`suspectedBreak` marks a link to inspect when the sender replied, cards from zero through
+`after` all responded and every remaining address from `firstMissing` timed out. The
+probed indices must be consecutive. This observation alone cannot distinguish a cable fault,
+a powered-off card or incorrect expected wiring. Sparse selections, a completely silent port
+and failures followed by good replies do not produce a link guess.
+
+Only valid counter reads appear in the summary. Comparisons require matching sender model,
+sender address, port and card. An initial count is a `baseline`. A lower count (`decreased`)
+can indicate a reset or wrap. Two maximum values (`saturated`) cannot establish stability.
+These cases have no delta. `cardsWithNewErrors` counts only observed increases. Always check
+the raw probes for unavailable measurements before interpreting zero increases.
+
 ## Ethernet bit errors
 
 Use `controller.diagnoseReceivingCard(target, { bitErrors: true })` for one address without a

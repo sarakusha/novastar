@@ -150,6 +150,36 @@ describe('receiving card Ethernet diagnostics', () => {
 });
 
 describe('diagnoseScreen', () => {
+  it('adds summaries without extra requests and compares a snapshot of the previous report', async () => {
+    const { session, trySend, requests } = transport();
+    const controller = new ScreenConfigurator(session);
+    const options = { receivingCards: [{ sender: 0, port: 0, receivingCard: 0 }], bitErrors: true };
+    for (const count of [4, 9]) {
+      trySend
+        .mockResolvedValueOnce(reply(Buffer.from([1, 0])))
+        .mockResolvedValueOnce(reply(Buffer.alloc(82)))
+        .mockResolvedValueOnce(reply(Buffer.from([5, count, 0])));
+    }
+    const previous = await controller.diagnoseScreen({ ...options, summary: true });
+    expect(previous.summary?.ports[0].bitErrors[0]).toEqual({
+      receivingCard: 0,
+      current: 4,
+      change: 'baseline',
+    });
+    const pending = controller.diagnoseScreen({ ...options, previous });
+    Object.assign(previous.senders[0].receivingCards[0].bitErrors!, { value: 99 });
+    const result = await pending;
+    expect(result.summary?.ports[0].bitErrors[0]).toEqual({
+      receivingCard: 0,
+      current: 9,
+      previous: 4,
+      delta: 5,
+      change: 'increased',
+    });
+    expect(result).not.toHaveProperty('previous');
+    expect(requests()).toHaveLength(6);
+    expect(requests().every(({ io }) => io === IO.Read)).toBe(true);
+  });
   it('uses the controller layout by default and snapshots explicitly selected addresses', async () => {
     const { session, trySend } = transport();
     trySend.mockImplementation(async (request) => reply(Buffer.alloc(request.length)));

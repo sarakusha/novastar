@@ -18,6 +18,12 @@ export type {
 } from './ReceivingCardCalibration';
 export type { ModuleFlashInspection, ModuleFlashSlot } from './CalibrationModules';
 export { setMapping } from './ScreenMapping';
+export { analyzeScreenDiagnostics } from './analyzeScreenDiagnostics';
+export type {
+  BitErrorComparison,
+  PortDiagnostics,
+  ScreenDiagnosticsSummary,
+} from './analyzeScreenDiagnostics';
 export { TestModeEnum } from '@novastar/native/TestMode';
 export {
   identifyCabinet,

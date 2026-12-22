@@ -30,6 +30,8 @@ const direct: Promise<void> = screen.applyReceivingCardConfig(session, target, c
 const topology: Buffer = screen.encodeScreenConfig(screen.loadScreenConfig('screen.scr'));
 
 async function readAndSaveCard() {
+  const report = await configurator.diagnoseScreen({ summary: true });
+  const ports: readonly screen.PortDiagnostics[] = screen.analyzeScreenDiagnostics(report).ports;
   const snapshot = await screen.readReceivingCardConfig(session, target);
   screen.saveReceivingCardConfig('cabinet.rcfgx', snapshot);
   const layout: screen.ScrConfig = await configurator.readTopology();
