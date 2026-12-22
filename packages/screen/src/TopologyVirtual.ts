@@ -3,7 +3,8 @@ import { Request } from '@novastar/codec';
 import AddressMapping from '@novastar/native/AddressMapping';
 import { SubpixelLightPointLayoutEnum as Layout } from '@novastar/native/SubpixelLightPointLayout';
 import { SubpixelLightPointModeEnum as Mode } from '@novastar/native/SubpixelLightPointMode';
-import type { VirtualModeParams } from '@novastar/native/VirtualModeParams';
+import { VirtualModeParams } from '@novastar/native/VirtualModeParams';
+import { makeStruct } from '@novastar/native/common';
 
 import type { SessionAPI } from './Session';
 import { checked } from './TopologyRegions';
@@ -43,7 +44,7 @@ export function firstTopologySender(screen: LEDDisplayInfo): number | undefined 
 }
 
 /**
- * Read the three live sender bytes paired with an NSSD layout. A recognized virtual map indicates
+ * Read the NSSD sender map and, when nonzero, its two related bytes. A recognized map indicates
  * the active subpixel mode. Preserve that enabled state when using the resulting snapshot for replay.
  * @see Nova.LCT.GigabitSystem.CommonInfoAccessor.dll — NewSoftSpaceBasicAccessor.OnReadVirtualDataInfoCompleted
  */
@@ -60,6 +61,15 @@ export async function readTopologyVirtualMode(
     return packet.data[0];
   };
   const map = await read(AddressMapping.VirtualMapAddrNew);
+  // On our MCTRL660 Pro a disabled map reads as zero, then VirtualModeAddrNew times out.
+  // Use the inactive defaults from NovaLCT 5.9.4, Nova.LCT.GigabitSystem.DataClass.dll,
+  // VirtualModeParams. The disabled write path only replays VirtualMapAddrNew.
+  if (map === 0)
+    return makeStruct(VirtualModeParams, {
+      IsVirtualScreen: false,
+      VirtualMapNew: map,
+      SubpixelLightPointMode: Mode.unknow,
+    });
   const subpixel = await read(AddressMapping.VirtualModeAddrNew);
   const rgb = await read(lightAddress(map));
   const mode = modes[map - 129] ?? Mode.unknow;

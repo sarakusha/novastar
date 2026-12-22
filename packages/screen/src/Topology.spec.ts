@@ -331,6 +331,26 @@ it('uses the MCTRL1600 native input mode, per-input origins, and vertical stereo
   expect(read(0x02000059)).toEqual(Buffer.from([0, 12, 0, 45, 0, 0, 0, 0, 0]));
 });
 
+it('skips inactive subpixel registers on the MCTRL660 Pro and replays only the disabled map', async () => {
+  const send = jest
+    .fn()
+    .mockResolvedValueOnce({ data: Buffer.from([0]) })
+    .mockRejectedValue(new Error('unsupported register'));
+  const params = await readTopologyVirtualMode(
+    { connection: { send } } as unknown as SessionAPI,
+    0,
+  );
+  expect(send).toHaveBeenCalledTimes(1);
+  expect(params).toMatchObject({ IsVirtualScreen: false, VirtualMapNew: 0, SubpixelModeNew: 1 });
+  expect(virtualModeCommands(0, params).map((r) => [r.address, r.data[0]])).toEqual([
+    [0x020000f0, 0],
+  ]);
+  send.mockResolvedValueOnce({ data: Buffer.from([135]) });
+  await expect(
+    readTopologyVirtualMode({ connection: { send } } as unknown as SessionAPI, 0),
+  ).rejects.toThrow('unsupported register');
+});
+
 it('round trips the four, three, six, and eight subpixel register banks', async () => {
   for (const [map, bank] of [
     [135, 0x02820241],

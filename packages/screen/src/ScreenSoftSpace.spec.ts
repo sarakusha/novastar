@@ -180,7 +180,7 @@ describe('sender screen software space', () => {
         ],
       });
       expect(snapshot.screens[0]).not.toBe(loaded.screens[0]);
-      expect(session.connection.send).toHaveBeenCalledTimes(3);
+      expect(session.connection.send).toHaveBeenCalledTimes(1);
       await loaded.persistTopology(snapshot);
       await expect(readSoftSpaceScreens(api, 0, images[0].subarray(0, 512))).resolves.toMatchObject(
         [{ UUID: 'read-persist' }],

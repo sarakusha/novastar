@@ -230,7 +230,8 @@ For receiving-card settings as well, see [Full configuration backups](#full-conf
 independent SCR model. It accepts legacy DSCI, NSSD and CABS software spaces, plus supported
 quick configurations. For NSSD and CABS, NovaLCT assembles cabinets across senders by screen
 UUID and supplies default graphics input dimensions of 1440 × 900. On NSSD controllers the
-reader also queries the virtual-mode settings. A failure to decode a required section rejects
+reader also queries the virtual-mode settings. With a disabled map (zero), it skips the
+inactive subpixel registers, which timed out on our MCTRL660 Pro. A failure to decode a required section rejects
 the read.
 
 Controller recognition, storage of the complex-screen flag and port counts follow
