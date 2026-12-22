@@ -82,12 +82,23 @@ alone does not establish that a receiver is online.
 
 ## Compatibility
 
-Verified on macOS with an MCTRL660 Pro in USB Preferred mode and one receiving
-card. Hardware checks covered model and screen discovery, telemetry, reopening
-the interface and changing the brightness of one card. The test read the new
-value, restored the original brightness and read it again.
-Disconnect handling was tested with simulated endpoints. Other models,
-including the VX400s-N, need separate hardware verification.
+Tested with an MCTRL660 Pro in USB Preferred mode and one receiving card.
+On both macOS and Windows 10 x64, the adapter identified the controller
+(`0x1107`), read the stored screen layout and receiver telemetry, and
+reopened the USB interface.
+
+- On macOS, the brightness test changed the card's brightness, read it back,
+  then restored and verified the original value.
+- On Windows 10 x64 (build 19045), Node.js 26.14.0 and `usb` 2.19.2 worked
+  with the existing libusb-win32 1.2.6.0 driver (`libusb0`). The adapter
+  completed ten open/read/close cycles. The NovaLCT USB library then opened
+  the device, read the model and released it. The adapter completed another
+  ten cycles. The receiver's mode register confirmed white, RGB and line
+  patterns. Each test restored the original mode, including when cancelled
+  early.
+
+Disconnect handling was tested with simulated endpoints. Linux and other
+controllers, including the VX400s-N, still need hardware verification.
 
 NovaLCT 5.9.4, `Nova.LCT.Message.Server.ControllerProcessor.dll`,
 `UsbDeviceEnumerator.GetAllDevice` selects `0483:5720` across models.
