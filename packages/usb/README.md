@@ -1,17 +1,19 @@
 # @novastar/usb
 
-Connect to a NovaStar controller that exposes a native USB bulk interface.
-The session uses [@novastar/codec](https://www.npmjs.com/package/@novastar/codec) and accepts the same
-requests as the serial and network transports. For a virtual COM port such as
-the MCTRL300 USB bridge, use [@novastar/serial](https://www.npmjs.com/package/@novastar/serial).
-
-On Linux, check [USB access](#linux-usb-access) before connecting.
-
-## Find controllers
+Connect to NovaStar controllers over native USB. The adapter accepts the
+same [@novastar/codec](https://www.npmjs.com/package/@novastar/codec)
+requests as the serial and network transports. For a virtual COM port,
+use [@novastar/serial](https://www.npmjs.com/package/@novastar/serial).
 
 ```sh
 npm install @novastar/usb
 ```
+
+On the MCTRL660 Pro, select **Communication Mode → USB Preferred**.
+On Linux, check [USB permissions](#linux-usb-access) if the controller
+doesn't show up.
+
+## Find controllers
 
 ```ts
 import { discoverUsbDevices } from '@novastar/usb';
@@ -23,71 +25,104 @@ const devices = await discoverUsbDevices({
 for (const { path, model } of devices) console.log(path, model.toString(16));
 ```
 
-`discoverUsbDevices()` reads the model of sender 0 on each available path.
-It accepts new model codes, skips busy or unresponsive devices and releases
-its temporary interfaces before returning. The reply timeout defaults to
-1000 ms. Pass a `filter` callback to select locations before opening them.
-Discovery never writes registers or changes the order of senders.
+`findUsbDevices()` lists USB paths from the device descriptors without
+opening the devices. Use `discoverUsbDevices()` to check which controllers
+respond and get their model codes.
 
-## Read the controller type
+Discovery reads the model of sender 0 on each path. It accepts unknown
+model codes and releases each interface before returning. It never writes
+registers or changes the order of senders.
 
-For direct use of the native API, install `@novastar/native` too.
-The side-effect import registers `ReadDeviceType` on the shared codec session.
+- `filter` selects which paths to open.
+- `timeout` sets the reply timeout in milliseconds (default 1000).
+- `onError` reports busy devices, timeouts and other errors. A failure on
+  one path doesn't stop the scan.
+
+## Low-level commands with `@novastar/native`
+
+Install [@novastar/native](https://www.npmjs.com/package/@novastar/native)
+and import individual commands to register them on the session. Pass a path
+from `findUsbDevices()` to this function to read the model of sender 0.
 
 ```ts
 import '@novastar/native/api/ReadDeviceType';
+import { usb } from '@novastar/usb';
+
+export async function readDeviceType(path: string) {
+  const session = await usb.open(path, { readOnly: true });
+  try {
+    return await session.ReadDeviceType(0);
+  } finally {
+    await usb.close(path);
+  }
+}
+```
+
+## Screen diagnostics with `@novastar/screen`
+
+<!-- cspell:words Configurator -->
+
+Importing [@novastar/screen](https://www.npmjs.com/package/@novastar/screen)
+registers common commands on the session. `ReadControllerModelId(0)` reads
+the same model code without a separate import from `@novastar/native`.
+
+Use `ScreenConfigurator` to query receiving cards over the same session.
+
+```ts
+import { ScreenConfigurator } from '@novastar/screen';
 import { findUsbDevices, usb } from '@novastar/usb';
 
 const devices = findUsbDevices();
 if (devices.length !== 1) throw new Error('Select one controller by USB path');
 const [{ path }] = devices;
 const session = await usb.open(path, { readOnly: true });
+
 try {
-  const model = await session.ReadDeviceType(0);
+  const model = await session.ReadControllerModelId(0);
   console.log(path, model.toString(16)); // 1107 on the MCTRL660 Pro
+
+  const controller = new ScreenConfigurator(session);
+  const { status } = await controller.diagnoseReceivingCard({
+    sender: 0,
+    port: 0,
+    receivingCard: 0,
+  });
+  if (status.outcome === 'ok') console.log(status.value.tempInfoInScanCard);
 } finally {
   await usb.close(path);
 }
 ```
 
-With `@novastar/screen` installed, use the same session to read one receiving
-card, for example on the first Ethernet port of sender 0. Indices start at zero.
-
-```ts
-import { diagnoseReceivingCard } from '@novastar/screen';
-
-const { status } = await diagnoseReceivingCard(session, {
-  sender: 0, port: 0, receivingCard: 0,
-});
-if (status.outcome === 'ok') console.log(status.value.tempInfoInScanCard);
-```
-
-Run the receiver query inside the `try` block above. A stored screen layout
-alone does not establish that a receiver is online.
+All three indices start at zero. This reads the first card on the first
+Ethernet port of sender 0. A card can appear in the stored screen layout
+even when it is offline. Check `status.outcome` to see whether it replied.
 
 ## Session lifetime
 
-- `findUsbDevices()` checks the active USB descriptors without opening a device.
-  Paths identify USB locations. On hosts without port numbers the path uses
-  the bus and device address, which can change after reconnection.
-- `watchUsbDevices(callback)` returns a function that stops notifications.
-  Enumerate again in the callback and open the selected controller explicitly.
-- `usb.open(path)` allows normal codec requests, including writes. Opening the
-  same path twice with the same access mode reuses the session. Pass
-  `{ readOnly: true }` for diagnostics. This rejects register writes, including
-  automatic sorting commands sent by some screen discovery methods.
-- `session.close()` initiates shutdown. Await `usb.close(path)` to wait for
-  outstanding transfers and release the interface, or `usb.release()` for all
-  sessions. The binding never resets a device or detaches a kernel driver.
-- On access errors, check that the host allows libusb access to the interface
-  and that another application has not claimed it. See [node-usb](https://github.com/node-usb/node-usb).
+- `usb.open(path)` allows writes by default. For diagnostics, pass
+  `{ readOnly: true }` to reject register writes before transmission,
+  including commands that automatically reorder senders.
+- Opening the same path again reuses the session. Close it before
+  switching between read-only and read/write access.
+- `session.close()` starts shutdown. Use `await usb.close(path)` to wait
+  for pending transfers and release the interface before reopening it.
+  `await usb.release()` closes all sessions.
+- `watchUsbDevices(callback)` reports USB connections and disconnections.
+  Call `findUsbDevices()` again after reconnecting and open the new session
+  explicitly. The path can change if the host uses the device address
+  instead of the physical port number. Call the function returned by
+  `watchUsbDevices` to stop listening.
+
+If you can't open the interface, check USB permissions and whether another
+application is using the controller. The adapter never resets the device
+or detaches a kernel driver.
 
 ## Linux USB access
 
 <!-- cspell:words lsusb udevadm plugdev dialout usermod DEVTYPE -->
 
-Even a read-only session sends USB requests. The account running the app
-needs read and write access to the device. Run these checks as that account.
+The app needs read and write access to the USB device, even for diagnostics.
+Check the permissions under the account that runs the app.
 
 ```sh
 lsusb -d 0483:5720
@@ -97,24 +132,28 @@ ls -l /dev/bus/usb/002/007
 udevadm info -q property -n /dev/bus/usb/002/007
 ```
 
-On the test host, `lsusb` printed “STMicroelectronics Mass Storage Device”,
-but `udevadm` reported `ID_VENDOR=NovaStar`, `ID_MODEL=MCTRL660Pro` and
-`ID_USB_INTERFACES=:ff0650:`. The USB IDs alone do not identify a controller.
+If the device belongs to `plugdev` and your account needs access, run
+`sudo usermod -aG plugdev "$USER"` and log in again. For a service, add
+its account and restart the service. The `dialout` group is for serial ports.
 
-If discovery works, no changes are needed. Otherwise check the permissions
-of the device node. The `dialout` group typically applies to serial ports.
+`lsusb` may list the MCTRL660 Pro as a mass storage device. For this
+controller, `udevadm info -q property` reports the following values.
 
-**Group membership.** For a node owned by `root:plugdev` with mode `0660`,
-the app account can use the device through `plugdev`. Check what else this
-group grants access to before adding the account. For the current login,
-run `sudo usermod -aG plugdev "$USER"` and log out and back in. For a service,
-add its account instead and restart the service.
+```text
+ID_MODEL=MCTRL660Pro
+ID_MODEL_ID=5720
+ID_VENDOR=NovaStar
+ID_VENDOR_ID=0483
+ID_USB_INTERFACES=:ff0650:
+```
 
-**Device rule.** If the device lacks a suitable group or mode, add a
-[udev rule](https://man7.org/linux/man-pages/man7/udev.7.html) in
-`/etc/udev/rules.d/99-novastar.rules`. This example matches the manufacturer
-and interface observed on the MCTRL660 Pro. Use an existing group that
-includes the app account.
+`ff0650` combines the interface class (`ff`), subclass (`06`) and protocol
+(`50`) in hexadecimal. Colons separate the entries in `ID_USB_INTERFACES`.
+The `*` wildcards in `*:ff0650:*` allow other entries on either side.
+
+Check the `ATTR` values with `udevadm info -a -n /dev/bus/usb/002/007`.
+To grant `plugdev` access to the MCTRL660 Pro, put this rule in
+`/etc/udev/rules.d/99-novastar.rules`.
 
 ```udev
 SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", \
@@ -123,53 +162,30 @@ SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", \
   GROUP="plugdev", MODE="0660"
 ```
 
-**Alternative for a dedicated test host.** The Ubuntu test host used this
-rule in `/etc/udev/rules.d/99-usb-permissions.rules`. It gives every member
-of `plugdev` read and write access to **all USB devices**. Prefer the
-NovaStar rule above unless the group needs access to every device.
+On a dedicated test machine, you can use this rule instead. It gives
+everyone in `plugdev` access to **all USB devices**.
 
 ```udev
 SUBSYSTEM=="usb", MODE="0660", GROUP="plugdev"
 ```
 
-After changing a rule, run `sudo udevadm control --reload` and reconnect the
-USB cable. Check the new device number and permissions, then repeat
-[discovery](#find-controllers) without `sudo`.
+Run `sudo udevadm control --reload`, reconnect the USB cable and try
+[discovery](#find-controllers) again without `sudo`.
+
+## USB protocol
+
+The adapter looks for USB ID `0483:5720` and a vendor-specific interface
+with bulk IN and OUT endpoints. It prefers `FF/06/50` (class, subclass,
+protocol) and falls back to endpoints `0x01` (OUT) and `0x81` (IN) on a
+vendor-specific interface. It skips mass storage interfaces even if they
+share the same USB ID.
+
+The transport uses NovaLCT 5.9.4 `UDiskMode` framing. A 31-byte `USBC` command
+precedes each codec request. The MCTRL660 Pro replies directly with an
+`AA 55` frame. The adapter doesn't support raw `ComMode` or the legacy
+two-command status exchange.
 
 ## Compatibility
 
-Tested with an MCTRL660 Pro in USB Preferred mode and one receiving card.
-On macOS, Windows 10 x64 and Ubuntu 24.04 x64, the adapter identified the
-controller (`0x1107`), read the stored screen layout and receiver telemetry,
-and reopened the USB interface. On Windows and Ubuntu, the receiver's mode
-register confirmed white, RGB and line patterns. Each test restored the
-original mode, including when cancelled early.
-
-- On macOS, the brightness test changed the card's brightness, read it back,
-  then restored and verified the original value.
-- On Windows 10 x64 (build 19045), Node.js 26.14.0 and `usb` 2.19.2 worked
-  with the existing libusb-win32 1.2.6.0 driver (`libusb0`). The adapter
-  completed ten open/read/close cycles. The NovaLCT USB library then opened
-  the device, read the model and released it. The adapter completed another
-  ten cycles.
-- On Ubuntu 24.04.4 LTS x64, Node.js 24.13.0 and `usb` 2.19.2 ran without
-  `sudo` using an existing `plugdev` rule. Unplugging the cable closed the
-  open session. `watchUsbDevices` reported both removal and attachment.
-  After reconnection, the test enumerated devices again, opened a new
-  session in the same process and read the model and receiver status.
-
-Other controllers, including the VX400s-N, still need hardware verification.
-
-NovaLCT 5.9.4, `Nova.LCT.Message.Server.ControllerProcessor.dll`,
-`UsbDeviceEnumerator.GetAllDevice` selects `0483:5720` across models.
-`ControllerProcessor.ReadEquipmentType` checks the sender response.
-In `Nova.IO.Communication.UsbController.dll`, `UsbController.FindOurIntfNum`
-and `Open` prefer interface `FF/06/50` and fall back to endpoints `01/81`.
-The adapter requires an active vendor interface with bulk IN and OUT even
-for this fallback. It never claims mass storage interfaces sharing these IDs.
-
-`UsbController.Write` and
-`UsbCmdMaker.MakeWritePackCmd(int, ref byte[])` describe the UDiskMode framing.
-Each request has a 31-byte `USBC` command followed by the codec frame. The
-MCTRL660 Pro answers directly with `AA 55`. The legacy two-command status
-exchange and raw ComMode are outside this adapter's scope.
+Tested with the MCTRL660 Pro on macOS, Windows 10 (`libusb-win32`) and
+Ubuntu 24.04.
