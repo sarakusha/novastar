@@ -9,13 +9,13 @@ Go to [API](https://sarakusha.github.io/novastar/modules/_novastar_native.html) 
 Using npm:
 
 ```bash
-npm install --save @novastar/native@next
+npm install @novastar/native
 ```
 
 or yarn:
 
 ```bash
-yarn add @novastar/native@next
+yarn add @novastar/native
 ```
 
 ## Usage

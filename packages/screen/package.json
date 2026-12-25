@@ -1,6 +1,6 @@
 {
   "name": "@novastar/screen",
-  "version": "3.3.1",
+  "version": "3.4.0",
   "description": "NovaStar API wrapper",
   "main": "dist/index.cjs",
   "types": "dist/index.d.mts",
@@ -98,7 +98,7 @@
   },
   "dependencies": {
     "@novastar/codec": "^3.0.0",
-    "@novastar/native": "^3.0.0",
+    "@novastar/native": "^3.4.0",
     "@novastar/net": "^3.0.0",
     "@novastar/serial": "^3.0.0",
     "@sarakusha/lzma": "^2.3.4",

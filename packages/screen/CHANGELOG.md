@@ -1,5 +1,16 @@
 # Change Log
 
+## 3.4.0
+
+### Minor Changes
+
+- Set `model: true` in `diagnoseReceivingCard` or `diagnoseScreen` to identify responding receiving cards. Diagnostics read the hardware ID only for shared IDs with hardware variants and keep telemetry available if identification fails.
+
+### Patch Changes
+
+- Updated dependencies
+  - @novastar/native@3.4.0
+
 ## 3.3.1
 
 ### Patch Changes

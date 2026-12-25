@@ -201,7 +201,7 @@ importers:
         specifier: ^3.0.0
         version: link:packages/codec
       '@novastar/native':
-        specifier: ^3.0.0
+        specifier: ^3.4.0
         version: link:packages/native
       '@types/debug':
         specifier: ^4.1.13
@@ -341,7 +341,7 @@ importers:
         specifier: ^3.0.0
         version: link:../codec
       '@novastar/native':
-        specifier: ^3.0.0
+        specifier: ^3.4.0
         version: link:../native
       '@novastar/net':
         specifier: ^3.0.0

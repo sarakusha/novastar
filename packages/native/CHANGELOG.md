@@ -1,5 +1,11 @@
 # Change Log
 
+## 3.4.0
+
+### Minor Changes
+
+- Look up receiving-card models and their supported tables and font library using the NovaLCT 5.9.4 catalog. Shared model IDs return all candidates unless a hardware ID identifies a variant.
+
 ## 3.0.0
 
 ### Major Changes
