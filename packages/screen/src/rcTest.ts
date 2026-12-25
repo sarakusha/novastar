@@ -100,10 +100,12 @@ const find = async (): Promise<void> => {
 };
 
 const setBrightness = async (value: number): Promise<void> => {
-  if (!(await screen?.WriteBrightness(value))) {
-    console.log(chalk.red('Не удалось задать яркость'));
-  } else {
-    console.log(chalk.green(`Яркость ${value}%`));
+  if (!screen) return;
+  try {
+    await screen.WriteBrightness(value);
+    console.log(chalk.green(`Отправлена команда яркости ${value}%`));
+  } catch (error) {
+    console.error(chalk.red('Не удалось отправить команду яркости'), error);
   }
 };
 

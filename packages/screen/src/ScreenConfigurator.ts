@@ -597,9 +597,12 @@ export default class ScreenConfigurator {
   ReadFirstChipType = firstCreator(this.ReadChipType);
 
   /**
-   * Set overall brightness to 0–100 percent (clamped). The default addresses every sender.
-   * Sends without an acknowledgement and returns null.
-   * @see Nova.Equipment.Protocol.TGProtocol.dll — TGProtocolParser.SetGlobalBrightness
+   * Set overall brightness to 0–100 percent (clamped).
+   * A screen index selects its primary ports. The default (-1) broadcasts to all senders.
+   * Resolves to null without waiting for acknowledgements, including when there are no ports.
+   * All selected ports are attempted before rejecting with the transport error or, for
+   * multiple failures, an AggregateError. A resolved write does not confirm the card state.
+   * @see NovaLCT 5.9.4, Nova.Equipment.Protocol.TGProtocol.dll — TGProtocolParser.SetGlobalBrightness
    */
   WriteBrightness: ScreenWriter<number> = this.createWriter('SetGlobalBrightness', (percent) =>
     Math.ceil((minimax(0, 100, percent) * 255) / 100),
@@ -923,23 +926,24 @@ export default class ScreenConfigurator {
     return {
       async [name](this: ScreenConfigurator, value: I, screen = -1): Promise<ConsolidatedResult> {
         const addresses = this.GetScreenAllPort(screen);
-        // debug(`addresses: ${JSON.stringify(addresses)}`);
         const val = encoder(value) as never;
-        const results = await series(addresses, async ({ SenderIndex, PortIndex, ScanIndex }) => {
-          if (name === 'SetGlobalBrightness') {
+        if (name === 'SetGlobalBrightness') {
+          const failures: Error[] = [];
+          await series(addresses, async ({ SenderIndex, PortIndex, ScanIndex }) => {
             try {
-              await this.session[`${name}`](SenderIndex, PortIndex, ScanIndex, true, val);
+              await this.session.SetGlobalBrightness(SenderIndex, PortIndex, ScanIndex, true, val);
             } catch (err) {
-              console.error(
-                `Failed to set brightness for sender ${SenderIndex} port ${PortIndex}:`,
-                err,
-              );
-              return null;
+              // Keep attempting the remaining ports even if an earlier send failed.
+              failures.push(err instanceof Error ? err : new Error(String(err)));
             }
-            return null;
-          }
-          return this.session[`try${name}`](SenderIndex, PortIndex, ScanIndex, val);
-        });
+          });
+          if (failures.length === 1) throw failures[0];
+          if (failures.length > 1) throw new AggregateError(failures, 'Brightness writes failed');
+          return null;
+        }
+        const results = await series(addresses, ({ SenderIndex, PortIndex, ScanIndex }) =>
+          this.session[`try${name}`](SenderIndex, PortIndex, ScanIndex, val),
+        );
         return consolidateResults(results);
       },
     }[name].bind(this);

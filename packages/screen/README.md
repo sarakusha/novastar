@@ -507,7 +507,19 @@ Use `screen = -1` to address all senders, ports and receiving cards.
 `WriteBrightness`, `WriteDisplayMode` and `WriteGamma` use this scope when the
 screen argument is omitted. `WriteRGBVBrightness` defaults to screen `0`.
 `WriteBrightness` sends without waiting for acknowledgements and resolves to
-`null`, including when it logs a transport failure. The other three writers
+`null` after sending or when the screen has no ports. It attempts every selected
+port. If the transport reports a send failure, the promise rejects with that
+error or an `AggregateError` for several failures. A successful send cannot
+confirm delivery to the cards. The command comes from NovaLCT 5.9.4,
+[`TGProtocolParser.SetGlobalBrightness`](../native/dll/Nova.Equipment.Protocol.TGProtocol.dll).
+Read the current brightness separately when you need to verify the result.
+
+```ts
+await controller.WriteBrightness(80, 0);
+const actualPercent = await controller.ReadFirstBrightness(0);
+```
+
+The other three writers
 resolve to `true` when every addressed port acknowledges success, `null` when
 there are no targets or no replies, and `false` for a device error or a mixture
 of replies and timeouts. A transport exception can reject the operation.
