@@ -37,6 +37,8 @@ await session.connection.send(writeReq);
 net.release();
 ```
 
+## Request ordering
+
 Independent TCP requests can overlap by default. To run one complete request
 at a time on a controller, choose serial ordering when opening its session.
 
@@ -50,4 +52,19 @@ Reopening the same address without options returns the current session.
 Automatic reconnects preserve its mode. A conflicting explicit option throws.
 Call `net.close(address)` before opening that address in another mode.
 For multi-step operations, await and check each response before issuing the
-next command. A queue alone cannot cancel later operations after a failed step.
+next command. A queue continues after a failed step.
+
+For example, given two ordinary requests that require replies, create the
+second send only after the first succeeds. This works in either TCP mode.
+
+```ts
+const { connection } = session;
+await connection.send(firstBlock);
+await connection.send(secondBlock);
+```
+
+If the first call times out or receives a negative acknowledgement, it throws
+and the second block is never submitted. With `trySend`, check for `null` and
+inspect `reply.ack` yourself. A write with `broadcast: true` only waits for
+transport completion. Keep the controller reserved for the whole operation
+when other callers must stay out between steps.

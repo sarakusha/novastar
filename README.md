@@ -14,6 +14,15 @@ This monorepo consists of the following packages:
 - [@novastar/native](https://github.com/sarakusha/novastar/blob/main/packages/native/README.md) - structures and APIs in typescript automatically generated from decompiled *NovaStar* .NET libraries
 - [@novastar/screen](https://github.com/sarakusha/novastar/blob/main/packages/screen/README.md) - screen configuration, topology, receiving-card management and diagnostics
 
+## TCP request ordering
+
+Independent TCP commands can overlap by default. You can still send dependent
+commands in sequence on the same connection. For example, the NCP writer waits
+for each chunk's acknowledgement and stops on failure. To enforce one request
+at a time for every caller on a connection, use
+[`net.open(address, { serial: true })`](packages/net/README.md#request-ordering).
+Serial ports and native USB already run one operation at a time.
+
 ## Discover local controllers
 
 Use [@novastar/usb](packages/usb/README.md) for native USB and
