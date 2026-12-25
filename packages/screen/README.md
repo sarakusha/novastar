@@ -32,6 +32,11 @@ npm install @novastar/screen
 With Yarn, use `yarn add @novastar/screen`. To connect to a controller, also
 install the adapter for your connection type.
 
+Use one copy of `@novastar/codec` across the adapter, `@novastar/native` and
+`@novastar/screen`. Native methods are registered on that copy's `Session`
+prototype. If `ScreenConfigurator` reports a different codec or missing native
+methods, update the packages together and deduplicate the codec in your lockfile.
+
 ## Usage
 
 Pass an open session to `ScreenConfigurator`. The examples below use zero-based

@@ -1,9 +1,36 @@
+import { PassThrough } from 'stream';
+
 import { ErrorType, Session } from '@novastar/codec';
 import { TestModeEnum } from '@novastar/native/TestMode';
 
 import ScreenConfigurator, { AllPorts, AllScanBoards, AllSenders } from './ScreenConfigurator';
 import type { SessionAPI } from './Session';
 import type { LEDDisplayInfo } from './common';
+
+describe('codec compatibility', () => {
+  it('rejects both connections and sessions from a second codec before writing', () => {
+    jest.isolateModules(() => {
+      const other = jest.requireActual<typeof import('@novastar/codec')>('@novastar/codec');
+      const stream = new PassThrough();
+      const connection = new other.Connection(stream, { open: false });
+      try {
+        expect(() => new ScreenConfigurator(connection)).toThrow('@novastar/codec');
+        expect(() => new ScreenConfigurator(new other.Session(connection))).toThrow(
+          '@novastar/codec',
+        );
+        expect(stream.readableLength).toBe(0);
+      } finally {
+        stream.destroy();
+      }
+    });
+  });
+
+  it('reports missing native API registration when creating the configurator', () => {
+    const session = new Session({} as SessionAPI['connection']);
+    Object.defineProperty(session, 'SetGlobalBrightness', { value: undefined });
+    expect(() => new ScreenConfigurator(session)).toThrow('@novastar/native');
+  });
+});
 
 describe('screen write targets', () => {
   const values = { overall: 1, red: 2, green: 3, blue: 4, vRed: 5 };

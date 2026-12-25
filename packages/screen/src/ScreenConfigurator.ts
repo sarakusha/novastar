@@ -703,7 +703,18 @@ export default class ScreenConfigurator {
   constructor(session: SessionAPI);
 
   constructor(arg: SessionAPI | Connection<Duplex>) {
+    // Native methods extend the Session prototype of the codec they import.
+    // A second copy can also silently drop requests created by this copy.
+    const connection = 'connection' in arg ? arg.connection : arg;
+    if (connection && 'stream' in connection && !(connection instanceof Connection))
+      throw new TypeError(
+        'ScreenConfigurator and its connection must use the same copy of @novastar/codec',
+      );
     this.session = arg instanceof Connection ? new Session(arg) : arg;
+    if (this.session instanceof Session && typeof this.session.SetGlobalBrightness !== 'function')
+      throw new TypeError(
+        'Missing @novastar/native session methods. Check for duplicate copies of @novastar/codec',
+      );
   }
 
   /** Senders found by the last reload, indexed by device address. */
