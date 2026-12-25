@@ -155,6 +155,7 @@ export const uploadTaurusFile = async (options: TaurusFtpUploadOptions): Promise
     const dataSocket = connect(host, Number(passiveMatch[1]), timeout);
     let started = false;
     const dataClosed = new Promise<void>((resolve, reject) => {
+      socket.once('error', reject);
       socket.once('close', () => reject(new Error('Taurus FTP connection closed')));
       dataSocket.once('error', reject);
       dataSocket.once('close', () => {

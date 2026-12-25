@@ -145,6 +145,17 @@ describe('uploadTaurusFile', () => {
     expect(progress.mock.calls).toEqual([[0, payload.length]]);
   });
 
+  test('preserves the control socket error after an early success reply', async () => {
+    onStore = (socket, data) => {
+      data.allowHalfOpen = true;
+      data.once('data', () => socket.resetAndDestroy());
+      socket.write('150 Ready\r\n226 Stored\r\n');
+    };
+    const progress = jest.fn();
+    await expect(upload(progress)).rejects.toMatchObject({ code: 'ECONNRESET' });
+    expect(progress.mock.calls).toEqual([[0, payload.length]]);
+  });
+
   test('rejects a stalled data channel even with a success reply', async () => {
     onStore = (socket, data) => {
       data.allowHalfOpen = true;
