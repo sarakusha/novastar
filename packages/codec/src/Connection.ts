@@ -144,9 +144,9 @@ export default class Connection<S extends Duplex> extends TypedEmitter<Connectio
   }
 
   /**
-   * Decodes the request and sends the raw data to the stream after the previous operation
-   * completes, If the request `length` exceeds the `maxLength`, the request will be split into
-   * multiple requests and responses will be composed.
+   * Send a request, splitting it into chunks of up to `maxLength` bytes and combining replies.
+   * With `serial: true`, all chunks finish before the next send or trySend starts.
+   * Otherwise independent sends may overlap, including their broadcast delays.
    * @param req - request
    * @returns If the request is not broadcast, then a successful response to the request is
    * returned. If the response status is not successful or a timeout occurs, an exception is thrown.
@@ -160,36 +160,32 @@ export default class Connection<S extends Duplex> extends TypedEmitter<Connectio
   public send<Broadcast extends boolean>(req: Request<Broadcast>): Response<Broadcast>;
 
   public send(req: Request<boolean>): Promise<Packet | void> {
-    return new Promise<Packet | void>((resolve, reject) => {
-      // this.ready = this.ready.finally().then(() => {
-      const executeSend = () => {
-        const chunks = Request.makeChunks(req, this.getMaxLength(req));
-        series(chunks, (chunk) => this.sendImpl(chunk))
-          .then((results) => {
-            const responses = results.filter(notEmpty);
-            if (responses.length === 0) return resolve();
-            const [first] = responses;
-            if (responses.length === 1) return resolve(first);
-            const srcRaw = Packet.raw(first);
-            const total = Buffer.concat(responses.map((res) => res.data));
-            const result = new Packet(total.length + Packet.baseSize);
-            srcRaw.copy(Packet.raw(result));
-            // Object.entries(first.toJSON()).forEach(([name, value]) => {
-            //   if (name !== 'data') {
-            //     (result as Record<string, unknown>)[name] = value;
-            //   }
-            // });
-            result.length = total.length;
-            total.copy(result.data);
-            Packet.crc(result, true);
-            return resolve(result);
-          })
-          .catch(reject);
-      };
-      if (this.serial) this.ready = this.ready.finally().then(executeSend);
-      else executeSend();
-      // });
-    });
+    const execute = async () => {
+      const chunks = Request.makeChunks(req, this.getMaxLength(req));
+      const results = await series(chunks, (chunk) => this.sendImpl(chunk));
+      const responses = results.filter(notEmpty);
+      const [first] = responses;
+      if (responses.length <= 1) return first;
+
+      const total = Buffer.concat(responses.map((res) => res.data));
+      const result = new Packet(total.length + Packet.baseSize);
+      Packet.raw(first).copy(Packet.raw(result));
+      result.length = total.length;
+      total.copy(result.data);
+      Packet.crc(result, true);
+      return result;
+    };
+    return this.serial ? this.enqueue(execute) : execute();
+  }
+
+  private enqueue<T>(execute: () => Promise<T>): Promise<T> {
+    const result = this.ready.then(execute);
+    // Keep the error on the caller's promise. A failed operation must not stall the port.
+    this.ready = result.then(
+      () => undefined,
+      () => undefined,
+    );
+    return result;
   }
 
   /**
@@ -199,9 +195,7 @@ export default class Connection<S extends Duplex> extends TypedEmitter<Connectio
    * status of a response packet.
    */
   public trySend(req: Request): Promise<Packet | null> {
-    return new Promise<Packet | null>((resolve, reject) => {
-      this.ready = this.ready.finally().then(() => this.sendImpl(req, true).then(resolve, reject));
-    });
+    return this.enqueue(() => this.sendImpl(req, true));
   }
 
   protected sendImpl<Broadcast extends boolean, SkipErrors extends boolean = false>(

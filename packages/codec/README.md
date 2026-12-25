@@ -37,7 +37,7 @@ const socket = connect(5200, () => {
 
 // Serial port
 const port = new SerialPort('COM11', { baudRate: 115200 }, () => {
-  connection = new Connection(port);
+  connection = new Connection(port, { serial: true });
 })
 ```
 
