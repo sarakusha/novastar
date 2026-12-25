@@ -30,6 +30,27 @@ export interface ConnectionEvents {
 const debug = debugFactory('novastar:connection');
 const debugWrite = debugFactory('novastar:encoder');
 const BROADCAST_DELAY_MS = 50;
+const sequenceCount = 256;
+
+// NovaLCT 5.9.4, Nova.LCT.GigabitSystem.DataClass.dll, SystemAddress.
+// The low-level codec cannot depend on the generated native package.
+const broadcastSender = 0xff;
+const broadcastPort = 0xff;
+const broadcastCard = 0xffff;
+
+// Unlike NovaLCT's single outstanding request per connection, independent TCP
+// requests can overlap. A sequence number alone can match an earlier exchange.
+function matchesReply(req: Request, res: Packet): boolean {
+  return (
+    req.serno === res.serno &&
+    (req.destination === broadcastSender || req.destination === res.source) &&
+    req.deviceType === res.deviceType &&
+    (req.port === broadcastPort || req.port === res.port) &&
+    (req.rcvIndex === broadcastCard || req.rcvIndex === res.rcvIndex) &&
+    req.io === res.io &&
+    req.address === res.address
+  );
+}
 
 type Result<SkipErrors extends boolean = false> = SkipErrors extends false ? Packet : Packet | null;
 
@@ -116,7 +137,13 @@ export default class Connection<S extends Duplex> extends TypedEmitter<Connectio
    */
   public open(): void {
     if (this.connected) return;
-    const decoder = new NovastarDecoder();
+    const decoder = new NovastarDecoder(undefined, (header) =>
+      this.queue.some(
+        ([req]) =>
+          matchesReply(req, header) &&
+          header.length <= Math.max(this.getMaxLength(req), req.length),
+      ),
+    );
     this.decoder = decoder;
     decoder.on('data', this.listener);
     pump(this.stream, decoder, (err) => {
@@ -235,6 +262,15 @@ export default class Connection<S extends Duplex> extends TypedEmitter<Connectio
     if (this.decoder !== decoder || this.stream.destroyed)
       throw this.stream.errored ?? new ConnectionClosedError();
 
+    if (isNotBroadcast(req) && this.queue.some(([pending]) => pending.serno === req.serno)) {
+      if (this.queue.length >= sequenceCount)
+        throw new Error('All request sequence numbers are in use');
+      const reserved = new Set(this.queue.map(([pending]) => pending.serno));
+      const copy = new Request(req);
+      while (reserved.has(copy.serno)) copy.serno = (copy.serno + 1) % sequenceCount;
+      req = copy;
+    }
+
     Request.crc(req, true);
     const bytes = Buffer.from(Request.raw(req));
     debugWrite(`<<< [${req.serno}:${req.tag ?? ''}]`);
@@ -330,9 +366,9 @@ export default class Connection<S extends Duplex> extends TypedEmitter<Connectio
   }
 
   protected listener = (res: Packet): void => {
-    const [, resolve] = this.queue.find(([req]) => req.serno === res.serno) ?? [];
+    const [, resolve] = this.queue.find(([req]) => matchesReply(req, res)) ?? [];
     if (resolve) resolve(res);
-    else if (res.source !== 255 && res.ack !== ErrorType.Timeout) {
+    else if (res.source !== broadcastSender && res.ack !== ErrorType.Timeout) {
       debug(`Unknown package ${JSON.stringify(res)}`);
     }
   };

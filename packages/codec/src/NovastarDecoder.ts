@@ -18,7 +18,10 @@ export default class NovastarDecoder extends Transform {
 
   private last: Packet[] = [];
 
-  constructor(options?: TransformOptions) {
+  constructor(
+    options?: TransformOptions,
+    private readonly acceptsPartial?: (header: Packet) => boolean,
+  ) {
     super({
       ...options,
       readableObjectMode: true,
@@ -54,7 +57,18 @@ export default class NovastarDecoder extends Transform {
       if (frame.length < Packet.baseSize) return frame;
       const length = frame.readUInt16LE(lengthOffset);
       const total = length + Packet.baseSize;
-      if (frame.length < total) return frame;
+      if (frame.length < total) {
+        // A corrupt length must not hide subsequent responses. Only skip an
+        // impossible header. A valid split payload may itself contain frames.
+        if (
+          this.acceptsPartial &&
+          !this.acceptsPartial(new Packet(frame.subarray(0, Packet.baseSize)))
+        ) {
+          offset = start + 1;
+          continue;
+        }
+        return frame;
+      }
       const pkg = new Packet(frame.slice(0, total));
       if (Packet.crc(pkg) === pkg.crc) {
         if (pkg.destination === COMPUTER) {

@@ -71,6 +71,9 @@ the receiving card applied the value.
 With `serial: true`, each operation finishes before the next one starts.
 Independent TCP `send` calls can overlap, including during the broadcast delay.
 `trySend` calls remain sequential and return `null` on response timeout.
+Each connection has 256 sequence numbers for requests awaiting replies. If
+all are busy, a new request requiring a reply rejects before transmission.
+Broadcast writes do not reserve a sequence number.
 
 Use the same installed copy of `@novastar/codec` across all NovaStar packages.
 The native methods extend its `Session` prototype. When updating a locked install,
