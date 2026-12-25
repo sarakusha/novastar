@@ -99,7 +99,7 @@ export default class Connection<S extends Duplex> extends TypedEmitter<Connectio
 
   protected queue: WaitingRequest[] = [];
 
-  private readonly pending = new Set<(reason: Error) => void>();
+  readonly #pending = new Set<(reason: Error) => void>();
 
   private draining?: Promise<void>;
 
@@ -166,7 +166,7 @@ export default class Connection<S extends Duplex> extends TypedEmitter<Connectio
   private disconnect(reason: Error): void {
     if (!this.connected) return;
     this.connected = false;
-    for (const fail of this.pending) fail(reason);
+    for (const fail of this.#pending) fail(reason);
     this.decoder?.off('data', this.listener);
     this.stream.unpipe(this.decoder);
     this.decoder?.destroy();
@@ -292,13 +292,13 @@ export default class Connection<S extends Duplex> extends TypedEmitter<Connectio
       let timer: NodeJS.Timeout | undefined;
       const fail = (error: Error) => {
         clearTimeout(timer);
-        this.pending.delete(fail);
+        this.#pending.delete(fail);
         reject(error);
       };
-      this.pending.add(fail);
+      this.#pending.add(fail);
       this.write(bytes, decoder, () => {
         timer = setTimeout(() => {
-          this.pending.delete(fail);
+          this.#pending.delete(fail);
           if (this.stream.errored || this.stream.destroyed)
             reject(this.stream.errored ?? new ConnectionClosedError());
           else resolve();
@@ -342,7 +342,7 @@ export default class Connection<S extends Duplex> extends TypedEmitter<Connectio
       const complete = (): void => {
         clearTimeout(timer);
         this.queue = this.queue.filter(([, done]) => done !== resolveResponse);
-        this.pending.delete(fail);
+        this.#pending.delete(fail);
       };
       const fail = (reason: Error) => {
         complete();
@@ -360,7 +360,7 @@ export default class Connection<S extends Duplex> extends TypedEmitter<Connectio
         resolve(res);
       };
       timer = global.setTimeout(rejectTimeout, req.timeout ?? this.timeout);
-      this.pending.add(fail);
+      this.#pending.add(fail);
       this.queue.push([req, resolveResponse]);
     });
   }
