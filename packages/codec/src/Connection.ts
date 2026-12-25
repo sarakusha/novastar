@@ -129,6 +129,11 @@ export default class Connection<S extends Duplex> extends TypedEmitter<Connectio
     return this.connected;
   }
 
+  /** Whether complete requests run one at a time, including the wait for each reply. */
+  get isSerial(): boolean {
+    return this.serial;
+  }
+
   /**
    * Attach the response decoder and enable writes.
    * Emits {@link ConnectionEvents.open}

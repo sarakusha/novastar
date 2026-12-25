@@ -128,15 +128,24 @@ export class NetBinding extends TypedEmitter<NetBindingEvents> {
   }
 
   /**
-   * Connect to network device and open a new session
+   * Connect or reuse the session for this address. Requests may overlap by default.
+   * Close the session before changing its ordering mode.
    * @param address host(:port)?
+   * @param options.serial Wait for each operation before starting the next one.
+   * Omitting the option preserves the ordering of an existing session.
+   * @throws If the requested mode differs from the active session.
    */
-  open(address: string): NetSession {
+  open(address: string, { serial }: { serial?: boolean } = {}): NetSession {
     const [host, port] = parseAddress(address);
     const fullAddress = `${host}:${port}`;
-    if (this.sessions[fullAddress]) return this.sessions[fullAddress];
+    const existing = this.sessions[fullAddress];
+    if (existing) {
+      if (serial !== undefined && serial !== existing.connection.isSerial)
+        throw new Error(`Close ${fullAddress} before changing its request ordering`);
+      return existing;
+    }
     const socket = createConnection(port, host);
-    const connection = new Connection(socket, { open: false, timeout: TCP_TIMEOUT });
+    const connection = new Connection(socket, { open: false, timeout: TCP_TIMEOUT, serial });
     const session = new Session(connection);
     this.#sessions[fullAddress] = session;
     let reconnectRequired = true;

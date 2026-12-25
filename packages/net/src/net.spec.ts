@@ -1,4 +1,4 @@
-import { COMPUTER, IO, Packet } from '@novastar/codec';
+import { COMPUTER, IO, Packet, Request } from '@novastar/codec';
 import { Buffer } from 'buffer';
 import { once } from 'events';
 import * as fs from 'fs';
@@ -68,13 +68,36 @@ describe('LAN', () => {
     binding.release();
   });
 
+  test.each([true, false])('applies serial=%s per TCP session until closed', async (serial) => {
+    const socket = new Socket();
+    const replacement = new Socket();
+    jest.mocked(createConnection).mockReturnValueOnce(socket).mockReturnValueOnce(replacement);
+    const write = jest.spyOn(socket, 'write').mockReturnValue(true);
+    const binding = new NetBinding();
+    const session = binding.open('localhost', { serial });
+    expect(binding.open(`localhost:${TCP_PORT}`)).toBe(session);
+    expect(binding.open('localhost', { serial })).toBe(session);
+    expect(() => binding.open('localhost', { serial: !serial })).toThrow(/Close/);
+    socket.emit('connect');
+    const pending = Promise.allSettled([
+      session.connection.send(new Request(1)),
+      session.connection.trySend(new Request(1)),
+    ]);
+    await new Promise<void>((resolve) => setImmediate(resolve));
+    expect(write).toHaveBeenCalledTimes(serial ? 1 : 2);
+    binding.close('localhost');
+    expect((await pending).map((result) => result.status)).toEqual(['rejected', 'rejected']);
+    expect(binding.open('localhost').connection.isSerial).toBe(false);
+    binding.release();
+  });
+
   test('keeps the normal one-second retry for active sessions', async () => {
     jest.useFakeTimers();
     const socket = new Socket();
     jest.mocked(createConnection).mockReturnValueOnce(socket);
     const reconnect = jest.spyOn(socket, 'connect').mockReturnValue(socket);
     const binding = new NetBinding();
-    const first = binding.open('localhost');
+    const first = binding.open('localhost', { serial: true });
     socket.emit('close', true);
     await jest.advanceTimersByTimeAsync(999);
     expect(reconnect).not.toHaveBeenCalled();
@@ -83,6 +106,7 @@ describe('LAN', () => {
     socket.emit('connect');
     expect(first.isConnected).toBe(true);
     expect(binding.open('localhost')).toBe(first);
+    expect(first.connection.isSerial).toBe(true);
     binding.release();
   });
 

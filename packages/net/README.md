@@ -36,3 +36,18 @@ await session.connection.send(writeReq);
 // Close all network sessions, including connections in progress and pending retries
 net.release();
 ```
+
+Independent TCP requests can overlap by default. To run one complete request
+at a time on a controller, choose serial ordering when opening its session.
+
+```ts
+const session = net.open('192.0.2.10', { serial: true });
+// Both send and trySend wait for the preceding operation on this connection.
+console.log(session.connection.isSerial); // true
+```
+
+Reopening the same address without options returns the current session.
+Automatic reconnects preserve its mode. A conflicting explicit option throws.
+Call `net.close(address)` before opening that address in another mode.
+For multi-step operations, await and check each response before issuing the
+next command. A queue alone cannot cancel later operations after a failed step.
