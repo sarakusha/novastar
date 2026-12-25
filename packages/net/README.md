@@ -68,3 +68,20 @@ and the second block is never submitted. With `trySend`, check for `null` and
 inspect `reply.ack` yourself. A write with `broadcast: true` only waits for
 transport completion. Keep the controller reserved for the whole operation
 when other callers must stay out between steps.
+
+### Comparison with NovaLCT 5.9.4
+
+The closest match to the NovaLCT communication loop is `serial: true`.
+On a given connection the loop waits for an expected reply before sending
+the next request. With no reply expected it proceeds without a fixed 50 ms
+pause. See `Nova.IO.Port.NotExclusiveCommProcessorBase.dll`,
+`NotExclusiveCommProcessorBase.commThreadFunSendRequest` and `WaitDataLength`.
+Group addressing is independent of that choice. NovaLCT requests a reply for
+overall brightness in `Nova.LCT.GigabitSystem.DisplayAdjustment.dll`,
+`UC_MannualAdjust.SendBrightnessData`.
+
+<!-- cspell:ignore Mannual GMIB -->
+
+GMIB keeps the default parallel TCP mode for smooth brightness changes.
+It can send the next value while previous acknowledgements are pending.
+Each reply is still checked against its own request.
