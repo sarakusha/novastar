@@ -52,7 +52,17 @@ import { exportOscfg, saveReceivingCardConfig, type OscfgExportResult } from '@n
 const snapshot = await configurator.readReceivingCardConfig(target);
 saveReceivingCardConfig('cabinet.rcfgx', snapshot);
 const collected: ReadonlyMap<number, Buffer> = snapshot.registers;
-const diagnostic = await configurator.diagnoseScreen({ receivingCards: [target] });
+const diagnostic = await configurator.diagnoseScreen({ receivingCards: [target], model: true });
+const model = diagnostic.senders[0].receivingCards[0].model;
+if (model?.outcome === 'ok') {
+  const id: number = model.value.modelId;
+  const models: readonly import('@novastar/screen').ReceivingCardModel[] = model.value.models;
+  const gamma: boolean | undefined = models[0]?.supportsGammaTable;
+  const hardware = model.value.hardwareId;
+  if (hardware?.outcome === 'ok') {
+    const hardwareId: number = hardware.value;
+  }
+}
 import { analyzeScreenDiagnostics, type ScreenDiagnosticsSummary } from '@novastar/screen';
 const summary: ScreenDiagnosticsSummary = analyzeScreenDiagnostics(diagnostic);
 const compared = await configurator.diagnoseScreen({ previous: diagnostic, bitErrors: true });

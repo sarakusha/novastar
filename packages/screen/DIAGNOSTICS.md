@@ -1,4 +1,4 @@
-<!-- cspell:ignore Scaner Refrsh -->
+<!-- cspell:ignore Scaner Refrsh Modle Bord -->
 
 # Screen diagnostics
 
@@ -118,6 +118,32 @@ The function includes the sender of every requested receiving card and deduplica
 
 A valid reply establishes communication at the probed address. The screen's visual output and cabinet placement require separate evidence. A timeout alone cannot identify the cause. Invalid or wildcard targets reject before any requests. A transport failure such as a closed connection rejects the call.
 
+## Receiving-card models
+
+Pass `model: true` to `diagnoseReceivingCard` or `diagnoseScreen` on a controller or an open
+session. By default, both skip model reads. Each valid status reply enables one addressed
+read of the 16-bit model ID. A timeout, negative ACK or invalid length on this read appears
+in `card.model` alongside the original status and any Ethernet counter result.
+
+```ts
+const target = { sender: 0, port: 0, receivingCard: 0 };
+const { model } = await controller.diagnoseReceivingCard(target, { model: true });
+if (model?.outcome === 'ok') {
+  const { modelId, models, hardwareId } = model.value;
+  console.log(modelId.toString(16), models.map((candidate) => candidate.name));
+  if (hardwareId) console.log(hardwareId);
+}
+```
+
+For example, `0x4508` identifies A5S. ID `0x4301` returns MRV330Q-X, MRV332-X and MRV336
+in catalog order. An unknown ID still produces `ok` with the original ID and an empty
+`models` array. The capability flags on each candidate describe its NovaLCT catalog entry.
+
+When multiple candidates share an ID and at least one specifies a hardware ID, diagnostics
+read one extra byte from the same receiver. For `0x4106`, byte `0x50` selects MRV412-N and
+`0x51` selects MRV416-N. A failed read, an `unavailable` marker or an unmatched hardware ID
+keeps the full candidate list. Inspect `model.value.hardwareId` for the separate outcome.
+
 ## Port summary and comparison
 
 Request `summary: true` for one scan. Pass `previous` from the same connection and unchanged
@@ -204,5 +230,11 @@ remained reachable throughout the test.
 ## NovaLCT reference
 
 The sender, receiving-card and count requests use `TGProtocolParser.ReadControllerModelId`, `ReadAllStatus`, `ReadScanerCountOfSenderCard` and `WriteSenderCardToGetScanerCount` from [Nova.Equipment.Protocol.TGProtocol.dll](../native/dll/Nova.Equipment.Protocol.TGProtocol.dll).
+
+NovaLCT 5.9.4 uses `TGProtocolParser.ReadScanCardModle` and `ParseScanCardModle` in the same
+protocol assembly. Model names and capabilities come from
+[ScanBordInfo.xml](../native/dll/ScanBordInfo.xml). The additional hardware read follows
+`Nova.LCT.GigabitSystem.Monitor.HWStatusMonitor.ReadScanBordHardWareID` and
+`ReadHWAllStatusCompleteRequest` in `Nova.LCT.GigabitSystem.HWStatusMonitor.dll`.
 
 NovaLCT.exe 5.4.2101.2901 uses `Nova.GigabitController.FormMain.timerRefrshScanCard_Tick`, `WriteSenderCardToGetScanerCount`, `ReadScanerCountOfSenderCard` and `RequestComplete2` for its recurring count of sender 0. This API performs one measurement per explicitly selected sender and leaves the count table available to subsequent reads. The count reply uses state 2 for a ready table and three-byte records with a port state and a little-endian count. A port state of 0 skips the record and 255 ends the table.

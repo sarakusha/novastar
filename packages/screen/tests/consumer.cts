@@ -31,7 +31,13 @@ const direct: Promise<void> = screen.applyReceivingCardConfig(session, target, c
 const topology: Buffer = screen.encodeScreenConfig(screen.loadScreenConfig('screen.scr'));
 
 async function readAndSaveCard() {
-  const report = await configurator.diagnoseScreen({ summary: true });
+  const report = await configurator.diagnoseScreen({ summary: true, model: true });
+  const { model } = await screen.diagnoseReceivingCard(session, target, { model: true });
+  if (model?.outcome === 'ok') {
+    const info: screen.ReceivingCardIdentification = model.value;
+    const models: readonly screen.ReceivingCardModel[] = info.models;
+    const names: string[] = models.map((candidate) => candidate.name);
+  }
   const ports: readonly screen.PortDiagnostics[] = screen.analyzeScreenDiagnostics(report).ports;
   const snapshot = await screen.readReceivingCardConfig(session, target);
   screen.saveReceivingCardConfig('cabinet.rcfgx', snapshot);

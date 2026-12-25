@@ -67,7 +67,8 @@ try {
 `reload()` starts by broadcasting `SetSortOrder`, which can renumber senders.
 
 A cabinet in the layout may be offline. `diagnoseScreen()` checks which cards
-respond. See [Screen diagnostics](./DIAGNOSTICS.md) for Ethernet error counters,
+respond. Use `diagnoseScreen({ model: true })` to identify responding cards.
+See [Screen diagnostics](./DIAGNOSTICS.md) for Ethernet error counters,
 cabinet coordinates and test patterns.
 
 ### USB

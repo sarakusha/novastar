@@ -36,6 +36,177 @@ function transport() {
   return { session, trySend, requests };
 }
 
+describe('receiving card model diagnostics', () => {
+  const target = { sender: 2, port: 4, receivingCard: 300 };
+  const status = reply(Buffer.alloc(82));
+  const sharedId = reply(Buffer.from([0x06, 0x41]));
+
+  it('reads one little-endian model ID at the selected address only when requested', async () => {
+    const { session, trySend, requests } = transport();
+    trySend
+      .mockResolvedValueOnce(status)
+      .mockResolvedValueOnce(status)
+      .mockResolvedValueOnce(reply(Buffer.from([0x08, 0x45])));
+    const controller = new ScreenConfigurator(session);
+    expect(await controller.diagnoseReceivingCard(target)).not.toHaveProperty('model');
+    const card = await controller.diagnoseReceivingCard(target, { model: true });
+    expect(card.model).toEqual({
+      outcome: 'ok',
+      value: {
+        modelId: 0x4508,
+        models: [
+          {
+            modelId: 0x4508,
+            name: 'A5S',
+            supportsFontLibrary: true,
+            supportsGammaTable: true,
+            supportsFunctionTable: true,
+          },
+        ],
+      },
+    });
+    expect(requests()).toMatchObject([
+      { address: 0x0a00_0000, length: 82 },
+      { address: 0x0a00_0000, length: 82 },
+      {
+        address: 0,
+        length: 2,
+        destination: 2,
+        port: 4,
+        receivingCard: 300,
+        deviceType: DeviceType.ReceivingCard,
+        io: IO.Read,
+        broadcast: false,
+      },
+    ]);
+  });
+
+  it('keeps all matches and unknown IDs without extra reads, skipping unreachable cards', async () => {
+    const { session, trySend, requests } = transport();
+    trySend
+      .mockResolvedValueOnce(reply(Buffer.alloc(2)))
+      .mockResolvedValueOnce(status)
+      .mockResolvedValueOnce(reply(Buffer.from([0x01, 0x43])))
+      .mockResolvedValueOnce(status)
+      .mockResolvedValueOnce(reply(Buffer.from([0xff, 0xff])))
+      .mockResolvedValueOnce(null);
+    const report = await new ScreenConfigurator(session).diagnoseScreen({
+      receivingCards: [target, { ...target, port: 5 }, { ...target, port: 6 }, target],
+      model: true,
+    });
+    const [shared, unknown, missing] = report.senders[0].receivingCards;
+    expect(shared.model).toEqual({
+      outcome: 'ok',
+      value: {
+        modelId: 0x4301,
+        models: ['MRV330Q-X', 'MRV332-X', 'MRV336'].map((name) => ({
+          modelId: 0x4301,
+          name,
+          supportsFontLibrary: false,
+          supportsGammaTable: false,
+          supportsFunctionTable: true,
+        })),
+      },
+    });
+    expect(unknown.model).toEqual({ outcome: 'ok', value: { modelId: 0xffff, models: [] } });
+    expect(missing).not.toHaveProperty('model');
+    expect(requests()).toHaveLength(6);
+  });
+
+  it.each([
+    [null, { outcome: 'timeout' }],
+    [
+      reply(Buffer.from([8, 0x45]), ErrorType.UnknownCommand),
+      { outcome: 'negative-ack', ack: ErrorType.UnknownCommand },
+    ],
+    [reply(Buffer.from([8])), { outcome: 'invalid-response', expectedBytes: 2, actualBytes: 1 }],
+  ] as const)(
+    'preserves status and counter on a failed model probe (%#)',
+    async (response, expected) => {
+      const { session, trySend } = transport();
+      trySend
+        .mockResolvedValueOnce(status)
+        .mockResolvedValueOnce(reply(Buffer.from([5, 1, 0])))
+        .mockResolvedValueOnce(response);
+      const card = await diagnoseReceivingCard(session, target, { bitErrors: true, model: true });
+      expect(card).toMatchObject({
+        status: { outcome: 'ok' },
+        bitErrors: { outcome: 'ok', value: 1 },
+        model: expected,
+      });
+      expect(trySend).toHaveBeenCalledTimes(3);
+    },
+  );
+
+  it.each([
+    [0x50, 0, 'MRV412-N'],
+    [0x51, 1, 'MRV416-N'],
+  ] as const)(
+    'uses the low nibble of hardware byte %i for a shared ID',
+    async (byte, hardwareId, name) => {
+      const { session, trySend, requests } = transport();
+      trySend
+        .mockResolvedValueOnce(status)
+        .mockResolvedValueOnce(sharedId)
+        .mockResolvedValueOnce(reply(Buffer.from([byte])));
+      const card = await diagnoseReceivingCard(session, target, { model: true });
+      expect(card.model).toMatchObject({
+        outcome: 'ok',
+        value: {
+          modelId: 0x4106,
+          hardwareId: { outcome: 'ok', value: hardwareId },
+          models: [{ modelId: 0x4106, name, hardwareId }],
+        },
+      });
+      expect(requests()).toMatchObject([
+        { address: 0x0a00_0000, length: 82 },
+        { address: 0, length: 2 },
+        {
+          address: 0x0200_0509,
+          length: 1,
+          destination: 2,
+          port: 4,
+          receivingCard: 300,
+          deviceType: DeviceType.ReceivingCard,
+          io: IO.Read,
+          broadcast: false,
+        },
+      ]);
+      expect(trySend.mock.calls[2][0].timeout).toBe(3000);
+    },
+  );
+
+  it.each([
+    [null, { outcome: 'timeout' }],
+    [
+      reply(Buffer.from([0x50]), ErrorType.UnknownCommand),
+      { outcome: 'negative-ack', ack: ErrorType.UnknownCommand },
+    ],
+    [reply(), { outcome: 'invalid-response', expectedBytes: 1, actualBytes: 0 }],
+    [reply(Buffer.from([0x41])), { outcome: 'unavailable', marker: 0x41 }],
+    [reply(Buffer.from([0x5f])), { outcome: 'ok', value: 15 }],
+  ] as const)(
+    'preserves all candidates when the hardware probe cannot resolve the ID (%#)',
+    async (response, hardwareId) => {
+      const { session, trySend } = transport();
+      trySend
+        .mockResolvedValueOnce(status)
+        .mockResolvedValueOnce(sharedId)
+        .mockResolvedValueOnce(response);
+      const card = await diagnoseReceivingCard(session, target, { model: true });
+      expect(card.model).toMatchObject({
+        outcome: 'ok',
+        value: {
+          modelId: 0x4106,
+          hardwareId,
+          models: [{ name: 'MRV-N' }, { name: 'MRV412-N' }, { name: 'MRV416-N' }],
+        },
+      });
+      expect(trySend).toHaveBeenCalledTimes(3);
+    },
+  );
+});
+
 describe('receiving card Ethernet diagnostics', () => {
   const target = { sender: 2, port: 4, receivingCard: 300 };
   const status = reply(Buffer.alloc(82));

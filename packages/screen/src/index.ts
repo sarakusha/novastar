@@ -48,6 +48,7 @@ export type {
   DiagnosticProbe,
   ReceivingCardDiagnosticsOptions,
   ReceivingCardDiagnostic,
+  ReceivingCardIdentification,
   ReceiverCountDiagnostic,
   ReceiverCountStatus,
   ReceiverPortCount,
@@ -72,6 +73,7 @@ export { AudioControlModeEnum } from '@novastar/native/AudioControlMode';
 export { DviSelectModeEnum } from '@novastar/native/DviSelectMode';
 export { HDEnableModeEnum } from '@novastar/native/HDEnableMode';
 export { VedioSelectModeEnum } from '@novastar/native/VedioSelectMode';
+export type { ReceivingCardModel } from '@novastar/native/ReceivingCardModels';
 export type { SenderModulationInfo } from '@novastar/native/SenderModulationInfo';
 export type { SenderRedundancyInfo } from '@novastar/native/SenderRedundancyInfo';
 export { ScanBoardConnectTypeEnum } from '@novastar/native/ScanBoardConnectType';

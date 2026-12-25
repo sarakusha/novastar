@@ -1,12 +1,19 @@
-// cspell:ignore Scaner
-import { delay, ErrorType, type Packet } from '@novastar/codec';
+// cspell:ignore Scaner Modle Bord SAVEPARAMS
+import { delay, DeviceType, ErrorType, type Packet, Request } from '@novastar/codec';
 import AddressMapping from '@novastar/native/AddressMapping';
+import AddressMappingScanner from '@novastar/native/AddressMappingScanner';
 import '@novastar/native/api/ReadAllStatus';
 import '@novastar/native/api/ReadBitErrorRateData';
 import '@novastar/native/api/WriteBitErrorRateClearData';
 import '@novastar/native/api/ReadControllerModelId';
+import '@novastar/native/api/ReadScanCardModle';
 import '@novastar/native/api/ReadScanerCountOfSenderCard';
 import '@novastar/native/api/WriteSenderCardToGetScanerCount';
+import CommandTimeOut from '@novastar/native/CommandTimeOut';
+import {
+  getReceivingCardModelInfo,
+  type ReceivingCardModel,
+} from '@novastar/native/ReceivingCardModels';
 
 import { HWStatus } from './HWStatus';
 import {
@@ -30,6 +37,8 @@ export type DiagnosticProbe<T> =
 export interface ReceivingCardDiagnosticsOptions {
   /** Also read the Ethernet bit error counter after a valid status reply. Default false. */
   readonly bitErrors?: boolean;
+  /** Read the model ID after a valid status reply and, for shared IDs with hardware variants, the hardware ID. Default false. */
+  readonly model?: boolean;
 }
 
 /** An unrecognized marker is not a measurement, even when both counter bytes are zero. */
@@ -52,12 +61,25 @@ export interface ScreenDiagnosticsOptions extends ReceivingCardDiagnosticsOption
   readonly receiverCounts?: 'read' | 'refresh';
 }
 
+/** Model ID and catalog matches for one responding receiver. */
+export interface ReceivingCardIdentification {
+  /** Unsigned 16-bit model ID read from the receiving card. */
+  readonly modelId: number;
+  /** All matching NovaLCT models in XML order. Empty for an unknown ID. */
+  readonly models: readonly ReceivingCardModel[];
+  /** Optional four-bit hardware ID probe. An unavailable result includes the raw register byte. */
+  readonly hardwareId?:
+    DiagnosticProbe<number> | { readonly outcome: 'unavailable'; readonly marker: number };
+}
+
 export interface ReceivingCardDiagnostic {
   readonly target: Readonly<ReceivingCardTarget>;
   /** A successful reply carries monitor telemetry. Sensor readings have individual validity flags. */
   readonly status: DiagnosticProbe<ReturnType<HWStatus['toJSON']>>;
   /** Raw 16-bit count, omitted if not requested or if the status probe failed. */
   readonly bitErrors?: BitErrorProbe;
+  /** Optional model probe, omitted unless requested and the status reply was valid. */
+  readonly model?: DiagnosticProbe<ReceivingCardIdentification>;
 }
 
 /** Receiver total reported by a sender for one zero-based output port. */
@@ -127,17 +149,69 @@ function readBitErrors(reply: Packet | null): BitErrorProbe {
   return { outcome: 'ok', value: data.readUInt16LE(1) };
 }
 
+// NovaLCT 5.9.4, Nova.LCT.GigabitSystem.HWStatusMonitor.dll,
+// Nova.LCT.GigabitSystem.Monitor.HWStatusMonitor.ReadScanBordHardWareID and ReadHWAllStatusCompleteRequest.
+const hardwareIdMarker = 0x50;
+const hardwareIdMarkerMask = 0xf0;
+const hardwareIdValueMask = 0x0f;
+
+async function readHardwareId(
+  session: SessionAPI,
+  { sender, port, receivingCard }: ReceivingCardTarget,
+): Promise<NonNullable<ReceivingCardIdentification['hardwareId']>> {
+  const length = AddressMappingScanner.Scanner_HardwareIDAddr_length;
+  const request = new Request(length, 'ReadScanBordHardWareID');
+  request.destination = sender;
+  request.deviceType = DeviceType.ReceivingCard;
+  request.port = port;
+  request.rcvIndex = receivingCard;
+  request.address = AddressMappingScanner.Scanner_HardwareIDAddr;
+  request.timeout = CommandTimeOut.SENDER_SAVEPARAMS_TIMEOUT;
+  const probe = readProbe(await session.connection.trySend(request), length, (data) => data[0]);
+  if (probe.outcome !== 'ok') return probe;
+  const { value: marker } = probe;
+  if ((marker & hardwareIdMarkerMask) !== hardwareIdMarker)
+    return { outcome: 'unavailable', marker };
+  return { outcome: 'ok', value: marker & hardwareIdValueMask };
+}
+
+async function readReceivingCardModel(
+  session: SessionAPI,
+  target: ReceivingCardTarget,
+): Promise<DiagnosticProbe<ReceivingCardIdentification>> {
+  const { sender, port, receivingCard } = target;
+  const probe = readProbe(
+    await session.tryReadScanCardModle(sender, port, receivingCard),
+    AddressMapping.ScanCardModleOccupancy,
+    (data) => data.readUInt16LE(),
+  );
+  if (probe.outcome !== 'ok') return probe;
+  const modelId = probe.value;
+  const candidates = getReceivingCardModelInfo(modelId);
+  if (candidates.length < 2 || !candidates.some((model) => model.hardwareId !== undefined))
+    return { outcome: 'ok', value: { modelId, models: candidates } };
+  const hardwareId = await readHardwareId(session, target);
+  const models =
+    hardwareId.outcome === 'ok' ? getReceivingCardModelInfo(modelId, hardwareId.value) : candidates;
+  return { outcome: 'ok', value: { modelId, models, hardwareId } };
+}
+
 /**
  * Read one zero-based physical receiver's status without probing the sender or loading a layout.
- * Set bitErrors to also read its Ethernet counter after a successful status probe. A missing or
- * invalid counter does not invalidate telemetry. Neither read starts or clears a measurement.
+ * After a valid status reply, bitErrors reads the Ethernet counter and model reads the 16-bit
+ * model ID. Both default to false. Each optional read has its own outcome and preserves telemetry.
+ * A shared model ID with hardware variants triggers a second addressed read. If that read fails
+ * or no hardware ID matches, the result keeps every candidate and its catalog capability flags.
+ * @see NovaLCT 5.9.4, Nova.Equipment.Protocol.TGProtocol.dll — TGProtocolParser.ReadScanCardModle and ParseScanCardModle
+ * @see Nova.LCT.GigabitSystem.HWStatusMonitor.dll — Nova.LCT.GigabitSystem.Monitor.HWStatusMonitor.ReadScanBordHardWareID and ReadHWAllStatusCompleteRequest
+ * @see packages/native/dll/ScanBordInfo.xml
  * @see NovaLCT 5.9.4, Nova.Equipment.Protocol.TGProtocol.dll — TGProtocolParser.ReadAllStatus, ReadBitErrorRateData and ParseBitErrorRateData
  * @see Nova.LCT.GigabitSystem.UI.BitErrorRateDetection.dll — Form_BitErrorRateMain.ReadErrorBitNum
  */
 export async function diagnoseReceivingCard(
   session: SessionAPI,
   target: ReceivingCardTarget,
-  { bitErrors = false }: ReceivingCardDiagnosticsOptions = {},
+  { bitErrors = false, model = false }: ReceivingCardDiagnosticsOptions = {},
 ): Promise<ReceivingCardDiagnostic> {
   const selected = { ...target };
   assertReceivingCardTarget(selected);
@@ -147,9 +221,16 @@ export async function diagnoseReceivingCard(
     AddressMapping.Scanner_AllMonitorDataOccupancy,
     (data) => new HWStatus(data).toJSON(),
   );
-  if (!bitErrors || status.outcome !== 'ok') return { target: selected, status };
-  const counter = await session.tryReadBitErrorRateData(sender, port, receivingCard);
-  return { target: selected, status, bitErrors: readBitErrors(counter) };
+  const result = { target: selected, status };
+  if (status.outcome !== 'ok') return result;
+  const counter = bitErrors
+    ? readBitErrors(await session.tryReadBitErrorRateData(sender, port, receivingCard))
+    : undefined;
+  return {
+    ...result,
+    ...(counter && { bitErrors: counter }),
+    ...(model && { model: await readReceivingCardModel(session, selected) }),
+  };
 }
 
 /**
@@ -225,6 +306,8 @@ async function diagnoseReceiverCounts(
  * such as a closed connection reject the operation. Only receiverCounts: 'refresh' writes, to
  * start a volatile measurement on an addressed sender. Counts carry no cabinet mapping.
  * Set bitErrors to read Ethernet error counters on responding cards, without clearing them.
+ * Set model to read receiving-card model IDs and resolve shared IDs with a hardware ID when
+ * available. Default false. See {@link diagnoseReceivingCard} for the individual probe results.
  * Set summary to include per-port observations or pass previous to compare two scans.
  * @see NovaLCT 5.9.4, Nova.Equipment.Protocol.TGProtocol.dll — TGProtocolParser.ReadControllerModelId, ReadAllStatus and ParseBitErrorRateData
  * @see NovaLCT.exe — Nova.GigabitController.FormMain.WriteSenderCardToGetScanerCount, ReadScanerCountOfSenderCard, RequestComplete2
@@ -236,6 +319,7 @@ export async function diagnoseScreen(
     receivingCards = [],
     receiverCounts,
     bitErrors,
+    model,
     summary,
     previous,
   }: ScreenDiagnosticsOptions = {},
@@ -269,7 +353,7 @@ export async function diagnoseScreen(
     );
     const cardResults: ReceivingCardDiagnostic[] = [];
     for (const target of cards.values()) {
-      cardResults.push(await diagnoseReceivingCard(session, target, { bitErrors }));
+      cardResults.push(await diagnoseReceivingCard(session, target, { bitErrors, model }));
     }
     const entry = { sender, controller, receivingCards: cardResults };
     if (receiverCounts)

@@ -355,7 +355,8 @@ export default class ScreenConfigurator {
 
   /**
    * Read status for one zero-based receiver. Set bitErrors to include its Ethernet counter.
-   * Does not load the layout, probe the sender or clear the counter.
+   * Set model to include the model ID and probe the hardware ID for shared IDs with variants.
+   * Both options default to false. The reads preserve the counter and skip sender discovery.
    * @see NovaLCT 5.9.4, Nova.Equipment.Protocol.TGProtocol.dll — TGProtocolParser.ReadAllStatus and ParseBitErrorRateData
    */
   diagnoseReceivingCard(
@@ -388,6 +389,7 @@ export default class ScreenConfigurator {
    * Explicit targets work without loading a topology. Only receiverCounts: 'refresh' starts a
    * measurement on the sender. Each physical address has its own outcome in the returned report.
    * Set bitErrors to include counters on responding receivers. The counters are never reset.
+   * Set model to identify responding cards, including hardware variants for shared model IDs.
    * Set summary to include per-port observations. Pass previous to compare scans of the same
    * wiring. Neither option sends extra requests or starts a measurement.
    * @see NovaLCT 5.9.4, Nova.Equipment.Protocol.TGProtocol.dll — TGProtocolParser.ReadControllerModelId, ReadAllStatus and ParseBitErrorRateData
