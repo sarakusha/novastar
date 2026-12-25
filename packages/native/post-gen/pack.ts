@@ -26,6 +26,7 @@ import {
   makeValidSourceFile,
   saveSourceFile,
   withDefaultKey,
+  writeGeneratedFile,
 } from './common';
 import makeTransformer from './transformer';
 
@@ -204,21 +205,24 @@ const updateBufferInitializer = (
   return prop;
 };
 
-const writes = files
-  .filter(filename => path.basename(filename) !== 'AddressMapping.ts')
-  .flatMap(sourceName => {
-    const source = program.getSourceFile(sourceName);
-    if (!source) throw new Error(`Missing TypeScript source: ${sourceName}`);
-    const transformer = makeTransformer(updateWithDefault, prop =>
-      updateBufferInitializer(prop, source)
-    );
-    const result = ts.transform(source, [transformer], config);
-    if (result.diagnostics?.length) {
-      const messages = result.diagnostics.map(d => ts.flattenDiagnosticMessageText(d.messageText, '\n'));
-      throw new Error(`Error transforming ${sourceName}: ${messages.join('\n')}`);
-    }
-    return result.transformed.map(saveSourceFile);
-  });
+const writes = files.flatMap(sourceName => {
+  const source = program.getSourceFile(sourceName);
+  if (!source) throw new Error(`Missing TypeScript source: ${sourceName}`);
+  // Keep the hexadecimal address comments aligned as emitted by the C# generator.
+  if (path.basename(sourceName) === 'AddressMapping.ts') {
+    writeGeneratedFile(sourceName, source.text);
+    return [];
+  }
+  const transformer = makeTransformer(updateWithDefault, prop =>
+    updateBufferInitializer(prop, source)
+  );
+  const result = ts.transform(source, [transformer], config);
+  if (result.diagnostics?.length) {
+    const messages = result.diagnostics.map(d => ts.flattenDiagnosticMessageText(d.messageText, '\n'));
+    throw new Error(`Error transforming ${sourceName}: ${messages.join('\n')}`);
+  }
+  return result.transformed.map(saveSourceFile);
+});
 
 // console.log(Object.keys(typesStatements));
 const stats = Object.values(typesStatements);
@@ -240,15 +244,14 @@ stats.unshift(
   )
 );
 
-if (stats.length) {
-  ts.addSyntheticLeadingComment(
-    stats[0],
-    ts.SyntaxKind.MultiLineCommentTrivia,
-    ' Automatically generated ',
-    true
-  );
-}
-
+// The staging file is moved to lib/common/types.ts after lint.
+const packSource = path.relative('lib/common', __filename).split(path.sep).join('/');
+ts.addSyntheticLeadingComment(
+  stats[0],
+  ts.SyntaxKind.SingleLineCommentTrivia,
+  ` Source: ${packSource} (shared codecs extracted from ../../generated/)`,
+  true
+);
 const typesPath = path.resolve(process.argv[3]);
 const types = makeValidSourceFile(typesPath, stats);
 Promise.all([...writes, saveSourceFile(types)]).catch(error => {

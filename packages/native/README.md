@@ -232,6 +232,13 @@ pnpm run generate
 
 This runs the C# converter, splits the API into request factories, packs shared codecs and runs ESLint before replacing `generated/` and `lib/common/types.ts`. Unsupported methods are listed by name and have a throwing stub in `generated/Session.ts`.
 
+Each generated file lists its inputs using paths relative to that file. For C#
+declarations, the header links to the assembly and the one-based line of the
+original identifier. Run `pnpm run decompile` to recreate the local C# files.
+On model fields, `/* #123 */` refers to line 123 in that C# file. Fields restored
+from a legacy snapshot include its path and line number.
+For indexes assembled by the generator, the source points to the code that builds the index.
+
 The generator keeps previously published requests and XML fields from the C#
 snapshots in `src/legacy/` when their declarations are missing from the current
 DLLs. It marks those request factories and session methods with `@deprecated`.

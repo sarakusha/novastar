@@ -18,7 +18,7 @@ namespace gen
 
             var names = new HashSet<string>(StringComparer.Ordinal);
             using StreamWriter file = new(Path.Join(outDir, "ReceivingCardModels.ts"));
-            file.WriteLine("// Automatically generated from NovaLCT 5.9.4, ../dll/ScanBordInfo.xml");
+            file.WriteLine($"// Source: {SourcePath(outDir, path)} (NovaLCT 5.9.4)");
             file.WriteLine("import { createReceivingCardCatalog } from '../lib/receivingCardCatalog';");
             file.WriteLine("export type { ReceivingCardModel } from '../lib/receivingCardCatalog';");
             file.WriteLine("const catalog = createReceivingCardCatalog([");

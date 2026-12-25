@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -17,30 +18,50 @@ namespace gen
     {
         private static readonly Func<string, string> Common = path => $"common.{path}";
 
+        private static string SourcePath(string outDir, string path) =>
+            Path.GetRelativePath(outDir, path).Replace('\\', '/');
+
+        private static int SourceLine(SyntaxToken identifier) =>
+            identifier.GetLocation().GetLineSpan().StartLinePosition.Line + 1;
+
+        private static string SourceLocation(string outDir, SyntaxToken identifier) =>
+            $"{SourcePath(outDir, identifier.SyntaxTree.FilePath)}:{SourceLine(identifier)}";
+
+        // Export indexes point to the generator call that assembles them.
+        private static void WriteGeneratorSource(StreamWriter file, string outDir,
+            [CallerFilePath] string path = "", [CallerLineNumber] int line = 0)
+        {
+            file.WriteLine($"// Source: {SourcePath(outDir, path)}:{line}");
+        }
+
+        private static void WriteTypeSource(StreamWriter file, string outDir, BaseTypeDeclarationSyntax node)
+        {
+            file.WriteLine($"// Source: {SourceLocation(outDir, node.Identifier)} ({node.Identifier.ValueText})");
+        }
+
         private static ICollection<(string line, string comment)> GetLocationComment(string outDir,
             BaseTypeDeclarationSyntax declaration, params string[] comments)
         {
-            var lineSpan = declaration.Identifier.GetLocation().GetLineSpan();
             var list = new List<(string line, string comment)>
             {
                 ("/**", null),
             };
             list.AddRange(comments.Select(comment => ($" * {comment}", (string)null)));
-            list.Add(
-                ($" * @see Automatically generated from {Path.GetRelativePath(outDir, lineSpan.Path)}:{lineSpan.StartLinePosition.Line + 1}",
-                    null));
+            list.Add(($" * @see {SourceLocation(outDir, declaration.Identifier)}", null));
 
             list.Add((" */\n", null));
             return list;
         }
 
-        private static string GetName(MemberDeclarationSyntax member) =>
+        private static SyntaxToken GetIdentifier(MemberDeclarationSyntax member) =>
             member switch
             {
-                FieldDeclarationSyntax field => field.Declaration.Variables.First().Identifier.ValueText,
-                PropertyDeclarationSyntax props => props.Identifier.ValueText,
+                FieldDeclarationSyntax field => field.Declaration.Variables.First().Identifier,
+                PropertyDeclarationSyntax props => props.Identifier,
                 _ => throw new ArgumentException("Invalid Type")
             };
+
+        private static string GetName(MemberDeclarationSyntax member) => GetIdentifier(member).ValueText;
 
         private static TypeSyntax GetType(MemberDeclarationSyntax member) =>
             member switch
@@ -199,6 +220,9 @@ namespace gen
             lines.Add(("}\n", null));
             lines.Add(($"export default {name};\n", null));
             using StreamWriter file = new(Path.Join(outDir, $"{name}.ts"));
+            WriteTypeSource(file, outDir, node);
+            if (fallback != null && members.Any(member => member.SyntaxTree != node.SyntaxTree))
+                WriteTypeSource(file, outDir, fallback);
             foreach (var line in AlignComments(lines))
             {
                 file.WriteLine(line);
@@ -207,7 +231,7 @@ namespace gen
             return dict;
         }
 
-        private static void GenEnum(string outDir, EnumDeclarationSyntax node, EnumDeclarationSyntax fallback, List<CatalogChip> catalog = null)
+        private static void GenEnum(string outDir, EnumDeclarationSyntax node, EnumDeclarationSyntax fallback, ChipCatalog catalog = null)
         {
             if (!node.Members.Any()) return;
 
@@ -259,7 +283,7 @@ namespace gen
 
             if (catalog != null)
             {
-                foreach (var chip in catalog)
+                foreach (var chip in catalog.Chips)
                 {
                     var identifier = Regex.IsMatch(chip.Name, @"^\w+$") ? chip.Name : $"'{chip.Name}'";
                     lines.Add(($"  {identifier} = {chip.Code},", Hex(chip.Code)));
@@ -270,7 +294,7 @@ namespace gen
             lines.Add(($"export const {name} = {codecFactory}({name}Enum, '{name}');\n", null));
             if (catalog != null)
             {
-                var codes = string.Join(", ", catalog.Where(c => c.CabinetTool).Select(c => c.Code));
+                var codes = string.Join(", ", catalog.Chips.Where(c => c.CabinetTool).Select(c => c.Code));
                 lines.Add(($"const cabinetToolCodes = new Set<number>([{codes}]);", null));
                 lines.Add(("/** Encode a known driver ID as NovaLCT 5.9.4's XML ChipType class with its cabinet-tool flag. */", null));
                 lines.Add(("export function encodeChipTypeXml(code: ChipTypeEnum): { ChipCode: number; IsCabinetToolChip: boolean } {", null));
@@ -279,7 +303,10 @@ namespace gen
                 lines.Add(("}\n", null));
             }
             using StreamWriter file = new(Path.Join(outDir, $"{name}.ts"));
-            // WriteLine($"GenEnum {name}");
+            WriteTypeSource(file, outDir, node);
+            if (members.Any(member => member.SyntaxTree != node.SyntaxTree))
+                WriteTypeSource(file, outDir, fallback);
+            if (catalog != null) file.WriteLine($"// Source: {SourcePath(outDir, catalog.Path)}");
             foreach (var line in AlignComments(lines))
             {
                 file.WriteLine(line);
@@ -479,13 +506,14 @@ namespace gen
             bool importMaxValue = false;
             var interfaceProps = new List<string>();
             var encodedProps = new List<string>();
-            var fields = fieldsCollector.Fields.Concat(legacyFields.Where(legacyField =>
-                fieldsCollector.Fields.All(field => GetName(field) != GetName(legacyField))));
+            var retainedFields = legacyFields.Where(legacyField =>
+                fieldsCollector.Fields.All(field => GetName(field) != GetName(legacyField))).ToArray();
+            var fields = fieldsCollector.Fields.Concat(retainedFields);
             foreach (var member in fields)
             {
                 var name = GetName(member);
                 if (name.StartsWith('_')) continue;
-                var sb = new StringBuilder($"  {name}: ");
+                var sb = new StringBuilder($"{name}: ");
                 var type = GetType(member);
                 var typeName = GetTypeName(type);
                 var mixedType = GetMixedType(typeName);
@@ -662,10 +690,13 @@ namespace gen
                         $"{name}{(isRequired ? "" : "?")}: {(enums.Contains(typeName) ? $"{typeName}Enum" : typeName)}");
                 }
 
+                // The packer reorders required and optional properties. A comment after the
+                // comma can move with the next property, so attach it to the field name.
+                var identifier = GetIdentifier(member);
                 var location = member.SyntaxTree == node.SyntaxTree
-                    ? $"#{member.GetLocation().GetLineSpan().StartLinePosition.Line}"
-                    : "Field from earlier NovaLCT XML";
-                lines.Add((sb.ToString(), location));
+                    ? $"#{SourceLine(identifier)}"
+                    : SourceLocation(outDir, identifier);
+                lines.Add(($"  /* {location} */ {sb}", null));
             }
 
             if (parent != null)
@@ -717,7 +748,9 @@ namespace gen
             else
                 lines.Add(($"export interface {className} extends t.TypeOf<typeof {className}> {{ {string.Join(", ", interfaceProps)} }}\n", null));
             using StreamWriter file = new(Path.Join(outDir, $"{className}.ts"));
-            // WriteLine($"GenType {className}");
+            WriteTypeSource(file, outDir, node);
+            if (retainedFields.FirstOrDefault()?.Parent is ClassDeclarationSyntax legacyClass)
+                WriteTypeSource(file, outDir, legacyClass);
             foreach (var line in AlignComments(lines))
             {
                 file.WriteLine(line);
@@ -1152,7 +1185,6 @@ namespace gen
             if (iSize == 0) int.TryParse(size, out iSize);
             var isNumber = iSize is 1 or 2 or 4;
 
-            lines.Add($"\n  // #{method.GetLocation().GetLineSpan().StartLinePosition.Line}");
             lines.Add($"  async {name}(");
             lines.AddRange(inputs.Select(param =>
                 $"    {param.Identifier.ValueText}{(optionalSelectors.Contains(param.Identifier.ValueText) ? "?" : "")}: {routing.RoutingInputType(param)},"));
@@ -1275,7 +1307,6 @@ namespace gen
             if (skipped.Length != 0)
                 throw new Exception($"Unused parameters: {string.Join(", ", skipped.Select(p => p.ToString()))}");
 
-            lines.Add($"\n  // #{method.GetLocation().GetLineSpan().StartLinePosition.Line}");
             lines.Add($"  async {name}(");
             lines.AddRange(inputs.Select(param =>
                 $"    {param.Identifier.ValueText}: {routing.RoutingInputType(param)},"));
@@ -1378,11 +1409,11 @@ namespace gen
 
             var current = RequestMethods(node).ToArray();
             var currentNames = current.Select(item => item.method.Identifier.ValueText).ToHashSet();
-            var methods = current.Concat(RequestMethods(fallback).Where(item =>
-                !currentNames.Contains(item.method.Identifier.ValueText)));
+            var retainedMethods = RequestMethods(fallback).Where(item =>
+                !currentNames.Contains(item.method.Identifier.ValueText)).ToArray();
             var unrecognized = 0;
             var errs = new List<string>();
-            foreach (var (method, isSetter) in methods)
+            foreach (var (method, isSetter) in current.Concat(retainedMethods))
             {
                 var original = method.Identifier.ValueText;
                 var overload = overloads.GetValueOrDefault(original);
@@ -1391,8 +1422,9 @@ namespace gen
 
                 void AddMethod(IEnumerable<string> code)
                 {
+                    lines.Add($"\n  // Source: {SourceLocation(outDir, method.Identifier)} ({node.Identifier.ValueText}.{original})");
                     if (method.SyntaxTree == fallback.SyntaxTree)
-                        lines.Add("\n  /** @deprecated Removed from NovaLCT 5.9.4. Retained for compatibility with older devices. */");
+                        lines.Add("  /** @deprecated Removed from NovaLCT 5.9.4. Retained for compatibility with older devices. */");
                     lines.AddRange(code);
                 }
 
@@ -1411,8 +1443,7 @@ namespace gen
                     WriteLine($"***** {name} => {reason}");
                     unrecognized++;
                     errs.Add(reason);
-                    lines.Add(
-                        $"\n  {name} = (): void => {{ throw new TypeError('Not implemented'); }};");
+                    AddMethod(new[] { $"  {name} = (): void => {{ throw new TypeError('Not implemented'); }};" });
                 }
             }
 
@@ -1445,6 +1476,8 @@ namespace gen
             localImports.Add("");
             lines.InsertRange(index, localImports.Distinct());
             using StreamWriter file = new(Path.Join(outDir, $"Session.ts"));
+            WriteTypeSource(file, outDir, node);
+            if (retainedMethods.Length > 0) WriteTypeSource(file, outDir, fallback);
             file.WriteLine(@"// noinspection JSUnusedGlobalSymbols");
             file.WriteLine(@"/* eslint-disable camelcase,no-bitwise,class-methods-use-this,no-nested-ternary */");
             foreach (var line in lines)
@@ -1596,14 +1629,15 @@ namespace gen
                 var unionDir = Path.Join(outDir, "unions");
                 if (!Directory.Exists(unionDir)) Directory.CreateDirectory(unionDir);
                 using StreamWriter unionsFile = new(Path.Join(unionDir, "index.ts"));
+                WriteGeneratorSource(unionsFile, unionDir);
                 index.Add("unions");
-                unionsFile.WriteLine("// Automatically generated");
                 foreach (var key in familyRoots.OrderBy(name => name, StringComparer.Ordinal))
                 {
                     var members = map[key];
                     unionsFile.WriteLine($"export * from './{key}';");
                     using StreamWriter family = new(Path.Join(unionDir, $"{key}.ts"));
-                    family.WriteLine("// Automatically generated");
+                    var baseType = Path.Join(outDir, $"{key}.ts");
+                    family.WriteLine($"// Source: {SourcePath(unionDir, baseType)} (base type and its subtypes)");
                     family.WriteLine("import type * as t from 'io-ts';");
                     family.WriteLine("import { xmlSubtypeUnion, type XMLSubtype, type XMLSubtypeOutput } from '../../lib/common';");
                     family.WriteLine($"import {{ {key} as Base }} from '../{key}';");
@@ -1628,7 +1662,7 @@ namespace gen
             index.Add("ReceivingCardModels");
             index.Add("api");
             using StreamWriter indexFile = new(Path.Join(outDir, "index.ts"));
-            indexFile.WriteLine("// Automatically generated!\n");
+            WriteGeneratorSource(indexFile, outDir);
             // index.Sort();
             foreach (var export in index)
             {

@@ -363,8 +363,11 @@ const extendSession = (node: ts.MethodDeclaration): void => {
     markDeprecated(createRequest),
     ...methodPrototypeExtends,
   ];
-  // The packing stage formats the complete generated tree once.
-  fs.writeFileSync(srcName, statements.map(nodeText).join(os.EOL) + os.EOL);
+  // Carry the exact C# declaration through the split, including overloads and legacy methods.
+  const origin = node.getFullText(source).match(/^[ \t]*\/\/ Source: (.+)$/m)?.[1];
+  if (!origin) throw new Error(`Missing C# source for SessionAPI.${name}`);
+  const lines = [`// Source: ../${origin}`, ...statements.map(nodeText)];
+  fs.writeFileSync(srcName, lines.join(os.EOL) + os.EOL);
 };
 
 if (!fs.existsSync(root)) fs.mkdirSync(root);
@@ -381,9 +384,12 @@ const visit = (node: ts.Node): void => {
 ts.forEachChild(source, visit);
 // The vendor file overload is exposed as a Buffer without colliding with the scalar setter.
 const positionFactory = 'SetEthernetPortScannerXYBuffer';
+const positionSource = `../../lib/api/${positionFactory}`;
 fs.writeFileSync(
   path.join(root, positionFactory + '.ts'),
-  `export { default } from '../../lib/api/${positionFactory}';` + os.EOL,
+  `// Source: ${positionSource}.ts${os.EOL}export { default } from '${positionSource}';${os.EOL}`,
 );
+const sessionSource = path.relative(root, sessionPath).split(path.sep).join('/');
+exportsList.unshift(`// Source: ${sessionSource}`, `// Source: ${positionSource}.ts`);
 exportsList.push(`export { default as create${positionFactory} } from './${positionFactory}';`);
 fs.writeFileSync(path.join(root, 'index.ts'), exportsList.join(os.EOL) + os.EOL);

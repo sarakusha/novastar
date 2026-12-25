@@ -92,7 +92,7 @@ namespace gen
                 }
                 Line($"req.address = ({Expr(args[6].Expression)} * 65536) + {Expr(args[7].Expression)};");
                 Line("await this.connection.send(req);");
-                var result = new List<string> { $"\n  // #{method.GetLocation().GetLineSpan().StartLinePosition.Line}", $"  async {name}(" };
+                var result = new List<string> { $"  async {name}(" };
                 foreach (var parameter in method.ParameterList.Parameters.Where(p => parametersUsed.Contains(p.Identifier.ValueText)))
                 {
                     var tsType = InputType(parameter);

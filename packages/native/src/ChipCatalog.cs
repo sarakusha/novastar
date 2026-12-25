@@ -9,6 +9,7 @@ using Microsoft.CodeAnalysis.CSharp.Syntax;
 namespace gen
 {
     internal sealed record CatalogChip(int Code, string Name, bool CabinetTool);
+    internal sealed record ChipCatalog(string Path, IReadOnlyList<CatalogChip> Chips);
 
     internal static partial class Program
     {
@@ -21,7 +22,7 @@ namespace gen
 
         // ProtocolEnum.ChipConfigHelper filters hidden/invalid entries at each level.
         // DataClass.ChipDataReverberator additionally registers hidden chips supplied by plug-ins.
-        private static List<CatalogChip> ReadChipCatalog(string path, IEnumerable<TypeDeclarationSyntax> classes,
+        private static ChipCatalog ReadChipCatalog(string path, IEnumerable<TypeDeclarationSyntax> classes,
             IEnumerable<string> legacyNames)
         {
             var plugInCodes = new HashSet<int>();
@@ -66,7 +67,7 @@ namespace gen
                     throw new InvalidOperationException($"Cabinet tool ID {chip.Code} differs from main ID {chip.MainCode}");
                 result.Add(new CatalogChip(chip.Code, name, chip.Visible && chip.CabinetTool));
             }
-            return result;
+            return new ChipCatalog(path, result);
         }
     }
 }
