@@ -198,7 +198,7 @@ importers:
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.16.0(jiti@2.6.1)(supports-color@8.1.1))
       '@novastar/codec':
-        specifier: ^3.0.0
+        specifier: ^3.5.0
         version: link:packages/codec
       '@novastar/native':
         specifier: ^3.4.0
@@ -326,7 +326,7 @@ importers:
   packages/net:
     dependencies:
       '@novastar/codec':
-        specifier: ^3.0.0
+        specifier: ^3.5.0
         version: link:../codec
       debug:
         specifier: ^4.3.3
@@ -338,16 +338,16 @@ importers:
   packages/screen:
     dependencies:
       '@novastar/codec':
-        specifier: ^3.0.0
+        specifier: ^3.5.0
         version: link:../codec
       '@novastar/native':
         specifier: ^3.4.0
         version: link:../native
       '@novastar/net':
-        specifier: ^3.0.0
+        specifier: ^3.5.0
         version: link:../net
       '@novastar/serial':
-        specifier: ^3.0.0
+        specifier: ^3.5.0
         version: link:../serial
       '@sarakusha/lzma':
         specifier: ^2.3.4
@@ -393,7 +393,7 @@ importers:
   packages/serial:
     dependencies:
       '@novastar/codec':
-        specifier: ^3.0.0
+        specifier: ^3.5.0
         version: link:../codec
       '@novastar/native':
         specifier: ^3.0.0
@@ -417,7 +417,7 @@ importers:
   packages/taurus:
     dependencies:
       '@novastar/codec':
-        specifier: ^3.0.0
+        specifier: ^3.5.0
         version: link:../codec
       typed-struct:
         specifier: ^2.7.3
@@ -2383,6 +2383,7 @@ packages:
   dts-resolver@3.0.0:
     resolution: {integrity: sha512-1T1f+z+4tl9XD+m+0HBgWoL/nm0bOIffyWaUuUSBlFg/86IWvfx+wjNaO/ybU0AJzG9/Mi5hBUgGV6zCmWEN7Q==}
     engines: {node: ^22.18.0 || >=24.0.0}
+    deprecated: 'Deprecated: oxc-resolver now has a built-in .d.ts resolver. Use ResolverFactory#resolveDtsSync from oxc-resolver >= 11.25.0 instead. See https://github.com/sxzz/dts-resolver#migration'
     peerDependencies:
       oxc-resolver: '>=11.0.0'
     peerDependenciesMeta:

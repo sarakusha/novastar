@@ -4,7 +4,7 @@
     "node": "^26.13.0"
   },
   "devDependencies": {
-    "@novastar/codec": "^3.0.0",
+    "@novastar/codec": "^3.5.0",
     "@novastar/native": "^3.4.0",
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",

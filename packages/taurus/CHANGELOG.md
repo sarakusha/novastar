@@ -1,5 +1,19 @@
 # @novastar/taurus
 
+## 0.4.3
+
+### Patch Changes
+
+- f067281: Close the management connection and reject pending requests when a packet has an invalid header checksum.
+  Reject interrupted FTP uploads and close both sockets when the player denies or aborts a transfer.
+- Updated dependencies [b792acd]
+- Updated dependencies [e33a3fc]
+- Updated dependencies [fbd4dc4]
+- Updated dependencies [90b98d2]
+- Updated dependencies [deef295]
+- Updated dependencies [3f92ca8]
+  - @novastar/codec@3.5.0
+
 ## 0.4.2
 
 ### Patch Changes

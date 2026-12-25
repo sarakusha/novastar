@@ -1,5 +1,21 @@
 # Change Log
 
+## 3.5.0
+
+### Patch Changes
+
+- ade5d55: Match saved USB vendor and product IDs regardless of case or leading zeros and persist device removals.
+
+  Share concurrent serial opens at the same path and close late handles after cancellation.
+
+- Updated dependencies [b792acd]
+- Updated dependencies [e33a3fc]
+- Updated dependencies [fbd4dc4]
+- Updated dependencies [90b98d2]
+- Updated dependencies [deef295]
+- Updated dependencies [3f92ca8]
+  - @novastar/codec@3.5.0
+
 ## 3.2.0
 
 ### Minor Changes

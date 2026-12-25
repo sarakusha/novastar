@@ -1,5 +1,24 @@
 # Change Log
 
+## 3.5.0
+
+### Patch Changes
+
+- 7f9a181: Check acknowledgements for `WriteBrightness`, including group writes. Attempt all selected ports and report timeouts, negative replies and transport errors. Successful writes still resolve to `null`.
+- 6dfb808: Report incompatible codec copies and missing native session methods when constructing ScreenConfigurator, before sending commands.
+- 9e6d30b: Reject invalid factory reset sender indices and keep NCP write and polling addresses fixed during transfers. Ignore failed Quick Config replies and reject malformed layouts. Return `null` for malformed successful DVI signal replies.
+- Updated dependencies [b792acd]
+- Updated dependencies [e33a3fc]
+- Updated dependencies [fbd4dc4]
+- Updated dependencies [90b98d2]
+- Updated dependencies [deef295]
+- Updated dependencies [7ade36c]
+- Updated dependencies [3f92ca8]
+- Updated dependencies [ade5d55]
+  - @novastar/codec@3.5.0
+  - @novastar/net@3.5.0
+  - @novastar/serial@3.5.0
+
 ## 3.4.0
 
 ### Minor Changes

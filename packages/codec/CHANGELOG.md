@@ -1,5 +1,21 @@
 # Change Log
 
+## 3.5.0
+
+### Minor Changes
+
+- 3f92ca8: Support optional per-session TCP ordering via `net.open(address, { serial: true })` and expose `connection.isSerial`. Independent TCP requests can overlap by default. In either mode, await each acknowledged `send` before starting a dependent step such as the next configuration block. A failed step throws. Already queued requests continue.
+
+  Serial ordering is closest to the NovaLCT 5.9.4 communication loop. It waits for expected replies on the same connection and adds no fixed 50 ms delay to writes without replies. GMIB uses parallel TCP for smooth fades and checks each brightness acknowledgement.
+
+### Patch Changes
+
+- b792acd: Keep broadcast mode when splitting writes. Reject invalid request lengths, overflowing register ranges and incompatible Request instances before transmission.
+- e33a3fc: Reject an in-flight broadcast when the connection closes or the stream fails. Stop waiting for drain when the encoder closes.
+- fbd4dc4: Serialize complete transfers on serial connections, including mixed send and trySend calls. A failed request no longer blocks later requests. Both send and trySend allow concurrent requests on TCP. Writes without replies complete with the transport write, without an extra 50 ms delay.
+- 90b98d2: Match responses to the requested registers and devices, avoid reusing active sequence numbers, and recover from invalid lengths in split responses.
+- deef295: Wait for the transport to finish broadcast writes and report late errors. Closing the connection now rejects outstanding reads and writes immediately, including requests blocked by backpressure.
+
 ## 3.0.0
 
 ### Patch Changes
