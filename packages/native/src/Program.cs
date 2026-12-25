@@ -1624,6 +1624,8 @@ namespace gen
                 GenConstEnum(outDir, node, true);
             }
 
+            GenReceivingCardModels(Path.Combine(rootDir, "dll", "ScanBordInfo.xml"), outDir);
+            index.Add("ReceivingCardModels");
             index.Add("api");
             using StreamWriter indexFile = new(Path.Join(outDir, "index.ts"));
             indexFile.WriteLine("// Automatically generated!\n");

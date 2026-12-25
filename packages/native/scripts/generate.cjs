@@ -19,7 +19,7 @@ const output = mkdtempSync(`${generated}-`);
 const packedTypes = 'common-types.tmp.ts';
 try {
   execFileSync('dotnet', ['run', '--', './decompiled', output, './lib/common'], options);
-  for (const required of ['Session.ts', 'unions/index.ts']) {
+  for (const required of ['Session.ts', 'unions/index.ts', 'ReceivingCardModels.ts']) {
     if (!existsSync(path.join(output, required))) {
       throw new Error(`Missing ${required}. Check the C# inputs in decompiled/.`);
     }

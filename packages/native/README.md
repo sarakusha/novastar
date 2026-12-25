@@ -163,6 +163,39 @@ The published factories retain NovaLCT's original spellings. The screen package
 documents which requests it sends for each configuration operation and identifies the
 corresponding NovaLCT assemblies and methods. [Screen configuration reference](../screen/README.md)
 
+## Receiving-card models
+
+The [NovaLCT 5.9.4 catalog](dll/ScanBordInfo.xml) lists 158 receiving-card
+models under 131 IDs. Some IDs are shared. Use the complete list of candidates
+unless a hardware ID identifies a particular variant.
+
+```ts
+import {
+  getReceivingCardModelInfo,
+  getReceivingCardModels,
+  receivingCardModels,
+} from '@novastar/native/ReceivingCardModels';
+
+getReceivingCardModels(0x4508); // ['A5S']
+getReceivingCardModels(0x4301); // ['MRV330Q-X', 'MRV332-X', 'MRV336']
+getReceivingCardModels(0x4106, 0); // ['MRV412-N']
+getReceivingCardModels(0xffff); // []
+
+for (const model of getReceivingCardModelInfo(0x4508)) {
+  console.log(model.name, model.supportsGammaTable, model.supportsFunctionTable,
+    model.supportsFontLibrary);
+}
+console.log(receivingCardModels.length);
+```
+
+These lookups perform no I/O. Pass the unsigned model ID from
+[`ReadScanCardModle`](generated/api/ReadScanCardModle.ts) and optionally a decoded
+four-bit hardware ID. A missing or unmatched hardware ID preserves every candidate
+in XML order. Each entry keeps its own flags. `hardwareId` and `supportsSoftwareTable`
+are omitted when the XML omits them. The flags describe the catalog entry and
+do not establish whether Smart Module monitoring is configured on the receiver.
+See [screen diagnostics](../screen/DIAGNOSTICS.md#receiving-card-models) for live reads.
+
 ## Important note
 
 This repository contains C# scripts, some wrapping for the generated API, and
@@ -175,6 +208,8 @@ The checked-in DLLs come from NovaLCT V5.9.4. The assemblies at the root of
 which defines addresses and register lengths for receiving cards. The generator
 also uses the `DecodeParamCbb` model from `Nova.DMLayer.Object.dll`.
 `dll/ChipLib/` contains the DLLs directly under `Bin/ChipLib/`.
+The generator reads `dll/ScanBordInfo.xml` from NovaLCT's `Bin/Config/` directory.
+Update this file alongside the DLLs and run `pnpm run generate` to refresh the catalog.
 
 ## Development
 

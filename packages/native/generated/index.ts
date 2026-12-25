@@ -191,6 +191,7 @@ export * from './PriorityMode';
 export * from './PumpGroupsLine';
 export * from './PumpModel';
 export * from './PWMModel';
+export * from './ReceivingCardModels';
 export * from './RedundantStateInfo';
 export * from './RedundantStateType';
 export * from './RegConfigMode';
