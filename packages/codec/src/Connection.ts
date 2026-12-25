@@ -29,6 +29,7 @@ export interface ConnectionEvents {
 }
 
 const debug = debugFactory('novastar:connection');
+const BROADCAST_DELAY_MS = 50;
 
 type Result<SkipErrors extends boolean = false> = SkipErrors extends false ? Packet : Packet | null;
 
@@ -149,6 +150,10 @@ export default class Connection<S extends Duplex> extends TypedEmitter<Connectio
    * @param req - request
    * @returns If the request is not broadcast, then a successful response to the request is
    * returned. If the response status is not successful or a timeout occurs, an exception is thrown.
+   * Broadcast writes do not wait for a reply. They reject if the stream fails or the
+   * connection closes during the send, including the 50 ms delay after each chunk.
+   * Resolving does not confirm delivery to the device.
+   * @see ConnectionClosedError
    * @see TimeoutError
    * @see ResponseError
    */
@@ -216,9 +221,17 @@ export default class Connection<S extends Duplex> extends TypedEmitter<Connectio
         `The request size is too large. Use "send" instead of "trySend", maxLength: ${maxLength}`,
       );
     if (!encoder.write(req)) {
+      this.assertWritable(encoder);
       await new Promise<void>((resolve) => {
-        encoder.once('drain', resolve);
+        const finish = () => {
+          encoder.off('drain', finish);
+          encoder.off('close', finish);
+          resolve();
+        };
+        encoder.once('drain', finish);
+        encoder.once('close', finish);
       });
+      this.assertWritable(encoder);
     }
     if (isNotBroadcast(req)) {
       const res = await this.wait(req, skipErrors);
@@ -229,7 +242,15 @@ export default class Connection<S extends Duplex> extends TypedEmitter<Connectio
       }
       return res;
     }
-    return delay(50);
+    await delay(BROADCAST_DELAY_MS);
+    this.assertWritable(encoder);
+  }
+
+  private assertWritable(encoder: NovastarEncoder): void {
+    // The stream may fail asynchronously or reconnect with a new encoder during a send.
+    if (this.stream.errored) throw this.stream.errored;
+    if (this.encoder !== encoder || encoder.destroyed || this.stream.destroyed)
+      throw new ConnectionClosedError();
   }
 
   protected wait<SkipErrors extends boolean = false>(

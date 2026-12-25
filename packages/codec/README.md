@@ -62,6 +62,11 @@ writeReq.address = 0x02000001;
 await connection.send(writeReq);
 ```
 
+For a broadcast write, `connection.send(new Request([255], true))` waits
+50 ms after each chunk without requesting a device reply. If the stream fails
+or the connection closes during the send, the pending promise rejects. A
+successful send does not confirm that the receiving card applied the value.
+
 3. Or you can create a session that implements some API methods.
    Since the native API contains more than 1000 methods, not all of which you will use,
    you can include the methods you need. See [@novastar/native](https://www.npmjs.com/package/@novastar/native) for details.
