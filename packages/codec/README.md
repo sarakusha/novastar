@@ -67,6 +67,12 @@ For a broadcast write, `connection.send(new Request([255], true))` waits
 or the connection closes during the send, the pending promise rejects. A
 successful send does not confirm that the receiving card applied the value.
 
+Use the same installed copy of `@novastar/codec` across all NovaStar packages.
+The native methods extend its `Session` prototype. When updating a locked install,
+check for duplicate copies with `pnpm why @novastar/codec`.
+Use `send` for transfers larger than the negotiated packet size. `trySend` accepts
+one packet only. The payload limit must be a positive integer up to 65535 bytes.
+
 3. Or you can create a session that implements some API methods.
    Since the native API contains more than 1000 methods, not all of which you will use,
    you can include the methods you need. See [@novastar/native](https://www.npmjs.com/package/@novastar/native) for details.

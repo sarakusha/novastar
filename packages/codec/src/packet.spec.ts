@@ -26,6 +26,6 @@ describe('packs', () => {
       0xaa, 0x55, 0, 0x15, 0, 0xfe, 1, 0, 0, 0, 1, 0, 1, 0, 0, 2, 0, 0, 0x6d, 0x56,
     ]);
     const pack = new Packet(data);
-    expect(pack.ack === 0 && pack.serno === 0x15 && pack.address === 0x2000001);
+    expect(pack).toMatchObject({ ack: 0, serno: 0x15, address: 0x2000001 });
   });
 });

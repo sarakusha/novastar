@@ -8,7 +8,7 @@ import ConnectionClosedError from './ConnectionClosedError';
 import NovastarDecoder from './NovastarDecoder';
 import NovastarEncoder from './NovastarEncoder';
 import { ErrorType, Packet } from './Packet';
-import Request, { isNotBroadcast } from './Request';
+import Request, { isNotBroadcast, validateRequest } from './Request';
 import ResponseError from './ResponseError';
 import TimeoutError from './TimeoutError';
 import { delay, notEmpty, series } from './helper';
@@ -216,7 +216,7 @@ export default class Connection<S extends Duplex> extends TypedEmitter<Connectio
     const { connected, encoder } = this;
     if (!connected || !encoder) throw new ConnectionClosedError();
     const maxLength = this.getMaxLength(req);
-    if (req.length > maxLength)
+    if (validateRequest(req, maxLength) > maxLength)
       throw new TypeError(
         `The request size is too large. Use "send" instead of "trySend", maxLength: ${maxLength}`,
       );
@@ -290,6 +290,6 @@ export default class Connection<S extends Duplex> extends TypedEmitter<Connectio
   };
 
   protected getMaxLength(req: Request<boolean>): number {
-    return req.maxLength || this.maxLength || 256;
+    return req.maxLength ?? this.maxLength;
   }
 }

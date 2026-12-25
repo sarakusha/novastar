@@ -13,6 +13,8 @@ const createArgs = (
 };
 
 const dataOffset = Packet.getOffsetOf('data');
+const maxWireLength = 0xffff;
+const lastAddress = 0xffffffff;
 
 /**
  * Custom request prepared for sending to Novastar devices
@@ -79,10 +81,10 @@ export default class Request<Broadcast extends boolean = false> extends Packet {
     super(...createArgs(param));
     const broadcast = typeof param2 === 'boolean' ? param2 : undefined;
     this.tag = typeof param2 === 'string' ? param2 : param3;
+    this.broadcast = broadcast;
     if (!isPacket(param)) {
       this.head = REQUEST;
       this.source = COMPUTER;
-      this.broadcast = broadcast;
 
       if (isLikeNumberArray(param)) {
         this.io = IO.Write;
@@ -90,16 +92,18 @@ export default class Request<Broadcast extends boolean = false> extends Packet {
         this.length = param.length;
         this.originalLength = param.length;
       } else {
+        if (!Number.isSafeInteger(param) || param < 0 || param > lastAddress + 1)
+          throw new RangeError(`Invalid read length: ${param}`);
         this.io = IO.Read;
         this.length = param;
         this.originalLength = param;
       }
     } else if (param instanceof Request) {
-      this.broadcast = param.broadcast;
+      this.broadcast = broadcast ?? param.broadcast;
       this.timeout = param.timeout;
       this.maxLength = param.maxLength;
       this.originalLength = param.originalLength;
-      this.tag = param.tag;
+      this.tag ??= param.tag;
     }
     this.serno = Request.next();
   }
@@ -114,8 +118,7 @@ export default class Request<Broadcast extends boolean = false> extends Packet {
     req: Request<Broadcast>,
     maxLength = 256,
   ): Request<Broadcast>[] {
-    if (maxLength <= 0) throw new TypeError(`Invalid maxLength: ${maxLength}`);
-    const total = req.originalLength ?? req.length; // req.data.length;
+    const total = validateRequest(req, maxLength);
     const count = Math.ceil(total / maxLength) || 1;
     if (count === 1) return [req];
     const raw = Packet.raw(req);
@@ -148,3 +151,20 @@ export default class Request<Broadcast extends boolean = false> extends Packet {
 }
 
 export const isNotBroadcast = (req: Request<boolean>): req is Request => !req.broadcast;
+
+/** Validate before splitting or sending. The wire length alone wraps at 65536. */
+export function validateRequest(req: Request<boolean>, maxLength: number): number {
+  if (!(req instanceof Request))
+    throw new TypeError('Expected a Request from the same instance of @novastar/codec');
+  if (!Number.isSafeInteger(maxLength) || maxLength < 1 || maxLength > maxWireLength)
+    throw new RangeError(`Invalid maxLength: ${maxLength}`);
+  const total = req.originalLength ?? req.length;
+  if (total > lastAddress + 1 - req.address)
+    throw new RangeError('Request exceeds the register address space');
+  if (
+    req.length !== total % (maxWireLength + 1) ||
+    (req.io === IO.Write && req.data.length !== total)
+  )
+    throw new RangeError('Inconsistent request length');
+  return total;
+}
