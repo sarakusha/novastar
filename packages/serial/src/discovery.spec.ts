@@ -3,14 +3,36 @@ import { setImmediate } from 'node:timers/promises';
 import { Packet, RESPONSE } from '@novastar/codec';
 import { SerialPortMock } from 'serialport';
 
-import { discoverSerialDevices, findSendingCards, listSerialPorts, serial } from './serial';
+import {
+  addKnownDevice,
+  clearKnownDevices,
+  discoverSerialDevices,
+  findSendingCards,
+  getKnownDevices,
+  listSerialPorts,
+  removeKnownDevice,
+  serial,
+} from './serial';
 
 jest.mock('serialport', () => {
   const { SerialPortMock: Mock } = jest.requireActual<typeof import('serialport')>('serialport');
   return { SerialPort: Mock, SerialPortMock: Mock };
 });
 
-jest.mock('conf', () => jest.fn(() => ({ get: () => [['10c4', 'ea60']] })));
+jest.mock('conf', () =>
+  jest.fn(() => {
+    const config = new Map([
+      [
+        'knownDevices',
+        [
+          ['10c4', 'ea60'],
+          ['483', 'Ab'],
+        ],
+      ],
+    ]);
+    return { get: config.get.bind(config), set: config.set.bind(config) };
+  }),
+);
 
 const mock = SerialPortMock.binding;
 const open = mock.open.bind(mock);
@@ -58,6 +80,30 @@ test('passive lists keep the saved filter separate from OS enumeration', async (
   expect((await findSendingCards()).map((p) => p.path)).toEqual(['COM2']);
   expect((await findSendingCards([['0403', '6010']])).map((p) => p.path)).toEqual(['COM2', 'COM3']);
   expect(called).not.toHaveBeenCalled();
+});
+
+test('matches old USB IDs and removes equivalent saved pairs without losing other devices', async () => {
+  mock.createPort('COM1', { vendorId: '0483', productId: '00AB' });
+  mock.createPort('COM2', { vendorId: '483', productId: '00CD' });
+  const saved = getKnownDevices();
+  try {
+    expect(await findSendingCards()).toMatchObject([{ path: 'COM1' }]);
+    expect(addKnownDevice('0483', 0xab)).toHaveLength(2);
+    expect(addKnownDevice(0x0483, 0xcd)).toContainEqual(['0483', '00cd']);
+    expect(await findSendingCards()).toHaveLength(2);
+    expect(removeKnownDevice(0x483, '00AB')).toEqual([
+      ['10c4', 'ea60'],
+      ['0483', '00cd'],
+    ]);
+    expect(await findSendingCards()).toMatchObject([{ path: 'COM2' }]);
+    expect(await findSendingCards([['483', 'ab']])).toHaveLength(2);
+    expect(removeKnownDevice('483', 'CD')).toEqual([['10c4', 'ea60']]);
+    clearKnownDevices();
+    expect(getKnownDevices()).toEqual([]);
+  } finally {
+    clearKnownDevices();
+    saved.forEach(([vid, pid]) => addKnownDevice(vid, pid));
+  }
 });
 
 test('finds unknown models and bridges with missing IDs, using one read per selected path', async () => {

@@ -15,7 +15,10 @@ npm install @novastar/serial
 `listSerialPorts()` lists OS ports without opening them. The existing
 `findSendingCards(extraIds?)` also stays passive and filters that list by
 saved VID/PID pairs plus any extra pairs passed to the call. The initial
-saved pair is `10c4:ea60`. A bridge ID alone cannot confirm a controller.
+saved pair is `10c4:ea60`. Use `addKnownDevice(0x0483, 0x00ab)` to save a
+pair and `removeKnownDevice('0483', '00AB')` to remove it. Numeric IDs and
+hex strings match regardless of case and leading zeros, including older
+saved pairs. A bridge ID alone cannot confirm a controller.
 
 `discoverSerialDevices()` actively checks every serial port, including FTDI,
 Silicon Labs and ports without USB metadata. It returns the original port

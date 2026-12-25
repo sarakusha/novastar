@@ -27,10 +27,13 @@ const schema: Schema<{ knownDevices: KnownDevice[] }> = {
 
 const config = new Conf({ projectName: 'novastar-serial', schema });
 
-/**
- * Get all known devices
- */
-export const getKnownDevices = (): ReadonlyArray<KnownDevice> => config.get('knownDevices');
+function usbId(id: string | number): string {
+  return id.toString(16).toLowerCase().padStart(4, '0');
+}
+
+/** Return saved USB VID/PID pairs as lowercase hex, including older IDs without leading zeros. */
+export const getKnownDevices = (): ReadonlyArray<KnownDevice> =>
+  config.get('knownDevices').map(([vid, pid]) => [usbId(vid), usbId(pid)]);
 
 debug(
   `known devices: ${getKnownDevices()
@@ -38,55 +41,42 @@ debug(
     .join(';')}`,
 );
 
-/**
- * Add a new known device type
- * @param vendorId
- * @param productId
- */
+/** Save a USB vendor/product pair once. Accept numbers or hex strings and return the saved list. */
 export const addKnownDevice = (
   vendorId: string | number,
   productId: string | number,
 ): ReadonlyArray<KnownDevice> => {
-  const VID = typeof vendorId === 'number' ? vendorId.toString(16) : vendorId;
-  const PID = typeof productId === 'number' ? productId.toString(16) : productId;
-  const devs = getKnownDevices();
-  if (devs.findIndex(([vid, pid]) => vid === VID && pid === PID) === -1) {
-    config.set('knownDevices', [...devs, [VID, PID]]);
+  const vendor = usbId(vendorId);
+  const product = usbId(productId);
+  const devices = getKnownDevices();
+  if (!devices.some(([vid, pid]) => vid === vendor && pid === product)) {
+    config.set('knownDevices', [...devices, [vendor, product]]);
   }
   return getKnownDevices();
 };
 
-/**
- * Remove known device by VID,PID
- * @param vendorId
- * @param productId
- */
+/** Remove all matching USB pairs by number or hex string and return the remaining list. */
 export const removeKnownDevice = (
   vendorId: string | number,
   productId: string | number,
 ): ReadonlyArray<KnownDevice> => {
-  const VID = typeof vendorId === 'number' ? vendorId.toString(16) : vendorId;
-  const PID = typeof productId === 'number' ? productId.toString(16) : productId;
+  const vendor = usbId(vendorId);
+  const product = usbId(productId);
   config.set(
-    'knownDevice',
-    getKnownDevices().filter(([vid, pid]) => vid !== VID || pid !== PID),
+    'knownDevices',
+    getKnownDevices().filter(([vid, pid]) => vid !== vendor || pid !== product),
   );
   return getKnownDevices();
 };
 
-/**
- * Clear all known devices
- */
+/** Clear the saved USB filter without opening any ports. */
 export const clearKnownDevices = (): void => config.set('knownDevices', []);
 
-const isNovastarUSBDevice =
-  (known = getKnownDevices()) =>
-  (portInfo: PortInfo): boolean =>
-    known.findIndex(
-      ([vendorId, productId]) =>
-        vendorId.toLowerCase() === portInfo.vendorId?.toLowerCase() &&
-        productId.toLowerCase() === portInfo.productId?.toLowerCase(),
-    ) !== -1;
+function isNovastarUSBDevice(known: ReadonlyArray<KnownDevice>) {
+  const ids = new Set(known.map(([vid, pid]) => `${usbId(vid)}:${usbId(pid)}`));
+  return ({ vendorId, productId }: PortInfo): boolean =>
+    Boolean(vendorId && productId && ids.has(`${usbId(vendorId)}:${usbId(productId)}`));
+}
 
 export interface SerialBindingEvents {
   /**
