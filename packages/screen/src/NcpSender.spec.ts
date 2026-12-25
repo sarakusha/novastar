@@ -72,6 +72,46 @@ describe('sendNcpCabinetConfig', () => {
     expect(completed).toBe(true);
   });
 
+  it.each([false, true])(
+    'keeps validated addresses and options across progress callbacks (broadcast change: %s)',
+    async (enableBroadcast) => {
+      jest.useFakeTimers();
+      const send = jest.fn().mockResolvedValue(undefined);
+      const trySend = jest.fn().mockResolvedValue({ ack: ErrorType.Succeeded });
+      const session = { connection: { send, trySend, maxLength: 512 } } as unknown as SessionAPI;
+      const parameter = {
+        address: 0x0100_00a8,
+        data: Buffer.from([1]),
+        delay: 0,
+        pollingTime: 2000,
+        pollingWaitTime: 0,
+      };
+      const cabinet = {
+        parameters: [parameter, { ...parameter, pollingTime: 0 }],
+      } as NcpCabinetConfig;
+      const target = { sender: 1, port: 2, receivingCard: 3 };
+      const probe = { sender: 4, port: 5, receivingCard: 6 };
+      const broadcast = { sender: 255, port: 255, receivingCard: 65535 };
+      const onProgress = jest.fn((): void => {
+        if (!enableBroadcast) Object.assign(target, broadcast);
+        Object.assign(probe, broadcast);
+        options.readinessTargets.push(broadcast);
+        options.allReceivingCards = enableBroadcast;
+        options.onProgress = jest.fn();
+      });
+      const options = { allReceivingCards: false, readinessTargets: [probe], onProgress };
+      const sending = sendNcpCabinetConfig(session, cabinet, target, options);
+      await jest.advanceTimersByTimeAsync(1000);
+      await sending;
+
+      expect(send).toHaveBeenCalledTimes(2);
+      expect(send.mock.calls[1][0]).toMatchObject({ destination: 1, port: 2, rcvIndex: 3 });
+      expect(trySend).toHaveBeenCalledTimes(1);
+      expect(trySend.mock.calls[0][0]).toMatchObject({ destination: 4, port: 5, rcvIndex: 6 });
+      expect(onProgress).toHaveBeenCalledTimes(2);
+    },
+  );
+
   it('reports progress for each transport chunk', async () => {
     const send = jest.fn().mockResolvedValue(undefined);
     const onProgress = jest.fn();

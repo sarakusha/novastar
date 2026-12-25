@@ -62,9 +62,16 @@ const waitForReceivingCard = async (
 const getPollingCompletionDelay = (encodedDelay: number): number =>
   pollingCompletionDelay + (encodedDelay & (pollingWaitFlag - 1));
 
+const snapshotTarget = ({ sender, port, receivingCard }: NcpTarget): NcpTarget => {
+  const snapshot = { sender, port, receivingCard };
+  assertReceivingCardTarget(snapshot);
+  return snapshot;
+};
+
 /**
  * Send one decoded NCP cabinet configuration. The target is used for addressed writes and as the
  * default readiness-polling address; `allReceivingCards` switches parameter writes to broadcast.
+ * The write scope, polling addresses and progress callback are fixed before the first write.
  * Firmware and multi-mode files embedded in the NCP are intentionally not flashed.
  */
 export const sendNcpCabinetConfig = async (
@@ -73,9 +80,16 @@ export const sendNcpCabinetConfig = async (
   target: NcpTarget,
   options: NcpSendOptions = {},
 ): Promise<void> => {
-  assertReceivingCardTarget(target);
-  const readinessTargets = options.readinessTargets ?? [target];
-  readinessTargets.forEach(assertReceivingCardTarget);
+  const addressed = snapshotTarget(target);
+  const { allReceivingCards, onProgress, readinessTargets: probes } = options;
+  const readinessTargets = probes ? Array.from(probes, snapshotTarget) : [addressed];
+  const writeTarget = allReceivingCards
+    ? {
+        sender: SystemAddress.SENDER_BROADCAST_ADDRESS,
+        port: SystemAddress.PORT_BROADCAST_ADDRESS,
+        receivingCard: SystemAddress.SCANBOARD_BROADCAST_ADDRESS,
+      }
+    : addressed;
   const { parameters } = cabinet;
   const totalBytes = parameters.reduce((sum, parameter) => sum + parameter.data.length, 0);
   let completedBytes = 0;
@@ -84,20 +98,16 @@ export const sendNcpCabinetConfig = async (
     const request = new Request(parameter.data, parameter.name ?? 'NCP');
     request.address = parameter.address;
     request.deviceType = DeviceType.ReceivingCard;
-    request.destination = options.allReceivingCards
-      ? SystemAddress.SENDER_BROADCAST_ADDRESS
-      : target.sender;
-    request.port = options.allReceivingCards ? SystemAddress.PORT_BROADCAST_ADDRESS : target.port;
-    request.rcvIndex = options.allReceivingCards
-      ? SystemAddress.SCANBOARD_BROADCAST_ADDRESS
-      : target.receivingCard;
+    request.destination = writeTarget.sender;
+    request.port = writeTarget.port;
+    request.rcvIndex = writeTarget.receivingCard;
     const chunks = Request.makeChunks(request, session.connection.maxLength);
     for (let chunkIndex = 0; chunkIndex < chunks.length; chunkIndex += 1) {
       const chunk = chunks[chunkIndex];
       // eslint-disable-next-line no-await-in-loop
       await session.connection.send(chunk);
       completedBytes += chunk.length;
-      options.onProgress?.({
+      onProgress?.({
         completed: index + (chunkIndex === chunks.length - 1 ? 1 : 0),
         total: parameters.length,
         completedBytes,

@@ -379,7 +379,9 @@ Set `allReceivingCards: true` in the fourth argument only when you intend to
 **broadcast to every receiving card**. This is NovaLCT's **All Rv Cards**
 option. The sender still checks readiness at the specified address.
 Pass `readinessTargets` to check several addresses. This list doesn't limit
-the broadcast.
+the broadcast. The function captures the write address, broadcast setting,
+readiness addresses and progress callback before the first write. Changes to
+these inputs during a transfer apply only to subsequent calls.
 
 Use 512-byte request chunks to match NovaLCT. The sender follows the delays
 and readiness checks in the RCCB. `onProgress` reports parameter and byte
