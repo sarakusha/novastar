@@ -22,6 +22,70 @@ type DumpPacket = {
 };
 
 describe('LAN', () => {
+  afterEach(() => {
+    jest.useRealTimers();
+    jest.restoreAllMocks();
+    jest.mocked(createConnection).mockReset();
+  });
+
+  test('release cancels a connection before the first connect event', () => {
+    const socket = new Socket();
+    jest.mocked(createConnection).mockReturnValueOnce(socket);
+    const binding = new NetBinding();
+    const opened = jest.fn();
+    binding.on('open', opened);
+    const session = binding.open('localhost');
+    binding.release();
+    socket.emit('connect');
+    expect(socket.destroyed).toBe(true);
+    expect(binding.sessions).toEqual({});
+    expect(session.isConnected).toBe(false);
+    expect(opened).not.toHaveBeenCalled();
+  });
+
+  test.each(['close', 'release'])('%s cancels a scheduled reconnect', async (action) => {
+    jest.useFakeTimers();
+    const socket = new Socket();
+    const replacement = new Socket();
+    const reconnect = jest.spyOn(socket, 'connect').mockReturnValue(socket);
+    jest.mocked(createConnection).mockReturnValueOnce(socket).mockReturnValueOnce(replacement);
+    const binding = new NetBinding();
+    const closed = jest.fn();
+    binding.on('close', closed);
+    binding.once('disconnect', (address) => {
+      if (action === 'close') expect(binding.close(address)).toBe(true);
+      else binding.release();
+    });
+    const first = binding.open('localhost');
+    socket.emit('error', Object.assign(new Error('timeout'), { code: 'ETIMEDOUT' }));
+    socket.emit('close', true);
+    const current = binding.open('localhost');
+    await jest.advanceTimersByTimeAsync(1100);
+    expect(reconnect).not.toHaveBeenCalled();
+    expect(first).not.toBe(current);
+    expect(closed).toHaveBeenCalledTimes(1);
+    expect(binding.open('localhost')).toBe(current);
+    binding.release();
+  });
+
+  test('keeps the normal one-second retry for active sessions', async () => {
+    jest.useFakeTimers();
+    const socket = new Socket();
+    jest.mocked(createConnection).mockReturnValueOnce(socket);
+    const reconnect = jest.spyOn(socket, 'connect').mockReturnValue(socket);
+    const binding = new NetBinding();
+    const first = binding.open('localhost');
+    socket.emit('close', true);
+    await jest.advanceTimersByTimeAsync(999);
+    expect(reconnect).not.toHaveBeenCalled();
+    await jest.advanceTimersByTimeAsync(1);
+    expect(reconnect).toHaveBeenCalledTimes(1);
+    socket.emit('connect');
+    expect(first.isConnected).toBe(true);
+    expect(binding.open('localhost')).toBe(first);
+    binding.release();
+  });
+
   test('opens the session when TCP connects and reuses it until close', async () => {
     const socket = new Socket();
     jest.mocked(createConnection).mockReturnValueOnce(socket);

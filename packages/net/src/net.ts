@@ -2,7 +2,7 @@ import * as dgram from 'dgram';
 import { createConnection, Socket } from 'net';
 import os, { NetworkInterfaceInfo } from 'os';
 
-import { API, Connection, delay, notEmpty, Session } from '@novastar/codec';
+import { API, Connection, notEmpty, Session } from '@novastar/codec';
 import debugFactory from 'debug';
 import { TypedEmitter } from 'tiny-typed-emitter';
 
@@ -17,6 +17,7 @@ export const REQ = 'rqProMI:';
 export const RES = 'rpProMI:';
 export const TCP_PORT = 5200;
 const TCP_TIMEOUT = 1000;
+const RECONNECT_DELAY_MS = 1000;
 const KEEP_ALIVE_DELAY = 30000;
 
 export interface NetBindingEvents {
@@ -117,6 +118,7 @@ const parseAddress = (address: string): [host: string, port: number] => {
  */
 export class NetBinding extends TypedEmitter<NetBindingEvents> {
   #sessions: Record<string, NetSession> = {};
+  readonly #retries = new Map<NetSession, NodeJS.Timeout>();
 
   /**
    * Get all network sessions
@@ -135,7 +137,15 @@ export class NetBinding extends TypedEmitter<NetBindingEvents> {
     if (this.sessions[fullAddress]) return this.sessions[fullAddress];
     const socket = createConnection(port, host);
     const connection = new Connection(socket, { open: false, timeout: TCP_TIMEOUT });
+    const session = new Session(connection);
+    this.#sessions[fullAddress] = session;
+    let reconnectRequired = true;
     socket.on('connect', () => {
+      if (this.#sessions[fullAddress] !== session) {
+        socket.destroy();
+        return;
+      }
+      reconnectRequired = true;
       connection.open();
     });
     connection.on('open', () => {
@@ -143,36 +153,33 @@ export class NetBinding extends TypedEmitter<NetBindingEvents> {
       debug(`connection ${fullAddress} opened`);
     });
     socket.setKeepAlive(true, KEEP_ALIVE_DELAY);
-    const session = new Session(connection);
-    this.#sessions[fullAddress] = session;
-    let reconnectRequired = true;
     socket.on('error', (err) => {
       debug('error %s (%s)', err.message, address);
       const { code } = err as NodeJS.ErrnoException;
       if (code && ['ECONNREFUSED', 'ECONNRESET'].includes(code)) reconnectRequired = false;
     });
-    socket.on('close', async (hadError) => {
+    socket.on('close', (hadError) => {
       connection.close();
+      if (this.#sessions[fullAddress] !== session) return;
       if (hadError && reconnectRequired) {
         debug('try reconnect %s', address);
         reconnectRequired = false;
+        const retry = setTimeout(() => {
+          this.#retries.delete(session);
+          if (this.#sessions[fullAddress] === session) socket.connect(port, host);
+        }, RECONNECT_DELAY_MS);
+        // A disconnect handler may immediately close or replace this session.
+        this.#retries.set(session, retry);
         this.emit('disconnect', fullAddress);
-        await delay(1000);
-        socket.connect(port, host, () => {
-          debug('reconnect %s', address);
-          reconnectRequired = true;
-        });
       } else {
-        delete this.#sessions[fullAddress];
         this.close(fullAddress);
-        this.emit('close', fullAddress);
       }
     });
     return session;
   }
 
   /**
-   * Close network session
+   * Cancel a pending connection or retry, or close an active network session.
    * @param address host(:port)?
    * @returns `false` if no connection is found
    */
@@ -181,19 +188,24 @@ export class NetBinding extends TypedEmitter<NetBindingEvents> {
     const fullAddress = `${host}:${port}`;
     const session = this.sessions[fullAddress];
     if (session) {
+      delete this.#sessions[fullAddress];
+      clearTimeout(this.#retries.get(session));
+      this.#retries.delete(session);
       const { connection } = session;
       const { stream: socket } = connection;
+      connection.close();
       if (!socket.destroyed) socket.destroy();
       debug(`connection ${fullAddress} closed`);
+      this.emit('close', fullAddress);
     }
     return session !== undefined;
   }
 
   /**
-   * Close all network sessions
+   * Close all network sessions, including pending connections and scheduled retries.
    */
   release(): void {
-    Object.values(this.sessions).forEach((session) => session.close());
+    for (const address of Object.keys(this.sessions)) this.close(address);
   }
 }
 

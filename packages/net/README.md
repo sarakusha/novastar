@@ -33,6 +33,6 @@ writeReq.deviceType = DeviceType.ReceivingCard;
 writeReq.address = 0x02000001;
 await session.connection.send(writeReq);
 
-// Close all network sessions
+// Close all network sessions, including connections in progress and pending retries
 net.release();
 ```
