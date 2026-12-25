@@ -1,3 +1,4 @@
+import { once } from 'events';
 import net, { type Socket } from 'net';
 
 // cspell:ignore EPSV RNDIS
@@ -83,20 +84,11 @@ class FtpReplyReader {
   }
 }
 
-const connect = (host: string, port: number, timeout: number): Promise<Socket> =>
-  new Promise((resolve, reject) => {
-    const socket = net.connect({ host, port });
-    const fail = (error: Error): void => {
-      socket.destroy();
-      reject(error);
-    };
-    socket.setTimeout(timeout, () => fail(new Error(`Taurus FTP connection timed out`)));
-    socket.once('error', fail);
-    socket.once('connect', () => {
-      socket.off('error', fail);
-      resolve(socket);
-    });
-  });
+const connect = (host: string, port: number, timeout: number): Socket => {
+  const socket = net.connect({ host, port });
+  socket.setTimeout(timeout, () => socket.destroy(new Error('Taurus FTP connection timed out')));
+  return socket;
+};
 
 const expectReply = (reply: FtpReply, codes: number[], operation: string): void => {
   if (!codes.includes(reply.code)) {
@@ -118,7 +110,11 @@ const splitRemotePath = (remotePath: string): { directories: string[]; filename:
   return { directories: parts, filename };
 };
 
-/** Uploads a file through the FTP service exposed by Taurus over LAN or USB RNDIS. */
+/**
+ * Uploads a file through the FTP service exposed by Taurus over LAN or USB RNDIS.
+ * Resolves after the transfer and logout are confirmed. A socket idle timeout
+ * (10,000 ms by default) or interrupted transfer rejects the upload.
+ */
 export const uploadTaurusFile = async (options: TaurusFtpUploadOptions): Promise<void> => {
   const {
     host,
@@ -132,7 +128,7 @@ export const uploadTaurusFile = async (options: TaurusFtpUploadOptions): Promise
   } = options;
   if (!password) throw new RangeError('Taurus FTP password is required');
   const { directories, filename } = splitRemotePath(remotePath);
-  const socket = await connect(host, port, timeout);
+  const socket = connect(host, port, timeout);
   const replies = new FtpReplyReader(socket);
   const command = async (value: string): Promise<FtpReply> => {
     writeCommand(socket, value);
@@ -156,16 +152,30 @@ export const uploadTaurusFile = async (options: TaurusFtpUploadOptions): Promise
     expectReply(passive, [229], 'passive mode');
     const passiveMatch = /\(\|\|\|(\d+)\|\)/.exec(passive.message);
     if (!passiveMatch) throw new Error(`Invalid Taurus FTP passive response: ${passive.message}`);
-    const dataSocket = await connect(host, Number(passiveMatch[1]), timeout);
-    const stored = await command(`STOR ${filename}`);
-    expectReply(stored, [125, 150], 'upload start');
-    onProgress?.(0, data.byteLength);
-    dataSocket.end(Buffer.from(data));
-    await new Promise<void>((resolve, reject) => {
-      dataSocket.once('close', resolve);
+    const dataSocket = connect(host, Number(passiveMatch[1]), timeout);
+    let started = false;
+    const dataClosed = new Promise<void>((resolve, reject) => {
+      socket.once('close', () => reject(new Error('Taurus FTP connection closed')));
       dataSocket.once('error', reject);
+      dataSocket.once('close', () => {
+        if (started && dataSocket.writableFinished) resolve();
+        else reject(new Error('Taurus FTP data connection closed before upload finished'));
+      });
     });
-    expectReply(await replies.read(), [226, 250], 'upload');
+    const store = async (): Promise<void> => {
+      await once(dataSocket, 'connect');
+      expectReply(await command(`STOR ${filename}`), [125, 150], 'upload start');
+      onProgress?.(0, data.byteLength);
+      started = true;
+      dataSocket.end(Buffer.from(data));
+      expectReply(await replies.read(), [226, 250], 'upload');
+    };
+    try {
+      // Either socket can fail while the other one is waiting for the server.
+      await Promise.all([dataClosed, store()]);
+    } finally {
+      dataSocket.destroy();
+    }
     onProgress?.(data.byteLength, data.byteLength);
     expectReply(await command('QUIT'), [221], 'quit');
   } finally {
