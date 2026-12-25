@@ -6,12 +6,11 @@ import { TypedEmitter } from 'tiny-typed-emitter';
 
 import ConnectionClosedError from './ConnectionClosedError';
 import NovastarDecoder from './NovastarDecoder';
-import NovastarEncoder from './NovastarEncoder';
 import { ErrorType, Packet } from './Packet';
 import Request, { isNotBroadcast, validateRequest } from './Request';
 import ResponseError from './ResponseError';
 import TimeoutError from './TimeoutError';
-import { delay, notEmpty, series } from './helper';
+import { notEmpty, series } from './helper';
 
 type ResolveResponse = (res: Packet) => void;
 
@@ -29,6 +28,7 @@ export interface ConnectionEvents {
 }
 
 const debug = debugFactory('novastar:connection');
+const debugWrite = debugFactory('novastar:encoder');
 const BROADCAST_DELAY_MS = 50;
 
 type Result<SkipErrors extends boolean = false> = SkipErrors extends false ? Packet : Packet | null;
@@ -78,7 +78,9 @@ export default class Connection<S extends Duplex> extends TypedEmitter<Connectio
 
   protected queue: WaitingRequest[] = [];
 
-  private encoder: NovastarEncoder | undefined;
+  private readonly pending = new Set<(reason: Error) => void>();
+
+  private draining?: Promise<void>;
 
   private decoder: NovastarDecoder | undefined;
 
@@ -109,16 +111,17 @@ export default class Connection<S extends Duplex> extends TypedEmitter<Connectio
   }
 
   /**
-   * Pipes streams (encoder->stream->decoder) together.
+   * Attach the response decoder and enable writes.
    * Emits {@link ConnectionEvents.open}
    */
   public open(): void {
     if (this.connected) return;
-    this.decoder = new NovastarDecoder();
-    this.encoder = new NovastarEncoder();
-    this.decoder.on('data', this.listener);
-    pump(this.encoder, this.stream, this.decoder, (err) => {
-      if (err && this.connected) debug(`Error while pump: ${err.message}`);
+    const decoder = new NovastarDecoder();
+    this.decoder = decoder;
+    decoder.on('data', this.listener);
+    pump(this.stream, decoder, (err) => {
+      if (this.decoder !== decoder) return;
+      if (err) debug(`Error while pump: ${err.message}`);
       this.close();
     });
     this.connected = true;
@@ -130,15 +133,17 @@ export default class Connection<S extends Duplex> extends TypedEmitter<Connectio
    * Detaches streams. Emits {@link ConnectionEvents.close}
    */
   public close(): void {
+    this.disconnect(this.stream.errored ?? new ConnectionClosedError());
+  }
+
+  private disconnect(reason: Error): void {
     if (!this.connected) return;
     this.connected = false;
+    for (const fail of this.pending) fail(reason);
     this.decoder?.off('data', this.listener);
     this.stream.unpipe(this.decoder);
-    this.encoder?.unpipe(this.stream);
     this.decoder?.destroy();
     this.decoder = undefined;
-    this.encoder?.destroy();
-    this.encoder = undefined;
     debug('close');
     this.emit('close');
   }
@@ -160,9 +165,13 @@ export default class Connection<S extends Duplex> extends TypedEmitter<Connectio
   public send<Broadcast extends boolean>(req: Request<Broadcast>): Response<Broadcast>;
 
   public send(req: Request<boolean>): Promise<Packet | void> {
+    const decoder = this.decoder;
     const execute = async () => {
       const chunks = Request.makeChunks(req, this.getMaxLength(req));
-      const results = await series(chunks, (chunk) => this.sendImpl(chunk));
+      const results = await series(chunks, (chunk) => {
+        if (this.decoder !== decoder) throw new ConnectionClosedError();
+        return this.sendImpl(chunk);
+      });
       const responses = results.filter(notEmpty);
       const [first] = responses;
       if (responses.length <= 1) return first;
@@ -195,7 +204,11 @@ export default class Connection<S extends Duplex> extends TypedEmitter<Connectio
    * status of a response packet.
    */
   public trySend(req: Request): Promise<Packet | null> {
-    return this.enqueue(() => this.sendImpl(req, true));
+    const decoder = this.decoder;
+    return this.enqueue(() => {
+      if (this.decoder !== decoder) throw new ConnectionClosedError();
+      return this.sendImpl(req, true);
+    });
   }
 
   protected sendImpl<Broadcast extends boolean, SkipErrors extends boolean = false>(
@@ -207,28 +220,29 @@ export default class Connection<S extends Duplex> extends TypedEmitter<Connectio
     req: Request<boolean>,
     skipErrors?: boolean,
   ): Promise<Packet | null | void> {
-    const { connected, encoder } = this;
-    if (!connected || !encoder) throw new ConnectionClosedError();
+    const { decoder } = this;
+    if (!decoder) throw new ConnectionClosedError();
     const maxLength = this.getMaxLength(req);
     if (validateRequest(req, maxLength) > maxLength)
       throw new TypeError(
         `The request size is too large. Use "send" instead of "trySend", maxLength: ${maxLength}`,
       );
-    if (!encoder.write(req)) {
-      this.assertWritable(encoder);
-      await new Promise<void>((resolve) => {
-        const finish = () => {
-          encoder.off('drain', finish);
-          encoder.off('close', finish);
-          resolve();
-        };
-        encoder.once('drain', finish);
-        encoder.once('close', finish);
-      });
-      this.assertWritable(encoder);
+    // Only a saturated transport blocks unrelated network writes.
+    while (this.draining) {
+      // eslint-disable-next-line no-await-in-loop
+      await this.draining;
     }
+    if (this.decoder !== decoder || this.stream.destroyed)
+      throw this.stream.errored ?? new ConnectionClosedError();
+
+    Request.crc(req, true);
+    const bytes = Buffer.from(Request.raw(req));
+    debugWrite(`<<< [${req.serno}:${req.tag ?? ''}]`);
     if (isNotBroadcast(req)) {
-      const res = await this.wait(req, skipErrors);
+      // A fast reply can arrive before write() returns or the stream drains.
+      const reply = this.wait(req, skipErrors);
+      this.write(bytes, decoder);
+      const res = await reply;
       if (!skipErrors && res && res.ack !== ErrorType.Succeeded) {
         const err = new ResponseError(res, req.tag);
         debug(err.message);
@@ -236,15 +250,49 @@ export default class Connection<S extends Duplex> extends TypedEmitter<Connectio
       }
       return res;
     }
-    await delay(BROADCAST_DELAY_MS);
-    this.assertWritable(encoder);
+
+    // Wait for the transport's write callback, even when it takes longer than the delay.
+    await new Promise<void>((resolve, reject) => {
+      let timer: NodeJS.Timeout | undefined;
+      const fail = (error: Error) => {
+        clearTimeout(timer);
+        this.pending.delete(fail);
+        reject(error);
+      };
+      this.pending.add(fail);
+      this.write(bytes, decoder, () => {
+        timer = setTimeout(() => {
+          this.pending.delete(fail);
+          if (this.stream.errored || this.stream.destroyed)
+            reject(this.stream.errored ?? new ConnectionClosedError());
+          else resolve();
+        }, BROADCAST_DELAY_MS);
+      });
+    });
   }
 
-  private assertWritable(encoder: NovastarEncoder): void {
-    // The stream may fail asynchronously or reconnect with a new encoder during a send.
-    if (this.stream.errored) throw this.stream.errored;
-    if (this.encoder !== encoder || encoder.destroyed || this.stream.destroyed)
-      throw new ConnectionClosedError();
+  private write(bytes: Buffer, decoder: NovastarDecoder, written?: () => void): void {
+    try {
+      const accepted = this.stream.write(bytes, (error) => {
+        if (this.decoder !== decoder) return;
+        if (error) this.disconnect(error);
+        else written?.();
+      });
+      if (!accepted && this.decoder === decoder) {
+        this.draining = new Promise<void>((resolve) => {
+          const finish = () => {
+            this.stream.off('drain', finish);
+            this.off('close', finish);
+            this.draining = undefined;
+            resolve();
+          };
+          this.stream.once('drain', finish);
+          this.once('close', finish);
+        });
+      }
+    } catch (error) {
+      this.disconnect(error instanceof Error ? error : new Error(String(error)));
+    }
   }
 
   protected wait<SkipErrors extends boolean = false>(
@@ -257,7 +305,12 @@ export default class Connection<S extends Duplex> extends TypedEmitter<Connectio
       let timer: NodeJS.Timeout;
       const complete = (): void => {
         clearTimeout(timer);
-        this.queue = this.queue.filter(([request]) => req !== request);
+        this.queue = this.queue.filter(([, done]) => done !== resolveResponse);
+        this.pending.delete(fail);
+      };
+      const fail = (reason: Error) => {
+        complete();
+        reject(reason);
       };
       const rejectTimeout = (): void => {
         complete();
@@ -271,6 +324,7 @@ export default class Connection<S extends Duplex> extends TypedEmitter<Connectio
         resolve(res);
       };
       timer = global.setTimeout(rejectTimeout, req.timeout ?? this.timeout);
+      this.pending.add(fail);
       this.queue.push([req, resolveResponse]);
     });
   }

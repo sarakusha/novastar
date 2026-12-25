@@ -63,9 +63,14 @@ await connection.send(writeReq);
 ```
 
 For a broadcast write, `connection.send(new Request([255], true))` waits
-50 ms after each chunk without requesting a device reply. If the stream fails
-or the connection closes during the send, the pending promise rejects. A
-successful send does not confirm that the receiving card applied the value.
+for the transport to finish writing each chunk, then waits 50 ms without
+requesting a device reply. If the stream fails or the connection closes,
+pending reads and writes reject. A successful send does not confirm that
+the receiving card applied the value.
+
+With `serial: true`, each operation finishes before the next one starts.
+Independent TCP `send` calls can overlap, including during the broadcast delay.
+`trySend` calls remain sequential and return `null` on response timeout.
 
 Use the same installed copy of `@novastar/codec` across all NovaStar packages.
 The native methods extend its `Session` prototype. When updating a locked install,
