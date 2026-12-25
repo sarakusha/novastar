@@ -57,6 +57,12 @@ this binding and requests an exclusive OS lock for each other port. On
 macOS and Linux, drivers can change port settings before checking the
 lock. Exclude ports in use by other applications with `filter`.
 
+Concurrent `serial.open()` calls for the same path share the first call's
+settings and session. Closing the session affects every caller. Use
+`serial.close(path)` to cancel an open in progress or `serial.release()` to
+cancel all opens and close all sessions. Pending callers receive a rejection.
+If the OS opens a cancelled port later, the binding closes the handle.
+
 ## Protocol
 
 NovaLCT 5.9.4, `Nova.LCT.Message.Server.ControllerProcessor.dll`,

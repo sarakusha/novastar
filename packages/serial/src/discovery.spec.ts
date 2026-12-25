@@ -221,3 +221,27 @@ test('rejects invalid timeouts and closes a late open without probing it', async
   expect(port.isOpen).toBe(false);
   expect(port.recording).toHaveLength(0);
 });
+
+test('keeps a cancelled open busy for discovery until the late handle closes', async () => {
+  const options = { path: 'cancelled', baudRate: 115200 };
+  mock.createPort(options.path);
+  const late = open(options);
+  const gate = Promise.withResolvers<void>();
+  const spy = jest.spyOn(mock, 'open').mockImplementationOnce(async () => {
+    await gate.promise;
+    return late;
+  });
+  const result = serial.open(options);
+  try {
+    serial.release();
+    await expect(result).rejects.toThrow('cancelled');
+    expect(await discoverSerialDevices()).toEqual([]);
+    expect(spy).toHaveBeenCalledTimes(1);
+  } finally {
+    gate.resolve();
+    await setImmediate();
+  }
+  expect((await late).isOpen).toBe(false);
+  expect(await discoverSerialDevices({ timeout: 10 })).toEqual([]);
+  expect(spy).toHaveBeenCalledTimes(2);
+});

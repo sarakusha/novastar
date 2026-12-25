@@ -184,70 +184,89 @@ export async function discoverSerialDevices(options: SerialDiscoveryOptions = {}
  * @internal For documentation purposes only. Use singleton instance exported as `serial`
  */
 export class SerialBinding extends TypedEmitter<SerialBindingEvents> {
-  private sessions: Record<string, SerialSession> = {};
+  private sessions = new Map<string, SerialSession>();
+
+  private pending = new Map<string, { promise: Promise<SerialSession>; cancel: () => void }>();
 
   /**
-   * Connect to a serial device or reuse this binding's session at the same path.
-   * Supply the path and baud rate. A path being probed is busy until released.
+   * Connect at the supplied path and baud rate. Concurrent callers share the first
+   * caller's settings and session. Discovery holds its path until physical close.
    */
-  open(opts: OpenOptions): Promise<SerialSession> {
-    return new Promise<SerialSession>((resolve, reject) => {
-      const { path } = opts;
-      let session = this.sessions[path];
-      if (session) {
-        resolve(session);
-      } else {
-        if (isBusy(path, true)) return reject(new Error(`Serial discovery in progress: ${path}`));
-        const port = new SerialPort({ ...opts, parity: 'none' }, (err) => {
-          if (err) {
-            handles.delete(port);
-            reject(err);
-          } else {
-            const connection = new Connection(port, { serial: true });
-            session = new Session(connection);
-            this.sessions[path] = session;
-            connection.once('close', () => this.close(path));
-            resolve(session);
-            this.emit('open', path);
-          }
-        });
-        track(port, 'session');
-        port.once('close', () => {
-          if (this.sessions[path]?.connection.stream === port) this.close(path);
-        });
-      }
+  async open(opts: OpenOptions): Promise<SerialSession> {
+    const { path } = opts;
+    const existing = this.sessions.get(path) ?? this.pending.get(path)?.promise;
+    if (existing) return existing;
+    if (isBusy(path, true)) throw new Error(`Serial discovery in progress: ${path}`);
+
+    const port = new SerialPort({ ...opts, parity: 'none', autoOpen: false });
+    track(port, 'session');
+    let resolve!: (session: SerialSession) => void;
+    let reject!: (error: Error) => void;
+    const promise = new Promise<SerialSession>((onOpen, onError) => {
+      resolve = onOpen;
+      reject = onError;
     });
-  }
+    const cancel = () => reject(new Error(`Serial open cancelled: ${path}`));
+    this.pending.set(path, { promise, cancel });
 
-  /**
-   * Close serial session
-   * @param path
-   */
-  close(path: string): boolean {
-    const session = this.sessions[path];
-    if (session) {
-      delete this.sessions[path];
-      session.close();
-      const { connection } = session;
-      const { stream: serial } = connection;
-      if (serial.isOpen) serial.close();
-      this.emit('close', path);
+    const finish = (error?: Error | null) => {
+      if (error) handles.delete(port);
+      // A cancelled OS open can complete after another caller has reopened this path.
+      if (this.pending.get(path)?.promise !== promise) {
+        if (!error) port.close();
+        return;
+      }
+      this.pending.delete(path);
+      if (error) {
+        reject(error);
+        return;
+      }
+
+      const connection = new Connection(port, { serial: true });
+      const session = new Session(connection);
+      this.sessions.set(path, session);
+      const close = () => {
+        if (this.sessions.get(path) === session) this.close(path);
+      };
+      connection.once('close', close);
+      port.once('close', close);
+      resolve(session);
+      this.emit('open', path);
+    };
+    try {
+      port.open(finish);
+    } catch (error) {
+      finish(error instanceof Error ? error : new Error(String(error)));
     }
-    return session !== undefined;
+    return promise;
   }
 
-  /**
-   * Get all serial sessions
-   */
+  /** Close a session or reject all pending callers for the path. Return false if idle. */
+  close(path: string): boolean {
+    const pending = this.pending.get(path);
+    if (pending) {
+      this.pending.delete(path);
+      pending.cancel();
+      return true;
+    }
+    const session = this.sessions.get(path);
+    if (!session) return false;
+    this.sessions.delete(path);
+    session.close();
+    const port = session.connection.stream;
+    if (port.isOpen) port.close();
+    this.emit('close', path);
+    return true;
+  }
+
+  /** List connected sessions, excluding ports still opening. */
   getSessions(): SerialSession[] {
-    return Object.values(this.sessions);
+    return [...this.sessions.values()];
   }
 
-  /**
-   * Close all serial sessions
-   */
+  /** Cancel pending opens and close all sessions belonging to this binding. */
   release(): void {
-    this.getSessions().forEach((session) => session.close());
+    for (const path of [...this.pending.keys(), ...this.sessions.keys()]) this.close(path);
   }
 }
 
