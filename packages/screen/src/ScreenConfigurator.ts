@@ -820,10 +820,14 @@ export default class ScreenConfigurator {
 
   /**
    * Request a factory reset on the sender (default 0) with a 60-second timeout.
+   * Rejects non-integer, out-of-range and broadcast addresses before sending.
    * Returns the device acknowledgement code, or null on timeout.
    * @see Nova.Equipment.Protocol.TGProtocol.dll — TGProtocolParser.SetReturnFactoryValues
    */
   async FactoryReset(sender = 0): Promise<ErrorType | null> {
+    if (!Number.isInteger(sender) || sender < 0 || sender >= AllSenders) {
+      throw new RangeError(`Invalid sender: ${sender}`);
+    }
     const request = createSetReturnFactoryValues(sender, false, 0);
     request.timeout = 60_000;
     return (await this.session.connection.trySend(request))?.ack ?? null;

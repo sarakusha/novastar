@@ -533,7 +533,7 @@ of replies and timeouts. A transport exception can reject the operation.
 | `ReadAllFuncCardLightSensor()` | Async generator that queries function card `0` on every port of sender `0`. Uses four ports when device information is unavailable. |
 | `ReadFirstFuncCardLightSensor()` | Resolves to the first successful reading from that scan, or `null`. |
 | `SendRemoveDeadPixels()` | Issues the dead-pixel removal command to all senders, ports and receiving cards. Returns `true` on a successful acknowledgement, `false` on an error acknowledgement, or `null` on timeout. |
-| `FactoryReset(sender = 0)` | Requests a factory reset on the sender at this index. Returns the numeric codec `ErrorType` acknowledgement (`0` for success), or `null` on timeout. |
+| `FactoryReset(sender = 0)` | Requests a factory reset on one sender. Rejects indices outside the integer range 0–254 before sending. Returns the numeric codec `ErrorType` acknowledgement (`0` for success), or `null` on timeout. |
 
 ## NovaLCT implementation notes
 

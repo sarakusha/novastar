@@ -32,6 +32,16 @@ it('addresses factory reset with its own 60-second timeout', async () => {
   });
 });
 
+it.each([-1, 255, 256, 1.5, NaN, Infinity])(
+  'rejects invalid factory reset sender %p before sending',
+  async (sender) => {
+    const trySend = jest.fn();
+    const commands = new Commands({ connection: { trySend } } as unknown as SessionAPI);
+    await expect(commands.FactoryReset(sender)).rejects.toThrow(RangeError);
+    expect(trySend).not.toHaveBeenCalled();
+  },
+);
+
 it('polls the first physical card for a group request and waits for a successful ACK', async () => {
   jest.useFakeTimers();
   try {
