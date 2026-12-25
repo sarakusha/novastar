@@ -1,4 +1,4 @@
-// cspell:ignore ScanBoradParamAccessor Borad Cofig OSCFG Oscfg Readback
+// cspell:ignore ScanBoradParamAccessor Borad Cofig OSCFG Oscfg Mannual Readback
 /* eslint-disable no-bitwise */
 import { Duplex } from 'stream';
 
@@ -600,9 +600,10 @@ export default class ScreenConfigurator {
   /**
    * Set overall brightness to 0–100 percent (clamped).
    * A screen index selects its primary ports. The default (-1) broadcasts to all senders.
-   * Resolves to null without waiting for acknowledgements, including when there are no ports.
-   * All selected ports are attempted before rejecting with the transport error or, for
-   * multiple failures, an AggregateError. A resolved write does not confirm the card state.
+   * Resolves to null after the command acknowledgements or when there are no ports.
+   * All selected ports are attempted. Transport errors, timeouts and negative replies
+   * reject the operation, with an AggregateError for multiple failures.
+   * @see NovaLCT 5.9.4, Nova.LCT.GigabitSystem.DisplayAdjustment.dll — UC_MannualAdjust.SendBrightnessData
    * @see NovaLCT 5.9.4, Nova.Equipment.Protocol.TGProtocol.dll — TGProtocolParser.SetGlobalBrightness
    */
   WriteBrightness: ScreenWriter<number> = this.createWriter('SetGlobalBrightness', (percent) =>
@@ -947,15 +948,20 @@ export default class ScreenConfigurator {
         const addresses = this.GetScreenAllPort(screen);
         const val = encoder(value) as never;
         if (name === 'SetGlobalBrightness') {
+          // NovaLCT requests a reply even for the group address. The transport
+          // serializes serial/USB transfers and allows independent TCP writes.
+          const writes = await Promise.allSettled(
+            addresses.map(async ({ SenderIndex, PortIndex, ScanIndex }) =>
+              this.session.SetGlobalBrightness(SenderIndex, PortIndex, ScanIndex, false, val),
+            ),
+          );
           const failures: Error[] = [];
-          await series(addresses, async ({ SenderIndex, PortIndex, ScanIndex }) => {
-            try {
-              await this.session.SetGlobalBrightness(SenderIndex, PortIndex, ScanIndex, true, val);
-            } catch (err) {
-              // Keep attempting the remaining ports even if an earlier send failed.
-              failures.push(err instanceof Error ? err : new Error(String(err)));
+          for (const result of writes) {
+            if (result.status === 'rejected') {
+              const { reason } = result;
+              failures.push(reason instanceof Error ? reason : new Error(String(reason)));
             }
-          });
+          }
           if (failures.length === 1) throw failures[0];
           if (failures.length > 1) throw new AggregateError(failures, 'Brightness writes failed');
           return null;

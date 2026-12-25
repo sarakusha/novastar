@@ -2,4 +2,4 @@
 "@novastar/screen": patch
 ---
 
-Report transport errors from `WriteBrightness` after attempting every selected port. Successful sends still resolve to `null` without waiting for device acknowledgements.
+Check acknowledgements for `WriteBrightness`, including group writes. Attempt all selected ports and report timeouts, negative replies and transport errors. Successful writes still resolve to `null`.

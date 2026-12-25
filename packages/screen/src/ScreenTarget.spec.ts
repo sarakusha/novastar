@@ -1,6 +1,14 @@
-import { PassThrough } from 'stream';
+import { Duplex, PassThrough } from 'stream';
 
-import { ErrorType, Session } from '@novastar/codec';
+import {
+  Connection,
+  ErrorType,
+  Packet,
+  RESPONSE,
+  ResponseError,
+  Session,
+  TimeoutError,
+} from '@novastar/codec';
 import { TestModeEnum } from '@novastar/native/TestMode';
 
 import ScreenConfigurator, { AllPorts, AllScanBoards, AllSenders } from './ScreenConfigurator';
@@ -93,7 +101,7 @@ describe('screen write targets', () => {
       AllSenders,
       AllPorts,
       AllScanBoards,
-      true,
+      false,
       51,
     );
   });
@@ -108,8 +116,8 @@ describe('screen write targets', () => {
     session.SetGlobalBrightness.mockRejectedValueOnce(failure);
     await expect(ctrl.WriteBrightness(80, 0)).rejects.toBe(failure);
     expect(session.SetGlobalBrightness.mock.calls).toEqual([
-      [0, 1, AllScanBoards, true, 204],
-      [0, 2, AllScanBoards, true, 204],
+      [0, 1, AllScanBoards, false, 204],
+      [0, 2, AllScanBoards, false, 204],
     ]);
 
     const second = new Error('second port');
@@ -127,8 +135,65 @@ describe('screen write targets', () => {
       AllSenders,
       AllPorts,
       AllScanBoards,
-      true,
+      false,
       255,
     );
+  });
+});
+
+describe('brightness acknowledgements', () => {
+  function fixture(timeout = 1000) {
+    const writes: Packet[] = [];
+    const stream = new Duplex({
+      read() {},
+      write(bytes, _encoding, done) {
+        writes.push(new Packet(bytes));
+        done();
+      },
+    });
+    const connection = new Connection(stream, { timeout });
+    const ctrl = new ScreenConfigurator(connection);
+    const reply = (index: number, ack: ErrorType) => {
+      const request = writes[index];
+      const response = new Packet(Packet.baseSize);
+      response.head = RESPONSE;
+      response.destination = request.source;
+      response.serno = request.serno;
+      response.deviceType = request.deviceType;
+      response.io = request.io;
+      response.address = request.address;
+      response.ack = ack;
+      Packet.crc(response, true);
+      stream.push(Packet.raw(response));
+    };
+    return { connection, ctrl, writes, reply };
+  }
+
+  it('sends one group packet per level and checks each concurrent reply', async () => {
+    const { ctrl, connection, writes, reply } = fixture();
+    try {
+      const first = ctrl.WriteBrightness(20);
+      const second = ctrl.WriteBrightness(0);
+      await new Promise<void>((resolve) => setImmediate(resolve));
+      expect(writes.map((p) => [p.destination, p.port, p.rcvIndex, ...p.data])).toEqual([
+        [0xff, 0xff, 0xffff, 51],
+        [0xff, 0xff, 0xffff, 0],
+      ]);
+      reply(1, ErrorType.UnknownCommand);
+      await expect(second).rejects.toBeInstanceOf(ResponseError);
+      reply(0, ErrorType.Succeeded);
+      await expect(first).resolves.toBeNull();
+    } finally {
+      connection.close();
+    }
+  });
+
+  it('reports a missing reply to a group write', async () => {
+    const { ctrl, connection } = fixture(10);
+    try {
+      await expect(ctrl.WriteBrightness(50)).rejects.toBeInstanceOf(TimeoutError);
+    } finally {
+      connection.close();
+    }
   });
 });

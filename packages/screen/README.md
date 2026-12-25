@@ -1,6 +1,6 @@
 # @novastar/screen
 
-<!-- cspell:ignore OSCFG Oscfg readback Cofig Configurator RCCB SoftWareSpaceAnalyser GetScanBordInfo ScanBoradParamAccessor Scaner -->
+<!-- cspell:ignore OSCFG Oscfg Mannual readback Cofig Configurator RCCB SoftWareSpaceAnalyser GetScanBordInfo ScanBoradParamAccessor Scaner -->
 
 Configure NovaStar LED screens from Node.js, check receiving cards and run
 cabinet tests. You can read and edit NovaLCT files offline.
@@ -516,11 +516,14 @@ that screen. If another screen shares a port, its cards receive the write too.
 Use `screen = -1` to address all senders, ports and receiving cards.
 `WriteBrightness`, `WriteDisplayMode` and `WriteGamma` use this scope when the
 screen argument is omitted. `WriteRGBVBrightness` defaults to screen `0`.
-`WriteBrightness` sends without waiting for acknowledgements and resolves to
-`null` after sending or when the screen has no ports. It attempts every selected
-port. If the transport reports a send failure, the promise rejects with that
-error or an `AggregateError` for several failures. A successful send cannot
-confirm delivery to the cards. The command comes from NovaLCT 5.9.4,
+`WriteBrightness` requests an acknowledgement even for a group address.
+With `-1` this is one command for the entire controller. For a selected screen,
+each port receives a command. Independent writes can overlap on TCP.
+The method resolves to `null` after all replies succeed or when the screen has
+no ports. Transport errors, timeouts and negative replies reject the promise
+after all ports have been attempted, with an `AggregateError` for several
+failures. A group reply does not verify each card. This follows NovaLCT 5.9.4,
+`UC_MannualAdjust.SendBrightnessData` in `Nova.LCT.GigabitSystem.DisplayAdjustment.dll` and
 [`TGProtocolParser.SetGlobalBrightness`](../native/dll/Nova.Equipment.Protocol.TGProtocol.dll).
 Read the current brightness separately when you need to verify the result.
 
