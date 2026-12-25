@@ -1,4 +1,6 @@
-import { ErrorType } from '@novastar/codec';
+import { Duplex } from 'stream';
+
+import { Connection, ErrorType, Packet, RESPONSE, ResponseError, Session } from '@novastar/codec';
 
 import type { NcpCabinetConfig } from './NcpConfig';
 import { sendNcpCabinetConfig } from './NcpSender';
@@ -111,6 +113,63 @@ describe('sendNcpCabinetConfig', () => {
       expect(onProgress).toHaveBeenCalledTimes(2);
     },
   );
+
+  it('waits for each TCP acknowledgement and stops on a failed chunk before polling', async () => {
+    const writes: Packet[] = [];
+    const stream = new Duplex({
+      read() {},
+      write(bytes, _encoding, done) {
+        writes.push(new Packet(bytes));
+        done();
+      },
+    });
+    const connection = new Connection(stream, { maxLength: 2 });
+    const session = new Session(connection);
+    const reply = (request: Packet, ack: ErrorType) => {
+      const response = new Packet(Packet.baseSize);
+      Object.assign(response, {
+        head: RESPONSE,
+        destination: request.source,
+        source: request.destination,
+        deviceType: request.deviceType,
+        port: request.port,
+        rcvIndex: request.rcvIndex,
+        io: request.io,
+        serno: request.serno,
+        address: request.address,
+        ack,
+      });
+      Packet.crc(response, true);
+      stream.push(Packet.raw(response));
+    };
+    const parameter = {
+      address: 0x0300_0000,
+      data: Buffer.alloc(6),
+      delay: 0,
+      pollingTime: 2000,
+      pollingWaitTime: 0,
+    };
+    const cabinet = { parameters: [parameter, parameter] } as NcpCabinetConfig;
+    const tick = () => new Promise<void>((resolve) => setImmediate(resolve));
+    try {
+      const sending = sendNcpCabinetConfig(session, cabinet, {
+        sender: 1,
+        port: 2,
+        receivingCard: 3,
+      });
+      await tick();
+      expect(writes.map((p) => p.address)).toEqual([parameter.address]);
+      reply(writes[0], ErrorType.Succeeded);
+      await tick();
+      expect(writes.map((p) => p.address)).toEqual([parameter.address, parameter.address + 2]);
+      reply(writes[1], ErrorType.UnknownCommand);
+      await expect(sending).rejects.toBeInstanceOf(ResponseError);
+      await tick();
+      expect(writes).toHaveLength(2);
+    } finally {
+      connection.close();
+    }
+  });
 
   it('reports progress for each transport chunk', async () => {
     const send = jest.fn().mockResolvedValue(undefined);
