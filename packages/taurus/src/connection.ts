@@ -47,6 +47,9 @@ export class TaurusConnection {
     return this.#closed;
   }
 
+  /** Sends a command and waits up to the configured timeout (5000 ms by default).
+   * Invalid framing or checksum closes the connection and rejects every pending request.
+   */
   request(
     command: TaurusCommand,
     body?: string | Buffer,
@@ -90,18 +93,17 @@ export class TaurusConnection {
   #onData(chunk: Buffer): void {
     this.#buffer = this.#buffer.length ? Buffer.concat([this.#buffer, chunk]) : chunk;
     while (this.#buffer.length >= TAURUS_HEADER_SIZE) {
-      let packetSize: number | undefined;
+      let packet: TaurusPacket;
       try {
-        packetSize = getTaurusPacketSize(this.#buffer);
+        const packetSize = getTaurusPacketSize(this.#buffer);
+        if (packetSize === undefined || this.#buffer.length < packetSize) return;
+        packet = decodeTaurusPacket(this.#buffer.subarray(0, packetSize));
+        this.#buffer = this.#buffer.subarray(packetSize);
       } catch (error) {
         this.#close(error as Error);
         this.stream.destroy(error as Error);
         return;
       }
-      if (packetSize === undefined || this.#buffer.length < packetSize) return;
-      const raw = this.#buffer.subarray(0, packetSize);
-      this.#buffer = this.#buffer.subarray(packetSize);
-      const packet = decodeTaurusPacket(raw);
       if (packet.packetType !== TAURUS_RESPONSE) continue;
       const pending = this.#pending.get(packet.sequence);
       if (!pending) continue;
@@ -114,6 +116,7 @@ export class TaurusConnection {
   #close(error: Error): void {
     if (this.#closed) return;
     this.#closed = true;
+    this.#buffer = Buffer.alloc(0);
     for (const pending of this.#pending.values()) {
       clearTimeout(pending.timer);
       pending.reject(error);
