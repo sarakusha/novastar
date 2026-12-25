@@ -193,7 +193,8 @@ export default class ScreenConfigurator {
 
   /**
    * Discover senders and load their topology, redundancy and modulation settings.
-   * If discovery fails, the local lists are cleared.
+   * Senders that time out or reject Quick Config contribute no Quick Config screens.
+   * If discovery fails, including a malformed successful Quick Config reply, the local lists are cleared.
    * @see Nova.LCT.GigabitSystem.CommonInfoAccessor.dll — ScreenInfoAccessor.LoadDviScreenInfoFromHW
    */
   reload: () => Promise<void> = this.queue(this.reloadImpl);
@@ -850,12 +851,15 @@ export default class ScreenConfigurator {
 
   /**
    * Check DVI input on one sender (default 0). Returns false for no signal or an error ACK,
-   * and null on timeout.
+   * and null on timeout or a malformed successful reply.
    * @see Nova.Equipment.Protocol.TGProtocol.dll — TGProtocolParser.ReadIsHasDVI
    */
   async ReadHasDVISignalIn(device = 0): Promise<boolean | null> {
     const res = await this.session.tryReadIsHasDVI(device);
-    return res && res.ack === 0 && res.data[0] !== 0;
+    if (!res) return null;
+    if (res.ack !== ErrorType.Succeeded) return false;
+    if (res.data.length !== AddressMapping.IsHasDVISignalOccupancy) return null;
+    return res.data[0] !== 0;
   }
 
   /** Read function card 0 on each port of sender 0. Before discovery, scan four ports. */
@@ -1235,7 +1239,11 @@ export default class ScreenConfigurator {
   private async ReadSenderScreenConfigInfo(index: number): Promise<void> {
     debug('0000: ReadSenderScreenConfigInfo');
     const res = await this.session.tryReadSender_ScreenConfigSpace(index);
-    if (!res) return;
+    // Some senders do not support Quick Config. Never interpret their error payload as a layout.
+    if (res?.ack !== ErrorType.Succeeded) return;
+    if (res.data.length !== AddressMapping.Sender_ScreenConfigSpaceOccupancy) {
+      throw new RangeError('Invalid Quick Config response length');
+    }
     const {
       Type,
       ScanBdCols,

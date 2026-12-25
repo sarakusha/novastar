@@ -1,3 +1,4 @@
+import { ErrorType } from '@novastar/codec';
 import AddressMapping from '@novastar/native/AddressMapping';
 import { NSCardTypeEnum } from '@novastar/native/NSCardType';
 import { StandardLEDDisplayInfo } from '@novastar/native/StandardLEDDisplayInfo';
@@ -81,6 +82,38 @@ function setup(images: Buffer[], senders: number[]) {
 }
 
 describe('sender screen software space', () => {
+  it('loads Quick Config only from a complete, successful response', async () => {
+    const { ctrl, session, api } = setup([Buffer.alloc(512)], []);
+    const data = Buffer.from([1, 0, 0, 0, 0, 0, 64, 0, 32, 0, 1, 1, 0, 1, 0]);
+    const read = jest
+      .fn()
+      .mockResolvedValueOnce({ ack: ErrorType.UnknownCommand, data })
+      .mockResolvedValueOnce(null)
+      .mockResolvedValueOnce({ ack: ErrorType.Succeeded, data })
+      .mockResolvedValueOnce({ ack: ErrorType.Succeeded, data: data.subarray(1) })
+      .mockResolvedValueOnce({
+        ack: ErrorType.Succeeded,
+        data: Buffer.concat([data, Buffer.alloc(1)]),
+      });
+    Object.assign(session, { tryReadSender_ScreenConfigSpace: read });
+    const discover = jest.spyOn(enumeration, 'default').mockResolvedValue([...ctrl.devices]);
+    try {
+      const loaded = new ScreenConfigurator(api);
+      await loaded.reload();
+      expect(loaded.screens).toEqual([]);
+      await loaded.reload();
+      expect(loaded.screens).toEqual([]);
+      await loaded.reload();
+      expect(loaded.screens).toMatchObject([{ SenderIndex: 0, PixelColsInScanBd: 64 }]);
+      await expect(loaded.reload()).rejects.toThrow(RangeError);
+      expect(loaded.screens).toEqual([]);
+      await expect(loaded.reload()).rejects.toThrow(RangeError);
+      expect(loaded.screens).toEqual([]);
+    } finally {
+      discover.mockRestore();
+    }
+  });
+
   it('updates only the selected sender and retains other section bytes and metadata on repeat saves', async () => {
     const { image, info, opaque } = await foreignSection();
     const images = [Buffer.alloc(512), image];

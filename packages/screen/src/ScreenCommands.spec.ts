@@ -42,6 +42,22 @@ it.each([-1, 255, 256, 1.5, NaN, Infinity])(
   },
 );
 
+it.each([
+  { ack: ErrorType.Succeeded, data: [1], expected: true },
+  { ack: ErrorType.Succeeded, data: [0], expected: false },
+  { ack: ErrorType.Succeeded, data: [], expected: null },
+  { ack: ErrorType.Succeeded, data: [1, 0], expected: null },
+  { ack: ErrorType.UnknownCommand, data: [1], expected: false },
+  { ack: null, data: [], expected: null },
+])('checks DVI acknowledgement $ack and payload $data', async ({ ack, data, expected }) => {
+  const tryReadIsHasDVI = jest
+    .fn()
+    .mockResolvedValue(ack === null ? null : { ack, data: Buffer.from(data) });
+  const commands = new Commands({ tryReadIsHasDVI } as unknown as SessionAPI);
+  await expect(commands.ReadHasDVISignalIn(3)).resolves.toBe(expected);
+  expect(tryReadIsHasDVI).toHaveBeenCalledWith(3);
+});
+
 it('polls the first physical card for a group request and waits for a successful ACK', async () => {
   jest.useFakeTimers();
   try {

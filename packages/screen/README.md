@@ -65,6 +65,9 @@ try {
 
 `readTopology()` reads the stored layout without changing sender addresses.
 `reload()` starts by broadcasting `SetSortOrder`, which can renumber senders.
+If a sender times out or rejects the Quick Config query, `reload()` skips
+that sender's Quick Config layout. A successful reply with an invalid length
+causes `reload()` to reject and clear the local discovery results.
 
 A cabinet in the layout may be offline. `diagnoseScreen()` checks which cards
 respond. Use `diagnoseScreen({ model: true })` to identify responding cards.
@@ -530,7 +533,7 @@ of replies and timeouts. A transport exception can reject the operation.
 
 | Method | Address and result |
 | --- | --- |
-| `ReadHasDVISignalIn(device = 0)` | Queries one sender. Resolves to `true` for a detected DVI input, `false` for no signal or an error acknowledgement, and `null` on timeout. |
+| `ReadHasDVISignalIn(device = 0)` | Queries one sender. Resolves to `true` for a detected DVI input, `false` for no signal or an error acknowledgement, and `null` on timeout or a malformed successful reply. |
 | `ReadFuncCardLightSensor(sender = 0, port = 0, card = 0)` | Queries the ambient-light sensor on one function card. Returns the sensor's 15-bit reading scaled by two, or `null` for an invalid response or timeout. |
 | `ReadAllFuncCardLightSensor()` | Async generator that queries function card `0` on every port of sender `0`. Uses four ports when device information is unavailable. |
 | `ReadFirstFuncCardLightSensor()` | Resolves to the first successful reading from that scan, or `null`. |
