@@ -10,7 +10,6 @@ import { ErrorType, Packet } from './Packet';
 import Request, { isNotBroadcast, validateRequest } from './Request';
 import ResponseError from './ResponseError';
 import TimeoutError from './TimeoutError';
-import { notEmpty, series } from './helper';
 
 type ResolveResponse = (res: Packet) => void;
 
@@ -29,7 +28,6 @@ export interface ConnectionEvents {
 
 const debug = debugFactory('novastar:connection');
 const debugWrite = debugFactory('novastar:encoder');
-const BROADCAST_DELAY_MS = 50;
 const sequenceCount = 256;
 
 // NovaLCT 5.9.4, Nova.LCT.GigabitSystem.DataClass.dll, SystemAddress.
@@ -178,13 +176,15 @@ export default class Connection<S extends Duplex> extends TypedEmitter<Connectio
   /**
    * Send a request, splitting it into chunks of up to `maxLength` bytes and combining replies.
    * With `serial: true`, all chunks finish before the next send or trySend starts.
-   * Otherwise independent sends may overlap, including their broadcast delays.
+   * Otherwise independent send and trySend calls may overlap.
    * @param req - request
    * @returns If the request is not broadcast, then a successful response to the request is
    * returned. If the response status is not successful or a timeout occurs, an exception is thrown.
    * Broadcast writes do not wait for a reply. They reject if the stream fails or the
-   * connection closes during the send, including the 50 ms delay after each chunk.
+   * connection closes before the transport completes the write.
    * Resolving does not confirm delivery to the device.
+   * @see NovaLCT 5.9.4, Nova.IO.Port.NotExclusiveCommProcessorBase.dll —
+   * NotExclusiveCommProcessorBase.commThreadFunSendRequest (WaitDataLength = 0).
    * @see ConnectionClosedError
    * @see TimeoutError
    * @see ResponseError
@@ -195,11 +195,14 @@ export default class Connection<S extends Duplex> extends TypedEmitter<Connectio
     const decoder = this.decoder;
     const execute = async () => {
       const chunks = Request.makeChunks(req, this.getMaxLength(req));
-      const results = await series(chunks, (chunk) => {
+      const responses: Packet[] = [];
+      for (const chunk of chunks) {
         if (this.decoder !== decoder) throw new ConnectionClosedError();
-        return this.sendImpl(chunk);
-      });
-      const responses = results.filter(notEmpty);
+        // Start the first chunk immediately so a following trySend cannot overtake it.
+        // eslint-disable-next-line no-await-in-loop
+        const response = await this.sendImpl(chunk);
+        if (response) responses.push(response);
+      }
       const [first] = responses;
       if (responses.length <= 1) return first;
 
@@ -211,10 +214,11 @@ export default class Connection<S extends Duplex> extends TypedEmitter<Connectio
       Packet.crc(result, true);
       return result;
     };
-    return this.serial ? this.enqueue(execute) : execute();
+    return this.scheduleRequest(execute);
   }
 
-  private enqueue<T>(execute: () => Promise<T>): Promise<T> {
+  private scheduleRequest<T>(execute: () => Promise<T>): Promise<T> {
+    if (!this.serial) return execute();
     const result = this.ready.then(execute);
     // Keep the error on the caller's promise. A failed operation must not stall the port.
     this.ready = result.then(
@@ -226,13 +230,14 @@ export default class Connection<S extends Duplex> extends TypedEmitter<Connectio
 
   /**
    * Sends a request, `length` of which does not exceed `maxLength`.
+   * Uses the same ordering as send. Transport failures still reject the promise.
    * @param req
    * @returns In case of no response by timeout, returns null. Don't forget to check the `ack`
    * status of a response packet.
    */
   public trySend(req: Request): Promise<Packet | null> {
     const decoder = this.decoder;
-    return this.enqueue(() => {
+    return this.scheduleRequest(async () => {
       if (this.decoder !== decoder) throw new ConnectionClosedError();
       return this.sendImpl(req, true);
     });
@@ -287,22 +292,17 @@ export default class Connection<S extends Duplex> extends TypedEmitter<Connectio
       return res;
     }
 
-    // Wait for the transport's write callback, even when it takes longer than the delay.
     await new Promise<void>((resolve, reject) => {
-      let timer: NodeJS.Timeout | undefined;
       const fail = (error: Error) => {
-        clearTimeout(timer);
         this.#pending.delete(fail);
         reject(error);
       };
       this.#pending.add(fail);
       this.write(bytes, decoder, () => {
-        timer = setTimeout(() => {
-          this.#pending.delete(fail);
-          if (this.stream.errored || this.stream.destroyed)
-            reject(this.stream.errored ?? new ConnectionClosedError());
-          else resolve();
-        }, BROADCAST_DELAY_MS);
+        this.#pending.delete(fail);
+        if (this.stream.errored || this.stream.destroyed)
+          reject(this.stream.errored ?? new ConnectionClosedError());
+        else resolve();
       });
     });
   }

@@ -63,14 +63,15 @@ await connection.send(writeReq);
 ```
 
 For a broadcast write, `connection.send(new Request([255], true))` waits
-for the transport to finish writing each chunk, then waits 50 ms without
-requesting a device reply. If the stream fails or the connection closes,
+for the transport to finish writing each chunk. There is no additional delay
+or device reply. If the stream fails or the connection closes,
 pending reads and writes reject. A successful send does not confirm that
 the receiving card applied the value.
 
 With `serial: true`, each operation finishes before the next one starts.
-Independent TCP `send` calls can overlap, including during the broadcast delay.
-`trySend` calls remain sequential and return `null` on response timeout.
+Independent TCP `send` and `trySend` calls can overlap. Await a call before
+starting a dependent operation. Each reply is matched to its request.
+`trySend` returns `null` on response timeout and leaves ACK validation to the caller.
 Each connection has 256 sequence numbers for requests awaiting replies. If
 all are busy, a new request requiring a reply rejects before transmission.
 Broadcast writes do not reserve a sequence number.

@@ -21,12 +21,14 @@ describe('broadcast writes', () => {
     await expect(connection.send(request())).rejects.toBeInstanceOf(ConnectionClosedError);
   });
 
-  it('rejects on close during the broadcast delay', async () => {
+  it('rejects on close before transport completion', async () => {
     const stream = new Duplex({
       read: jest.fn(),
       write(_chunk, _encoding, done) {
-        done();
-        setImmediate(() => connection.close());
+        setImmediate(() => {
+          connection.close();
+          done();
+        });
       },
     });
     const connection = new Connection(stream);
@@ -47,7 +49,7 @@ describe('broadcast writes', () => {
     expect(stream.listenerCount('drain')).toBe(0);
   });
 
-  it('propagates a late transport failure after the broadcast delay', async () => {
+  it('propagates a late transport failure', async () => {
     const error = new Error('late write failure');
     const connection = new Connection(
       new Duplex({
@@ -83,18 +85,21 @@ describe('broadcast writes', () => {
     connection.close();
   });
 
-  it('resolves without a device reply when the connection stays open', async () => {
+  it('completes even multi-chunk writes without a timer or device reply', async () => {
     const stream = new Duplex({
       read: jest.fn(),
       write(_chunk, _encoding, done) {
         done();
       },
     });
-    const connection = new Connection(stream);
+    const connection = new Connection(stream, { serial: true, maxLength: 1 });
+    const timer = jest.spyOn(global, 'setTimeout');
     try {
-      await expect(connection.send(request())).resolves.toBeUndefined();
+      await expect(connection.send(new Request([42, 43], true))).resolves.toBeUndefined();
+      expect(timer).not.toHaveBeenCalled();
       expect(connection.isConnected).toBe(true);
     } finally {
+      timer.mockRestore();
       connection.close();
     }
   });

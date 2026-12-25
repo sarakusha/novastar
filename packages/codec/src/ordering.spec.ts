@@ -30,13 +30,15 @@ function fixture(serial: boolean) {
   return { connection, writes, reply };
 }
 
+const operations = [
+  ['send', 'send'],
+  ['send', 'trySend'],
+  ['trySend', 'send'],
+  ['trySend', 'trySend'],
+] as const;
+
 describe('serial request ordering', () => {
-  it.each([
-    ['send', 'send'],
-    ['send', 'trySend'],
-    ['trySend', 'send'],
-    ['trySend', 'trySend'],
-  ] as const)('waits for %s before starting %s', async (first, second) => {
+  it.each(operations)('waits for %s before starting %s', async (first, second) => {
     const { connection, writes, reply } = fixture(true);
     const results = Promise.all([
       connection[first](new Request<false>(1)),
@@ -86,13 +88,13 @@ describe('serial request ordering', () => {
   });
 });
 
-it('keeps concurrent network requests independent, including out-of-order replies', async () => {
+it.each(operations)('matches out-of-order TCP replies to concurrent %s and %s', async (a, b) => {
   const { connection, writes, reply } = fixture(false);
-  const first = new Request(1);
-  const second = new Request(1);
-  const results = [connection.send(first), connection.send(second)];
+  const first = new Request<false>(1);
+  const second = new Request<false>(1);
+  const results = [connection[a](first), connection[b](second)];
   await tick();
-  expect(writes).toHaveLength(2);
+  expect(writes.map(({ serno }) => serno)).toEqual([first.serno, second.serno]);
   reply(1);
   await expect(results[1]).resolves.toMatchObject({ serno: second.serno });
   reply(0);
@@ -100,7 +102,7 @@ it('keeps concurrent network requests independent, including out-of-order replie
   connection.close();
 });
 
-it('does not queue network brightness updates behind another broadcast delay', async () => {
+it('allows consecutive network writes without replies', async () => {
   const { connection, writes } = fixture(false);
   const sends = [90, 50, 0, 50, 90].map((level) => connection.send(new Request([level], true)));
   await tick();
